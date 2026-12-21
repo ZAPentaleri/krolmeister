@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# An outcome by arrangement, judged on Try: the ball alone in the first place is the dud outcome; the ramp there
+# and the ball in the second is the trap that works, and solves it.
+wait 300
+click difficulty:easy
+click place:trap
+click puzzle:ball
+click puzzle:zone:1
+click puzzle:try
+expect said The ball just sits there.
+expect flag trap_dud
+expect flag answer.trap.dud
+skip
+click puzzle:ball
+click puzzle:zone:2
+click puzzle:ramp
+click puzzle:zone:1
+click puzzle:try
+expect flag trap_good
+expect solved trap

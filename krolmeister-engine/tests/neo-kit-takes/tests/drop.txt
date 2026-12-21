@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# drop: red into slot 1; blue refused there (full), into slot 2; red dragged onto slot 2 swaps blue into slot 1;
+# green refused by slot 1, then used up by the bin.
+wait 300
+click place:drop
+drag puzzle:piece:r puzzle:slot:1
+expect value slot:1 holds=piece:r
+expect value piece:r pos=slot:1
+drag puzzle:piece:b puzzle:slot:1
+expect value slot:1 holds=piece:r
+drag puzzle:piece:b puzzle:slot:2
+expect value slot:2 holds=piece:b
+drag puzzle:piece:r puzzle:slot:2
+expect value slot:1 holds=piece:b
+expect value slot:2 holds=piece:r
+drag puzzle:piece:g puzzle:slot:1
+expect value slot:1 count=1
+drag puzzle:piece:g puzzle:bin
+expect value bin count=1
+expect notarget puzzle:piece:g
+expect var drops 4
+click puzzle:done
+expect solved drop

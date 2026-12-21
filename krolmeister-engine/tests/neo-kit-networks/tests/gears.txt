@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# gears: the gear of 60 does not fit the middle peg; the gear of 50 does, and meshes the driver with the output.
+wait 300
+click difficulty:easy
+click place:gears
+wait 50
+expect value gear:3 driven=false
+drag puzzle:gear:4 240 230
+wait 100
+expect value gear:4 pos=tray
+drag puzzle:gear:2 240 230
+wait 300
+expect solved gears

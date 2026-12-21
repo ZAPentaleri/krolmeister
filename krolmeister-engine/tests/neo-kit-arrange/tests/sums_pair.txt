@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# Sums of values set by clicks, a cell moved by the layout, no value twice: two and two make four but repeat; one
+# and three solve it.
+wait 300
+click difficulty:easy
+click place:pair
+click puzzle:cell:1:1
+click puzzle:cell:1:1
+click puzzle:cell:1:2
+click puzzle:cell:1:2
+expect value sum:row:1 4
+expect part sum:row:1 normal
+click puzzle:cell:1:1
+click puzzle:cell:1:1
+click puzzle:cell:1:1
+expect value cell:1:1 1
+click puzzle:cell:1:2
+expect solved pair

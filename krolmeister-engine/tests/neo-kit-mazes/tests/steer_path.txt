@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# steer, changed: cloth under a needle. The figure follows the pointer while the button is down; pulled off the
+# path it loses and starts again, then it is led along the seam to its end.
+wait 300
+click place:steer_path
+wait 100
+down 100 260
+move 100 450
+wait 1000
+expect lost steer_path
+up
+wait 100
+expect value avatar x=80
+down 100 260
+move 400 260
+wait 1500
+expect value avatar progress=66
+move 400 100
+wait 1000
+up
+expect solved steer_path

@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# Controls set to states in order: lever b up, the dial to 3 (its 2 on the way names no step), lever a up.
+wait 300
+click difficulty:easy
+click place:levers
+click puzzle:control:a
+expect said isn't right
+skip
+click puzzle:control:a
+click puzzle:control:b
+click puzzle:control:dial
+expect value control:dial 2
+click puzzle:control:dial
+click puzzle:control:a
+wait 100
+expect solved levers

@@ -1,0 +1,6 @@
+# Part of the Krolmeister Project (2019-2026).
+# shift_rows through a spare place: X comes in, B goes out to the spare place; solved.
+wait 300
+click place:shift_side
+click puzzle:shift:row:1:right
+expect solved shift_side

@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# shift_rows: row 2 right, row 3 left; each column holds one letter; solved.
+wait 300
+click place:shift
+click puzzle:shift:row:2:right
+expect flag solved.shift nil
+click puzzle:shift:row:3:left
+expect solved shift

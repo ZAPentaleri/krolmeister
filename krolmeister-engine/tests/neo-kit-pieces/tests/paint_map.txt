@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# paint, a general change: regions instead of a grid, solved when no two neighbors are alike (map coloring), each
+# region's paint kept in a variable. Two neighbors alike are not enough; repainted, it is solved.
+wait 300
+click difficulty:easy
+click place:paint_map
+click puzzle:region:a
+click puzzle:region:b
+click puzzle:brush:green
+click puzzle:region:c
+expect var paint.paint_map.region:a red
+expect var solved_count nil
+click puzzle:brush:blue
+click puzzle:region:b
+wait 2000
+expect solved paint_map

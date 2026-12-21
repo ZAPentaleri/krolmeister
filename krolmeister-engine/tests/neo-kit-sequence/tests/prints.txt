@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# Buttons that need a tool held: the brush for the dust, the tape to lift.
+wait 300
+click difficulty:easy
+click place:prints
+click puzzle:hold_brush
+click puzzle:button:dust
+click puzzle:hold_tape
+click puzzle:button:lift
+wait 100
+expect solved prints

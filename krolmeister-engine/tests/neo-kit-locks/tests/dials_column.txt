@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# A pick per column: Red and Red is wrong; Green in the first column and Blue in the second (moved by the layout)
+# open it.
+wait 300
+click difficulty:easy
+click place:dials_column
+click puzzle:try
+expect said isn't right
+skip
+click puzzle:pick:1:2
+expect value dial:1 g
+click 532 137
+expect value dial:2 b
+click puzzle:try
+expect solved dials_column

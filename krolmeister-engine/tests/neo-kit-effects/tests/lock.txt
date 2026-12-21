@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# set_value add_change with split: two Downs turn the left ring back two (0 wraps to 6), an Up from 1 to 2 turns it
+# on to 7, and an Up from 2 to the middle turns the right ring to 1: solved.
+wait 300
+click place:lock
+click puzzle:down
+click puzzle:down
+expect value bar 1
+expect value ring:left 6
+expect value ring:right 0
+click puzzle:up
+expect value ring:left 7
+click puzzle:up
+expect solved lock

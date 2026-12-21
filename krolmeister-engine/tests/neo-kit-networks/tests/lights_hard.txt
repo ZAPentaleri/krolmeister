@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# toggles by level: on hard a cell has three states, so one press each is not enough; two each is.
+wait 300
+click difficulty:hard
+click place:lights_levels
+click puzzle:cell:1:1
+click puzzle:cell:1:2
+expect value cell:1:1 1
+expect target puzzle:cell:1:1
+click puzzle:cell:1:1
+click puzzle:cell:1:2
+wait 300
+expect solved lights_levels

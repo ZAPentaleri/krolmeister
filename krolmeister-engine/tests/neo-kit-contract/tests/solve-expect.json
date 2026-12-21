@@ -1,0 +1,5 @@
+{ "goal": "puzzles",
+  "unsolvable": {
+    "try_off": "judged on Try with no Try part: a sample that cannot be tried",
+    "faces": "an inert button face and no goal: a sample of the look",
+    "kept": "the maker's own table changed while open: its only spot answers wrong and no goal is given, so nothing solves it" } }

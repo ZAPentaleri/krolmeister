@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# A number chain: 1 to 6 each once, every number beside the next; one given.
+wait 300
+click difficulty:easy
+click place:chain
+click puzzle:cell:1:2
+type 2
+click puzzle:cell:1:3
+type 3
+click puzzle:cell:2:3
+type 4
+click puzzle:cell:2:2
+type 6
+expect value cell:2:2 6
+type 5
+expect value cell:2:2 5
+click puzzle:cell:2:1
+type 6
+wait 100
+expect solved chain

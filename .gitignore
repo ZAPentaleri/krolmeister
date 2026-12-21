@@ -1,0 +1,67 @@
+# What a clone's builds and tools leave behind, kept out of the repository.
+
+# Game packages, saved games and supplements made from a player's own copies of the games.
+packages/
+*.krolpkg
+*.krolsave
+*.krolsup
+
+# Build output: the build scripts' folders, the clients' builds and the Android build's own folders.
+/build-dirs/
+/builds/
+build/
+dist/
+build-tests/
+dist-tests/
+*.apk
+*.aab
+.gradle/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+captures/
+CMakeCache.txt
+CMakeFiles/
+CMakeUserPresets.json
+compile_commands.json
+
+# Signing keys and this machine's own settings.
+*.jks
+*.keystore
+local.properties
+.idea/
+.vs/
+.vscode/
+*.iml
+
+# Caches and leftovers of Python, Node and the test tools.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
+*.stackdump
+*.log
+*-out/
+
+# Scratch folders a run makes beside itself.
+scratch/
+tmp/
+temp/
+
+# Pictures at the top of the repository: screenshots taken while working never belong there.
+/*.png
+/*.jpg
+/*.jpeg
+/*.gif
+/*.bmp
+/*.webp
+
+# The operating systems' folder files.
+desktop.ini
+Thumbs.db
+.DS_Store

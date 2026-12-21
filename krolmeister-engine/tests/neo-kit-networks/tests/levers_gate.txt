@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# a gate of its own: the right cell (moved down) waits on the left one holding 1 or 2.
+wait 300
+click difficulty:easy
+click place:levers_gate
+click puzzle:cell:1:2
+expect value cell:1:2 0
+click puzzle:cell:1:1
+click puzzle:cell:1:2
+click puzzle:cell:1:2
+wait 300
+expect solved levers_gate

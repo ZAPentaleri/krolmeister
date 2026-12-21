@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# A mine revealed (the first cell is not kept safe here): the outcome given (a flag) and the puzzle lost, which
+# resets it.
+wait 300
+click difficulty:easy
+click place:mines_lose
+click puzzle:cell:1:3
+expect value cell:1:3 around=1
+click puzzle:cell:1:4
+expect flag boom
+expect lost mines_lose
+expect value cell:1:3 open=nil

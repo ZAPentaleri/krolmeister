@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# Special tiles: a bomb that matches as red and blasts its row when cleared; a cell moved by the layout still plays.
+wait 300
+click place:bombs
+expect value cell:2:2 kind=bomb
+click puzzle:cell:2:3
+click puzzle:cell:2:4
+wait 100
+expect value score value=40
+expect value cell:2:1 kind=green
+expect value cell:2:4 kind=blue
+expect value cell:1:1 kind=false
+click puzzle:cell:4:4
+expect part cell:4:4 selected

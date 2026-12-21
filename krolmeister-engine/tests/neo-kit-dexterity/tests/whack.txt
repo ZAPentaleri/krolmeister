@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# whack: targets come at the three holes in turn; each is clicked as it shows; the third struck wins.
+wait 300
+click place:whack
+wait 400
+expect value target:1 kind=mole
+click puzzle:target:1
+expect notarget puzzle:target:1
+expect value stage:score 1
+wait 500
+click puzzle:target:2
+wait 500
+click puzzle:target:3
+expect solved whack

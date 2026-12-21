@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# The same lamps with a layout of the maker's: a lamp moved and the Try part moved and renamed; still judged by state.
+wait 300
+click place:lamps_moved
+click 150 350
+expect part lamp:2 pressed
+click 150 350
+click puzzle:lamp:1
+click puzzle:lamp:3
+click 550 57
+expect solved lamps_moved

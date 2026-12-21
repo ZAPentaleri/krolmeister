@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<!-- Part of the Krolmeister Project (2019-2026). -->
+<!-- The review page for the link tests (see run_links.py). It is copied beside the results as
+     index.html and shows the pictures listed in review-data.js. Nothing is fetched from anywhere else. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link tests</title>
+<style>
+  :root { --ground: #14171a; --panel: #1e2327; --line: #343b42; --text: #e6e8ea; --dim: #9aa3ab; --bad: #e0705c; --good: #6fbf8a; --odd: #d9b65a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--panel); border-bottom: 1px solid var(--line); padding: 8px 12px;
+           display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  header label { color: var(--dim); display: inline-flex; align-items: center; gap: 6px; }
+  header input[type=number] { width: 4.5em; }
+  header input[type=text] { width: 15em; }
+  input, select { background: var(--ground); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; font: inherit; }
+  #count { color: var(--dim); margin-left: auto; }
+  main { padding: 12px; }
+  .test { border: 1px solid var(--line); border-left-width: 4px; border-radius: 6px; background: var(--panel); margin: 0 0 12px; padding: 8px; }
+  .test.pass { border-left-color: var(--good); }
+  .test.fail { border-left-color: var(--bad); }
+  .test.other { border-left-color: var(--odd); }
+  /* What still fails after its test was corrected and run again: framed in red, and first. */
+  .test.still { border: 2px solid var(--bad); }
+  figure.still img { outline: 3px solid var(--bad); outline-offset: -3px; }
+  figure.still figcaption { color: var(--bad); }
+  h3.part { font-size: 14px; margin: 4px 0 10px; grid-column: 1 / -1; }
+  h3.part.still { color: var(--bad); }
+  .before { color: var(--odd); }
+  #focus.still img { outline: 4px solid var(--bad); outline-offset: -4px; }
+  #focus.still .about { border-top: 3px solid var(--bad); }
+  .test h2 { font-size: 13px; margin: 0 0 2px; font-weight: 600; font-family: ui-monospace, Consolas, monospace; }
+  .test .said { color: var(--dim); margin: 0 0 6px; font-size: 12.5px; }
+  .test .said b { color: var(--text); font-weight: 600; }
+  .verdict.pass { color: var(--good); } .verdict.fail { color: var(--bad); } .verdict.other { color: var(--odd); }
+  /* The album: as many to a row as the setting says, each filling its share of the width. */
+  #album { display: grid; grid-template-columns: repeat(var(--per-row, 6), minmax(0, 1fr)); gap: 12px; align-items: start; }
+  #album.by-test { display: block; }
+  .shots { display: grid; grid-template-columns: repeat(var(--per-row, 6), minmax(0, 1fr)); gap: 8px; }
+  figure { margin: 0; min-width: 0; }
+  figure img { display: block; width: 100%; aspect-ratio: 4 / 3; background: #000; cursor: zoom-in; border-radius: 3px; }
+  figcaption { font: 11px ui-monospace, Consolas, monospace; color: var(--dim); overflow-wrap: anywhere; padding-top: 2px; }
+  /* The focused picture: fitted to the screen; the wheel zooms, a click dismisses. */
+  #focus { position: fixed; inset: 0; z-index: 5; background: rgba(0, 0, 0, .94); display: none; overflow: hidden; cursor: zoom-out; }
+  #focus.open { display: block; }
+  #focus img { position: absolute; left: 0; top: 0; transform-origin: 0 0; image-rendering: auto; user-select: none; -webkit-user-drag: none; }
+  #focus img.sharp { image-rendering: pixelated; }
+  #focus .about { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 12px; background: rgba(20, 23, 26, .82); font-size: 12.5px; pointer-events: none; }
+  #focus .about code { font-family: ui-monospace, Consolas, monospace; }
+  #empty { color: var(--dim); padding: 40px 0; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Link tests</h1>
+  <label>Pictures in a row <input id="perRow" type="number" min="1" max="24" step="1" value="6"></label>
+  <label>Show
+    <select id="which">
+      <option value="still">only those still failing</option>
+      <option value="notpass">still failing first, then others not passing, then the rest</option>
+      <option value="fail">only failures (not passes, not unfair tests)</option>
+      <option value="pass">only those passing</option>
+      <option value="again">only failures run again for pictures</option>
+      <option value="all">all, in order of name</option>
+    </select>
+  </label>
+  <label>Laid out <select id="layout"><option value="by-test">by test, with what was set</option><option value="flat">as one album of pictures</option></select></label>
+  <label>Find <input id="find" type="text" placeholder="scene number, or part of a name"></label>
+  <span id="count"></span>
+</header>
+<main><div id="album"></div><div id="empty" hidden>Nothing to show for that.</div></main>
+<div id="focus"><img alt=""><div class="about"></div></div>
+<script src="review-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var data = window.LINK_TESTS || { tests: [] };
+  var album = document.getElementById("album"), perRow = document.getElementById("perRow"), which = document.getElementById("which");
+  var layout = document.getElementById("layout"), find = document.getElementById("find"), count = document.getElementById("count");
+  var focus = document.getElementById("focus"), big = focus.querySelector("img"), about = focus.querySelector(".about");
+  var shown = [];          // every picture now in the album, in order: {test, file}
+  var at = -1;             // which of them is focused
+  var view = { fit: 1, scale: 1, x: 0, y: 0 };
+
+  document.getElementById("title").textContent = "Link tests: " + (data.package || "") + (data.seed ? ", seed " + data.seed : "");
+
+  function keep(name, value) { try { localStorage.setItem("krol-links-" + name, value); } catch (e) {} }
+  function kept(name) { try { return localStorage.getItem("krol-links-" + name); } catch (e) { return null; } }
+  if (kept("perRow")) perRow.value = kept("perRow");
+  if (kept("layout")) layout.value = kept("layout");
+
+  function kind(test) {
+    return test.result === "pass" ? "pass" : (test.result.indexOf("cannot be set") === 0 || test.result.indexOf("not a fair test") === 0) ? "other" : "fail";
+  }
+  // Still failing: did not pass the second run, after its test was corrected, and has six pictures from its third.
+  function still(test) { return !!test.still; }
+  if (!data.tests.some(still)) which.value = "notpass";
+  function yesNo(v) { return v === true ? "yes" : v === false ? "no" : "cannot be said"; }
+
+  // What a test's name stands for, in words.
+  function saidOf(test) {
+    var parts = [];
+    parts.push("<b>Scene " + test.scene + "</b>, record " + test.record + " (kind " + test.kind + ")");
+    parts.push("brings about <b>" + test.outcomes.join(", ") + "</b>");
+    if (test.conditions.length) {
+      parts.push("conditions: " + test.conditions.map(function (c, i) {
+        var how = c.how !== "set" ? (c.how === "waited" ? "waited for" : "cannot be set") : c.set ? "met" : "NOT met";
+        return (i + 1) + ". " + c.is + ": <b>" + how + "</b>";
+      }).join("; "));
+    } else {
+      parts.push("no conditions");
+    }
+    parts.push("should run: " + yesNo(test.expect_active) + ", ran: " + yesNo(test.active) +
+               "; outcome expected: " + yesNo(test.expect_outcome) + ", seen: " + yesNo(test.outcome));
+    if (test.ms !== undefined && test.ms !== null) parts.push("lasted " + (test.ms / 1000).toFixed(1) + " s of game time");
+    if (test.second) {
+      parts.push("first run: " + test.first + "; second run: " + test.second + (test.third ? "; third run: " + test.third : ""));
+    }
+    if (test.unsteady) parts.push("<b>unsteady</b>: it failed the second run and passed the third");
+    if (test.before && !test.still) parts.push('<span class="before">these pictures were taken before the test was corrected</span>');
+    if (test.settings && test.settings.length) parts.push("set: " + test.settings.join(" "));
+    if (test.again && !test.second) parts.push("run again with the screen drawn, for these pictures");
+    if (test.note) parts.push("note: " + test.note);
+    return parts.join(" &middot; ");
+  }
+  function momentOf(file) {
+    var m = /-t(\d+)\.png$/.exec(file);
+    return m ? (parseInt(m[1], 10) / 1000).toFixed(1) + " s" : "";
+  }
+
+  function figureFor(test, file, index) {
+    var figure = document.createElement("figure");
+    if (still(test)) figure.className = "still";
+    var img = document.createElement("img");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.src = "pictures/" + file;
+    img.alt = file;
+    img.dataset.index = index;
+    var caption = document.createElement("figcaption");
+    caption.textContent = file.replace(/\.png$/, "");
+    figure.appendChild(img);
+    figure.appendChild(caption);
+    return figure;
+  }
+
+  function draw() {
+    var text = find.value.trim().toLowerCase();
+    var tests = data.tests.filter(function (t) {
+      var k = kind(t);
+      if (which.value === "still" && !still(t)) return false;
+      if (which.value === "fail" && k !== "fail") return false;
+      if (which.value === "pass" && k !== "pass") return false;
+      if (which.value === "again" && !t.again) return false;
+      if (!text) return true;
+      return /^\d+$/.test(text) ? String(t.scene) === text || t.name.indexOf(text) >= 0 : t.name.toLowerCase().indexOf(text) >= 0;
+    });
+    tests.sort(function (a, b) {
+      // What still fails is first whatever else is asked for; then, if asked, the others not passing.
+      var sa = still(a) ? 0 : 1, sb = still(b) ? 0 : 1;
+      if (sa !== sb) return sa - sb;
+      if (which.value === "notpass") {
+        var ka = kind(a) === "fail" ? 0 : kind(a) === "other" ? 1 : 2, kb = kind(b) === "fail" ? 0 : kind(b) === "other" ? 1 : 2;
+        if (ka !== kb) return ka - kb;
+      }
+      return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+    });
+    album.textContent = "";
+    album.className = layout.value === "flat" ? "" : "by-test";
+    shown = [];
+    var stillCount = tests.filter(still).length, headed = { still: false, rest: false };
+    function heading(text, cls) {
+      var h = document.createElement("h3");
+      h.className = "part " + cls;
+      h.textContent = text;
+      album.appendChild(h);
+    }
+    tests.forEach(function (test) {
+      if (still(test) && !headed.still) {
+        headed.still = true;
+        heading("Still failing after the test was corrected and run again: " + stillCount + " tests, six pictures each", "still");
+      } else if (!still(test) && !headed.rest && stillCount > 0) {
+        headed.rest = true;
+        heading("The rest", "");
+      }
+      var holder = album;
+      if (layout.value !== "flat") {
+        var box = document.createElement("section");
+        box.className = "test " + kind(test) + (still(test) ? " still" : "");
+        var h = document.createElement("h2");
+        h.innerHTML = test.name + ' &nbsp;<span class="verdict ' + kind(test) + '">' + test.result + "</span>";
+        var said = document.createElement("p");
+        said.className = "said";
+        said.innerHTML = saidOf(test);
+        holder = document.createElement("div");
+        holder.className = "shots";
+        box.appendChild(h);
+        box.appendChild(said);
+        box.appendChild(holder);
+        album.appendChild(box);
+      }
+      test.pictures.forEach(function (file) {
+        holder.appendChild(figureFor(test, file, shown.length));
+        shown.push({ test: test, file: file });
+      });
+    });
+    document.getElementById("empty").hidden = shown.length > 0;
+    count.textContent = tests.length + " tests, " + shown.length + " pictures";
+  }
+
+  function setPerRow() {
+    var n = Math.max(1, Math.min(24, parseInt(perRow.value, 10) || 6));
+    document.documentElement.style.setProperty("--per-row", n);
+    keep("perRow", n);
+  }
+
+  // ── the focused picture ──
+  function place() {
+    big.style.transform = "translate(" + view.x + "px, " + view.y + "px) scale(" + view.scale + ")";
+    big.classList.toggle("sharp", view.scale > 1.01);
+  }
+  function fit() {
+    var w = big.naturalWidth || 640, h = big.naturalHeight || 480;
+    var room = { w: focus.clientWidth, h: focus.clientHeight - about.offsetHeight };
+    view.fit = Math.min(room.w / w, room.h / h);   // as large as fits, whatever the picture's own size
+    view.scale = view.fit;
+    view.x = (room.w - w * view.scale) / 2;
+    view.y = (room.h - h * view.scale) / 2;
+    place();
+  }
+  function open(index) {
+    if (index < 0 || index >= shown.length) return;
+    at = index;
+    var one = shown[at];
+    about.innerHTML = "<code>" + one.file + "</code> &middot; " + momentOf(one.file) + " into the test &middot; " + saidOf(one.test) +
+                      ' &middot; <span class="verdict ' + kind(one.test) + '">' + one.test.result + "</span>";
+    focus.classList.add("open");
+    focus.classList.toggle("still", still(one.test));
+    big.onload = fit;
+    big.src = "pictures/" + one.file;
+    if (big.complete) fit();
+  }
+  function dismiss() {
+    focus.classList.remove("open");   // the album was never moved, so it is where it was left
+    at = -1;
+  }
+  album.addEventListener("click", function (e) {
+    if (e.target.tagName === "IMG") open(parseInt(e.target.dataset.index, 10));
+  });
+  // A click on the focused picture, at whatever zoom, dismisses it. A click never zooms.
+  focus.addEventListener("click", dismiss);
+  // The wheel zooms about the pointer, down to the fitted size and no smaller.
+  focus.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    var before = view.scale;
+    var next = Math.max(view.fit, Math.min(view.fit * 24, before * (e.deltaY < 0 ? 1.2 : 1 / 1.2)));
+    if (next === before) return;
+    view.x = e.clientX - (e.clientX - view.x) * next / before;
+    view.y = e.clientY - (e.clientY - view.y) * next / before;
+    view.scale = next;
+    if (next <= view.fit * 1.0001) fit(); else place();
+  }, { passive: false });
+  // A zoomed picture is moved by moving the pointer: where the pointer is across the screen is where
+  // the eye is across the picture. Nothing is dragged, so that a click can only mean "dismiss".
+  focus.addEventListener("mousemove", function (e) {
+    if (view.scale <= view.fit * 1.0001) return;
+    var w = (big.naturalWidth || 640) * view.scale, h = (big.naturalHeight || 480) * view.scale;
+    var room = { w: focus.clientWidth, h: focus.clientHeight };
+    view.x = w > room.w ? -(w - room.w) * (e.clientX / room.w) : (room.w - w) / 2;
+    view.y = h > room.h ? -(h - room.h) * (e.clientY / room.h) : (room.h - h) / 2;
+    place();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (at < 0) return;
+    if (e.key === "Escape") dismiss();
+    else if (e.key === "ArrowRight") open(Math.min(shown.length - 1, at + 1));
+    else if (e.key === "ArrowLeft") open(Math.max(0, at - 1));
+  });
+  window.addEventListener("resize", function () { if (at >= 0) fit(); });
+
+  perRow.addEventListener("input", setPerRow);
+  which.addEventListener("change", draw);
+  layout.addEventListener("change", function () { keep("layout", layout.value); draw(); });
+  find.addEventListener("input", draw);
+  setPerRow();
+  draw();
+})();
+</script>
+</body>
+</html>

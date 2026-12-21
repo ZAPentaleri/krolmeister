@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# dig: a miss throws its sand on the place to the east, which is cleared by a dig; then the spot is found.
+wait 300
+click place:dig
+click puzzle:cell:1:1
+expect value cell:1:1 ground=dug
+expect value cell:1:2 sand=1
+click puzzle:cell:1:2
+expect value cell:1:2 sand=0
+click puzzle:cell:3:2
+wait 100
+expect solved dig

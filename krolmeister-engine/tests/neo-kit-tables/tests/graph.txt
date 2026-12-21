@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# Three in a row on a graph of nine nodes (rows, columns and diagonals as links) instead of a grid, its middle node
+# moved by the layout, the opponent's strength given by level (1 at the game's own level): lines are found along
+# straight links wherever the nodes are drawn. The player (X) wins along the middle row.
+wait 300
+click place:graph
+wait 100
+click puzzle:node:5
+wait 500
+expect value piece:1 pos=node:5
+click puzzle:node:1
+wait 500
+click puzzle:node:8
+wait 500
+click puzzle:node:4
+wait 500
+expect value piece:8 pos=node:3
+click puzzle:node:6
+expect value table:turn winner=x
+wait 800
+expect solved graph

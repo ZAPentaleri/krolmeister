@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# connect chain: the left corner turned passes the turn to the middle one and back, four turns in all: solved as the chain ends.
+wait 300
+click difficulty:easy
+click place:chain
+wait 50
+click puzzle:cell:1:1
+wait 30
+expect value chain spins=1
+expect value chain running=true
+wait 250
+expect value chain spins=2
+expect value chain running=true
+wait 900
+expect solved chain

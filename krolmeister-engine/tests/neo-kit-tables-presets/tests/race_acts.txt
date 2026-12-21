@@ -1,0 +1,86 @@
+# Part of the Krolmeister Project (2019-2026).
+# Every act of a battle race in turn by a spinner of one, the first legal move each turn: a card given up,
+# a card taken (and taken back), a card drawn, battles tied, lost (back a place) and won onto the end.
+# Made by playing: each move's clicks come from the Probe spot, which is clicked before every move.
+wait 300
+click difficulty:easy
+test kit seed 3
+test set play_first true
+click place:race_acts
+wait 200
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:mine:1
+click puzzle:track:2
+wait 150
+click puzzle:probe
+click puzzle:card:1
+wait 150
+expect value side:player hand=2
+expect value side:rival1 hand=2
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:mine:1
+click puzzle:track:3
+wait 150
+click puzzle:probe
+click puzzle:cards:rival1
+wait 150
+expect value side:player hand=2
+expect value side:rival1 place=3
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:mine:1
+click puzzle:track:4
+wait 150
+expect value side:player hand=3
+expect value side:rival1 hand=3
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:mine:1
+click puzzle:track:5
+wait 150
+click puzzle:probe
+click puzzle:cards:rival1
+click puzzle:card:11
+wait 150
+click puzzle:probe
+click puzzle:card:4
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:mine:1
+click puzzle:mine:1
+wait 150
+click puzzle:probe
+click puzzle:cards:rival1
+click puzzle:card:12
+wait 150
+expect value side:player place=4
+click puzzle:probe
+click puzzle:card:7
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:mine:1
+click puzzle:track:5
+wait 150
+click puzzle:probe
+click puzzle:cards:rival1
+click puzzle:card:2
+wait 150
+click puzzle:probe
+wait 1000
+expect solved race_acts

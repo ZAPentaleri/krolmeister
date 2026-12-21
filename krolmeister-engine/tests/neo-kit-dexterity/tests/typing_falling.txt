@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# typing_test, changed: letters fall from the top and are popped with the screen's keys; no score to reach, the
+# time lasted wins.
+wait 300
+click place:typing2
+wait 200
+expect value carrier:1 label=B
+click puzzle:key:B
+expect value stage:score 1
+wait 1500
+expect solved typing2

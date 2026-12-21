@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# The drop machine lost: one token and a score out of reach; one wrong try loses it.
+wait 300
+click place:drop_lose
+click 640 100
+wait 4000
+expect said That isn't right.
+skip
+wait 300
+expect lost drop_lose

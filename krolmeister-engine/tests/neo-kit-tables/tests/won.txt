@@ -1,0 +1,24 @@
+# Part of the Krolmeister Project (2019-2026).
+# Three in a row against the opponent at its weakest (strength 1), played by krolneo: the player (X) takes the
+# middle, blocks the opponent's row, and completes the middle row when the opponent leaves it open; the table
+# shows the win and the puzzle is solved.
+wait 300
+click place:weak
+wait 100
+expect value table:turn turn=x
+click puzzle:cell:2:2
+expect value table:turn turn=o
+wait 500
+expect value table:turn turn=x
+click puzzle:cell:1:1
+wait 500
+click puzzle:cell:3:2
+wait 500
+click puzzle:cell:2:1
+wait 500
+expect value piece:8 pos=cell:1:3
+click puzzle:cell:2:3
+expect value table:turn winner=x
+expect value side:x pieces=5
+wait 800
+expect solved weak

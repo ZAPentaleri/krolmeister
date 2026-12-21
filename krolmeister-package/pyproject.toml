@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "krolmeister-package"
+version = "0.1.0"
+description = "Locate Nancy Drew game installations and package them for the Krolmeister engine"
+requires-python = ">=3.9"
+dependencies = ["krolmeister-extract", "py7zr"]
+
+[project.scripts]
+krolmeister-package = "krolmeister_package.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# typed: a wrong answer on Enter is a wrong try (the field cleared); "Light  House" fits "light house" (capitals and
+# spaces aside) and solves.
+wait 300
+click difficulty:normal
+click place:typed
+expect target puzzle:field:1
+type tower
+expect value field:1 tower
+key 13
+wait 100
+expect said isn't right
+skip
+type Light  House
+key 13
+wait 100
+expect solved typed

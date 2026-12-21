@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# toggles with one on in each row, judged on Try: switching 1:1 on puts 1:2 off; a wrong Try, then the right one.
+wait 300
+click difficulty:easy
+click place:switches
+click puzzle:cell:1:2
+click puzzle:cell:1:1
+expect value cell:1:2 0
+expect value cell:1:1 1
+click puzzle:try
+skip
+expect target puzzle:try
+click puzzle:cell:2:2
+click puzzle:try
+wait 300
+expect solved switches

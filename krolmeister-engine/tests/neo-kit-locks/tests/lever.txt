@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# Levers in a fixed order (3 1 4 2): each right one stays down; a wrong one puts every one back up; then the order.
+wait 300
+click difficulty:easy
+click place:lever
+click puzzle:lever:3
+expect part lever:3 lit
+click puzzle:lever:2
+wait 700
+expect part lever:3 normal
+click puzzle:lever:3
+click puzzle:lever:1
+expect part lever:1 lit
+click puzzle:lever:4
+click puzzle:lever:2
+expect solved lever

@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# Lost after two misses: the losing outcome leaves the puzzle and sets a flag.
+wait 300
+click place:memory_lose
+click puzzle:card:1
+click puzzle:card:2
+click puzzle:card:1
+click puzzle:card:3
+wait 100
+expect lost memory_lose
+expect flag memory_lost true

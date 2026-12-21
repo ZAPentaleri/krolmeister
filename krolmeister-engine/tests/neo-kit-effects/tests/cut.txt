@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# A diagonal link is clicked along its line: a click inside its box but far off the line cuts nothing; a click
+# on the line cuts it (solved).
+wait 300
+click place:cut
+click 380 120
+expect value link:1:2 open=true
+click puzzle:link:1:2
+expect solved cut

@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# An hourglass changed: counting up, turned over by a schedule's step after 1 s (1 s run becomes 2 s run), so it
+# ends 2 s after the start and solves the puzzle.
+wait 300
+click place:glass2
+wait 1100
+expect value clock:a 2
+wait 1000
+expect solved glass2

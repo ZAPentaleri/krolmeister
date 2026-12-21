@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# The arcade menu lists only finished repeatable games: nothing at first, then Whack once it is solved (Race,
+# never finished, stays hidden). The safe (not repeatable) is never listed.
+wait 300
+click difficulty:easy
+click place:arcade
+expect part arcade:empty normal
+expect notarget puzzle:arcade:whack
+expect notarget puzzle:arcade:race
+click puzzle:leave
+click place:whack
+click puzzle:hit
+click puzzle:done
+skip
+click place:arcade
+expect target puzzle:arcade:whack
+expect notarget puzzle:arcade:race
+expect notarget puzzle:arcade:safe
+expect notarget puzzle:arcade:race

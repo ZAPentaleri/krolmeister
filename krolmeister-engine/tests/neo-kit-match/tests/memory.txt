@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# Three pairs dealt in a fixed order: a miss turns back after its time, then every pair found; scored.
+wait 300
+click place:memory
+click puzzle:card:1
+expect value card:1 shown=A
+click puzzle:card:2
+wait 400
+expect value card:1 shown=back
+click puzzle:card:1
+click puzzle:card:4
+expect value card:4 found=true
+expect value tally found=1
+click puzzle:card:2
+click puzzle:card:5
+expect value score value=20
+click puzzle:card:3
+click puzzle:card:6
+expect solved memory

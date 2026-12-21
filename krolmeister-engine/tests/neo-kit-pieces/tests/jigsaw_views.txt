@@ -1,0 +1,25 @@
+# Part of the Krolmeister Project (2019-2026).
+# jigsaw on two views turned to by buttons: the back view's places are not there until > turns to it; < turns back
+# round; both views filled solve it.
+wait 300
+click difficulty:easy
+click place:jig_views
+expect target puzzle:tab:on
+expect notarget puzzle:tab:front
+click puzzle:piece:front:1
+click puzzle:front:1:1
+click puzzle:piece:front:2
+click puzzle:front:1:2
+expect notarget puzzle:back:1:1
+click puzzle:tab:on
+expect notarget puzzle:front:1:1
+click puzzle:piece:back:1
+click puzzle:back:1:1
+click puzzle:tab:back
+expect target puzzle:front:1:1
+expect var solved_count nil
+click puzzle:tab:on
+click puzzle:piece:back:2
+click puzzle:back:1:2
+wait 2000
+expect solved jig_views

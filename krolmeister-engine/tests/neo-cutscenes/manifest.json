@@ -1,0 +1,72 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "neo-cutscenes-test",
+  "title": "Cutscenes and schedules (NEO test)",
+  "version": "1.0.0",
+  "maker": "The Krolmeister Project",
+  "start": "hall",
+  "seed": 5,
+  "player": { "name": "Ada", "color": "sky" },
+  "characters": { "cook": { "name": "The cook", "color": "rose" }, "gardener": { "name": "The gardener", "color": "moss" } },
+  "accessibility": ["caption_hold", "caption_speed", "no_timers"],
+  "clock": { "start_day": 1, "start": "08:00", "minutes_per_second": 0, "hours": 24,
+    "periods": [["night", "00:00"], ["morning", "06:00"], ["afternoon", "12:00"], ["evening", "18:00"], ["night", "22:00"]] },
+  "cutscenes": {
+    "intro": {
+      "title": "Morning at the manor",
+      "bars": 60,
+      "tracks": [
+        { "kind": "fade", "id": "fade", "color": "black", "keys": [ { "at": 0, "opacity": 1 }, { "at": 800, "opacity": 0, "ease": "out" } ] },
+        { "kind": "text", "id": "title", "text": "Morning at the manor", "x": 340, "y": 120, "w": 600, "h": 80, "size": 40,
+          "keys": [ { "at": 200, "opacity": 0 }, { "at": 700, "opacity": 1 }, { "at": 2200, "opacity": 1 }, { "at": 2600, "opacity": 0 } ] },
+        { "kind": "shape", "id": "bird", "shape": "item", "color": "gold", "x": 100, "y": 300, "w": 60, "h": 40,
+          "keys": [ { "at": 0 }, { "at": 1600, "x": 900, "y": 260, "path": [400, 120, 700, 340], "ease": "in_out" } ] },
+        { "kind": "camera", "id": "camera", "keys": [ { "at": 0, "zoom": 1 }, { "at": 1200, "zoom": 1.5, "x": 700, "y": 300, "ease": "smooth" }, { "at": 2400, "zoom": 1, "x": 640, "y": 360, "ease": "cut" } ] },
+        { "kind": "caption", "id": "lines", "who": "narrator", "keys": [ { "at": 300, "text": "Morning at the manor. The cook is up early." } ] },
+        { "kind": "steps", "id": "steps", "keys": [ { "at": 1000, "handler": "intro_step" } ] },
+        { "kind": "flags", "id": "flags", "keys": [ { "at": 1500, "set": { "intro_done": true } } ] },
+        { "kind": "layer", "id": "lamp", "layer": "lamp", "owner": "hall", "keys": [ { "at": 1800, "does": "fade", "opacity": 0.4, "ms": 400 } ] },
+        { "kind": "wait", "id": "wait", "keys": [ { "at": 2600, "text": "Click to go on." } ] }
+      ]
+    },
+    "garden_enter": {
+      "title": "The garden",
+      "enter": "garden",
+      "resume": "after",
+      "tracks": [
+        { "kind": "caption", "id": "lines", "who": "player", "keys": [ { "at": 0, "text": "The garden. Herbs, and a shed." } ] },
+        { "kind": "flags", "id": "flags", "keys": [ { "at": 3000, "set": { "garden_seen": true } } ] }
+      ]
+    },
+    "must_watch": {
+      "skip": "seen",
+      "length": 1500,
+      "tracks": [ { "kind": "flags", "id": "flags", "keys": [ { "at": 1000, "set": { "watched": true } } ] } ]
+    }
+  },
+  "schedules": {
+    "cook": {
+      "slots": [
+        { "days": [2], "from": "09:00", "to": "12:00", "scene": "garden", "spot": "cook_herbs", "doing": "picking herbs" },
+        { "from": "06:00", "to": "14:00", "scene": "kitchen", "spot": "cook_stove", "talk": "cook_talk", "doing": "cooking" },
+        { "period": "evening", "scene": "hall", "doing": "laying the table", "look": "The cook lays the table." }
+      ]
+    },
+    "gardener": {
+      "slots": [
+        { "period": "afternoon", "scene": "garden", "spot": "gardener_beds", "doing": "weeding" },
+        { "from": "22:00", "to": "06:00", "scene": "garden", "spot": "gardener_shed", "doing": "asleep in the shed", "not_flag": "gardener_left" }
+      ],
+      "away": { "scene": "village", "doing": "in the village" }
+    }
+  },
+  "waiting": {
+    "menu": true,
+    "not_when": ["no_waiting"],
+    "refuse": "Not now.",
+    "choices": [ { "label": "Wait an hour", "minutes": 60 }, { "label": "Until the evening", "until": "evening" }, { "until": "next_here" } ],
+    "sleep": { "scenes": ["hall"], "from": "21:00", "to": "05:00", "wake": "07:00", "too_early": "I'm not tired yet." }
+  }
+}

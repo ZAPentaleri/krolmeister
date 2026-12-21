@@ -1,0 +1,343 @@
+# Part of the Krolmeister Project (2019-2026).
+# The Northbound Mail, a losing state and its retry point, played by krolneo (krolmeister-engine/core/tools/krolneo.cpp):
+#   krolneo krolmeister-neo/demos/northbound --script krolmeister-neo/demos/northbound/tests/lose_night.txt --fonts krolmeister-engine/core/third_party/fonts
+# L2, three catches in a night: walking in on the watchman three times on night 2. Trying again starts the night over at 22:00.
+# The opening follows tests/walkthrough.txt.
+wait 300
+# (The level is chosen as a new game begins.)
+click difficulty:navigator
+expect difficulty navigator
+expect scene s_gangway
+shot nb-gangway.png
+# -- Day 1 --
+click place:board
+expect said I should film the handover first.
+wait 200
+skip
+click place:parcel
+wait 200
+skip
+expect flag ph_handover true
+click place:board
+wait 200
+skip
+expect scene s_lounge
+expect facing forward
+click place:edmund
+expect talk
+wait 200
+skip
+click reply:2
+wait 200
+skip
+click reply:3
+wait 200
+skip
+expect notalk
+expect flag f_d1_met_edmund true
+click place:lidal
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect flag k_lidal_details true
+click reply:3
+wait 200
+skip
+expect flag f_d1_met_lidal true
+expect said arriving at Silvik
+wait 200
+skip
+click edge:right
+expect facing aft
+click place:poster
+expect scene c_poster
+click place:photo
+wait 200
+skip
+expect flag ph_poster true
+expect flag k_rescue_year true
+click edge:back
+click place:stairs
+expect scene s_corridor_aft
+click place:forward
+expect scene s_corridor_fore
+click place:gangway
+wait 200
+skip
+click reply:1
+expect scene p1_square
+click place:netloft
+expect scene p1_netloft
+click place:knotboard
+expect scene c_knotboard
+click place:photo
+wait 200
+skip
+expect flag ph_knotboard true
+click edge:back
+click place:door
+expect scene p1_square
+click place:newsstand
+wait 200
+skip
+expect flag f_d1_paper_heard true
+click place:gangway
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect scene s_cabin
+expect said The captain's dinner is served
+click place:door
+click place:stairs
+expect scene s_saloon
+expect talk
+wait 200
+skip
+click reply:3
+wait 200
+skip
+click reply:1
+wait 200
+skip
+click reply:1
+wait 200
+skip
+click reply:1
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect flag f_dinner_done true
+expect scene s_cabin
+expect talk
+wait 200
+skip
+expect notalk
+expect flag k_bells true
+click place:bunk
+wait 200
+skip
+expect scene s_mailroom
+expect talk
+wait 200
+skip
+click reply:3
+wait 200
+skip
+expect scene c_brick
+click place:seal
+wait 200
+skip
+click place:knot
+wait 200
+skip
+click place:paper
+wait 200
+skip
+click place:photo
+wait 200
+skip
+expect flag ph_brick true
+click edge:back
+click place:door
+click place:up
+click place:aft
+click place:d214
+expect scene s_cabin
+click place:bunk
+wait 200
+skip
+# -- Day 2 --
+expect flag card8 true
+expect scene s_cabin
+click place:door
+click place:stairs
+expect scene s_saloon
+click place:edmund
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect flag card3 true
+expect flag card6 true
+click reply:2
+wait 200
+skip
+click place:runa
+wait 200
+skip
+expect flag card4 true
+click reply:3
+wait 200
+skip
+click place:lunds
+wait 200
+skip
+expect flag card5 true
+click reply:2
+wait 200
+skip
+click place:door
+click place:forward
+expect scene s_corridor_fore
+click place:maren
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect flag card2 true
+click reply:2
+wait 200
+skip
+expect flag f_d2_maren_done true
+click place:counter
+expect scene s_purser
+click place:tove
+wait 200
+skip
+click reply:2
+wait 200
+skip
+click reply:2
+wait 200
+skip
+click reply:2
+wait 200
+skip
+click reply:2
+wait 200
+skip
+expect flag f_d2_tove_done true
+expect flag card7 true
+click place:casebook
+click puzzle:timeline
+click button:hint
+wait 200
+skip
+click puzzle:card:8
+click puzzle:slot:3
+click puzzle:check
+wait 200
+skip
+expect said That's the first eight bells.
+click puzzle:card:1
+click puzzle:slot:1
+click puzzle:card:2
+click puzzle:slot:3
+click puzzle:card:3
+click puzzle:slot:4
+click puzzle:card:4
+click puzzle:slot:4
+click puzzle:card:5
+click puzzle:slot:5
+click puzzle:card:6
+click puzzle:slot:6
+click puzzle:card:7
+click puzzle:slot:7
+click puzzle:card:8
+click puzzle:slot:11
+shot nb-timeline.png
+click puzzle:check
+wait 200
+skip
+expect flag f_timeline_solved true
+expect said arriving at Brannfjord
+wait 200
+skip
+click place:leave
+click place:gangway
+wait 200
+skip
+click reply:1
+expect scene p2_lane
+click place:postoffice
+expect scene p2_postoffice
+click place:facade
+wait 200
+skip
+click place:oldcodes
+wait 200
+skip
+expect flag ph_postoffice true
+expect flag k_oldcodes true
+click place:postmistress
+wait 200
+skip
+click place:door
+expect scene p2_lane
+click place:window
+wait 200
+skip
+expect flag k_vestby_rask true
+click place:gangway
+wait 200
+skip
+click reply:2
+wait 200
+skip
+expect flag f_vestby_aboard true
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect scene s_lounge
+expect facing aft
+expect flag f_music_done true
+click place:runa
+wait 200
+skip
+click reply:1
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect flag f_runa_verse true
+click reply:1
+wait 200
+skip
+click place:stairs
+click place:d214
+expect scene s_cabin
+wait 200
+skip
+expect said That singer's good.
+wait 200
+skip
+expect notalk
+# -- L2: caught three times --
+click place:door
+click place:forward
+click place:down
+wait 200
+skip
+expect said Miss Ashby. Bed, please.
+expect scene s_cabin
+test var catches
+click place:door
+click place:forward
+click place:down
+wait 200
+skip
+expect said Again? I'll walk you back.
+expect scene s_cabin
+click place:door
+click place:forward
+wait 200
+skip
+expect said lost: Mr. Strand walks me to Grandpa's door.
+click ending:try_again
+wait 300
+expect scene s_cabin
+expect flag f_n2_done nil
+test var catches
+test var phase
+state

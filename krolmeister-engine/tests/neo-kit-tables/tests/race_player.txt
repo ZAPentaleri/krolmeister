@@ -1,0 +1,33 @@
+# Part of the Krolmeister Project (2019-2026).
+# A dice race on a track with the player's Roll button, played by krolneo: the player rolls, chooses a waiting piece
+# by clicking the side's readout (the place it may enter lit), brings it in; after the opponent's turn the player
+# rolls again, brings the second piece in onto the opponent's and sends that one back to wait.
+wait 300
+click place:race_player
+wait 100
+expect value table:turn turn=red
+click puzzle:roll
+wait 50
+expect value die:1 value=1
+click puzzle:side:red
+expect part side:red selected
+expect part track:1 lit
+click puzzle:track:1
+expect value side:red pieces=1
+expect value table:turn turn=blue
+wait 700
+expect value piece:2 pos=track:2
+expect value side:blue waiting=1
+click puzzle:roll
+wait 50
+expect value table:turn rolled=2
+click puzzle:side:red
+expect part track:2 lit
+expect part track:3 normal
+click puzzle:piece:1
+expect part track:3 lit
+click puzzle:side:red
+click puzzle:track:2
+expect value side:red pieces=2
+expect value side:blue waiting=2
+expect value table:turn turn=blue

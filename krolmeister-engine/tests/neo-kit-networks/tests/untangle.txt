@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# untangle: a drag that leaves two lines crossing does not solve it; one that leaves none does.
+wait 300
+click difficulty:easy
+click place:untangle
+wait 100
+drag puzzle:dot:3 250 140
+wait 100
+expect target puzzle:dot:3
+drag puzzle:dot:3 440 440
+wait 300
+expect solved untangle

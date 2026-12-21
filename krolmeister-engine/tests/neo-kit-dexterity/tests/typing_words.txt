@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# typing_test, words: a balloon carries GO; G goes on it (O left shown), a wrong letter begins it again, then G and O
+# pop it; a second word typed wins.
+wait 300
+click place:typing3
+wait 300
+expect value carrier:1 word=GO
+type G
+expect value carrier:1 typed=1
+expect value carrier:1 label=O
+type X
+expect value carrier:1 typed=0
+expect value carrier:1 label=GO
+type g
+type o
+expect value stage:score 1
+wait 300
+type GO
+expect solved typing3

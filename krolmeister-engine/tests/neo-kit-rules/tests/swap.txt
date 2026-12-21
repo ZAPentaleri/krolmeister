@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# Two pieces swapped through a third slot (placed, by homes), with a progress count.
+wait 300
+click place:swap
+wait 100
+expect value progress count=0
+click puzzle:piece:1
+click puzzle:slot:3
+click puzzle:piece:2
+click puzzle:slot:1
+wait 100
+expect value progress count=1
+expect target puzzle:piece:1
+click puzzle:piece:1
+click puzzle:slot:2
+expect solved swap

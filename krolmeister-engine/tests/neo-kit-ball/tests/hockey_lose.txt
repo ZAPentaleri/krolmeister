@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# Air hockey lost: the player stands back; the opponent comes round behind the puck and drives it into the bottom
+# goal; the match lost is a wrong try, and one loses it.
+wait 300
+click place:hockey_lose
+wait 300
+move 820 600
+wait 1000
+expect said That isn't right.
+skip
+wait 300
+expect lost hockey_lose

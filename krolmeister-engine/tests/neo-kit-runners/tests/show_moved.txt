@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# The show changed by its options and the layout: a pad moved, a pressed look given, the steps shown pressed (not
+# lit), one step waiting longer, the whole shown twice; then solved.
+wait 300
+click place:show2
+wait 100
+expect part pad:red pressed
+expect part pad:green normal
+wait 600
+expect part pad:green pressed
+expect notarget puzzle:pad:green
+wait 900
+expect part pad:red pressed
+wait 1500
+expect target puzzle:pad:red
+click puzzle:pad:red
+click puzzle:pad:green
+expect solved show2

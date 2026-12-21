@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# orders: the ticket asks for a bun and a well-done patty. The bun goes on the plate, the patty on the grill until it
+# is well done, then on the plate; served, the tip (3) is scored and the next order (lettuce) comes; served too, wins.
+wait 300
+click place:orders
+click puzzle:bin:bun
+click puzzle:plate:1
+click puzzle:bin:patty
+click puzzle:station:grill
+expect value piece:2 cook=under
+wait 2500
+expect value piece:2 cook=well
+click puzzle:piece:2
+click puzzle:plate:2
+click puzzle:serve
+expect value stage:score 3
+expect value served 1
+expect value ticket label=lettuce
+click puzzle:bin:lettuce
+click puzzle:plate:1
+click puzzle:serve
+expect solved orders

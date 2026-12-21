@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# A view track turns a panorama (the field of view held within its zoom): skipped, the view is left at the last key;
+# played out, the same.
+wait 300
+click cutscene:skip
+click place:to_tower
+expect scene tower
+expect answer pano = 0 0 75
+click place:spyglass
+expect said cutscene: survey
+click cutscene:skip
+expect said cutscene skipped: survey
+expect answer pano = 90 2 40
+author {"cmd":"hello"}
+author {"cmd":"eval","code":"neo.look(0, 0, { ms = 0, fov = 75 })"}
+expect answer pano = 0 0 75
+click place:spyglass
+wait 2500
+expect said cutscene ended: survey
+expect answer pano = 90 2 40

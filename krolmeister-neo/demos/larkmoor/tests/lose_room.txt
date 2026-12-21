@@ -1,0 +1,85 @@
+# Part of the Krolmeister Project (2019-2026). MIT license.
+# Losing Act 1: the room's countdown runs out after the elephant lock and the songbird's drawer; "Try again" goes
+# back to just inside the study with the four locks reset and the off-script finds kept. Long waits run faster with
+# bigger frames:
+#   krolneo krolmeister-neo/demos/larkmoor --script krolmeister-neo/demos/larkmoor/tests/lose_room.txt
+#           --fonts krolmeister-engine/core/third_party/fonts --frame 100
+wait 300
+skip
+skip
+click place:toby
+skip
+skip
+click reply:1
+skip
+skip
+skip
+click place:study_door
+skip
+skip
+expect flag room_started true
+# the elephant lock and the winding key
+click place:desk
+click puzzle:trunk
+click puzzle:ears
+click puzzle:ears
+click puzzle:tail
+click puzzle:tail
+click puzzle:drawer
+click place:drawer
+skip
+click puzzle:leave
+click edge:back
+expect item room_key
+# the songbird's drawer: an off-script find
+click place:songbird
+click item:room_key
+click place:keyhole
+wait 4500
+skip
+skip
+click place:base_drawer
+skip
+skip
+expect flag a1_trail1_found true
+# a hint counted, then time runs out
+click place:keyhole
+skip
+click button:hint
+skip
+click edge:back
+wait 2400000
+skip
+skip
+skip
+expect said Want another go?
+expect said lost: Time's Up
+click ending:try_again
+expect scene study
+expect flag room_started true
+expect flag a1_drawer_open nil
+expect flag key_taken nil
+expect noitem room_key
+expect flag a1_trail1_found true
+expect item ada_photo_orig
+expect var a1_hints_used 0
+state
+# the room plays again from the start: the elephant lock opens as before
+click place:desk
+click puzzle:trunk
+click puzzle:ears
+click puzzle:ears
+click puzzle:tail
+click puzzle:tail
+click puzzle:drawer
+expect flag a1_drawer_open true
+expect scene desk_open
+# Toby's hint steps start again with the new try: three for the songbird, all counted
+click button:hint
+skip
+click button:hint
+skip
+click button:hint
+skip
+expect said Here's the answer, but you didn't hear it from me. Green, orange
+expect var a1_hints_used 3

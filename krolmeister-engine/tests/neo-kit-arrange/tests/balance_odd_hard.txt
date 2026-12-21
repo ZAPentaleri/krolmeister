@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# The odd coin on the hard level, one weighing allowed: weighing twice loses the puzzle, and its lose outcome leaves.
+wait 300
+click difficulty:hard
+click place:odd
+click puzzle:weigh
+expect value weigh left=0
+click puzzle:weigh
+expect lost odd
+expect notarget puzzle:weigh

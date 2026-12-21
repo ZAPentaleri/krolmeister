@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# signal_align judged on Try: a square wave at frequency 1 tried against 3 is wrong; the slider's right half steps it
+# to 3, and Try solves.
+wait 300
+click difficulty:normal
+click place:signal_wrong
+wait 100
+click puzzle:try
+wait 100
+expect said isn't right
+skip
+click 200 406
+click 200 406
+expect value ctl:1 value=3
+click puzzle:try
+expect solved signal_wrong

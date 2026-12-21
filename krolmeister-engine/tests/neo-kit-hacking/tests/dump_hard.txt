@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# memory_dump at Hard: ten words and two tries, by level.
+wait 300
+click difficulty:hard
+click place:dump_gen
+wait 100
+expect target puzzle:word:10
+expect notarget puzzle:word:11
+expect value dump left=2

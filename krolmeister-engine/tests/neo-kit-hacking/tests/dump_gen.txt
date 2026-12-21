@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# memory_dump drawn as it opens from the kit's random numbers (the manifest's seed): six words of five letters in
+# one amber column, the log moved by the layout; three bracket pairs each remove a dud (never the password), and the
+# fourth word is the password.
+wait 300
+click difficulty:normal
+click place:dump_gen
+wait 100
+expect target puzzle:word:6
+expect notarget puzzle:word:7
+expect value dump left=3
+click puzzle:bracket:1
+click puzzle:bracket:2
+click puzzle:bracket:3
+expect value word:4 dud=nil
+click puzzle:word:4
+expect solved dump_gen

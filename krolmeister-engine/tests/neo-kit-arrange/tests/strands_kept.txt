@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# Two strands in any order, kept on leaving, the second moved by the layout: red, red and blue strung, the puzzle
+# left and opened again; Try counts three of four right; red strung last solves it.
+wait 300
+click difficulty:easy
+click place:bracelets
+click puzzle:red
+click puzzle:s:1
+click puzzle:red
+click puzzle:s:2
+click puzzle:blue
+click puzzle:t:1
+click puzzle:leave
+expect var kept.bracelets +blue>t:1|+red>s:1|+red>s:2
+click place:bracelets
+click puzzle:try
+expect said 3 of 4 are right.
+skip
+click puzzle:red
+click puzzle:t:2
+click puzzle:try
+expect solved bracelets

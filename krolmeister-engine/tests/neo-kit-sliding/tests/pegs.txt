@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# pegs: a jump to a hole that is not two away does nothing; the jump over the middle peg solves.
+wait 300
+click place:pegs
+click puzzle:peg:2
+click puzzle:cell:1:3
+expect value peg:2 pos=cell:1:2
+click puzzle:peg:2
+click puzzle:peg:1
+click puzzle:cell:1:3
+expect solved pegs

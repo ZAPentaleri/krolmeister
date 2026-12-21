@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# push with two moves allowed: lost before the box is home, and reset.
+wait 300
+click place:push_lose
+click puzzle:arrow:right
+click puzzle:arrow:right
+wait 100
+expect lost push_lose
+expect flag solved.push_lose nil
+expect value box:1 pos=cell:2:4

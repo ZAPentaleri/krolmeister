@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# trace_race lost: the player stays at the start and the trace, starting at once, catches them there; the outcome
+# leaves it and sets a flag.
+wait 300
+click difficulty:normal
+click place:race_lose
+wait 1000
+expect lost race_lose
+expect flag traced true
+expect notarget puzzle:node:1

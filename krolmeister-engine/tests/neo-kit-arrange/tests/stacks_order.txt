@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# A stack in an order, judged on Try, the second stack moved by the layout: c alone is a wrong try; b and a on it
+# solve it.
+wait 300
+click difficulty:easy
+click place:tower
+click puzzle:c
+click puzzle:stack:2
+click puzzle:try
+expect said isn't right
+skip
+click puzzle:b
+click puzzle:stack:2
+click puzzle:a
+click puzzle:stack:2
+click puzzle:try
+expect solved tower

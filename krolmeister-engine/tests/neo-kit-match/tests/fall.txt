@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# A falling pair (blue under red) enters the middle column, is moved right, turned (red now under blue) and
+# dropped: three reds in the bottom row go, and the score solves it.
+wait 300
+click place:fall
+expect value cell:1:2 piece=blue
+click puzzle:move:right
+expect value cell:1:3 piece=blue
+expect value cell:1:2 piece=false
+click puzzle:move:turn
+expect value cell:1:3 piece=red
+click puzzle:move:drop
+expect solved fall

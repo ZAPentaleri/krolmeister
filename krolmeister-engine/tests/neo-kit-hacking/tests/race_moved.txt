@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# trace_race with a data node (a flag on the first visit), a proxy (the trace stalls), a firewall of two clicks (the
+# way is shut until it is passed: a click on its node is a click on it), the player restyled and the target moved and
+# restyled by the layout (its link follows it; the last click is on the target's new place).
+wait 300
+click difficulty:normal
+click place:race_moved
+wait 100
+click puzzle:node:2
+expect flag keys_copied true
+click puzzle:node:4
+wait 2300
+expect value piece:trace pos=node:1
+click puzzle:node:6
+expect value piece:me pos=node:4
+expect value firewall:1 count=1
+click puzzle:firewall:1
+expect notarget puzzle:firewall:1
+click puzzle:node:6
+click 702 382
+expect solved race_moved

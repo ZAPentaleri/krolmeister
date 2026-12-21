@@ -1,0 +1,26 @@
+# Part of the Krolmeister Project (2019-2026).
+# A 4 by 4 sudoku solved by typing: a cell clicked takes the typing; givens take no clicks.
+wait 300
+click difficulty:easy
+click place:sudoku
+expect notarget puzzle:cell:1:1
+expect value cell:1:1 1
+click puzzle:cell:1:2
+type 2
+click puzzle:cell:1:4
+type 4
+click puzzle:cell:2:1
+type 3
+click puzzle:cell:2:3
+type 1
+click puzzle:cell:3:2
+type 1
+click puzzle:cell:3:4
+type 3
+click puzzle:cell:4:1
+type 4
+expect value cell:4:1 4
+click puzzle:cell:4:3
+type 2
+wait 100
+expect solved sudoku

@@ -1,0 +1,3 @@
+{ "goal": "puzzles",
+  "unsolvable": {
+    "arcade": "an arcade menu: it only lists the finished replayable games and opens them again; nothing in it is solved" } }

@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# Buttons in an order made as the puzzle opens (by the kit's random numbers, seed 5: Star, Moon, Sun), lit with the
+# puzzle's own lit look: Sun first is said wrong; then the order.
+wait 300
+click difficulty:easy
+click place:lever_random
+click puzzle:lever:1
+expect said isn't right
+skip
+click puzzle:lever:3
+expect part lever:3 lit
+click puzzle:lever:2
+click puzzle:lever:1
+expect solved lever_random

@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# quiz with its choices in three columns, the right one moved by the layout, sent by Submit: a choice is picked, then
+# another, and Submit solves.
+wait 300
+click difficulty:normal
+click place:quiz_moved
+click puzzle:choice:1:1
+expect part choice:1:1 selected
+click puzzle:choice:1:2
+expect target puzzle:submit
+click puzzle:submit
+expect solved quiz_moved

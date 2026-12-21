@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# Goals in place of one order: green first breaks the rule, judged when the slots are full; then red, yellow, blue.
+wait 300
+click difficulty:easy
+click place:rules
+click puzzle:button:g
+click puzzle:button:r
+click puzzle:button:b
+wait 100
+expect said isn't right
+skip
+expect value slot:1 nil
+click puzzle:button:r
+click puzzle:button:y
+click puzzle:button:b
+wait 100
+expect solved rules

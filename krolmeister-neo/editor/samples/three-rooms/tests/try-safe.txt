@@ -1,0 +1,31 @@
+# Part of the Krolmeister Project (2019-2026).
+# The safe tried alone, as the editor's Try button writes it, played by krolneo (a test build):
+#   node tests/check.js samples/three-rooms OUT      then      krolneo OUT/three-rooms-try-safe.krolpkg --script samples/three-rooms/tests/try-safe.txt --fonts FONTS
+# Open at once; a wrong try said with the puzzle left open; left, then solved, each time said and opened again fresh.
+wait 300
+expect scene try-puzzle
+expect target puzzle:try
+click puzzle:try
+skip
+expect said Wrong
+expect target puzzle:try
+click puzzle:leave
+skip
+expect said Left
+expect target puzzle:try
+click puzzle:up:1
+click puzzle:down:2
+click puzzle:up:3
+click puzzle:up:3
+click puzzle:up:3
+click puzzle:up:3
+click puzzle:down:4
+click puzzle:down:4
+click puzzle:down:4
+click puzzle:try
+expect said Solved
+expect flag solved.safe nil
+expect target puzzle:try
+skip
+expect noitem key
+state

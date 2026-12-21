@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# paint: a two by two grid painted to its answer (red and blue crossed). Red is the brush at the start; a right
+# click clears a cell; the last cell painted right solves it.
+wait 300
+click difficulty:easy
+click place:paint
+expect part brush:red selected
+click puzzle:cell:1:1
+expect value cell:1:1 paint=red
+expect value cell:1:1 color=red
+click puzzle:cell:2:2
+click puzzle:brush:blue
+expect part brush:blue selected
+click puzzle:cell:1:2
+right puzzle:cell:1:1
+expect value cell:1:1 paint=nil
+click puzzle:brush:red
+click puzzle:cell:1:1
+expect var solved_count nil
+click puzzle:brush:blue
+click puzzle:cell:2:1
+wait 2000
+expect solved paint

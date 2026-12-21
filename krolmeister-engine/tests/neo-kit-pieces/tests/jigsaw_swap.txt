@@ -1,0 +1,41 @@
+# Part of the Krolmeister Project (2019-2026).
+# jigsaw with its sections swapped where they lie (enhancing): a click picks a piece and a click on another swaps
+# them, or a click on an empty place moves it there; a turntable turns the piece set on it a quarter turn with each
+# click on Turn.
+wait 300
+click difficulty:easy
+click place:jig_swap
+expect value piece:1 pos=cell:1:2
+expect value piece:3 pos=cell:1:1
+click puzzle:piece:1
+expect part piece:1 selected
+click puzzle:piece:3
+expect value piece:1 pos=cell:1:1
+expect value piece:3 pos=cell:1:2
+click puzzle:piece:3
+click puzzle:turntable:1
+expect value piece:3 pos=turntable:1
+click puzzle:turn
+expect value piece:3 angle=0
+click puzzle:piece:2
+click puzzle:cell:1:2
+click puzzle:piece:3
+click puzzle:piece:4
+expect value piece:3 pos=cell:2:1
+expect value piece:4 pos=turntable:1
+click puzzle:turn
+click puzzle:turn
+click puzzle:turn
+expect value piece:4 angle=0
+expect value piece:2 angle=180
+click puzzle:piece:4
+click puzzle:cell:2:2
+click puzzle:piece:2
+click puzzle:turntable:1
+click puzzle:turn
+click puzzle:turn
+expect var solved_count nil
+click puzzle:piece:2
+click puzzle:cell:1:2
+wait 2000
+expect solved jig_swap

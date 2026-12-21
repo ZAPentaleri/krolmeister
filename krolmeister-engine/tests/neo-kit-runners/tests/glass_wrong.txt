@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# An hourglass left to run out (3 s) and rung then: not the 4 s wanted, a wrong try. Turned over once run out, it
+# begins again full.
+wait 300
+click place:glass
+wait 3100
+expect value clock:a 0
+click puzzle:ring
+expect said isn't right
+skip
+click puzzle:flip:a
+expect value clock:a 3

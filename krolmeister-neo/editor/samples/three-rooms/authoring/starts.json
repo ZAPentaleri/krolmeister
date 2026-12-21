@@ -1,0 +1,21 @@
+{
+  "starts": [
+    {
+      "name": "the study, with the key used",
+      "scene": "study"
+    },
+    {
+      "name": "the study, the code's hint heard, mid-morning",
+      "scene": "study",
+      "over": {
+        "flags": {
+          "heard_code_hint": true
+        },
+        "clock": {
+          "day": 1,
+          "time": "10:15"
+        }
+      }
+    }
+  ]
+}

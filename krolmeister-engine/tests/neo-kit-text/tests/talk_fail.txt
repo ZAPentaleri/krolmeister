@@ -1,0 +1,24 @@
+# Part of the Krolmeister Project (2019-2026).
+# scored talk below its pass mark: -1 and 0 points end it as a wrong try, and the talk begins again from the start
+# with the score at 0; then 1 and 1 pass.
+wait 300
+click difficulty:normal
+click place:talk
+skip
+click puzzle:reply:2
+skip
+skip
+expect value score -1
+click puzzle:reply:2
+skip
+skip
+expect said isn't right
+skip
+expect value score 0
+click puzzle:reply:1
+skip
+skip
+click puzzle:reply:1
+skip
+skip
+expect solved talk

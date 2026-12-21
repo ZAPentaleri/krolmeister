@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# gears drawn plain (look = plain), solved the same way.
+wait 300
+click difficulty:easy
+click place:gears_plain
+wait 50
+shot gears-plain.png
+drag puzzle:gear:2 240 230
+wait 300
+expect solved gears_plain

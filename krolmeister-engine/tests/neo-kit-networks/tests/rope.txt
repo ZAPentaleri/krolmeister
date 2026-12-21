@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path by length: the rope 1-2-4 adds up to 6 (3 + 3).
+wait 300
+click difficulty:easy
+click place:rope
+click puzzle:node:1
+click puzzle:node:2
+click puzzle:node:3
+wait 300
+expect solved rope

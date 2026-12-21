@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# Balance, level: five on the left and three on the right tips it left; the two added on the right balances it.
+wait 300
+click difficulty:easy
+click place:scale
+click puzzle:w5
+click puzzle:pan:left
+click puzzle:w3
+click puzzle:pan:right
+expect value beam tilt=left
+click puzzle:w2
+click puzzle:pan:right
+expect solved scale

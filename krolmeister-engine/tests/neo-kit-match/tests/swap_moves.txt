@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# One move allowed and a target out of reach: the move made, the puzzle is lost and its outcome leaves it.
+wait 300
+click place:swap_moves
+expect value moves left=1
+click puzzle:cell:1:3
+click puzzle:cell:2:3
+wait 100
+expect lost swap_moves
+expect flag out_of_moves true

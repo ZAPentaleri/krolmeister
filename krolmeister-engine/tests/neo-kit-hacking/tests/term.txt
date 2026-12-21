@@ -1,0 +1,30 @@
+# Part of the Krolmeister Project (2019-2026).
+# terminal: help, a folder listed (a hidden file left out), a file read, a folder changed, a declared command with a
+# case of its argument, a wrong password, then the right one: the locked file read solves.
+wait 300
+click difficulty:normal
+click place:term
+wait 100
+type help
+key 13
+type ls home
+key 13
+type cat home/notes.txt
+key 13
+expect value screen read:/home/notes.txt=true
+type ping gate
+key 13
+expect flag gate_up true
+type cd /vault
+key 13
+expect value screen folder=/vault
+type cat plan.txt
+key 13
+type tower
+key 13
+type cat plan.txt
+key 13
+type LANTERN
+key 13
+expect solved term
+expect flag plan_read true

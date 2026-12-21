@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# Dress-up on pages: a coat is refused by the head; a cap on the head, the coats' page shown and the mac on the
+# body, then Try solves it.
+wait 300
+click difficulty:easy
+click place:dress
+expect target puzzle:cap
+expect notarget puzzle:mac
+click puzzle:tab:coats
+click puzzle:mac
+click puzzle:zone:head
+click puzzle:zone:body
+expect value mac pos=zone:body
+click puzzle:tab:hats
+click puzzle:cap
+click puzzle:zone:head
+click puzzle:try
+expect solved dress

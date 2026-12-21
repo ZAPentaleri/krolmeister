@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# A shown sequence: the first step lights its button (a look of its own for lit), no button takes clicks while it
+# is shown; then green, blue solves it.
+wait 300
+click difficulty:easy
+click place:shown
+wait 100
+expect part button:green lit
+expect notarget puzzle:button:green
+wait 1500
+expect target puzzle:button:green
+click puzzle:button:green
+click puzzle:button:blue
+expect solved shown

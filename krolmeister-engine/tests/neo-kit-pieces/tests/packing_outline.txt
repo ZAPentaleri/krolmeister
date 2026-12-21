@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing by outline: two triangles dragged from the tray onto a 200-point square (from 300, 40), let go a few
+# points off; their corners snap onto the outline's, and the square covered solves it.
+wait 300
+click difficulty:easy
+click place:pack_tan
+expect value shape:1 pos=false
+drag 60 320 343 82
+expect value shape:1 pos=board
+expect value shape:1 x=400
+expect value shape:1 y=140
+expect var solved_count nil
+drag 400 450 472 206
+wait 2000
+expect solved pack_tan

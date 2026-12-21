@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path by length from the nodes' distances: on easy the way by node 2 is 500 (300 + 200).
+wait 300
+click difficulty:easy
+click place:rope_levels
+click puzzle:node:1
+click puzzle:node:2
+click puzzle:node:4
+wait 300
+expect solved rope_levels

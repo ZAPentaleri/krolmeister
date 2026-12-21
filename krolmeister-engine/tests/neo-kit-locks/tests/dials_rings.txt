@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# Concentric rings, judged as they turn: the outer ring twice on (C), the inner ring once back and twice on (B).
+wait 300
+click difficulty:easy
+click place:dials_rings
+click 640 110
+click 640 110
+expect value dial:1 C
+right 640 185
+expect value dial:2 F
+click 640 185
+click 640 185
+expect solved dials_rings

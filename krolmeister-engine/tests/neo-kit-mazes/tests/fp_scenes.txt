@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# fp_maze, over scenes: the puzzle hands over to a scene puzzle built from the same maze; walked by the scenes'
+# Forward places and turned by their edges, out to the exit.
+wait 300
+click place:fp_scenes
+wait 300
+expect scene fp_scenes:1:1
+click place:fwd
+wait 300
+expect scene fp_scenes:2:1
+click edge:left
+wait 300
+expect facing E
+click place:fwd
+wait 300
+click edge:right
+wait 300
+expect facing S
+click place:fwd
+wait 300
+expect solved fp_scenes

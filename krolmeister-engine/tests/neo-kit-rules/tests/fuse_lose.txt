@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# Lost after two wrong tries: the outcome leaves the puzzle and sets a flag; lost.fuse is set.
+wait 300
+click place:fuse
+click puzzle:try
+skip
+expect target puzzle:try
+click puzzle:try
+skip
+expect lost fuse
+expect flag fuse_blown true
+expect notarget puzzle:try

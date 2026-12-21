@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# A graph, played by krolneo: letters as values, ways by link length, a one-way graph, link ids; the token is walked
+# along links to D (a jump with no link refused, a wrong try first) and the puzzle solved.
+wait 300
+click place:graph
+expect value node:1 label=A
+expect value node:4 label=D
+expect value token pos=node:1
+click puzzle:probe
+expect var path node:1,node:2,node:3
+expect var back none
+expect var ahead d:1,d:2,d:3
+expect var links link:1:2,link:2:3,link:3:4,link:1:3,link:d:1:2,link:d:2:3
+click puzzle:node:4
+expect var why unlinked
+click puzzle:try
+expect var tries 1
+click puzzle:node:3
+expect var why ok
+click puzzle:node:4
+expect value token pos=node:4
+click puzzle:try
+expect solved graph

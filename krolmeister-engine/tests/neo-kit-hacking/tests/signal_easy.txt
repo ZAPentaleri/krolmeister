@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# signal_align at Easy (tolerance 70, by level): the points' wave set to frequency 2 is enough.
+wait 300
+click difficulty:easy
+click place:signal_moved
+wait 100
+click puzzle:ctl:2:up
+expect solved signal_moved

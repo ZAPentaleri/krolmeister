@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# Scrubbing: the bar under the screen dragged to 60 percent of the tape (12 seconds, times rounded to a tenth of a
+# second); as the bar is let go the tape is paused there, and the puzzle is solved.
+wait 300
+click place:scrub
+down puzzle:tape:bar
+expect value tape mode=scrub
+up
+drag puzzle:tape:bar 704 455
+expect solved scrub

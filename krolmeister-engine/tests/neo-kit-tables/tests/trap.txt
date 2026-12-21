@@ -1,0 +1,7 @@
+# Part of the Krolmeister Project (2019-2026).
+# Fox and geese with the fox hemmed into a corner and to move: it cannot move, so the geese win at once.
+wait 300
+click place:trap
+wait 8100
+expect value side:geese pieces=6
+expect value table:turn winner=geese

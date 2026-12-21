@@ -1,0 +1,25 @@
+# Part of the Krolmeister Project (2019-2026).
+# Levels set by arrows and judged by a test: green one short is a wrong try that marks red right and says green
+# goes higher; green raised once more solves it.
+wait 300
+click difficulty:easy
+click place:mixer
+click puzzle:up:r
+click puzzle:up:r
+click puzzle:up:r
+click puzzle:up:g
+click puzzle:up:g
+click puzzle:up:g
+click puzzle:up:g
+click puzzle:up:g
+click puzzle:down:g
+expect value bar:g 4
+click puzzle:try
+expect said Not that blend.
+skip
+expect value result:g result=higher
+expect value result:r result=right
+expect part bar:r correct
+click puzzle:up:g
+click puzzle:try
+expect solved mixer

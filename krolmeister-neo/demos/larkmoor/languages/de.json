@@ -1,0 +1,4296 @@
+{
+ "language": "de",
+ "name": "Deutsch",
+ "voices": "de",
+ "note": "Larkmoor in German. Lines by id (the engine's from each text); the interface's words in texts; the clock on 24 hours.",
+ "manifest": {
+  "clock": {
+   "hours": 24
+  }
+ },
+ "texts": {
+  "achievement_earned": "Erfolg erzielt",
+  "achievement_hidden": "Verborgener Erfolg",
+  "achievement_hidden_about": "Spiel weiter, um ihn zu finden.",
+  "achievements": "Erfolge",
+  "achievements_count": "%d von %d erzielt",
+  "back": "Zurück",
+  "cannot_use": "Das funktioniert hier nicht.",
+  "caption_hold": "Untertitel warten auf einen Klick",
+  "caption_speed": "Untertiteltempo",
+  "choose_difficulty": "Wähle, wie du spielen willst",
+  "choose_language": "Wähle eine Sprache",
+  "clear": "Löschen",
+  "close": "Schließen",
+  "countdown_number": "Countdown als Zahl",
+  "credits": "Mitwirkende",
+  "day": "Tag",
+  "deduced": "Herausgefunden",
+  "difficulty": "Schwierigkeit",
+  "documents": "Dokumente",
+  "dump_denied": "Zugang verweigert.",
+  "dump_dud": "Niete entfernt.",
+  "dump_granted": "Passwort angenommen.",
+  "dump_likeness": "Treffer={n}",
+  "dump_locked": "Gesperrt.",
+  "dump_restored": "Versuche zurückgesetzt.",
+  "dump_tries": "Verbleibende Versuche:",
+  "easier_puzzles": "Leichtere Rätsel",
+  "empty_slot": "(leer)",
+  "enter": "Eingabe",
+  "fact_alibi": "Alibis",
+  "fact_clue": "Hinweise",
+  "fact_conclusion": "Herausgefunden",
+  "fact_motive": "Motive",
+  "fact_other": "Notizen",
+  "fact_person": "Personen",
+  "fact_place": "Orte",
+  "forward": "Weiter",
+  "from": "Von",
+  "hint": "Tipp",
+  "journal": "Tagebuch",
+  "language": "Sprache",
+  "leave": "Verlassen",
+  "link": "Verknüpfen",
+  "link_known": "Das habe ich schon herausgefunden.",
+  "link_partial": "Da ist etwas dran, aber es reicht noch nicht.",
+  "link_pick": "Wähle zwei oder mehr zum Verknüpfen.",
+  "link_wrong": "Das hängt nicht zusammen.",
+  "load": "Laden",
+  "loaded": "Spiel geladen.",
+  "lost": "Diesmal nicht",
+  "menu": "Menü",
+  "new_fact": "Notiert",
+  "new_game": "Neues Spiel",
+  "next": "Weiter",
+  "no_documents": "Noch nichts aufbewahrt.",
+  "no_entries": "Noch nichts.",
+  "no_facts": "Noch nichts notiert.",
+  "no_hint": "Gerade kein Tipp.",
+  "no_timers": "Keine Zeitlimits",
+  "notebook": "Notizbuch",
+  "nothing_happens": "Nichts passiert.",
+  "off": "aus",
+  "ok": "OK",
+  "on": "an",
+  "options": "Optionen",
+  "page": "Seite",
+  "play": "Spielen",
+  "play_again": "Noch einmal spielen",
+  "previous": "Zurück",
+  "quit": "Beenden",
+  "read_text": "Lesen",
+  "relaxed": "Entspannt: keine Countdowns",
+  "resume": "Fortsetzen",
+  "save": "Speichern",
+  "save_newer": "Dieses Spiel wurde mit Version %s gespeichert, die neuer ist als diese (%s). Aktualisiere das Spiel, um es zu laden.",
+  "save_not_upgraded": "Dieses Spiel wurde mit Version %s gespeichert und kann nicht auf Version %s übertragen werden.",
+  "saved": "Spiel gespeichert.",
+  "saved_in": "gespeichert in %s",
+  "seen": "Du wurdest gesehen.",
+  "signal_match": "Übereinstimmung {n}%",
+  "skip": "Überspringen",
+  "sleep": "Schlafen",
+  "slot": "Platz",
+  "speed_normal": "normal",
+  "speed_slower": "langsamer",
+  "speed_slowest": "am langsamsten",
+  "tasks": "Aufgaben",
+  "race_you": "Du",
+  "term_clear_help": "leert den Bildschirm",
+  "term_denied": "Zugriff verweigert.",
+  "term_empty": "(leer)",
+  "term_folder_help": "wechselt den Ordner",
+  "term_granted": "Zugriff gewährt.",
+  "term_help_head": "Befehle:",
+  "term_help_help": "listet die Befehle auf",
+  "term_is_folder": "{name} ist ein Ordner.",
+  "term_list_help": "listet die Dateien hier auf",
+  "term_no_file": "Keine solche Datei: {name}",
+  "term_no_folder": "Kein solcher Ordner: {name}",
+  "term_open_help": "zeigt eine Datei an",
+  "term_password": "Passwort:",
+  "term_unknown": "Unbekannter Befehl: {name}",
+  "term_usage": "Aufruf: {usage}",
+  "the_end": "Ende",
+  "time_up": "Die Zeit ist um.",
+  "try": "Versuchen",
+  "try_again": "Noch einmal versuchen",
+  "voice_volume": "Lautstärke der Stimmen",
+  "wait": "Warten",
+  "wait_for": "Warten %d:%02d",
+  "wait_next": "Bis sich etwas ändert",
+  "wait_until": "Bis",
+  "wrong": "Das stimmt nicht."
+ },
+ "lines": {
+  "x393a3348": {
+   "source": "The Escape Room at Larkmoor",
+   "text": "Der Escape Room von Larkmoor",
+   "where": "manifest.json title"
+  },
+  "xa78ec991": {
+   "source": "Margo",
+   "text": "Margo",
+   "where": "manifest.json player.name"
+  },
+  "x3a56e759": {
+   "source": "Monday",
+   "text": "Montag",
+   "where": "manifest.json clock.day_names[0]"
+  },
+  "xfe18fbb0": {
+   "source": "Tuesday",
+   "text": "Dienstag",
+   "where": "manifest.json clock.day_names[1]"
+  },
+  "xe8239b77": {
+   "source": "Wednesday",
+   "text": "Mittwoch",
+   "where": "manifest.json clock.day_names[2]"
+  },
+  "x99eb4fd7": {
+   "source": "Thursday",
+   "text": "Donnerstag",
+   "where": "manifest.json clock.day_names[3]"
+  },
+  "xbc09cf52": {
+   "source": "Friday",
+   "text": "Freitag",
+   "where": "manifest.json clock.day_names[4]"
+  },
+  "x7cfbb6bc": {
+   "source": "The Skylark flies",
+   "text": "Die Skylark fliegt",
+   "where": "manifest.json cutscenes.skylark_flight.title"
+  },
+  "x14926462": {
+   "source": "[Odile winds the Skylark. It lifts off the bench and flies the length of the workshop.]",
+   "text": "[Odile zieht die Skylark auf. Sie hebt von der Werkbank ab und fliegt die ganze Werkstatt entlang.]",
+   "where": "manifest.json cutscenes.skylark_flight.tracks[6].keys[0].text"
+  },
+  "x599d62c1": {
+   "source": "Well I never. A hundred years in a box, and it still flies.",
+   "text": "Na so was. Hundert Jahre in einer Kiste, und sie fliegt immer noch.",
+   "where": "manifest.json cutscenes.skylark_flight.tracks[6].keys[1].text"
+  },
+  "x2f01f0e6": {
+   "source": "(to her camera) This is Margo's Detours. Today, Larkmoor finally told its story.",
+   "text": "(in ihre Kamera) Hier ist Margo's Detours. Heute hat Larkmoor endlich seine Geschichte erzählt.",
+   "where": "manifest.json cutscenes.skylark_flight.tracks[6].keys[2].text"
+  },
+  "x0e9b790a": {
+   "source": "No countdowns",
+   "text": "Keine Countdowns",
+   "where": "manifest.json accessibility[0].name"
+  },
+  "x025af406": {
+   "source": "A Margo Ashby mystery",
+   "text": "Ein Margo-Ashby-Krimi",
+   "where": "manifest.json credits.sections[0].lines[0]"
+  },
+  "x67d1e9c2": {
+   "source": "Story and puzzles",
+   "text": "Geschichte und Rätsel",
+   "where": "manifest.json credits.sections[0].lines[1].role"
+  },
+  "xc8748f96": {
+   "source": "The Krolmeister Project",
+   "text": "The Krolmeister Project",
+   "where": "manifest.json credits.sections[0].lines[1].names[0]"
+  },
+  "x2a519c6e": {
+   "source": "Cast",
+   "text": "Besetzung",
+   "where": "manifest.json credits.sections[1].title"
+  },
+  "x38b5c954": {
+   "source": "Margo Ashby",
+   "text": "Margo Ashby",
+   "where": "manifest.json credits.sections[1].lines[0].role"
+  },
+  "xc5a9ce69": {
+   "source": "the player",
+   "text": "gespielt von dir",
+   "where": "manifest.json credits.sections[1].lines[0].names[0]"
+  },
+  "x9c09feeb": {
+   "source": "Grandpa Edmund",
+   "text": "Opa Edmund",
+   "where": "manifest.json credits.sections[1].lines[1].role"
+  },
+  "x4e6d0eeb": {
+   "source": "on the phone",
+   "text": "am Telefon",
+   "where": "manifest.json credits.sections[1].lines[1].names[0]"
+  },
+  "xc0947431": {
+   "source": "Toby",
+   "text": "Toby",
+   "where": "manifest.json credits.sections[1].lines[2].role"
+  },
+  "x39dac2c6": {
+   "source": "the host",
+   "text": "der Gastgeber",
+   "where": "manifest.json credits.sections[1].lines[2].names[0]"
+  },
+  "x95633f4c": {
+   "source": "Julian",
+   "text": "Julian",
+   "where": "manifest.json credits.sections[1].lines[3].role"
+  },
+  "x5ccb36bd": {
+   "source": "the designer",
+   "text": "der Designer",
+   "where": "manifest.json credits.sections[1].lines[3].names[0]"
+  },
+  "x2f5be0d0": {
+   "source": "Beatrice",
+   "text": "Beatrice",
+   "where": "manifest.json credits.sections[1].lines[4].role"
+  },
+  "x702707a2": {
+   "source": "the housekeeper",
+   "text": "die Hausverwalterin",
+   "where": "manifest.json credits.sections[1].lines[4].names[0]"
+  },
+  "xb3bfdcae": {
+   "source": "Gus",
+   "text": "Gus",
+   "where": "manifest.json credits.sections[1].lines[5].role"
+  },
+  "xa3c9f57e": {
+   "source": "the groundskeeper",
+   "text": "der Gärtner",
+   "where": "manifest.json credits.sections[1].lines[5].names[0]"
+  },
+  "xed9ce6aa": {
+   "source": "Odile",
+   "text": "Odile",
+   "where": "manifest.json credits.sections[1].lines[6].role"
+  },
+  "xcfb9a4a1": {
+   "source": "the archivist",
+   "text": "die Archivarin",
+   "where": "manifest.json credits.sections[1].lines[6].names[0]"
+  },
+  "x06d379f4": {
+   "source": "Made in code",
+   "text": "Aus Code gemacht",
+   "where": "manifest.json credits.sections[2].title"
+  },
+  "x0d70feae": {
+   "source": "Pictures",
+   "text": "Bilder",
+   "where": "manifest.json credits.sections[2].lines[0].role"
+  },
+  "x19115aa5": {
+   "source": "drawn by make_art.py",
+   "text": "gezeichnet von make_art.py",
+   "where": "manifest.json credits.sections[2].lines[0].names[0]"
+  },
+  "x4ef0ddc5": {
+   "source": "Sounds",
+   "text": "Klänge",
+   "where": "manifest.json credits.sections[2].lines[1].role"
+  },
+  "x1ab65c5f": {
+   "source": "made by make_sounds.py",
+   "text": "erzeugt von make_sounds.py",
+   "where": "manifest.json credits.sections[2].lines[1].names[0]"
+  },
+  "x99069c5e": {
+   "source": "Voices",
+   "text": "Stimmen",
+   "where": "manifest.json credits.sections[2].lines[2].role"
+  },
+  "x8c1dd781": {
+   "source": "babble, from each line's own words",
+   "text": "Brabbeln, aus den Worten jeder Zeile",
+   "where": "manifest.json credits.sections[2].lines[2].names[0]"
+  },
+  "x584a1d74": {
+   "source": "Music",
+   "text": "Musik",
+   "where": "manifest.json credits.sections[3].title"
+  },
+  "xb5e22622": {
+   "source": "The music box's tune",
+   "text": "Die Melodie der Spieldose",
+   "where": "manifest.json credits.sections[3].lines[0].role"
+  },
+  "xd155d06d": {
+   "source": "Type",
+   "text": "Schrift",
+   "where": "manifest.json credits.sections[4].title"
+  },
+  "xb74157b9": {
+   "source": "Arimo",
+   "text": "Arimo",
+   "where": "manifest.json credits.sections[4].lines[0].role"
+  },
+  "xe13d56db": {
+   "source": "The Arimo Project Authors",
+   "text": "The Arimo Project Authors",
+   "where": "manifest.json credits.sections[4].lines[0].names[0]"
+  },
+  "x04a31a63": {
+   "source": "SIL Open Font License 1.1",
+   "text": "SIL Open Font License 1.1",
+   "where": "manifest.json credits.sections[4].lines[0].note"
+  },
+  "x05024ed0": {
+   "source": "Thanks",
+   "text": "Dank",
+   "where": "manifest.json credits.sections[5].title"
+  },
+  "xae1f1722": {
+   "source": "Played by Krolmeister's NEO engine",
+   "text": "Gespielt mit Krolmeisters NEO-Engine",
+   "where": "manifest.json credits.sections[5].lines[0]"
+  },
+  "x7d76070d": {
+   "source": "A demo of the Krolmeister Project",
+   "text": "Eine Demo des Krolmeister-Projekts",
+   "where": "manifest.json credits.sections[5].lines[1]"
+  },
+  "x196b8611": {
+   "source": "Thank you for playing.",
+   "text": "Danke fürs Spielen.",
+   "where": "manifest.json credits.closing"
+  },
+  "xd09febca": {
+   "source": "Out of the study",
+   "text": "Raus aus dem Arbeitszimmer",
+   "where": "manifest.json achievements[0].name"
+  },
+  "x352864b9": {
+   "source": "Escape the Inventor's Study.",
+   "text": "Entkomme aus dem Arbeitszimmer des Erfinders.",
+   "where": "manifest.json achievements[0].description"
+  },
+  "x122bf47b": {
+   "source": "On your own",
+   "text": "Ganz allein",
+   "where": "manifest.json achievements[1].name"
+  },
+  "x816e7a23": {
+   "source": "Escape the Inventor's Study without a hint.",
+   "text": "Entkomme aus dem Arbeitszimmer des Erfinders ohne einen Tipp.",
+   "where": "manifest.json achievements[1].description"
+  },
+  "x30a8fc9b": {
+   "source": "Then and now",
+   "text": "Damals und heute",
+   "where": "manifest.json achievements[2].name"
+  },
+  "xb71a02ca": {
+   "source": "Match both old photographs to the house as it is.",
+   "text": "Ordne beide alten Fotos dem heutigen Haus zu.",
+   "where": "manifest.json achievements[2].description"
+  },
+  "xf2637196": {
+   "source": "The tune that opens",
+   "text": "Die Melodie, die öffnet",
+   "where": "manifest.json achievements[3].name"
+  },
+  "xddacf51e": {
+   "source": "Open the music lock.",
+   "text": "Öffne das Musikschloss.",
+   "where": "manifest.json achievements[3].description"
+  },
+  "x5c72de9d": {
+   "source": "Caught on camera",
+   "text": "Vor der Kamera erwischt",
+   "where": "manifest.json achievements[4].name"
+  },
+  "xec342f62": {
+   "source": "Catch the culprit on camera.",
+   "text": "Erwische den Täter vor der Kamera.",
+   "where": "manifest.json achievements[4].description"
+  },
+  "x2ee5a487": {
+   "source": "See the Skylark fly.",
+   "text": "Sieh die Skylark fliegen.",
+   "where": "manifest.json achievements[5].description"
+  },
+  "x65db5300": {
+   "source": "Big day! First group ever. Don't tell Julian I'm nervous.",
+   "text": "Großer Tag! Die allererste Gruppe. Sag Julian nicht, dass ich nervös bin.",
+   "where": "act1.lua:20"
+  },
+  "x19a264e2": {
+   "source": "We're ready for the briefing.",
+   "text": "Wir sind bereit für die Einweisung.",
+   "where": "act1.lua:22"
+  },
+  "xa62cf19f": {
+   "source": "In a minute.",
+   "text": "Gleich.",
+   "where": "act1.lua:23"
+  },
+  "x706e91e3": {
+   "source": "Phones in the basket, please. No looking things up in there.",
+   "text": "Handys bitte in den Korb. Da drin wird nichts nachgeschlagen.",
+   "where": "act1.lua:27"
+  },
+  "xb08d435c": {
+   "source": "Can I keep my camera? I'm filming for my show.",
+   "text": "Darf ich meine Kamera behalten? Ich filme für meine Show.",
+   "where": "act1.lua:28"
+  },
+  "x8dc8a033": {
+   "source": "Please do. I'm Julian Crake; I designed the room. Good footage sells tickets.",
+   "text": "Unbedingt. Ich bin Julian Crake; ich habe den Raum entworfen. Gute Aufnahmen verkaufen Tickets.",
+   "where": "act1.lua:29"
+  },
+  "x032652a0": {
+   "source": "Here's the story. It's 1924.|A rival is coming to steal the inventor's patent.",
+   "text": "Also, die Geschichte: Wir schreiben das Jahr 1924.|Ein Rivale will das Patent des Erfinders stehlen.",
+   "where": "act1.lua:30",
+   "cues": [
+    2309
+   ]
+  },
+  "xef192bbf": {
+   "source": "You have forty minutes to find it and get out of his study.",
+   "text": "Ihr habt vierzig Minuten, um es zu finden und aus seinem Arbeitszimmer zu entkommen.",
+   "where": "act1.lua:31"
+  },
+  "x619af22d": {
+   "source": "Stuck? Press the brass intercom and I'll give you a hint. I'm always listening!",
+   "text": "Ihr steckt fest? Drückt auf die Messing-Sprechanlage, dann gebe ich euch einen Tipp. Ich höre immer zu!",
+   "where": "act1.lua:32"
+  },
+  "x7c376622": {
+   "source": "Forty minutes. I've marked homework faster than that.",
+   "text": "Vierzig Minuten. Ich habe schon schneller Hausaufgaben korrigiert.",
+   "where": "act1.lua:33"
+  },
+  "x95b89615": {
+   "source": "Whenever you're ready, through the green door!",
+   "text": "Sobald ihr bereit seid: durch die grüne Tür!",
+   "where": "act1.lua:34"
+  },
+  "x6ef77f0b": {
+   "source": "Everything in that room is real, you know. Straight from the Larkmoor collection.",
+   "text": "Alles in diesem Raum ist echt, wissen Sie. Direkt aus der Larkmoor-Sammlung.",
+   "where": "act1.lua:47"
+  },
+  "x5dafbfb8": {
+   "source": "Isn't that risky, with the real things?",
+   "text": "Ist das nicht riskant, mit den echten Sachen?",
+   "where": "act1.lua:49"
+  },
+  "x2db373f5": {
+   "source": "They've sat in boxes for a century. They should be played with. Carefully.",
+   "text": "Die lagen ein Jahrhundert lang in Kisten. Damit soll man spielen. Vorsichtig.",
+   "where": "act1.lua:49"
+  },
+  "xc57a16bc": {
+   "source": "How did you find them all?",
+   "text": "Wie haben Sie die alle gefunden?",
+   "where": "act1.lua:50"
+  },
+  "x04f02e0b": {
+   "source": "Six months in the archive. Dust in places I didn't know I had.",
+   "text": "Sechs Monate im Archiv. Staub an Stellen, von denen ich nicht wusste, dass ich sie habe.",
+   "where": "act1.lua:50"
+  },
+  "x86258a01": {
+   "source": "See you after.",
+   "text": "Bis nachher.",
+   "where": "act1.lua:51"
+  },
+  "x35bb42fa": {
+   "source": "Odile Fairweather. Retired. I taught science for forty years.",
+   "text": "Odile Fairweather. Im Ruhestand. Ich habe vierzig Jahre lang Naturwissenschaften unterrichtet.",
+   "where": "act1.lua:61"
+  },
+  "xae8ad5ca": {
+   "source": "What brings you to Larkmoor?",
+   "text": "Was führt Sie nach Larkmoor?",
+   "where": "act1.lua:63"
+  },
+  "x94088585": {
+   "source": "A newspaper piece about the opening. An old story caught my eye.",
+   "text": "Ein Zeitungsartikel über die Eröffnung. Eine alte Geschichte ist mir ins Auge gefallen.",
+   "where": "act1.lua:63"
+  },
+  "xd7c8c6c1": {
+   "source": "Something about an apprentice. Ask me after we win.",
+   "text": "Etwas über einen Lehrling. Fragen Sie mich, wenn wir gewonnen haben.",
+   "where": "act1.lua:64"
+  },
+  "x9e77b27d": {
+   "source": "Ready to escape?",
+   "text": "Bereit zur Flucht?",
+   "where": "act1.lua:65"
+  },
+  "x02fb5319": {
+   "source": "Dear, I was born ready. Try to keep up.",
+   "text": "Kindchen, ich wurde bereit geboren. Versuch mitzuhalten.",
+   "where": "act1.lua:65"
+  },
+  "x484add54": {
+   "source": "Let's go.",
+   "text": "Los geht's.",
+   "where": "act1.lua:66"
+  },
+  "xb8abcc58": {
+   "source": "[The door locks behind them.]",
+   "text": "[Die Tür schließt sich hinter ihnen.]",
+   "where": "act1.lua:76",
+   "who": "narrator"
+  },
+  "x77c0cc99": {
+   "source": "Your forty minutes start... now! Good luck, inventors!",
+   "text": "Eure vierzig Minuten beginnen... jetzt! Viel Glück, Erfinder!",
+   "where": "act1.lua:77",
+   "who": "toby_ic"
+  },
+  "x8c9cc32c": {
+   "source": "And... time! Oh, so close. The rival got the patent this time.",
+   "text": "Und... Zeit! Oh, so knapp. Diesmal hat der Rivale das Patent bekommen.",
+   "where": "act1.lua:85"
+  },
+  "x8c8e957b": {
+   "source": "Want another go? I'll reset everything.",
+   "text": "Noch eine Runde? Ich setze alles zurück.",
+   "where": "act1.lua:86"
+  },
+  "xc150bae8": {
+   "source": "Time's Up. The rival got the patent this time. Toby resets the room for another go.",
+   "text": "Die Zeit ist um. Diesmal hat der Rivale das Patent bekommen. Toby setzt den Raum für eine neue Runde zurück.",
+   "where": "act1.lua:109"
+  },
+  "xda82cd4d": {
+   "source": "That photograph. May I see it?",
+   "text": "Dieses Foto. Darf ich es sehen?",
+   "where": "act1.lua:120"
+  },
+  "xb695519f": {
+   "source": "[She looks at it a long time.]",
+   "text": "[Sie betrachtet es lange.]",
+   "where": "act1.lua:120",
+   "who": "narrator"
+  },
+  "x7d9d4b17": {
+   "source": "A.Q. Well. Never mind me. Clock's ticking!",
+   "text": "A.Q. Nun ja. Achten Sie nicht auf mich. Die Uhr tickt!",
+   "where": "act1.lua:121"
+  },
+  "x47105a7c": {
+   "source": "That elephant on the desk has a plate under her. Bossy little thing.",
+   "text": "Die Elefantin auf dem Schreibtisch hat ein Schild unter sich. Herrisches kleines Ding.",
+   "where": "act1.lua:123"
+  },
+  "x0e259c85": {
+   "source": "A winding key. Something in here must want winding.",
+   "text": "Ein Aufziehschlüssel. Irgendetwas hier will aufgezogen werden.",
+   "where": "act1.lua:124"
+  },
+  "x202bf95d": {
+   "source": "The shelf has a plate too. Old toys, out of order. Like my class.",
+   "text": "Das Regal hat auch ein Schild. Alte Spielsachen, durcheinander. Wie meine Klasse.",
+   "where": "act1.lua:125"
+  },
+  "x47ff82e9": {
+   "source": "Look at the door. That lock is a toy, too.",
+   "text": "Sieh dir die Tür an. Das Schloss ist auch ein Spielzeug.",
+   "where": "act1.lua:126"
+  },
+  "x92523565": {
+   "source": "Parade poster",
+   "text": "Paradeplakat",
+   "where": "act1.lua:134"
+  },
+  "x0e74356f": {
+   "source": "A faded poster in a frame: THE GRAND PARADE OF HOLLIN TOYS, 1899. A tin elephant leads it, trunk raised high, ears spread forward, tail curled; behind her march a rocking horse, a spinning top and a clockwork soldier.",
+   "text": "Ein verblasstes Plakat im Rahmen: DIE GROSSE PARADE DER HOLLIN-SPIELWAREN, 1899. Eine Elefantin aus Blech führt sie an, den Rüssel hoch erhoben, die Ohren nach vorn gespreizt, den Schwanz geringelt; hinter ihr marschieren ein Schaukelpferd, ein Kreisel und ein Aufziehsoldat.",
+   "where": "act1.lua:136"
+  },
+  "x1bcd73b2": {
+   "source": "The elephant leads: trunk raised high, ears spread forward, tail curled.",
+   "text": "Die Elefantin führt an: Rüssel hoch erhoben, Ohren nach vorn gespreizt, Schwanz geringelt.",
+   "where": "act1.lua:141"
+  },
+  "xaa1169e4": {
+   "source": "The elephant lock",
+   "text": "Das Elefantenschloss",
+   "where": "act1.lua:182"
+  },
+  "xb3dc3481": {
+   "source": "WALK AS SHE WALKS IN THE PARADE",
+   "text": "GEH, WIE SIE IN DER PARADE GEHT",
+   "where": "act1.lua:185"
+  },
+  "xa7921d97": {
+   "source": "Trunk: {trunk}.   Ears: {ears}.   Tail: {tail}.",
+   "text": "Rüssel: {trunk}.   Ohren: {ears}.   Schwanz: {tail}.",
+   "where": "act1.lua:187"
+  },
+  "x0511aef2": {
+   "source": "Try the drawer",
+   "text": "Die Schublade versuchen",
+   "where": "act1.lua:193"
+  },
+  "xa656983c": {
+   "source": "[The drawer rattles.]",
+   "text": "[Die Schublade klappert.]",
+   "where": "act1.lua:198",
+   "who": "narrator"
+  },
+  "x60730e68": {
+   "source": "The drawer under the elephant stands open.",
+   "text": "Die Schublade unter der Elefantin steht offen.",
+   "where": "act1.lua:213"
+  },
+  "xa9453962": {
+   "source": "In the drawer",
+   "text": "In der Schublade",
+   "where": "act1.lua:216"
+  },
+  "x94febc81": {
+   "source": "A winding key, and a card.",
+   "text": "Ein Aufziehschlüssel und eine Karte.",
+   "where": "act1.lua:221"
+  },
+  "x9c7d8602": {
+   "source": "The songbird",
+   "text": "Der Singvogel",
+   "where": "act1.lua:238"
+  },
+  "xca1ecdba": {
+   "source": "A gilt cage on a tall plinth. Inside, a jeweled songbird perches on a post marked with five enamel dots, one above another: blue at the top, then green, yellow, orange, red. A keyhole sits in the plinth's side.",
+   "text": "Ein vergoldeter Käfig auf einem hohen Sockel. Darin sitzt ein juwelenbesetzter Singvogel auf einer Stange mit fünf Emaillepunkten übereinander: oben Blau, dann Grün, Gelb, Orange, Rot. An der Seite des Sockels ist ein Schlüsselloch.",
+   "where": "act1.lua:243"
+  },
+  "x4a2c9b1e": {
+   "source": "Keyhole",
+   "text": "Schlüsselloch",
+   "where": "act1.lua:246"
+  },
+  "x2e4ee4dd": {
+   "source": "A keyhole in the plinth. I need a key.",
+   "text": "Ein Schlüsselloch im Sockel. Ich brauche einen Schlüssel.",
+   "where": "act1.lua:247"
+  },
+  "x5f2cc8c7": {
+   "source": "Songbird",
+   "text": "Singvogel",
+   "where": "act1.lua:249"
+  },
+  "xe62a5855": {
+   "source": "A jeweled songbird, green and cream, with a brass beak. It hasn't sung in years.",
+   "text": "Ein juwelenbesetzter Singvogel, grün und cremefarben, mit Messingschnabel. Er hat seit Jahren nicht gesungen.",
+   "where": "act1.lua:250"
+  },
+  "x3e038fcf": {
+   "source": "Post with dots",
+   "text": "Stange mit Punkten",
+   "where": "act1.lua:251"
+  },
+  "xc0f77b1a": {
+   "source": "Five enamel dots, top to bottom: a blue circle, a green square, a yellow triangle, an orange diamond, a red star. High notes at the top, I bet.",
+   "text": "Fünf Emaillepunkte, von oben nach unten: ein blauer Kreis, ein grünes Quadrat, ein gelbes Dreieck, eine orange Raute, ein roter Stern. Hohe Töne oben, wette ich.",
+   "where": "act1.lua:252"
+  },
+  "x707d5aa9": {
+   "source": "Drawer in the base",
+   "text": "Schublade im Sockel",
+   "where": "act1.lua:253"
+  },
+  "x238ed4e2": {
+   "source": "A drawer? There's a photo in here. And a card.",
+   "text": "Eine Schublade? Hier drin ist ein Foto. Und eine Karte.",
+   "where": "act1.lua:256"
+  },
+  "x65f770dc": {
+   "source": "[Camera click.]",
+   "text": "[Kameraklicken.]",
+   "where": "act1.lua:258",
+   "who": "narrator"
+  },
+  "xcea1f443": {
+   "source": "Huh. That drawer's not in my script. What did you find?",
+   "text": "Hm. Die Schublade steht nicht in meinem Skript. Was habt ihr gefunden?",
+   "where": "act1.lua:259",
+   "who": "toby_ic"
+  },
+  "x0a4d8a5b": {
+   "source": "An old photo. \"A.Q., the week before.\" And a card signed J.H.",
+   "text": "Ein altes Foto. „A.Q., die Woche davor.“ Und eine Karte, unterschrieben mit J.H.",
+   "where": "act1.lua:260"
+  },
+  "xe8a70447": {
+   "source": "That's not ours. Weird! Keep going, I'll tell Julian.",
+   "text": "Das gehört nicht zu uns. Komisch! Macht weiter, ich sag's Julian.",
+   "where": "act1.lua:261",
+   "who": "toby_ic"
+  },
+  "x86d5984e": {
+   "source": "The songbird sings",
+   "text": "Der Singvogel singt",
+   "where": "act1.lua:272"
+  },
+  "x59a52551": {
+   "source": "Note {n}: {color} {mark}",
+   "text": "Ton {n}: {color}, {mark}",
+   "where": "act1.lua:292"
+  },
+  "xd41c234d": {
+   "source": "[The songbird sings: high, low, middle, lowest, highest.]",
+   "text": "[Der Singvogel singt: hoch, tief, mittel, am tiefsten, am höchsten.]",
+   "where": "act1.lua:297",
+   "who": "narrator"
+  },
+  "x50994bb8": {
+   "source": "[A drawer pops out of the songbird's base.]",
+   "text": "[Eine Schublade springt aus dem Sockel des Singvogels.]",
+   "where": "act1.lua:301",
+   "who": "narrator"
+  },
+  "x20cf1f10": {
+   "source": "The glass cabinet",
+   "text": "Die Glasvitrine",
+   "where": "act1.lua:308"
+  },
+  "x98a608e6": {
+   "source": "A tall glass cabinet with brass edges. Behind the glass sit a rolled drawing and a stuffed owl that glares. Below the doors, five round enamel buttons in a row: red, orange, yellow, green, blue.",
+   "text": "Eine hohe Glasvitrine mit Messingkanten. Hinter dem Glas liegen eine eingerollte Zeichnung und eine ausgestopfte Eule, die finster starrt. Unter den Türen sind fünf runde Emailleknöpfe in einer Reihe: Rot, Orange, Gelb, Grün, Blau.",
+   "where": "act1.lua:309"
+  },
+  "xd8084e0a": {
+   "source": "Glass doors",
+   "text": "Glastüren",
+   "where": "act1.lua:313"
+  },
+  "xc559823a": {
+   "source": "Just the owl left. It glares.",
+   "text": "Nur noch die Eule. Sie starrt finster.",
+   "where": "act1.lua:320"
+  },
+  "x7a0d2858": {
+   "source": "Locked. A rolled drawing and a stuffed owl behind the glass.",
+   "text": "Verschlossen. Eine eingerollte Zeichnung und eine ausgestopfte Eule hinter dem Glas.",
+   "where": "act1.lua:321"
+  },
+  "xfdd990da": {
+   "source": "Five enamel buttons",
+   "text": "Fünf Emailleknöpfe",
+   "where": "act1.lua:323"
+  },
+  "x8b3a482a": {
+   "source": "The buttons have done their job.",
+   "text": "Die Knöpfe haben ihre Arbeit getan.",
+   "where": "act1.lua:325"
+  },
+  "x4d063d6b": {
+   "source": "green orange yellow red blue",
+   "text": "green orange yellow red blue",
+   "where": "act1.lua:335"
+  },
+  "x3c0b61e5": {
+   "source": "Five presses. The buttons pop back after a wrong song.",
+   "text": "Fünfmal drücken. Nach einem falschen Lied springen die Knöpfe zurück.",
+   "where": "act1.lua:361"
+  },
+  "x4ccfc27d": {
+   "source": "click puzzle:",
+   "text": "click puzzle:",
+   "where": "act1.lua:367"
+  },
+  "x4854f1c2": {
+   "source": "[Buzz.]",
+   "text": "[Bzzz.]",
+   "where": "act1.lua:387",
+   "who": "narrator"
+  },
+  "x0bb9cb25": {
+   "source": "[The glass doors click open.]",
+   "text": "[Die Glastüren springen auf.]",
+   "where": "act1.lua:396",
+   "who": "narrator"
+  },
+  "xb49e609d": {
+   "source": "Tin elephant",
+   "text": "Blechelefant",
+   "where": "act1.lua:403"
+  },
+  "x9c01e90d": {
+   "source": "Tin elephant on wheels. Stamped under it: 1889.",
+   "text": "Ein Blechelefant auf Rädern. Darunter eingestanzt: 1889.",
+   "where": "act1.lua:403"
+  },
+  "x75a043f9": {
+   "source": "Rocking horse",
+   "text": "Schaukelpferd",
+   "where": "act1.lua:404"
+  },
+  "x2dee456e": {
+   "source": "A rocking horse with a real horsehair mane. 1895.",
+   "text": "Ein Schaukelpferd mit echter Rosshaarmähne. 1895.",
+   "where": "act1.lua:404"
+  },
+  "x0d61c0a0": {
+   "source": "Spinning top",
+   "text": "Kreisel",
+   "where": "act1.lua:405"
+  },
+  "xbb8fc097": {
+   "source": "A spinning top painted with stars. 1902.",
+   "text": "Ein mit Sternen bemalter Kreisel. 1902.",
+   "where": "act1.lua:405"
+  },
+  "x110b11aa": {
+   "source": "Clockwork soldier",
+   "text": "Aufziehsoldat",
+   "where": "act1.lua:406"
+  },
+  "x8878a743": {
+   "source": "A clockwork soldier. 1911.",
+   "text": "Ein Aufziehsoldat. 1911.",
+   "where": "act1.lua:406"
+  },
+  "xd1911122": {
+   "source": "Something's rattling inside him.",
+   "text": "In ihm klappert etwas.",
+   "where": "act1.lua:414"
+  },
+  "xc84872a2": {
+   "source": "[Something small drops out.]",
+   "text": "[Etwas Kleines fällt heraus.]",
+   "where": "act1.lua:416",
+   "who": "narrator"
+  },
+  "xa1ba4444": {
+   "source": "A brass cam, wrapped in a note. \"For the Clerk's feet.\"",
+   "text": "Eine Messingnocke, in einen Zettel gewickelt. „Für die Füße des Schreibers.“",
+   "where": "act1.lua:417"
+  },
+  "xc8858cfd": {
+   "source": "That's... also not ours. This room's haunted! Kidding. Probably.",
+   "text": "Das ist... auch nicht von uns. In diesem Raum spukt's! Scherz. Wahrscheinlich.",
+   "where": "act1.lua:421",
+   "who": "toby_ic"
+  },
+  "x9f43ed26": {
+   "source": "Brass plate",
+   "text": "Messingschild",
+   "where": "act1.lua:426"
+  },
+  "x60292879": {
+   "source": "OLDEST ON THE LEFT, AS THEY WERE BORN.",
+   "text": "DIE ÄLTESTEN LINKS, WIE SIE GEBOREN WURDEN.",
+   "where": "act1.lua:427"
+  },
+  "xa6f5b630": {
+   "source": "Rearrange the toys",
+   "text": "Spielsachen umstellen",
+   "where": "act1.lua:428"
+  },
+  "xa13036fc": {
+   "source": "Shelf drawer",
+   "text": "Regalschublade",
+   "where": "act1.lua:431"
+  },
+  "x1f11e867": {
+   "source": "A crank handle.",
+   "text": "Eine Kurbel.",
+   "where": "act1.lua:436"
+  },
+  "x8a945748": {
+   "source": "The toy shelf",
+   "text": "Das Spielzeugregal",
+   "where": "act1.lua:452"
+  },
+  "x4dbe250f": {
+   "source": "A long oak shelf with four marked places and a brass plate: OLDEST ON THE LEFT, AS THEY WERE BORN. On it, out of order, stand a clockwork soldier, a spinning top, a tin elephant on wheels and a rocking horse.",
+   "text": "Ein langes Eichenregal mit vier markierten Plätzen und einem Messingschild: DIE ÄLTESTEN LINKS, WIE SIE GEBOREN WURDEN. Darauf stehen durcheinander ein Aufziehsoldat, ein Kreisel, ein Blechelefant auf Rädern und ein Schaukelpferd.",
+   "where": "act1.lua:453"
+  },
+  "x14b79316": {
+   "source": "Oldest on the left, as they were born. Click a toy, then another, to swap them.",
+   "text": "Die Ältesten links, wie sie geboren wurden. Klick ein Spielzeug an, dann ein anderes, um sie zu tauschen.",
+   "where": "act1.lua:465"
+  },
+  "x55745f72": {
+   "source": "[A little drawer slides out under the shelf.]",
+   "text": "[Unter dem Regal gleitet eine kleine Schublade heraus.]",
+   "where": "act1.lua:473",
+   "who": "narrator"
+  },
+  "x6827c172": {
+   "source": "The jack lock",
+   "text": "Das Springteufelschloss",
+   "where": "act1.lua:480"
+  },
+  "x8ffc27ec": {
+   "source": "The study door is iron-banded oak. Its lock is a jack-in-the-box with a crank socket on its side and four brass number dials on its front, each marked with a tiny toy: elephant, horse, top, soldier.",
+   "text": "Die Tür des Arbeitszimmers ist aus eisenbeschlagener Eiche. Ihr Schloss ist ein Springteufel mit einer Kurbelbuchse an der Seite und vier Zahlenrädern aus Messing vorn, jedes mit einem winzigen Spielzeug markiert: Elefant, Pferd, Kreisel, Soldat.",
+   "where": "act1.lua:481"
+  },
+  "x92d75426": {
+   "source": "Lid",
+   "text": "Deckel",
+   "where": "act1.lua:485"
+  },
+  "x02586003": {
+   "source": "The jack's lid. Something's coiled up in there, waiting.",
+   "text": "Der Deckel des Springteufels. Da drin ist etwas zusammengerollt und wartet.",
+   "where": "act1.lua:486"
+  },
+  "xb4bd71c9": {
+   "source": "Jack-in-the-box: four dials",
+   "text": "Springteufel: vier Zahlenräder",
+   "where": "act1.lua:487"
+  },
+  "x2a85f19d": {
+   "source": "Crank socket",
+   "text": "Kurbelbuchse",
+   "where": "act1.lua:490"
+  },
+  "xb4ae9990": {
+   "source": "The crank's in. Now the dials.",
+   "text": "Die Kurbel steckt. Jetzt die Zahlenräder.",
+   "where": "act1.lua:492"
+  },
+  "x734e9884": {
+   "source": "A socket for a crank.",
+   "text": "Eine Buchse für eine Kurbel.",
+   "where": "act1.lua:493"
+  },
+  "x6d76934b": {
+   "source": "The crank fits the socket.",
+   "text": "Die Kurbel passt in die Buchse.",
+   "where": "act1.lua:503"
+  },
+  "xb145e331": {
+   "source": "Four dials, left to right: elephant, horse, top, soldier.",
+   "text": "Vier Zahlenräder, von links nach rechts: Elefant, Pferd, Kreisel, Soldat.",
+   "where": "act1.lua:511"
+  },
+  "xfd13787a": {
+   "source": "Turn the crank",
+   "text": "Die Kurbel drehen",
+   "where": "act1.lua:514"
+  },
+  "xfd8ea829": {
+   "source": "There's nothing to turn. The socket needs a crank.",
+   "text": "Hier gibt es nichts zu drehen. Die Buchse braucht eine Kurbel.",
+   "where": "act1.lua:517"
+  },
+  "x9afa6067": {
+   "source": "[A sad little boing.]",
+   "text": "[Ein trauriges kleines Boing.]",
+   "where": "act1.lua:520"
+  },
+  "x5c8574a2": {
+   "source": "[Pop! A jack springs out holding a key.]",
+   "text": "[Plopp! Ein Springteufel schnellt heraus, einen Schlüssel in der Hand.]",
+   "where": "act1.lua:535",
+   "who": "narrator"
+  },
+  "x239f2ba8": {
+   "source": "You did it! Free! Come on out, inventors!",
+   "text": "Geschafft! Frei! Kommt raus, Erfinder!",
+   "where": "act1.lua:540"
+  },
+  "x6ee64ff5": {
+   "source": "{time} left and {hints} hint! A new record. Also the only record.",
+   "text": "{time} übrig und {hints} Tipp! Ein neuer Rekord. Auch der einzige Rekord.",
+   "where": "act1.lua:557"
+  },
+  "x7725f934": {
+   "source": "{time} left and {hints} hints! A new record. Also the only record.",
+   "text": "{time} übrig und {hints} Tipps! Ein neuer Rekord. Auch der einzige Rekord.",
+   "where": "act1.lua:558"
+  },
+  "x67c920f0": {
+   "source": "Well done. Now, Toby says you found some things?",
+   "text": "Gut gemacht. Toby sagt, Sie haben etwas gefunden?",
+   "where": "act1.lua:559"
+  },
+  "x700cd43e": {
+   "source": "An old photo and a card in the songbird. A brass cam in the soldier.",
+   "text": "Ein altes Foto und eine Karte im Singvogel. Eine Messingnocke im Soldaten.",
+   "where": "act1.lua:560"
+  },
+  "x724ff2b3": {
+   "source": "Archive bits that got mixed in with the props. My mistake. I'll take those.",
+   "text": "Archivstücke, die zwischen die Requisiten geraten sind. Mein Fehler. Die nehme ich an mich.",
+   "where": "act1.lua:561"
+  },
+  "x70e3874f": {
+   "source": "[Margo hands them over.]",
+   "text": "[Margo gibt sie ihm.]",
+   "where": "act1.lua:562",
+   "who": "narrator"
+  },
+  "x232a9f2e": {
+   "source": "(Good thing I photographed everything.)",
+   "text": "(Gut, dass ich alles fotografiert habe.)",
+   "where": "act1.lua:563"
+  },
+  "xa41c9d52": {
+   "source": "Mr. Crake, could I look at that photograph again?",
+   "text": "Herr Crake, dürfte ich mir das Foto noch einmal ansehen?",
+   "where": "act1.lua:564"
+  },
+  "xbf24ce18": {
+   "source": "Another time. They're fragile. Excuse me.",
+   "text": "Ein andermal. Die sind empfindlich. Entschuldigen Sie mich.",
+   "where": "act1.lua:565"
+  },
+  "x0ad402a8": {
+   "source": "[Julian leaves.]",
+   "text": "[Julian geht.]",
+   "where": "act1.lua:566",
+   "who": "narrator"
+  },
+  "xe48d8e7c": {
+   "source": "Beatrice Oakes, Larkmoor Trust. You're Edmund Ashby's granddaughter?",
+   "text": "Beatrice Oakes, Larkmoor-Stiftung. Sie sind Edmund Ashbys Enkelin?",
+   "where": "act1.lua:567"
+  },
+  "x12d2d9b1": {
+   "source": "Guilty. He's writing the room up for his book.",
+   "text": "Schuldig. Er schreibt über den Raum für sein Buch.",
+   "where": "act1.lua:568"
+  },
+  "x939ae96a": {
+   "source": "Then stay the week. Film the house, help with the launch. We need the publicity.",
+   "text": "Dann bleiben Sie die Woche über. Filmen Sie das Haus, helfen Sie bei der Eröffnung. Wir brauchen die Publicity.",
+   "where": "act1.lua:569"
+  },
+  "x0637d940": {
+   "source": "I'd love to.",
+   "text": "Sehr gern.",
+   "where": "act1.lua:576"
+  },
+  "xcd7a65a2": {
+   "source": "Good. The guest room's at the top of the stairs. Breakfast is at eight.",
+   "text": "Gut. Das Gästezimmer ist oben an der Treppe. Frühstück gibt es um acht.",
+   "where": "act1.lua:580"
+  },
+  "x36a37e38": {
+   "source": "I'm at the inn in the village, dear. I'll be back for the launch. And before.",
+   "text": "Ich wohne im Gasthaus im Dorf, Kindchen. Zur Eröffnung bin ich zurück. Und schon vorher.",
+   "where": "act1.lua:581"
+  },
+  "x2ed4b6de": {
+   "source": "Here's your phone back!",
+   "text": "Hier ist dein Handy zurück!",
+   "where": "act1.lua:582"
+  },
+  "x37d62b66": {
+   "source": "We escaped with {time} left and {hints} hints. Julian took back the photo and the cam. I have my pictures.",
+   "text": "Wir sind mit {time} übrig und {hints} Tipps entkommen. Julian hat das Foto und die Nocke zurückgenommen. Ich habe meine Bilder.",
+   "where": "act1.lua:585"
+  },
+  "x487efa35": {
+   "source": "Toby (intercom)",
+   "text": "Toby (Sprechanlage)",
+   "where": "cast.lua:6"
+  },
+  "x58c84714": {
+   "source": "Margo, thinking it over",
+   "text": "Margo, beim Nachdenken",
+   "where": "cast.lua:21"
+  },
+  "xe74c7b6e": {
+   "source": "Camera",
+   "text": "Kamera",
+   "where": "cast.lua:30"
+  },
+  "x15762776": {
+   "source": "My camera. Photos and video go straight into my journal.",
+   "text": "Meine Kamera. Fotos und Videos landen direkt in meinem Tagebuch.",
+   "where": "cast.lua:31"
+  },
+  "x4930944f": {
+   "source": "Phone",
+   "text": "Handy",
+   "where": "cast.lua:34"
+  },
+  "xc4e5e01b": {
+   "source": "Brass winding key",
+   "text": "Messing-Aufziehschlüssel",
+   "where": "cast.lua:39"
+  },
+  "xb247666b": {
+   "source": "A shiny brass key. \"Room key No. 1\" is stamped on it. A prop.",
+   "text": "Ein glänzender Messingschlüssel. „Raumschlüssel Nr. 1“ ist eingestanzt. Eine Requisite.",
+   "where": "cast.lua:40"
+  },
+  "xf0ae0fb5": {
+   "source": "Patent drawing",
+   "text": "Patentzeichnung",
+   "where": "cast.lua:43"
+  },
+  "x6c27cc82": {
+   "source": "Crank handle",
+   "text": "Kurbel",
+   "where": "cast.lua:47"
+  },
+  "x600d5013": {
+   "source": "A little brass crank with a wooden grip.",
+   "text": "Eine kleine Messingkurbel mit Holzgriff.",
+   "where": "cast.lua:48"
+  },
+  "xbbd1f202": {
+   "source": "Old photograph",
+   "text": "Altes Foto",
+   "where": "cast.lua:51"
+  },
+  "x7cc3d00e": {
+   "source": "A girl at a workbench with a winged model. On the back: \"A.Q., the week before.\"",
+   "text": "Ein Mädchen an einer Werkbank mit einem geflügelten Modell. Auf der Rückseite: „A.Q., die Woche davor.“",
+   "where": "cast.lua:52"
+  },
+  "xf5cff8ad": {
+   "source": "Brass cam",
+   "text": "Messingnocke",
+   "where": "cast.lua:55"
+  },
+  "x25317bb0": {
+   "source": "A small brass cam with a notch. The paper says: \"For the Clerk's feet. Notch to the sun, or he walks in circles.\"",
+   "text": "Eine kleine Messingnocke mit einer Kerbe. Auf dem Zettel steht: „Für die Füße des Schreibers. Kerbe zur Sonne, sonst läuft er im Kreis.“",
+   "where": "cast.lua:56"
+  },
+  "x99e8d163": {
+   "source": "Study, 1912",
+   "text": "Arbeitszimmer, 1912",
+   "where": "cast.lua:59"
+  },
+  "x5dd94f64": {
+   "source": "The study in 1912: a narrow door right of the fireplace, under a carved owl.",
+   "text": "Das Arbeitszimmer 1912: eine schmale Tür rechts vom Kamin, unter einer geschnitzten Eule.",
+   "where": "cast.lua:60"
+  },
+  "xe485ab6a": {
+   "source": "Kitchen, 1912",
+   "text": "Küche, 1912",
+   "where": "cast.lua:63"
+  },
+  "x48e8915c": {
+   "source": "The kitchen in 1912, with a small hatch beside the range.",
+   "text": "Die Küche 1912, mit einer kleinen Luke neben dem Herd.",
+   "where": "cast.lua:64"
+  },
+  "x3c6c3aac": {
+   "source": "The house, 1924",
+   "text": "Das Haus, 1924",
+   "where": "cast.lua:67"
+  },
+  "x51cda85c": {
+   "source": "The house from the lawn in 1924. The gable window is open, and lit.",
+   "text": "Das Haus vom Rasen aus, 1924. Das Giebelfenster ist offen und erleuchtet.",
+   "where": "cast.lua:68"
+  },
+  "x5aebd388": {
+   "source": "The Clerk's key",
+   "text": "Der Schlüssel des Schreibers",
+   "where": "cast.lua:71"
+  },
+  "x40429da1": {
+   "source": "A long iron key with a tag: CLERK.",
+   "text": "Ein langer Eisenschlüssel mit einem Anhänger: SCHREIBER.",
+   "where": "cast.lua:72"
+  },
+  "xb265e493": {
+   "source": "The cam Julian took back. He dropped it on the study floor.",
+   "text": "Die Nocke, die Julian zurückgenommen hat. Er hat sie auf dem Boden des Arbeitszimmers verloren.",
+   "where": "cast.lua:76"
+  },
+  "x1f6a61a9": {
+   "source": "The Clerk",
+   "text": "Der Schreiber",
+   "where": "cast.lua:79"
+  },
+  "xe19fdd19": {
+   "source": "Josiah's clockwork clerk, about as heavy as a full bag of flour. A stamp under his foot: 7 LB.",
+   "text": "Josiahs Aufzieh-Schreiber, etwa so schwer wie ein voller Sack Mehl. Ein Stempel unter seinem Fuß: 7 PFUND.",
+   "where": "cast.lua:80"
+  },
+  "xf333a66c": {
+   "source": "Good morning. Sleep well?",
+   "text": "Guten Morgen. Gut geschlafen?",
+   "where": "days.lua:21"
+  },
+  "xd28b932f": {
+   "source": "A music box woke me. In the parlor. At one.",
+   "text": "Eine Spieldose hat mich geweckt. Im Salon. Um eins.",
+   "where": "days.lua:21"
+  },
+  "x24f7c150": {
+   "source": "That box hasn't played in my lifetime. The lid's been stuck forever.",
+   "text": "Diese Dose hat zu meinen Lebzeiten nie gespielt. Der Deckel klemmt seit Ewigkeiten.",
+   "where": "days.lua:22"
+  },
+  "xdc10a9c1": {
+   "source": "Tell me about Josiah.",
+   "text": "Erzählen Sie mir von Josiah.",
+   "where": "days.lua:27"
+  },
+  "xfc468940": {
+   "source": "My great-uncle. A genius, they say. And after 1924, a hermit.",
+   "text": "Mein Großonkel. Ein Genie, sagt man. Und nach 1924 ein Einsiedler.",
+   "where": "days.lua:27"
+  },
+  "xbfaef908": {
+   "source": "You'll hear the village stories. I've heard them for sixty years.",
+   "text": "Sie werden die Geschichten aus dem Dorf hören. Ich höre sie seit sechzig Jahren.",
+   "where": "days.lua:28"
+  },
+  "x30ac41d9": {
+   "source": "What happened to Ada Quill?",
+   "text": "Was ist mit Ada Quill passiert?",
+   "where": "days.lua:29"
+  },
+  "x5781dc7f": {
+   "source": "Nobody knows. That's the trouble. A girl walks out, and a man won't speak.",
+   "text": "Niemand weiß es. Das ist ja das Problem. Ein Mädchen geht fort, und ein Mann schweigt.",
+   "where": "days.lua:30"
+  },
+  "xeb5ef073": {
+   "source": "A century of whispers, and the Trust gets the bill.",
+   "text": "Ein Jahrhundert voller Getuschel, und die Stiftung bekommt die Rechnung.",
+   "where": "days.lua:31"
+  },
+  "x5e42fe0d": {
+   "source": "Can I see the archive for my show?",
+   "text": "Darf ich mir das Archiv für meine Show ansehen?",
+   "where": "days.lua:32"
+  },
+  "x0ee0a0ad": {
+   "source": "Help yourself. Here's the album. Three photos I never could place.",
+   "text": "Bedienen Sie sich. Hier ist das Album. Drei Fotos, die ich nie zuordnen konnte.",
+   "where": "days.lua:33"
+  },
+  "xbb28bf38": {
+   "source": "The study in 1912, the kitchen in 1912, the house in 1924. Something's wrong with each.",
+   "text": "Das Arbeitszimmer 1912, die Küche 1912, das Haus 1924. Mit jedem stimmt etwas nicht.",
+   "where": "days.lua:34"
+  },
+  "x12dec9f8": {
+   "source": "Take them, if you like. Bring them back.",
+   "text": "Nehmen Sie sie ruhig mit. Bringen Sie sie zurück.",
+   "where": "days.lua:35"
+  },
+  "xd1fe01fb": {
+   "source": "Who wound the clocks?",
+   "text": "Wer hat die Uhren aufgezogen?",
+   "where": "days.lua:42"
+  },
+  "xe893c070": {
+   "source": "Gus, at my asking. Julian's idea, actually. \"For atmosphere.\"",
+   "text": "Gus, auf meine Bitte. Eigentlich Julians Idee. „Für die Atmosphäre.“",
+   "where": "days.lua:43"
+  },
+  "xe0a259da": {
+   "source": "Thanks.",
+   "text": "Danke.",
+   "where": "days.lua:45"
+  },
+  "x71598529": {
+   "source": "Kettle's on. Don't touch the dresser, it's older than me.",
+   "text": "Der Kessel ist auf dem Herd. Fassen Sie die Anrichte nicht an, die ist älter als ich.",
+   "where": "days.lua:55"
+  },
+  "x0e2fa60b": {
+   "source": "Did you hear music last night?",
+   "text": "Haben Sie heute Nacht Musik gehört?",
+   "where": "days.lua:57"
+  },
+  "xe47eaef4": {
+   "source": "Might have. Might not. I've been here thirty years. I've heard plenty.",
+   "text": "Vielleicht. Vielleicht auch nicht. Ich bin seit dreißig Jahren hier. Ich habe schon viel gehört.",
+   "where": "days.lua:57"
+  },
+  "x0926f6fa": {
+   "source": "Were the clocks always going?",
+   "text": "Liefen die Uhren schon immer?",
+   "where": "days.lua:58"
+  },
+  "x72a73b29": {
+   "source": "Stopped, every one, my whole time here. Wound them all Monday morning.",
+   "text": "Stehengeblieben, jede einzelne, die ganze Zeit, die ich hier bin. Am Montagmorgen hab ich alle aufgezogen.",
+   "where": "days.lua:59"
+  },
+  "xde8df396": {
+   "source": "Mrs. Oakes wanted them going for the launch. Even that big one on the landing.",
+   "text": "Frau Oakes wollte sie zur Eröffnung laufen haben. Sogar die große auf dem Flur.",
+   "where": "days.lua:60"
+  },
+  "x1b379e10": {
+   "source": "Have you seen anything strange?",
+   "text": "Haben Sie etwas Seltsames gesehen?",
+   "where": "days.lua:62"
+  },
+  "x6ed6caee": {
+   "source": "...Things moved. The Clerk. A door left open. I put it back and say nothing.",
+   "text": "...Dinge haben sich bewegt. Der Schreiber. Eine Tür, die offen stand. Ich stelle es zurück und sage nichts.",
+   "where": "days.lua:63"
+  },
+  "x574c3ddb": {
+   "source": "A man my age doesn't want to be the one who says \"ghost.\"",
+   "text": "Ein Mann in meinem Alter will nicht derjenige sein, der „Geist“ sagt.",
+   "where": "days.lua:64"
+  },
+  "x0dd54251": {
+   "source": "See you later.",
+   "text": "Bis später.",
+   "where": "days.lua:65"
+  },
+  "x76c1265e": {
+   "source": "Morning! The fog machine is fighting me. The fog machine is winning.",
+   "text": "Morgen! Die Nebelmaschine kämpft gegen mich. Die Nebelmaschine gewinnt.",
+   "where": "days.lua:75"
+  },
+  "xd16e77f3": {
+   "source": "Does the study stay locked at night?",
+   "text": "Bleibt das Arbeitszimmer nachts verschlossen?",
+   "where": "days.lua:77"
+  },
+  "x59f18291": {
+   "source": "Locked at six. Julian's got a key, and me. And Gus, he has all of them.",
+   "text": "Ab sechs abgeschlossen. Julian hat einen Schlüssel, und ich. Und Gus, der hat sie alle.",
+   "where": "days.lua:77"
+  },
+  "xc67c3adc": {
+   "source": "What does Julian do with the recordings?",
+   "text": "Was macht Julian mit den Aufnahmen?",
+   "where": "days.lua:78"
+  },
+  "x8aac24c3": {
+   "source": "Oh, you noticed the mics. I copy every session to his laptop each night.",
+   "text": "Oh, dir sind die Mikros aufgefallen. Ich kopiere jeden Abend jede Session auf seinen Laptop.",
+   "where": "days.lua:79"
+  },
+  "x7ed03118": {
+   "source": "He says it's for \"player research.\" Bit creepy, honestly. Don't tell him I said.",
+   "text": "Er sagt, es ist für „Spielerforschung“. Ehrlich gesagt ein bisschen gruselig. Sag ihm nicht, dass ich das gesagt hab.",
+   "where": "days.lua:80"
+  },
+  "x1db26c19": {
+   "source": "Can I film in the study today?",
+   "text": "Darf ich heute im Arbeitszimmer filmen?",
+   "where": "days.lua:82"
+  },
+  "xe60adf5c": {
+   "source": "All yours. Just don't solve anything, I'll have to reset it.",
+   "text": "Gehört ganz dir. Nur nichts lösen, sonst muss ich alles zurücksetzen.",
+   "where": "days.lua:82"
+  },
+  "xf663a77f": {
+   "source": "Bye, Toby.",
+   "text": "Tschüss, Toby.",
+   "where": "days.lua:83"
+  },
+  "xb5cba9ee": {
+   "source": "Margo. Filming the room? Good. Make it look expensive.",
+   "text": "Margo. Sie filmen den Raum? Gut. Lassen Sie ihn teuer aussehen.",
+   "where": "days.lua:93"
+  },
+  "x6b910509": {
+   "source": "Where are the photo and the cam now?",
+   "text": "Wo sind das Foto und die Nocke jetzt?",
+   "where": "days.lua:95"
+  },
+  "x8199bc48": {
+   "source": "Back in the archive, where they belong.",
+   "text": "Wieder im Archiv, wo sie hingehören.",
+   "where": "days.lua:96"
+  },
+  "xb2f00104": {
+   "source": "(The archive box was empty.)",
+   "text": "(Die Archivkiste war leer.)",
+   "where": "days.lua:97"
+  },
+  "x7b606b20": {
+   "source": "Did you know about the songbird's drawer?",
+   "text": "Wussten Sie von der Schublade des Singvogels?",
+   "where": "days.lua:100"
+  },
+  "x88ff2883": {
+   "source": "Of course not. What a lovely surprise. For the players.",
+   "text": "Natürlich nicht. Was für eine schöne Überraschung. Für die Spieler.",
+   "where": "days.lua:100"
+  },
+  "x966426d7": {
+   "source": "Bye.",
+   "text": "Tschüss.",
+   "where": "days.lua:101"
+  },
+  "x49e76cda": {
+   "source": "I came back to look at the portraits. Retired people have time.",
+   "text": "Ich bin wiedergekommen, um mir die Porträts anzusehen. Leute im Ruhestand haben Zeit.",
+   "where": "days.lua:111"
+  },
+  "x3ca21c52": {
+   "source": "What old story caught your eye?",
+   "text": "Welche alte Geschichte ist Ihnen ins Auge gefallen?",
+   "where": "days.lua:113"
+  },
+  "x83624dcc": {
+   "source": "The apprentice who vanished. My grandmother learned clockwork at a big house.",
+   "text": "Der Lehrling, der verschwand. Meine Großmutter hat in einem großen Haus das Uhrmacherhandwerk gelernt.",
+   "where": "days.lua:113"
+  },
+  "x1d4d0cf3": {
+   "source": "She never said which. She never said much about it at all.",
+   "text": "Sie hat nie gesagt, in welchem. Sie hat überhaupt nie viel darüber gesagt.",
+   "where": "days.lua:114"
+  },
+  "xcb07774e": {
+   "source": "See you, Odile.",
+   "text": "Bis bald, Odile.",
+   "where": "days.lua:115"
+  },
+  "xfa22f1f3": {
+   "source": "Old and new: the study",
+   "text": "Damals und heute: das Arbeitszimmer",
+   "where": "days.lua:125"
+  },
+  "x49b7f068": {
+   "source": "The study, 1912",
+   "text": "Das Arbeitszimmer, 1912",
+   "where": "days.lua:126"
+  },
+  "xcaaa1066": {
+   "source": "There was a door under the owl. And Josiah's hand is on the owl's head. Turned toward the door.",
+   "text": "Unter der Eule war eine Tür. Und Josiahs Hand liegt auf dem Kopf der Eule. Zur Tür gedreht.",
+   "where": "days.lua:128"
+  },
+  "x6e30125e": {
+   "source": "Old and new: the kitchen",
+   "text": "Damals und heute: die Küche",
+   "where": "days.lua:129"
+  },
+  "x81c25b5d": {
+   "source": "The kitchen, 1912",
+   "text": "Die Küche, 1912",
+   "where": "days.lua:130"
+  },
+  "x03c83c1c": {
+   "source": "A hatch beside the range. Now there's a dresser in the way.",
+   "text": "Eine Luke neben dem Herd. Jetzt steht eine Anrichte im Weg.",
+   "where": "days.lua:132"
+  },
+  "xed06c8e6": {
+   "source": "Old and new: the house",
+   "text": "Damals und heute: das Haus",
+   "where": "days.lua:133"
+  },
+  "x853e5c8b": {
+   "source": "In 1924 the gable window was open and lit. A workshop, up in the attic.",
+   "text": "1924 war das Giebelfenster offen und erleuchtet. Eine Werkstatt, oben auf dem Dachboden.",
+   "where": "days.lua:136"
+  },
+  "x1605f8ed": {
+   "source": "This is where the camera stood.",
+   "text": "Hier hat die Kamera gestanden.",
+   "where": "days.lua:141"
+  },
+  "x831834a2": {
+   "source": "The old photograph on the left, mine on the right. What has changed?",
+   "text": "Links das alte Foto, rechts meins. Was hat sich verändert?",
+   "where": "days.lua:150"
+  },
+  "x8b3dc597": {
+   "source": "Now",
+   "text": "Heute",
+   "where": "days.lua:159"
+  },
+  "x11626cef": {
+   "source": "Same as it was.",
+   "text": "Genau wie damals.",
+   "where": "days.lua:160"
+  },
+  "x628f0677": {
+   "source": "\"Her song.\" Eight keys. Like a tiny piano.",
+   "text": "„Ihr Lied.“ Acht Tasten. Wie ein winziges Klavier.",
+   "where": "days.lua:181"
+  },
+  "x3863d5bb": {
+   "source": "The brake's off. The winch has done its work.",
+   "text": "Die Bremse ist gelöst. Die Winde hat ihre Arbeit getan.",
+   "where": "days.lua:184"
+  },
+  "xfc69b0ea": {
+   "source": "The music lock",
+   "text": "Das Musikschloss",
+   "where": "days.lua:187"
+  },
+  "x1198adca": {
+   "source": "click puzzle:key:",
+   "text": "click puzzle:key:",
+   "where": "days.lua:193"
+  },
+  "x4787a365": {
+   "source": "HER SONG",
+   "text": "IHR LIED",
+   "where": "days.lua:203"
+  },
+  "x8f767255": {
+   "source": "[Clunk. The keys spring back.]",
+   "text": "[Klonk. Die Tasten springen zurück.]",
+   "where": "days.lua:226",
+   "who": "narrator"
+  },
+  "x18804627": {
+   "source": "[The brake lets go. Something heavy rumbles down inside the wall.]",
+   "text": "[Die Bremse löst sich. Etwas Schweres poltert in der Wand nach unten.]",
+   "where": "days.lua:234",
+   "who": "narrator"
+  },
+  "x9d7ed902": {
+   "source": "Something's coming down. To the kitchen.",
+   "text": "Da kommt etwas herunter. Zur Küche.",
+   "where": "days.lua:235"
+  },
+  "xac7e8183": {
+   "source": "It stopped behind the kitchen wall. Behind that dresser.",
+   "text": "Es hat hinter der Küchenwand angehalten. Hinter dieser Anrichte.",
+   "where": "days.lua:239"
+  },
+  "xcf1750f4": {
+   "source": "There's a passage behind the study bookcase. With a lock that says \"Her song.\"",
+   "text": "Hinter dem Bücherregal im Arbeitszimmer ist ein Gang. Mit einem Schloss, auf dem „Ihr Lied“ steht.",
+   "where": "days.lua:253"
+  },
+  "x34dd0021": {
+   "source": "Behind the room? Julian built right up to that bookcase. Insisted on keeping it.",
+   "text": "Hinter dem Raum? Julian hat bis genau an dieses Bücherregal gebaut. Er hat darauf bestanden, es zu behalten.",
+   "where": "days.lua:254"
+  },
+  "x973a2d70": {
+   "source": "Wait here.",
+   "text": "Warten Sie hier.",
+   "where": "days.lua:255"
+  },
+  "x44990b04": {
+   "source": "[The safe's door creaks.]",
+   "text": "[Die Tür des Tresors knarrt.]",
+   "where": "days.lua:255"
+  },
+  "x144c3a0c": {
+   "source": "Josiah's last notebook. I keep it locked up because of what it says.",
+   "text": "Josiahs letztes Notizbuch. Ich halte es unter Verschluss, wegen dem, was darin steht.",
+   "where": "days.lua:256"
+  },
+  "x7bbc32b8": {
+   "source": "What does his will say?",
+   "text": "Was steht in seinem Testament?",
+   "where": "days.lua:265"
+  },
+  "x6798ccb1": {
+   "source": "\"The workshop is hers. Let the house tell it when someone listens.\"",
+   "text": "„Die Werkstatt gehört ihr. Lasst das Haus es erzählen, wenn jemand zuhört.“",
+   "where": "days.lua:265"
+  },
+  "xe4a3f600": {
+   "source": "We always thought \"hers\" meant my grandmother. She never found it.",
+   "text": "Wir dachten immer, mit „ihr“ sei meine Großmutter gemeint. Sie hat sie nie gefunden.",
+   "where": "days.lua:266"
+  },
+  "x0c7994b5": {
+   "source": "Did you give Julian a key to the attic?",
+   "text": "Haben Sie Julian einen Schlüssel zum Dachboden gegeben?",
+   "where": "days.lua:267"
+  },
+  "x0b86a69f": {
+   "source": "He asked this morning. I told him there's no key. It's bricks.",
+   "text": "Er hat heute Morgen gefragt. Ich habe ihm gesagt, es gibt keinen Schlüssel. Da sind Ziegel.",
+   "where": "days.lua:267"
+  },
+  "x0139a8e4": {
+   "source": "He didn't like that answer.",
+   "text": "Die Antwort hat ihm nicht gefallen.",
+   "where": "days.lua:268"
+  },
+  "x300d261c": {
+   "source": "The lift brought down a note. \"Send my Clerk.\"",
+   "text": "Der Aufzug hat einen Zettel heruntergebracht. „Schickt meinen Schreiber.“",
+   "where": "days.lua:269"
+  },
+  "x6a4819d4": {
+   "source": "The Clerk. Then you'll want his key. It's been on my ring since I was a girl.",
+   "text": "Der Schreiber. Dann brauchen Sie seinen Schlüssel. Der hängt an meinem Bund, seit ich ein Mädchen war.",
+   "where": "days.lua:271"
+  },
+  "x006879d5": {
+   "source": "Bring him back in one piece.",
+   "text": "Bringen Sie ihn heil zurück.",
+   "where": "days.lua:272"
+  },
+  "xce99da1f": {
+   "source": "I think the attic was a workshop.",
+   "text": "Ich glaube, der Dachboden war eine Werkstatt.",
+   "where": "days.lua:278"
+  },
+  "x09a1c3ea": {
+   "source": "It was. Sealed in 1924. Nobody's been up since.",
+   "text": "Das war er. 1924 versiegelt. Seitdem war niemand oben.",
+   "where": "days.lua:279"
+  },
+  "xf865d8d5": {
+   "source": "You again. Tea?",
+   "text": "Sie schon wieder. Tee?",
+   "where": "days.lua:293"
+  },
+  "x788ba1f0": {
+   "source": "Can we move the dresser?",
+   "text": "Können wir die Anrichte verschieben?",
+   "where": "days.lua:295"
+  },
+  "x12ce1068": {
+   "source": "That dresser? Why?",
+   "text": "Die Anrichte? Wieso?",
+   "where": "days.lua:296"
+  },
+  "xe2df21a9": {
+   "source": "(She shows him the 1912 photo.) There's a hatch behind it. Look.",
+   "text": "(Sie zeigt ihm das Foto von 1912.) Dahinter ist eine Luke. Sehen Sie.",
+   "where": "days.lua:296"
+  },
+  "x5f929c3d": {
+   "source": "Well I never. Thirty years and I never... Give me a hand.",
+   "text": "Na so was. Dreißig Jahre, und ich hab nie... Fassen Sie mit an.",
+   "where": "days.lua:297"
+  },
+  "x3605563e": {
+   "source": "[The dresser scrapes aside. Plates rattle.]",
+   "text": "[Die Anrichte schabt zur Seite. Teller klappern.]",
+   "where": "days.lua:298"
+  },
+  "xb9c1fef3": {
+   "source": "Not without a reason. It's heavier than it looks, and it looks heavy.",
+   "text": "Nicht ohne Grund. Die ist schwerer, als sie aussieht, und sie sieht schwer aus.",
+   "where": "days.lua:304"
+  },
+  "x0306296d": {
+   "source": "Do you do rounds at night?",
+   "text": "Machen Sie nachts Rundgänge?",
+   "where": "days.lua:305"
+  },
+  "x0ea0be87": {
+   "source": "Every night I can't sleep, which is most of them. That flashlight in the hall was me.",
+   "text": "Jede Nacht, in der ich nicht schlafen kann, also fast jede. Die Taschenlampe im Flur, das war ich.",
+   "where": "days.lua:305"
+  },
+  "xaaf1b983": {
+   "source": "But I don't walk inside walls, miss. I'm not built for it.",
+   "text": "Aber ich laufe nicht in Wänden herum, Fräulein. Dafür bin ich nicht gebaut.",
+   "where": "days.lua:306"
+  },
+  "xa2d2d786": {
+   "source": "Cheers, Gus.",
+   "text": "Mach's gut, Gus.",
+   "where": "days.lua:307"
+  },
+  "x362c2c7e": {
+   "source": "Second test group canceled. Julian's been in a mood all morning.",
+   "text": "Die zweite Testgruppe hat abgesagt. Julian hat schon den ganzen Morgen schlechte Laune.",
+   "where": "days.lua:317"
+  },
+  "xe021df10": {
+   "source": "Did Julian want the bookcase kept?",
+   "text": "Wollte Julian, dass das Bücherregal bleibt?",
+   "where": "days.lua:319"
+  },
+  "x3c1244ef": {
+   "source": "Oh, he wouldn't build without it. Said it was \"load-bearing for the story.\"",
+   "text": "Oh, ohne das hätte er nicht gebaut. Er meinte, es sei „tragend für die Geschichte“.",
+   "where": "days.lua:320"
+  },
+  "xf2e53df0": {
+   "source": "Still here? You're keen.",
+   "text": "Immer noch hier? Sie sind ja eifrig.",
+   "where": "days.lua:332"
+  },
+  "x23a57613": {
+   "source": "Can I interview you for my show?",
+   "text": "Darf ich Sie für meine Show interviewen?",
+   "where": "days.lua:334"
+  },
+  "x5ebc3b96": {
+   "source": "Of course. Lighting's good here.",
+   "text": "Natürlich. Das Licht ist hier gut.",
+   "where": "days.lua:335"
+  },
+  "xd32d3527": {
+   "source": "[Margo's camera is rolling.]",
+   "text": "[Margos Kamera läuft.]",
+   "where": "days.lua:335"
+  },
+  "xc390306e": {
+   "source": "What's it like, working in a house like this?",
+   "text": "Wie ist es, in einem Haus wie diesem zu arbeiten?",
+   "where": "days.lua:336"
+  },
+  "x3fd7de99": {
+   "source": "Magical. During the day. I go home at six every night, sharp.",
+   "text": "Magisch. Tagsüber. Ich gehe jeden Abend um sechs nach Hause, pünktlich.",
+   "where": "days.lua:337"
+  },
+  "x2922f68e": {
+   "source": "Never here after dark?",
+   "text": "Nie nach Einbruch der Dunkelheit hier?",
+   "where": "days.lua:338"
+  },
+  "x88fa992f": {
+   "source": "Never. Old houses, you know. They creak.",
+   "text": "Nie. Alte Häuser, wissen Sie. Die knarren.",
+   "where": "days.lua:338"
+  },
+  "x3b03ba92": {
+   "source": "Who has been walking in the walls?",
+   "text": "Wer ist in den Wänden herumgelaufen?",
+   "where": "days.lua:343"
+  },
+  "xbfbfeca0": {
+   "source": "Mice, I imagine. Very large mice. Excuse me.",
+   "text": "Mäuse, nehme ich an. Sehr große Mäuse. Entschuldigen Sie mich.",
+   "where": "days.lua:343"
+  },
+  "xb06dd3b8": {
+   "source": "I couldn't stay away. That photograph has been sitting on my chest.",
+   "text": "Ich konnte nicht wegbleiben. Dieses Foto liegt mir schwer auf der Brust.",
+   "where": "days.lua:354"
+  },
+  "x58e0311d": {
+   "source": "(Show her the photo of A.Q.) Is this who you think it is?",
+   "text": "(Zeig ihr das Foto von A.Q.) Ist das die, für die Sie sie halten?",
+   "where": "days.lua:356"
+  },
+  "x0b48acba": {
+   "source": "(quietly) My grandmother had this face at seventy. The same frown at the same bench.",
+   "text": "(leise) Meine Großmutter hatte mit siebzig dieses Gesicht. Dasselbe Stirnrunzeln an derselben Werkbank.",
+   "where": "days.lua:359"
+  },
+  "x385d29d0": {
+   "source": "Ada Fairweather. Born Ada Quill. She built aircraft for forty years.",
+   "text": "Ada Fairweather. Geborene Ada Quill. Sie hat vierzig Jahre lang Flugzeuge gebaut.",
+   "where": "days.lua:360"
+  },
+  "x9582473c": {
+   "source": "She said she learned clockwork \"at a big house.\" She never said she ran away from one.",
+   "text": "Sie sagte, sie habe das Uhrmacherhandwerk „in einem großen Haus“ gelernt. Sie hat nie gesagt, dass sie von dort weggelaufen ist.",
+   "where": "days.lua:361"
+  },
+  "x76de711f": {
+   "source": "My grandpa met her once. At an air show.",
+   "text": "Mein Opa hat sie einmal getroffen. Auf einer Flugschau.",
+   "where": "days.lua:363"
+  },
+  "x3a984ee0": {
+   "source": "Then he met a woman who never stopped talking about wings.",
+   "text": "Dann hat er eine Frau getroffen, die nie aufhörte, von Flügeln zu reden.",
+   "where": "days.lua:364"
+  },
+  "x5a58cc95": {
+   "source": "The Sealed Workshop",
+   "text": "Die versiegelte Werkstatt",
+   "where": "finale.lua:17"
+  },
+  "xbd50eaa8": {
+   "source": "A long attic under the rafters, lit by moonlight through cracked shutters. Benches are crowded with tin parts and tools under a hundred years of dust. The Clerk stands at the end of a brass floor track, one hand on a latch. On the center bench, under a glass case, something with wings.",
+   "text": "Ein langer Dachboden unter den Sparren, im Mondlicht, das durch rissige Fensterläden fällt. Die Werkbänke sind vollgestellt mit Blechteilen und Werkzeug unter hundert Jahren Staub. Der Schreiber steht am Ende einer Bodenschiene aus Messing, eine Hand an einem Riegel. Auf der mittleren Werkbank, unter einer Glashaube, etwas mit Flügeln.",
+   "where": "finale.lua:23"
+  },
+  "xda7327eb": {
+   "source": "Josiah's workshop. Nobody's been here since 1924. Except the dust.",
+   "text": "Josiahs Werkstatt. Seit 1924 war niemand hier. Außer dem Staub.",
+   "where": "finale.lua:29"
+  },
+  "xcbbbe3d5": {
+   "source": "Glass case",
+   "text": "Glashaube",
+   "where": "finale.lua:33"
+  },
+  "x5aa7ba54": {
+   "source": "The Skylark. Invented by Ada Quill, 1924.",
+   "text": "Die Skylark. Erfunden von Ada Quill, 1924.",
+   "where": "finale.lua:36"
+  },
+  "x2fcc6ffe": {
+   "source": "The Skylark. Silk and spring steel, and two letters beside it.",
+   "text": "Die Skylark. Seide und Federstahl, und zwei Briefe daneben.",
+   "where": "finale.lua:37"
+  },
+  "xdcf6c0bb": {
+   "source": "Ada's letter",
+   "text": "Adas Brief",
+   "where": "finale.lua:39"
+  },
+  "x4dcf6ca3": {
+   "source": "Josiah's letter",
+   "text": "Josiahs Brief",
+   "where": "finale.lua:42"
+  },
+  "x8c6cf905": {
+   "source": "Benches",
+   "text": "Werkbänke",
+   "where": "finale.lua:45"
+  },
+  "x4c9f92a4": {
+   "source": "Tin parts, springs, a tiny pair of silk wings that didn't make the cut. Dust over everything.",
+   "text": "Blechteile, Federn, ein winziges Paar Seidenflügel, das es nicht geschafft hat. Über allem Staub.",
+   "where": "finale.lua:46"
+  },
+  "xd15830e8": {
+   "source": "Good Clerk. You knew the latch.",
+   "text": "Braver Schreiber. Du kanntest den Riegel.",
+   "where": "finale.lua:48"
+  },
+  "x5db77aaa": {
+   "source": "Bricked stair door",
+   "text": "Zugemauerte Treppentür",
+   "where": "finale.lua:49"
+  },
+  "x4ae959b0": {
+   "source": "The bricks are shaking. He's nearly through.",
+   "text": "Die Ziegel wackeln. Er ist fast durch.",
+   "where": "finale.lua:51"
+  },
+  "xd485861e": {
+   "source": "The bricked-up stair door, from the inside. It's got a hole in it now.",
+   "text": "Die zugemauerte Treppentür, von innen. Jetzt hat sie ein Loch.",
+   "where": "finale.lua:52"
+  },
+  "x7fc4c7cc": {
+   "source": "half open",
+   "text": "halb offen",
+   "where": "finale.lua:59"
+  },
+  "xd8493957": {
+   "source": "The lark lock",
+   "text": "Das Lerchenschloss",
+   "where": "finale.lua:96"
+  },
+  "x1bc8a92d": {
+   "source": "Head: {head}.   Wings: {wings}.   Tail: {tail}.",
+   "text": "Kopf: {head}.   Flügel: {wings}.   Schwanz: {tail}.",
+   "where": "finale.lua:100"
+  },
+  "x0b580d7e": {
+   "source": "[Click. The glass case lifts.]",
+   "text": "[Klick. Die Glashaube hebt sich.]",
+   "where": "finale.lua:115",
+   "who": "narrator"
+  },
+  "xfb521fc0": {
+   "source": "[The bricks give way. A flashlight beam cuts the dust.]",
+   "text": "[Die Ziegel geben nach. Ein Taschenlampenstrahl schneidet durch den Staub.]",
+   "where": "finale.lua:136"
+  },
+  "x4a4fba0c": {
+   "source": "You. Of course it's you. Toby said you were good.",
+   "text": "Sie. Natürlich sind Sie es. Toby hat gesagt, Sie seien gut.",
+   "where": "finale.lua:137"
+  },
+  "xbb1547ae": {
+   "source": "Where is it? The Hollin masterpiece?",
+   "text": "Wo ist es? Das Hollin-Meisterwerk?",
+   "where": "finale.lua:138"
+  },
+  "xe05de453": {
+   "source": "Right here. The Skylark. Ada Quill built it when she was seventeen.",
+   "text": "Genau hier. Die Skylark. Ada Quill hat sie gebaut, als sie siebzehn war.",
+   "where": "finale.lua:139"
+  },
+  "x3e1b4630": {
+   "source": "That? A toy? I spent six months on a toy?",
+   "text": "Das? Ein Spielzeug? Ich habe sechs Monate an ein Spielzeug verschwendet?",
+   "where": "finale.lua:140"
+  },
+  "x4712880d": {
+   "source": "You built a whole escape room to make other people solve Josiah's trail.",
+   "text": "Sie haben einen ganzen Escape Room gebaut, damit andere Leute Josiahs Spur für Sie lösen.",
+   "where": "finale.lua:141"
+  },
+  "x9ff6b044": {
+   "source": "Clever, wasn't it? Can't prove a thing.",
+   "text": "Clever, nicht wahr? Beweisen können Sie nichts.",
+   "where": "finale.lua:142"
+  },
+  "x08324bb1": {
+   "source": "I photographed boot prints in the passage on Tuesday night. Look at your boots.",
+   "text": "Ich habe Dienstagnacht Stiefelabdrücke im Gang fotografiert. Sehen Sie sich Ihre Stiefel an.",
+   "where": "finale.lua:147"
+  },
+  "xbadbb043": {
+   "source": "[Julian looks down. His boots are gray with the same dust.]",
+   "text": "[Julian sieht nach unten. Seine Stiefel sind grau vom selben Staub.]",
+   "where": "finale.lua:149"
+  },
+  "x2b40cf75": {
+   "source": "...Fine.",
+   "text": "...Na schön.",
+   "where": "finale.lua:149"
+  },
+  "x0e5ed604": {
+   "source": "\"I go home at six every night.\" Your words, on camera. It's one-twenty.",
+   "text": "„Ich gehe jeden Abend um sechs nach Hause.“ Ihre Worte, vor der Kamera. Es ist zwanzig nach eins.",
+   "where": "finale.lua:151"
+  },
+  "xd10436f1": {
+   "source": "...You recorded that. Of course you did.",
+   "text": "...Das haben Sie aufgenommen. Natürlich haben Sie das.",
+   "where": "finale.lua:153"
+  },
+  "xf664f66d": {
+   "source": "Winding the clocks was your idea. You wanted the box to play.",
+   "text": "Die Uhren aufzuziehen war Ihre Idee. Sie wollten, dass die Dose spielt.",
+   "where": "finale.lua:155"
+  },
+  "xe70203c1": {
+   "source": "Atmosphere.",
+   "text": "Atmosphäre.",
+   "where": "finale.lua:157"
+  },
+  "xa4865fd2": {
+   "source": "Toby copies every session to you. You listened for the trail.",
+   "text": "Toby kopiert Ihnen jede Session. Sie haben nach der Spur gehorcht.",
+   "where": "finale.lua:158"
+  },
+  "xa90e6c66": {
+   "source": "Research.",
+   "text": "Recherche.",
+   "where": "finale.lua:160"
+  },
+  "xebd94db4": {
+   "source": "\"Copied, J.C.\" You found the lawyer's letter months ago.",
+   "text": "„Kopiert, J.C.“ Sie haben den Brief des Anwalts schon vor Monaten gefunden.",
+   "where": "finale.lua:161"
+  },
+  "xa5264507": {
+   "source": "Archives are for reading.",
+   "text": "Archive sind zum Lesen da.",
+   "where": "finale.lua:163"
+  },
+  "xc19d8150": {
+   "source": "You're standing in a hole you made in a sealed wall.",
+   "text": "Sie stehen in einem Loch, das Sie in eine versiegelte Wand geschlagen haben.",
+   "where": "finale.lua:164"
+  },
+  "xc7d0f947": {
+   "source": "There he is! Into the wall, I said!",
+   "text": "Da ist er! In die Wand, hab ich gesagt!",
+   "where": "finale.lua:169"
+  },
+  "x805d3b4e": {
+   "source": "Julian. You broke a sealed door in my house.",
+   "text": "Julian. Sie haben eine versiegelte Tür in meinem Haus aufgebrochen.",
+   "where": "finale.lua:170"
+  },
+  "xf8e158b7": {
+   "source": "For a toy. Fine. Keep it.",
+   "text": "Für ein Spielzeug. Na schön. Behalten Sie es.",
+   "where": "finale.lua:171"
+  },
+  "x56416215": {
+   "source": "Your contract ends tonight. The Trust will be in touch about the door.",
+   "text": "Ihr Vertrag endet heute Nacht. Die Stiftung meldet sich wegen der Tür.",
+   "where": "finale.lua:172"
+  },
+  "x0a563707": {
+   "source": "[Julian leaves, down the broken stair.]",
+   "text": "[Julian geht, die kaputte Treppe hinunter.]",
+   "where": "finale.lua:173"
+  },
+  "x19ca5f9b": {
+   "source": "(seeing the Skylark) \"The workshop is hers.\" Hers. Not my grandmother. Ada's.",
+   "text": "(als sie die Skylark sieht) „Die Werkstatt gehört ihr.“ Ihr. Nicht meiner Großmutter. Ada.",
+   "where": "finale.lua:174"
+  },
+  "xe11034f8": {
+   "source": "He couldn't say it, so he built a way for the house to say it.",
+   "text": "Er konnte es nicht aussprechen, also hat er dem Haus einen Weg gebaut, es zu sagen.",
+   "where": "finale.lua:175"
+  },
+  "x3f0e9067": {
+   "source": "[Friday morning. Launch day.]",
+   "text": "[Freitagmorgen. Eröffnungstag.]",
+   "where": "finale.lua:191"
+  },
+  "x1e0f951c": {
+   "source": "Launch day! And we have a brand-new room to build. \"The Apprentice's Workshop.\"",
+   "text": "Eröffnungstag! Und wir haben einen brandneuen Raum zu bauen. „Die Werkstatt des Lehrlings.“",
+   "where": "finale.lua:192"
+  },
+  "xc224233f": {
+   "source": "The Skylark goes in the hall. With her name on it. \"Invented by Ada Quill, 1924.\"",
+   "text": "Die Skylark kommt in die Halle. Mit ihrem Namen daran. „Erfunden von Ada Quill, 1924.“",
+   "where": "finale.lua:193"
+  },
+  "xdc4cd4cd": {
+   "source": "My grandmother would have pretended not to care. And cried in the car.",
+   "text": "Meine Großmutter hätte so getan, als wäre es ihr egal. Und im Auto geweint.",
+   "where": "finale.lua:195"
+  },
+  "x8f741194": {
+   "source": "Margo, dear, Ada Quill was my grandmother. I came to find out what happened to her.",
+   "text": "Margo, Kindchen, Ada Quill war meine Großmutter. Ich bin gekommen, um herauszufinden, was aus ihr geworden ist.",
+   "where": "finale.lua:197"
+  },
+  "x86c95b06": {
+   "source": "Now I know she walked out with her head up. That's her, all right.",
+   "text": "Jetzt weiß ich, dass sie erhobenen Hauptes gegangen ist. Das ist sie, ganz bestimmt.",
+   "where": "finale.lua:198"
+  },
+  "x3515187a": {
+   "source": "May I?",
+   "text": "Darf ich?",
+   "where": "finale.lua:200"
+  },
+  "x9965c873": {
+   "source": "It's hers. That makes it yours.",
+   "text": "Sie gehört ihr. Also gehört sie Ihnen.",
+   "where": "finale.lua:200"
+  },
+  "xc0550849": {
+   "source": "he had the clocks wound so the box would play",
+   "text": "er ließ die Uhren aufziehen, damit die Dose spielt",
+   "where": "finale.lua:225"
+  },
+  "xcd186321": {
+   "source": "he listened to every group's recordings",
+   "text": "er hörte sich die Aufnahmen jeder Gruppe an",
+   "where": "finale.lua:226"
+  },
+  "xeeb07f1a": {
+   "source": "he had read the lawyer's letter months before",
+   "text": "er hatte den Brief des Anwalts schon Monate vorher gelesen",
+   "where": "finale.lua:227"
+  },
+  "xcf440178": {
+   "source": "Room: {time} left, {hints} hint. Photos and videos: {photos} of {all_photos}. Old photos matched: {matched} of 3. Extra leads: {leads} of {all_leads}.",
+   "text": "Raum: {time} übrig, {hints} Tipp. Fotos und Videos: {photos} von {all_photos}. Alte Fotos zugeordnet: {matched} von 3. Zusätzliche Spuren: {leads} von {all_leads}.",
+   "where": "finale.lua:230"
+  },
+  "x0a29b619": {
+   "source": "Room: {time} left, {hints} hints. Photos and videos: {photos} of {all_photos}. Old photos matched: {matched} of 3. Extra leads: {leads} of {all_leads}.",
+   "text": "Raum: {time} übrig, {hints} Tipps. Fotos und Videos: {photos} von {all_photos}. Alte Fotos zugeordnet: {matched} von 3. Zusätzliche Spuren: {leads} von {all_leads}.",
+   "where": "finale.lua:231"
+  },
+  "x5a6d91a8": {
+   "source": "Julian: caught on camera.",
+   "text": "Julian: vor der Kamera erwischt.",
+   "where": "finale.lua:233"
+  },
+  "x540c5569": {
+   "source": "Case summary.",
+   "text": "Fallzusammenfassung.",
+   "where": "finale.lua:234"
+  },
+  "xa1b6f442": {
+   "source": "How the bait worked: {list}.",
+   "text": "So hat der Köder funktioniert: {list}.",
+   "where": "finale.lua:235"
+  },
+  "xb50ca9de": {
+   "source": "The Skylark flew, with Ada's name on it.",
+   "text": "Die Skylark ist geflogen, mit Adas Namen darauf.",
+   "where": "finale.lua:236"
+  },
+  "xe2503f86": {
+   "source": "Entrance Hall",
+   "text": "Eingangshalle",
+   "where": "house.lua:13"
+  },
+  "x9fb9f75c": {
+   "source": "A tall hall of dark oak, lit by a chandelier of brass gears. A table holds a sign-in book, a basket for phones and a little brass bell. Across the hall a green door wears a painted sign: THE INVENTOR'S STUDY.",
+   "text": "Eine hohe Halle aus dunkler Eiche, erhellt von einem Kronleuchter aus Messingzahnrädern. Auf einem Tisch liegen ein Gästebuch, ein Korb für Handys und eine kleine Messingglocke. Gegenüber trägt eine grüne Tür ein gemaltes Schild: DAS ARBEITSZIMMER DES ERFINDERS.",
+   "where": "house.lua:16"
+  },
+  "x2f7f9837": {
+   "source": "The hall is blue with moonlight. The gear chandelier is dark and the tall windows rattle in the wind. Somewhere a clock ticks louder than it should.",
+   "text": "Die Halle ist blau vom Mondlicht. Der Zahnradleuchter ist dunkel, und die hohen Fenster klappern im Wind. Irgendwo tickt eine Uhr lauter, als sie sollte.",
+   "where": "house.lua:18"
+  },
+  "x02b576a7": {
+   "source": "Morning light falls across the oak floor. Ribbons and a LAUNCH FRIDAY banner hang over the stairs; Toby is testing a fog machine that coughs. The green study door stands open.",
+   "text": "Morgenlicht fällt über den Eichenboden. Über der Treppe hängen Bänder und ein Banner: ERÖFFNUNG AM FREITAG; Toby testet eine Nebelmaschine, die hustet. Die grüne Tür zum Arbeitszimmer steht offen.",
+   "where": "house.lua:20"
+  },
+  "x40b67eb9": {
+   "source": "The study door's open. Toby locks it at six. Somebody has a key.",
+   "text": "Die Tür zum Arbeitszimmer ist offen. Toby schließt um sechs ab. Jemand hat einen Schlüssel.",
+   "where": "house.lua:28"
+  },
+  "x65e3621f": {
+   "source": "Kitchen corridor",
+   "text": "Küchenflur",
+   "where": "house.lua:32"
+  },
+  "x8240f907": {
+   "source": "The kitchen's locked at night.",
+   "text": "Die Küche ist nachts abgeschlossen.",
+   "where": "house.lua:35"
+  },
+  "x63dd7ee6": {
+   "source": "Study door",
+   "text": "Tür zum Arbeitszimmer",
+   "where": "house.lua:50"
+  },
+  "x8f8cc3c1": {
+   "source": "Not yet! I haven't done my speech.",
+   "text": "Noch nicht! Ich hab meine Rede noch nicht gehalten.",
+   "where": "house.lua:52",
+   "who": "toby"
+  },
+  "xb043839d": {
+   "source": "Sign-in book",
+   "text": "Gästebuch",
+   "where": "house.lua:57"
+  },
+  "x19221f5a": {
+   "source": "Two names so far: Margo Ashby, Odile Fairweather.",
+   "text": "Bisher zwei Namen: Margo Ashby, Odile Fairweather.",
+   "where": "house.lua:61"
+  },
+  "x07219ed8": {
+   "source": "Front door",
+   "text": "Haustür",
+   "where": "house.lua:63"
+  },
+  "x9a42613d": {
+   "source": "Bolted for the night. And it's cold out there.",
+   "text": "Für die Nacht verriegelt. Und draußen ist es kalt.",
+   "where": "house.lua:66"
+  },
+  "x8f8d4cf8": {
+   "source": "Stairs up",
+   "text": "Treppe hinauf",
+   "where": "house.lua:71"
+  },
+  "x869f1525": {
+   "source": "Upstairs Landing",
+   "text": "Oberer Flur",
+   "where": "house.lua:78"
+  },
+  "x27d28ef2": {
+   "source": "A long landing with a worn runner. A tall clock with a painted moon face stands against the wall, ticking. Doors lead to the guest room, the parlor, the archive and the serving pantry; at the far end a narrow door is nailed shut over a wall of bricks.",
+   "text": "Ein langer Flur mit abgetretenem Läufer. Eine hohe Standuhr mit bemaltem Mondgesicht steht tickend an der Wand. Türen führen zum Gästezimmer, zum Salon, zum Archiv und zur Anrichtekammer; am hinteren Ende ist eine schmale Tür über einer Ziegelwand zugenagelt.",
+   "where": "house.lua:80"
+  },
+  "x58798214": {
+   "source": "Chisel blows ring out behind it, and dust sifts from under the door.",
+   "text": "Dahinter hallen Meißelschläge, und unter der Tür rieselt Staub hervor.",
+   "where": "house.lua:81"
+  },
+  "xccbf12dc": {
+   "source": "Tall clock",
+   "text": "Standuhr",
+   "where": "house.lua:87"
+  },
+  "xaa61704a": {
+   "source": "A wire comes out of the clock case and runs into the wall. Toward the parlor.",
+   "text": "Aus dem Uhrkasten kommt ein Draht und läuft in die Wand. In Richtung Salon.",
+   "where": "house.lua:90"
+  },
+  "xf8f692d5": {
+   "source": "Tick, tock. And that wire into the wall, toward the parlor.",
+   "text": "Tick, tack. Und dieser Draht in die Wand, Richtung Salon.",
+   "where": "house.lua:93"
+  },
+  "xf4efdcd8": {
+   "source": "A tall clock with a painted moon face. Ticking away.",
+   "text": "Eine hohe Standuhr mit bemaltem Mondgesicht. Tickt vor sich hin.",
+   "where": "house.lua:94"
+  },
+  "xec7e17d6": {
+   "source": "Guest room",
+   "text": "Gästezimmer",
+   "where": "house.lua:96"
+  },
+  "xe5445591": {
+   "source": "Parlor",
+   "text": "Salon",
+   "where": "house.lua:97"
+  },
+  "x73690b65": {
+   "source": "Archive",
+   "text": "Archiv",
+   "where": "house.lua:98"
+  },
+  "xa16eccf9": {
+   "source": "The archive's locked at night.",
+   "text": "Das Archiv ist nachts abgeschlossen.",
+   "where": "house.lua:100"
+  },
+  "x5bb04435": {
+   "source": "Serving pantry",
+   "text": "Anrichtekammer",
+   "where": "house.lua:103"
+  },
+  "x6f44383c": {
+   "source": "Nailed door",
+   "text": "Zugenagelte Tür",
+   "where": "house.lua:104"
+  },
+  "x19d5935b": {
+   "source": "(knocks) Julian?",
+   "text": "(klopft) Julian?",
+   "where": "house.lua:107"
+  },
+  "x66cf774a": {
+   "source": "[Silence. Then chink, chink, faster.]",
+   "text": "[Stille. Dann klirr, klirr, immer schneller.]",
+   "where": "house.lua:109",
+   "who": "narrator"
+  },
+  "x78d418ca": {
+   "source": "Nailed shut. Behind it, bricks. Somebody really meant it.",
+   "text": "Zugenagelt. Dahinter Ziegel. Da hat es jemand wirklich ernst gemeint.",
+   "where": "house.lua:111"
+  },
+  "xf1d314bf": {
+   "source": "The Guest Room",
+   "text": "Das Gästezimmer",
+   "where": "house.lua:118"
+  },
+  "x55c289ee": {
+   "source": "A small room under a sloping ceiling, with a brass bed, a washstand and Margo's backpack. A window looks out over the moor, where the moon makes the heather silver.",
+   "text": "Ein kleines Zimmer unter einer Dachschräge, mit einem Messingbett, einem Waschtisch und Margos Rucksack. Ein Fenster blickt aufs Moor hinaus, wo der Mond das Heidekraut versilbert.",
+   "where": "house.lua:121"
+  },
+  "x8ede0249": {
+   "source": "A small room under a sloping ceiling, with a brass bed, a washstand and Margo's backpack. A window looks out over the moor, where the wind combs the heather.",
+   "text": "Ein kleines Zimmer unter einer Dachschräge, mit einem Messingbett, einem Waschtisch und Margos Rucksack. Ein Fenster blickt aufs Moor hinaus, wo der Wind durchs Heidekraut kämmt.",
+   "where": "house.lua:122"
+  },
+  "xb5b3478c": {
+   "source": "Bed",
+   "text": "Bett",
+   "where": "house.lua:127"
+  },
+  "xe78631fd": {
+   "source": "Window",
+   "text": "Fenster",
+   "where": "house.lua:128"
+  },
+  "x44f6384b": {
+   "source": "The moor, as far as I can see. Not one light out there.",
+   "text": "Moor, so weit ich sehen kann. Kein einziges Licht da draußen.",
+   "where": "house.lua:129"
+  },
+  "xc4ef2532": {
+   "source": "Washstand",
+   "text": "Waschtisch",
+   "where": "house.lua:130"
+  },
+  "x10964ba9": {
+   "source": "A jug, a bowl, and a very small towel.",
+   "text": "Ein Krug, eine Schüssel und ein sehr kleines Handtuch.",
+   "where": "house.lua:131"
+  },
+  "x73f4c1eb": {
+   "source": "Backpack",
+   "text": "Rucksack",
+   "where": "house.lua:132"
+  },
+  "xd32ac6c4": {
+   "source": "Spare batteries, a cardigan, and three granola bars. Margo's Detours is fully supplied.",
+   "text": "Ersatzbatterien, eine Strickjacke und drei Müsliriegel. Margo's Detours ist bestens ausgerüstet.",
+   "where": "house.lua:133"
+  },
+  "x343d7500": {
+   "source": "The Parlor",
+   "text": "Der Salon",
+   "where": "house.lua:139"
+  },
+  "x719c7afc": {
+   "source": "A green parlor with a square piano and a portrait of a bearded man holding a tin bird. On a round table sits a music box the size of a suitcase, its lid inlaid with a lark. The paneled wall behind it is thin enough to knock on.",
+   "text": "Ein grüner Salon mit einem Tafelklavier und dem Porträt eines bärtigen Mannes, der einen Blechvogel hält. Auf einem runden Tisch steht eine Spieldose von der Größe eines Koffers, im Deckel eine eingelegte Lerche. Die getäfelte Wand dahinter ist dünn genug, um daran zu klopfen.",
+   "where": "house.lua:140"
+  },
+  "x1a04d9d3": {
+   "source": "Square piano",
+   "text": "Tafelklavier",
+   "where": "house.lua:145"
+  },
+  "xf9ab71b6": {
+   "source": "A square piano, badly out of tune. Josiah's? Probably everything here is Josiah's.",
+   "text": "Ein Tafelklavier, schrecklich verstimmt. Josiahs? Wahrscheinlich gehört hier alles Josiah.",
+   "where": "house.lua:146"
+  },
+  "x29092ffa": {
+   "source": "Portrait",
+   "text": "Porträt",
+   "where": "house.lua:147"
+  },
+  "xfbc35aa1": {
+   "source": "Josiah Hollin, 1910, holding a tin bird. He looks proud. And a little sad.",
+   "text": "Josiah Hollin, 1910, mit einem Blechvogel in der Hand. Er sieht stolz aus. Und ein bisschen traurig.",
+   "where": "house.lua:148"
+  },
+  "x283dc6d5": {
+   "source": "Music box",
+   "text": "Spieldose",
+   "where": "house.lua:149"
+  },
+  "xafcb1d90": {
+   "source": "Paneled wall",
+   "text": "Getäfelte Wand",
+   "where": "house.lua:150"
+  },
+  "x888c26df": {
+   "source": "Nothing now. But last time, the footsteps were right behind this wall.",
+   "text": "Jetzt nichts. Aber letztes Mal waren die Schritte direkt hinter dieser Wand.",
+   "where": "house.lua:152"
+  },
+  "xbac1d7f9": {
+   "source": "(knock) Hollow. There's space behind this.",
+   "text": "(klopf) Hohl. Dahinter ist Platz.",
+   "where": "house.lua:153"
+  },
+  "xbc85e446": {
+   "source": "The lark music box",
+   "text": "Die Lerchen-Spieldose",
+   "where": "house.lua:159"
+  },
+  "x76fee70a": {
+   "source": "The lid stands open. A brass cylinder turns, studded with pins in eight rows, a fine seam line running along it. The comb plays a bright, rising-and-falling call.",
+   "text": "Der Deckel steht offen. Eine Messingwalze dreht sich, besetzt mit Stiften in acht Reihen, an ihr entlang läuft eine feine Nahtlinie. Der Kamm spielt einen hellen, steigenden und fallenden Ruf.",
+   "where": "house.lua:163"
+  },
+  "xf3bc5cb1": {
+   "source": "Up close the lid's lark is made of a dozen woods. The lid won't open; there's no keyhole at all.",
+   "text": "Aus der Nähe ist die Lerche auf dem Deckel aus einem Dutzend Hölzern gemacht. Der Deckel geht nicht auf; es gibt überhaupt kein Schlüsselloch.",
+   "where": "house.lua:165"
+  },
+  "xf964a6c6": {
+   "source": "Wide open. The cylinder's turning.",
+   "text": "Weit offen. Die Walze dreht sich.",
+   "where": "house.lua:171"
+  },
+  "x0de82028": {
+   "source": "No keyhole, no catch. It opens itself, or not at all.",
+   "text": "Kein Schlüsselloch, kein Verschluss. Sie öffnet sich selbst oder gar nicht.",
+   "where": "house.lua:172"
+  },
+  "x34eb260f": {
+   "source": "Cylinder",
+   "text": "Walze",
+   "where": "house.lua:174"
+  },
+  "x042a6229": {
+   "source": "Rows of pins. I should record this. Camera.",
+   "text": "Reihen von Stiften. Das sollte ich aufnehmen. Kamera.",
+   "where": "house.lua:176"
+  },
+  "x8a8ee58a": {
+   "source": "The Archive",
+   "text": "Das Archiv",
+   "where": "house.lua:184"
+  },
+  "xed020fc6": {
+   "source": "A narrow room of shelves and archive boxes, smelling of paper. Beatrice's desk holds a lamp, a photograph album and a fat ledger. A small green safe squats under the window.",
+   "text": "Ein schmaler Raum voller Regale und Archivkisten, der nach Papier riecht. Auf Beatrices Schreibtisch stehen eine Lampe, ein Fotoalbum und ein dickes Kassenbuch. Unter dem Fenster hockt ein kleiner grüner Tresor.",
+   "where": "house.lua:185"
+  },
+  "x36faf5ba": {
+   "source": "Photograph album",
+   "text": "Fotoalbum",
+   "where": "house.lua:195"
+  },
+  "x988cffc7": {
+   "source": "Three gaps where the photos were: the study in 1912, the kitchen in 1912, the house in 1924. Take each to its place.",
+   "text": "Drei Lücken, wo die Fotos waren: das Arbeitszimmer 1912, die Küche 1912, das Haus 1924. Bring jedes an seinen Ort.",
+   "where": "house.lua:198"
+  },
+  "x30f7e1fa": {
+   "source": "Beatrice's album. I should ask before I touch it.",
+   "text": "Beatrices Album. Ich sollte fragen, bevor ich es anfasse.",
+   "where": "house.lua:200"
+  },
+  "xfde2f6de": {
+   "source": "Box: Estate, 1939",
+   "text": "Kiste: Nachlass, 1939",
+   "where": "house.lua:202"
+  },
+  "x3b3598b1": {
+   "source": "Empty, except a slip: \"Copied. J.C.\"",
+   "text": "Leer, bis auf einen Zettel: „Kopiert. J.C.“",
+   "where": "house.lua:204"
+  },
+  "xa7ed1443": {
+   "source": "Shelves",
+   "text": "Regale",
+   "where": "house.lua:207"
+  },
+  "xa6a1593b": {
+   "source": "Ledgers, toy catalogs, a century of letters. Larkmoor kept everything. Almost everything.",
+   "text": "Kassenbücher, Spielzeugkataloge, ein Jahrhundert voller Briefe. Larkmoor hat alles aufbewahrt. Fast alles.",
+   "where": "house.lua:208"
+  },
+  "x29dda581": {
+   "source": "Green safe",
+   "text": "Grüner Tresor",
+   "where": "house.lua:209"
+  },
+  "x22eb5053": {
+   "source": "Locked. Beatrice's, I'd guess.",
+   "text": "Verschlossen. Beatrices, würde ich tippen.",
+   "where": "house.lua:212"
+  },
+  "x503bb715": {
+   "source": "The Old Kitchen",
+   "text": "Die alte Küche",
+   "where": "house.lua:219"
+  },
+  "x811cb448": {
+   "source": "A flagstone kitchen with a black iron range and a huge painted dresser loaded with plates. On the worktable sits a brass kitchen scale with a box of weights.",
+   "text": "Eine Küche mit Steinplatten, einem schwarzen Eisenherd und einer riesigen bemalten Anrichte voller Teller. Auf dem Arbeitstisch steht eine Küchenwaage aus Messing mit einem Kasten Gewichte.",
+   "where": "house.lua:221"
+  },
+  "xad47b88b": {
+   "source": "The kettle's cold; Gus is out on his rounds.",
+   "text": "Der Kessel ist kalt; Gus ist auf seinem Rundgang.",
+   "where": "house.lua:222"
+  },
+  "x85103922": {
+   "source": "The dresser stands aside, and a square hatch shows in the wall.",
+   "text": "Die Anrichte steht beiseite, und in der Wand zeigt sich eine quadratische Luke.",
+   "where": "house.lua:223"
+  },
+  "x6d00f6e1": {
+   "source": "Gus keeps a kettle going in the corner.",
+   "text": "Gus hält in der Ecke immer einen Kessel am Kochen.",
+   "where": "house.lua:224"
+  },
+  "x910a202e": {
+   "source": "Iron range",
+   "text": "Eisenherd",
+   "where": "house.lua:232"
+  },
+  "x193027d2": {
+   "source": "A black iron range, big enough to cook for thirty.",
+   "text": "Ein schwarzer Eisenherd, groß genug, um für dreißig zu kochen.",
+   "where": "house.lua:233"
+  },
+  "x52cfe70d": {
+   "source": "Scale and weights",
+   "text": "Waage und Gewichte",
+   "where": "house.lua:234"
+  },
+  "x89896d0e": {
+   "source": "A brass kitchen scale and its box: weights of 1, 2, 4 and 8 pounds.",
+   "text": "Eine Küchenwaage aus Messing und ihr Kasten: Gewichte von 1, 2, 4 und 8 Pfund.",
+   "where": "house.lua:235"
+  },
+  "x3c0794da": {
+   "source": "Painted dresser",
+   "text": "Bemalte Anrichte",
+   "where": "house.lua:236"
+  },
+  "x044501e4": {
+   "source": "Painted with roses, loaded with plates. Gus says it's older than he is.",
+   "text": "Mit Rosen bemalt, voller Teller. Gus sagt, sie ist älter als er.",
+   "where": "house.lua:238"
+  },
+  "x8dc22fb9": {
+   "source": "Dumbwaiter hatch",
+   "text": "Luke des Speiseaufzugs",
+   "where": "house.lua:239"
+  },
+  "x52f96fee": {
+   "source": "Where the old camera stood",
+   "text": "Wo die alte Kamera stand",
+   "where": "house.lua:241"
+  },
+  "xc70bfb85": {
+   "source": "B",
+   "text": "B",
+   "where": "house.lua:244"
+  },
+  "x2309542e": {
+   "source": "The Dumbwaiter",
+   "text": "Der Speiseaufzug",
+   "where": "house.lua:249"
+  },
+  "xf3544007": {
+   "source": "Behind the dresser a square hatch opens on a dark shaft. Ropes run up into the dark. Beside it: a crank with UP and DOWN arrows, a dial with three marks (KITCHEN, PANTRY, ATTIC), and a counterweight box with a plate: WEIGH YOUR LOAD AND MATCH IT HERE.",
+   "text": "Hinter der Anrichte öffnet sich eine quadratische Luke zu einem dunklen Schacht. Seile laufen hinauf ins Dunkel. Daneben: eine Kurbel mit Pfeilen für HOCH und RUNTER, eine Anzeige mit drei Marken (KÜCHE, KAMMER, DACHBODEN) und ein Gegengewichtskasten mit einem Schild: WIEGE DEINE LAST UND GLEICHE SIE HIER AUS.",
+   "where": "house.lua:251"
+  },
+  "x2e091b90": {
+   "source": "A wooden car the size of a tea chest sits in the shaft.",
+   "text": "Im Schacht steht eine Holzkabine, so groß wie eine Teekiste.",
+   "where": "house.lua:252"
+  },
+  "x7eab6539": {
+   "source": "Dumbwaiter car",
+   "text": "Aufzugskabine",
+   "where": "house.lua:258"
+  },
+  "xaa7d8460": {
+   "source": "A note. In the same hand as the card.",
+   "text": "Ein Zettel. In derselben Handschrift wie die Karte.",
+   "where": "house.lua:262"
+  },
+  "xa84dee0a": {
+   "source": "The Clerk sits in the car, hands folded.",
+   "text": "Der Schreiber sitzt in der Kabine, die Hände gefaltet.",
+   "where": "house.lua:266"
+  },
+  "xa77577fc": {
+   "source": "An empty car. Room for a passenger about the size of a clerk.",
+   "text": "Eine leere Kabine. Platz für einen Fahrgast, etwa so groß wie ein Schreiber.",
+   "where": "house.lua:267"
+  },
+  "x5053d29f": {
+   "source": "Shaft",
+   "text": "Schacht",
+   "where": "house.lua:271"
+  },
+  "x7eb48c37": {
+   "source": "A shaft and ropes. The car's somewhere above.",
+   "text": "Ein Schacht mit Seilen. Die Kabine ist irgendwo weiter oben.",
+   "where": "house.lua:273"
+  },
+  "x8e95415f": {
+   "source": "Crank, dial and counterweight",
+   "text": "Kurbel, Anzeige und Gegengewicht",
+   "where": "house.lua:274"
+  },
+  "xf3f64bee": {
+   "source": "The Lawn",
+   "text": "Der Rasen",
+   "where": "house.lua:281"
+  },
+  "xfcd562e2": {
+   "source": "Wet grass runs down to a low wall and the moor beyond. From here the whole house shows: three floors of gray stone, and high in the gable a small window behind shutters and ivy.",
+   "text": "Nasses Gras zieht sich hinunter zu einer niedrigen Mauer und dem Moor dahinter. Von hier sieht man das ganze Haus: drei Stockwerke aus grauem Stein, und hoch oben im Giebel ein kleines Fenster hinter Läden und Efeu.",
+   "where": "house.lua:282"
+  },
+  "xbafb77a6": {
+   "source": "House gable",
+   "text": "Hausgiebel",
+   "where": "house.lua:286"
+  },
+  "x7231dc88": {
+   "source": "A small window, high up in the gable. Shuttered, and the ivy's had it for years.",
+   "text": "Ein kleines Fenster, hoch oben im Giebel. Mit Läden verschlossen, und der Efeu hat es seit Jahren im Griff.",
+   "where": "house.lua:287"
+  },
+  "x3bbf87ba": {
+   "source": "Gus's shed",
+   "text": "Gus' Schuppen",
+   "where": "house.lua:288"
+  },
+  "x486c650a": {
+   "source": "Gus's shed. Rakes, a wheelbarrow, and a radio playing to nobody.",
+   "text": "Gus' Schuppen. Rechen, eine Schubkarre und ein Radio, das für niemanden spielt.",
+   "where": "house.lua:289"
+  },
+  "xc60bf9f2": {
+   "source": "C",
+   "text": "C",
+   "where": "house.lua:293"
+  },
+  "x93cae163": {
+   "source": "The Service Passage",
+   "text": "Der Dienstbotengang",
+   "where": "house.lua:299"
+  },
+  "x93af8f85": {
+   "source": "A slot of a corridor between the walls, barely wider than Margo's shoulders. Dust lies thick on the boards except where a line of fresh boot prints runs through it. Halfway along, a big iron winch is bolted to the wall beside a shaft of ropes.",
+   "text": "Ein schmaler Schlitz von einem Gang zwischen den Wänden, kaum breiter als Margos Schultern. Dicker Staub liegt auf den Dielen, außer wo eine Reihe frischer Stiefelabdrücke hindurchführt. Auf halber Strecke ist eine große Eisenwinde neben einem Seilschacht an die Wand geschraubt.",
+   "where": "house.lua:300"
+  },
+  "x04f383a1": {
+   "source": "Fresh boot prints in a hundred years of dust. Big ones.",
+   "text": "Frische Stiefelabdrücke in hundert Jahren Staub. Große.",
+   "where": "house.lua:306"
+  },
+  "x5856817f": {
+   "source": "Boot prints",
+   "text": "Stiefelabdrücke",
+   "where": "house.lua:310"
+  },
+  "x19ca8d3d": {
+   "source": "Big boots. Recent. Somebody comes this way a lot.",
+   "text": "Große Stiefel. Frisch. Hier kommt jemand oft entlang.",
+   "where": "house.lua:311"
+  },
+  "xff1777cd": {
+   "source": "Got them already.",
+   "text": "Hab ich schon.",
+   "where": "house.lua:313"
+  },
+  "xba0f26a6": {
+   "source": "Evidence. Size eleven, maybe.",
+   "text": "Beweismaterial. Größe fünfundvierzig, vielleicht.",
+   "where": "house.lua:315"
+  },
+  "xfba1fc46": {
+   "source": "Iron winch",
+   "text": "Eisenwinde",
+   "where": "house.lua:318"
+  },
+  "x9f6b6297": {
+   "source": "Far end",
+   "text": "Hinteres Ende",
+   "where": "house.lua:320"
+  },
+  "x0ddb6eec": {
+   "source": "[Somewhere ahead, a door closes softly.]",
+   "text": "[Irgendwo vorn schließt sich leise eine Tür.]",
+   "where": "house.lua:323",
+   "who": "narrator"
+  },
+  "x745b8cbc": {
+   "source": "Locked from the other side. Whoever it was is gone.",
+   "text": "Von der anderen Seite verschlossen. Wer auch immer das war, ist weg.",
+   "where": "house.lua:324"
+  },
+  "xafadcd70": {
+   "source": "The Serving Pantry",
+   "text": "Die Anrichtekammer",
+   "where": "house.lua:331"
+  },
+  "xd8149583": {
+   "source": "Shelves of old tins and a narrow upper hatch for the dumbwaiter. The trapdoor hangs open. A folding wooden ladder has dropped to the floor, and warm dust drifts down.",
+   "text": "Regale mit alten Dosen und eine schmale obere Luke für den Speiseaufzug. Die Falltür hängt offen. Eine hölzerne Klappleiter ist auf den Boden gefallen, und warmer Staub rieselt herab.",
+   "where": "house.lua:334"
+  },
+  "x6f901ec2": {
+   "source": "Shelves of old tins and a narrow upper hatch for the dumbwaiter, its ropes humming faintly. In the ceiling, a square trapdoor is painted over so many times it's nearly invisible.",
+   "text": "Regale mit alten Dosen und eine schmale obere Luke für den Speiseaufzug, dessen Seile leise summen. In der Decke ist eine quadratische Falltür so oft überstrichen, dass sie fast unsichtbar ist.",
+   "where": "house.lua:336"
+  },
+  "xc4511ac0": {
+   "source": "The car's here, at the pantry hatch.",
+   "text": "Die Kabine ist hier, an der Luke der Kammer.",
+   "where": "house.lua:343"
+  },
+  "x5afd2e44": {
+   "source": "A shaft and ropes. No car at this floor.",
+   "text": "Ein Schacht mit Seilen. Auf diesem Stockwerk keine Kabine.",
+   "where": "house.lua:344"
+  },
+  "x7e4a3f5e": {
+   "source": "Trapdoor",
+   "text": "Falltür",
+   "where": "house.lua:346"
+  },
+  "x6b14da8d": {
+   "source": "Painted shut, it looks like. There's no handle on this side.",
+   "text": "Zugestrichen, wie es aussieht. Auf dieser Seite gibt es keinen Griff.",
+   "where": "house.lua:348"
+  },
+  "x24f3fcde": {
+   "source": "Ladder up",
+   "text": "Leiter hinauf",
+   "where": "house.lua:349"
+  },
+  "x5cccd694": {
+   "source": "Shelves of tins",
+   "text": "Regale mit Dosen",
+   "where": "house.lua:351"
+  },
+  "x90276ccd": {
+   "source": "Tins of mustard powder older than my grandpa.",
+   "text": "Dosen mit Senfpulver, älter als mein Opa.",
+   "where": "house.lua:352"
+  },
+  "x1fe08240": {
+   "source": "[A flashlight swings across the hall.]",
+   "text": "[Eine Taschenlampe schwenkt durch die Halle.]",
+   "where": "nights.lua:17"
+  },
+  "xbb399a05": {
+   "source": "Who's that? Oh. The guest. You gave me a turn.",
+   "text": "Wer ist da? Ach. Der Gast. Sie haben mich erschreckt.",
+   "where": "nights.lua:17"
+  },
+  "x2454e85c": {
+   "source": "Did you hear the music?",
+   "text": "Haben Sie die Musik gehört?",
+   "where": "nights.lua:18"
+  },
+  "x8fae2c13": {
+   "source": "I heard nothing and I'm going to bed. Old houses talk. Don't answer them.",
+   "text": "Ich habe nichts gehört, und ich gehe ins Bett. Alte Häuser reden. Antworten Sie ihnen nicht.",
+   "where": "nights.lua:18"
+  },
+  "x0975ee65": {
+   "source": "[The music stops. A lid clicks shut.]",
+   "text": "[Die Musik hört auf. Ein Deckel klickt zu.]",
+   "where": "nights.lua:28",
+   "who": "narrator"
+  },
+  "x79a0937c": {
+   "source": "The music box. But no one's here.",
+   "text": "Die Spieldose. Aber hier ist niemand.",
+   "where": "nights.lua:29"
+  },
+  "x0def319f": {
+   "source": "[Footsteps, inside the wall.]",
+   "text": "[Schritte, in der Wand.]",
+   "where": "nights.lua:31",
+   "who": "narrator"
+  },
+  "x83b8aac5": {
+   "source": "Inside the wall. That's not mice. Mice don't wear shoes.",
+   "text": "In der Wand. Das sind keine Mäuse. Mäuse tragen keine Schuhe.",
+   "where": "nights.lua:32"
+  },
+  "xd21a48ef": {
+   "source": "[The clock strikes one. The box's lid swings open.]",
+   "text": "[Die Uhr schlägt eins. Der Deckel der Dose schwingt auf.]",
+   "where": "nights.lua:38",
+   "who": "narrator"
+  },
+  "x5643650d": {
+   "source": "[The music box plays a rising-and-falling call, six notes.]",
+   "text": "[Die Spieldose spielt einen steigenden und fallenden Ruf, sechs Töne.]",
+   "where": "nights.lua:39",
+   "who": "narrator"
+  },
+  "xda1bc334": {
+   "source": "It opened itself. I have to get this.",
+   "text": "Sie hat sich von selbst geöffnet. Das muss ich aufnehmen.",
+   "where": "nights.lua:40"
+  },
+  "x28c7e831": {
+   "source": "Recording. The pins, the tune, everything.",
+   "text": "Ich nehme auf. Die Stifte, die Melodie, alles.",
+   "where": "nights.lua:48"
+  },
+  "x15985cca": {
+   "source": "[One last time, and the lid closes.]",
+   "text": "[Ein letztes Mal, dann schließt sich der Deckel.]",
+   "where": "nights.lua:52",
+   "who": "narrator"
+  },
+  "xfd4f2836": {
+   "source": "[Footsteps in the wall, going down.]",
+   "text": "[Schritte in der Wand, nach unten.]",
+   "where": "nights.lua:54",
+   "who": "narrator"
+  },
+  "xd202a3d5": {
+   "source": "Not a ghost. A someone. Going downstairs.",
+   "text": "Kein Geist. Ein Jemand. Auf dem Weg nach unten.",
+   "where": "nights.lua:55"
+  },
+  "xe1e3db17": {
+   "source": "[Gus stands in the study, his flashlight shaking.]",
+   "text": "[Gus steht im Arbeitszimmer, seine Taschenlampe zittert.]",
+   "where": "nights.lua:62"
+  },
+  "x1af1846d": {
+   "source": "Someone was in here! I put my light on him and he went into the wall!",
+   "text": "Hier war jemand! Ich hab ihn angeleuchtet, und er ist in die Wand gegangen!",
+   "where": "nights.lua:63"
+  },
+  "xa3f8b4ec": {
+   "source": "Into the wall, I tell you!",
+   "text": "In die Wand, sag ich Ihnen!",
+   "where": "nights.lua:64"
+  },
+  "xb562cb15": {
+   "source": "Not a ghost, Gus. There's a passage. Did you see his face?",
+   "text": "Kein Geist, Gus. Da ist ein Gang. Haben Sie sein Gesicht gesehen?",
+   "where": "nights.lua:65"
+  },
+  "x4a3ad76f": {
+   "source": "Tall. Coat. Moved like he owned the place.",
+   "text": "Groß. Mantel. Bewegte sich, als gehöre ihm das Haus.",
+   "where": "nights.lua:66"
+  },
+  "xc5cd84a3": {
+   "source": "[From upstairs: chink. Chink. Someone's chiseling brick.]",
+   "text": "[Von oben: klirr. Klirr. Jemand meißelt Ziegel.]",
+   "where": "nights.lua:67"
+  },
+  "x69d89a8f": {
+   "source": "That's the attic stairs! I'll fetch Mrs. Oakes. She'll want to see this.",
+   "text": "Das ist die Dachbodentreppe! Ich hole Frau Oakes. Das will sie sehen.",
+   "where": "nights.lua:68"
+  },
+  "xcbd84478": {
+   "source": "[Gus hurries out.]",
+   "text": "[Gus eilt hinaus.]",
+   "where": "nights.lua:69"
+  },
+  "x8ead0814": {
+   "source": "He's breaking into the workshop. Not if I get there first.",
+   "text": "Er bricht in die Werkstatt ein. Nicht, wenn ich zuerst da bin.",
+   "where": "nights.lua:70"
+  },
+  "xed675d37": {
+   "source": "[A brick falls with a thump upstairs.]",
+   "text": "[Oben fällt mit einem dumpfen Schlag ein Ziegel.]",
+   "where": "nights.lua:90",
+   "who": "narrator"
+  },
+  "x1bcd5136": {
+   "source": "[Bricks crumbling. Light through the dust.]",
+   "text": "[Ziegel bröckeln. Licht durch den Staub.]",
+   "where": "nights.lua:95",
+   "who": "narrator"
+  },
+  "x245373c5": {
+   "source": "[The last bricks fall.]",
+   "text": "[Die letzten Ziegel fallen.]",
+   "where": "nights.lua:105"
+  },
+  "xb8ddd43d": {
+   "source": "Ha! At last!",
+   "text": "Ha! Endlich!",
+   "where": "nights.lua:105"
+  },
+  "x816d214a": {
+   "source": "Too Late. Julian reached the workshop first.",
+   "text": "Zu spät. Julian hat die Werkstatt zuerst erreicht.",
+   "where": "nights.lua:106"
+  },
+  "x8d8ba91d": {
+   "source": "The Clerk's works",
+   "text": "Das Werk des Schreibers",
+   "where": "nights.lua:116"
+  },
+  "x951a6e7a": {
+   "source": "The notch points at the {mark}.",
+   "text": "Die Kerbe zeigt auf: {mark}.",
+   "where": "nights.lua:129"
+  },
+  "xa0481e62": {
+   "source": "A bare shaft.",
+   "text": "Ein leerer Schaft.",
+   "where": "nights.lua:131"
+  },
+  "x96f1afaa": {
+   "source": "A bare shaft. The cam fits here, I bet.",
+   "text": "Ein leerer Schaft. Die Nocke passt hierher, wette ich.",
+   "where": "nights.lua:136"
+  },
+  "x80c008de": {
+   "source": "It fits. The notch points at the star.",
+   "text": "Sie passt. Die Kerbe zeigt auf den Stern.",
+   "where": "nights.lua:141"
+  },
+  "xdf55753e": {
+   "source": "The Clerk's keyhole. Beatrice's key should fit.",
+   "text": "Das Schlüsselloch des Schreibers. Beatrices Schlüssel müsste passen.",
+   "where": "nights.lua:148"
+  },
+  "xd3f5fc62": {
+   "source": "If I wind him now he'll only spin. The shaft's bare.",
+   "text": "Wenn ich ihn jetzt aufziehe, dreht er sich nur im Kreis. Der Schaft ist leer.",
+   "where": "nights.lua:150"
+  },
+  "xbccc792a": {
+   "source": "[The Clerk marches straight across the rug, ten tidy steps.]",
+   "text": "[Der Schreiber marschiert geradewegs über den Teppich, zehn ordentliche Schritte.]",
+   "where": "nights.lua:153",
+   "who": "narrator"
+  },
+  "xcb189fbb": {
+   "source": "He walks!",
+   "text": "Er läuft!",
+   "where": "nights.lua:154"
+  },
+  "x17e2a876": {
+   "source": "[The Clerk walks in a slow circle, and stops.]",
+   "text": "[Der Schreiber läuft in einem langsamen Kreis und bleibt stehen.]",
+   "where": "nights.lua:159",
+   "who": "narrator"
+  },
+  "x7b9d3085": {
+   "source": "Round in circles. The note said notch to the sun.",
+   "text": "Immer im Kreis. Auf dem Zettel stand: Kerbe zur Sonne.",
+   "where": "nights.lua:160"
+  },
+  "x5831048f": {
+   "source": "KITCHEN",
+   "text": "KÜCHE",
+   "where": "nights.lua:168"
+  },
+  "xd41bb295": {
+   "source": "PANTRY",
+   "text": "KAMMER",
+   "where": "nights.lua:168"
+  },
+  "x9ca875ac": {
+   "source": "ATTIC",
+   "text": "DACHBODEN",
+   "where": "nights.lua:168"
+  },
+  "xe2a541db": {
+   "source": "The car's not down here.",
+   "text": "Die Kabine ist nicht hier unten.",
+   "where": "nights.lua:178"
+  },
+  "x5c01a3e1": {
+   "source": "In you go. Seven pounds of clerk.",
+   "text": "Rein mit dir. Sieben Pfund Schreiber.",
+   "where": "nights.lua:181"
+  },
+  "xc1e22ddc": {
+   "source": "The crank won't budge. The brake's held somewhere above.",
+   "text": "Die Kurbel bewegt sich nicht. Die Bremse wird irgendwo oben gehalten.",
+   "where": "nights.lua:185"
+  },
+  "x91442b0e": {
+   "source": "The dumbwaiter",
+   "text": "Der Speiseaufzug",
+   "where": "nights.lua:188"
+  },
+  "x491ac113": {
+   "source": "WEIGH YOUR LOAD AND MATCH IT HERE.",
+   "text": "WIEGE DEINE LAST UND GLEICHE SIE HIER AUS.",
+   "where": "nights.lua:189"
+  },
+  "xc2b0def7": {
+   "source": "(empty)",
+   "text": "(leer)",
+   "where": "nights.lua:203"
+  },
+  "xbe0c60ed": {
+   "source": "An empty car.",
+   "text": "Eine leere Kabine.",
+   "where": "nights.lua:207"
+  },
+  "x5f21ec7a": {
+   "source": "Counterweight box: {weight} lb",
+   "text": "Gegengewichtskasten: {weight} Pfund",
+   "where": "nights.lua:211"
+  },
+  "xed8b182e": {
+   "source": "{weight} lb weight: in",
+   "text": "{weight}-Pfund-Gewicht: drin",
+   "where": "nights.lua:214"
+  },
+  "x60d9eecf": {
+   "source": "{weight} lb weight: out",
+   "text": "{weight}-Pfund-Gewicht: draußen",
+   "where": "nights.lua:214"
+  },
+  "xa62f0901": {
+   "source": "The car's at the top.",
+   "text": "Die Kabine ist ganz oben.",
+   "where": "nights.lua:222"
+  },
+  "xcc6ede3d": {
+   "source": "The car's at the bottom.",
+   "text": "Die Kabine ist ganz unten.",
+   "where": "nights.lua:222"
+  },
+  "xa79ee742": {
+   "source": "[The rope creaks. The car won't budge.]",
+   "text": "[Das Seil knarrt. Die Kabine rührt sich nicht.]",
+   "where": "nights.lua:226",
+   "who": "narrator"
+  },
+  "x39188b41": {
+   "source": "[The car lurches. Margo grabs the brake and eases it back.]",
+   "text": "[Die Kabine ruckt. Margo packt die Bremse und lässt sie langsam zurück.]",
+   "where": "nights.lua:230",
+   "who": "narrator"
+  },
+  "x8010cec5": {
+   "source": "[The car rises a floor.]",
+   "text": "[Die Kabine steigt ein Stockwerk.]",
+   "where": "nights.lua:234"
+  },
+  "xad666823": {
+   "source": "[The car sinks a floor.]",
+   "text": "[Die Kabine sinkt ein Stockwerk.]",
+   "where": "nights.lua:234"
+  },
+  "x5cf5766d": {
+   "source": "[Ticking footsteps cross the ceiling. A latch. A thud, one floor up.]",
+   "text": "[Tickende Schritte überqueren die Decke. Ein Riegel. Ein dumpfer Schlag, ein Stockwerk höher.]",
+   "where": "nights.lua:238",
+   "who": "narrator"
+  },
+  "xbe7cf1b7": {
+   "source": "The pantry!",
+   "text": "Die Kammer!",
+   "where": "nights.lua:239"
+  },
+  "xc91aa491": {
+   "source": "Crank UP",
+   "text": "Kurbel HOCH",
+   "where": "nights.lua:244"
+  },
+  "x57266818": {
+   "source": "Crank DOWN",
+   "text": "Kurbel RUNTER",
+   "where": "nights.lua:245"
+  },
+  "x9506ad87": {
+   "source": "Dial: {floor}",
+   "text": "Anzeige: {floor}",
+   "where": "nights.lua:246"
+  },
+  "xdcdaee03": {
+   "source": "Monday. Larkmoor's escape room test run. Built by a toymaker in 1891. Grandpa says he stopped making toys in 1924 and never said why.",
+   "text": "Montag. Probelauf des Escape Rooms von Larkmoor. Gebaut von einem Spielzeugmacher im Jahr 1891. Opa sagt, er hat 1924 aufgehört, Spielzeug zu machen, und nie gesagt, warum.",
+   "where": "story.lua:48"
+  },
+  "xdfebc47e": {
+   "source": "The songbird had a secret drawer that isn't in the room's script: a photo of a girl at a bench, \"A.Q., the week before\", and a card: \"When my clock strikes one, listen to the parlor. J.H.\"",
+   "text": "Der Singvogel hatte eine Geheimschublade, die nicht im Skript des Raums steht: ein Foto eines Mädchens an einer Werkbank, „A.Q., die Woche davor“, und eine Karte: „Wenn meine Uhr eins schlägt, horch auf den Salon. J.H.“",
+   "where": "story.lua:51"
+  },
+  "x990549fe": {
+   "source": "Photo: the girl at the bench. \"A.Q., the week before.\"",
+   "text": "Foto: das Mädchen an der Werkbank. „A.Q., die Woche davor.“",
+   "where": "story.lua:52"
+  },
+  "x062bc929": {
+   "source": "On the bench the model stands with its head pointing forward, its wings raised high, its tail fanned out.",
+   "text": "Auf der Werkbank steht das Modell mit nach vorn gerichtetem Kopf, hoch erhobenen Flügeln und aufgefächertem Schwanz.",
+   "where": "story.lua:53"
+  },
+  "x04825849": {
+   "source": "Photo: the card from the songbird.",
+   "text": "Foto: die Karte aus dem Singvogel.",
+   "where": "story.lua:54"
+  },
+  "x2ca6c78d": {
+   "source": "When my clock strikes one, listen to the parlor. J.H.",
+   "text": "Wenn meine Uhr eins schlägt, horch auf den Salon. J.H.",
+   "where": "story.lua:55"
+  },
+  "x9046c283": {
+   "source": "The toy soldier had a brass cam inside: \"For the Clerk's feet. Notch to the sun, or he walks in circles.\"",
+   "text": "Im Spielzeugsoldaten steckte eine Messingnocke: „Für die Füße des Schreibers. Kerbe zur Sonne, sonst läuft er im Kreis.“",
+   "where": "story.lua:58"
+  },
+  "x968ce558": {
+   "source": "Photo: the cam and its paper.",
+   "text": "Foto: die Nocke und ihr Zettel.",
+   "where": "story.lua:59"
+  },
+  "x9f60b252": {
+   "source": "For the Clerk's feet. Notch to the sun, or he walks in circles.",
+   "text": "Für die Füße des Schreibers. Kerbe zur Sonne, sonst läuft er im Kreis.",
+   "where": "story.lua:60"
+  },
+  "x4ca07688": {
+   "source": "Grandpa: Josiah's apprentice, Ada Quill, vanished the same week in 1924. The village blamed him.",
+   "text": "Opa: Josiahs Lehrling, Ada Quill, verschwand 1924 in derselben Woche. Das Dorf gab ihm die Schuld.",
+   "where": "story.lua:63"
+  },
+  "x0d0e7157": {
+   "source": "1 a.m.: a music box played in the parlor. When I got there it was shutting. Footsteps behind the wall.",
+   "text": "1 Uhr nachts: Im Salon hat eine Spieldose gespielt. Als ich ankam, schloss sie sich gerade. Schritte hinter der Wand.",
+   "where": "story.lua:66"
+  },
+  "x0443a799": {
+   "source": "And the Clerk has moved: he faces the bookcase now, his back open.",
+   "text": "Und der Schreiber hat sich bewegt: Er schaut jetzt zum Bücherregal, sein Rücken ist offen.",
+   "where": "story.lua:69"
+  },
+  "x1a6cef1d": {
+   "source": "Gus wound every clock in the house on Monday, the first time in decades.",
+   "text": "Gus hat am Montag jede Uhr im Haus aufgezogen, zum ersten Mal seit Jahrzehnten.",
+   "where": "story.lua:71"
+  },
+  "xfb6b3e3c": {
+   "source": "A wire runs from the tall clock into the parlor wall.",
+   "text": "Von der Standuhr läuft ein Draht in die Wand des Salons.",
+   "where": "story.lua:72"
+  },
+  "x31bdf5b1": {
+   "source": "1958 interview: the parlor box played at one every night while Josiah lived.",
+   "text": "Interview von 1958: Die Dose im Salon spielte jede Nacht um eins, solange Josiah lebte.",
+   "where": "story.lua:73"
+  },
+  "xe31a4a6b": {
+   "source": "Old photos: the study once had a door under the owl. Josiah's hand turned the owl's head toward it.",
+   "text": "Alte Fotos: Im Arbeitszimmer gab es einmal eine Tür unter der Eule. Josiahs Hand drehte den Kopf der Eule zu ihr hin.",
+   "where": "story.lua:75"
+  },
+  "x19b066f0": {
+   "source": "Photo: the study now, where the old camera stood.",
+   "text": "Foto: das Arbeitszimmer heute, wo die alte Kamera stand.",
+   "where": "story.lua:76"
+  },
+  "xeae3a812": {
+   "source": "A tall bookcase where the door was, the owl on top.",
+   "text": "Ein hohes Bücherregal, wo die Tür war, oben die Eule.",
+   "where": "story.lua:76"
+  },
+  "x473c43a5": {
+   "source": "Old photos: the kitchen had a hatch by the range. A dresser stands in front of it now.",
+   "text": "Alte Fotos: Die Küche hatte eine Luke beim Herd. Jetzt steht eine Anrichte davor.",
+   "where": "story.lua:79"
+  },
+  "x806fb4ba": {
+   "source": "Photo: the kitchen now.",
+   "text": "Foto: die Küche heute.",
+   "where": "story.lua:80"
+  },
+  "x5f7d3421": {
+   "source": "A huge painted dresser covers the wall beside the range.",
+   "text": "Eine riesige bemalte Anrichte bedeckt die Wand neben dem Herd.",
+   "where": "story.lua:80"
+  },
+  "x6abb54c8": {
+   "source": "Old photos: the attic window was a lit workshop in 1924.",
+   "text": "Alte Fotos: Das Dachbodenfenster war 1924 eine erleuchtete Werkstatt.",
+   "where": "story.lua:83"
+  },
+  "xe8b0e24e": {
+   "source": "Photo: the house now.",
+   "text": "Foto: das Haus heute.",
+   "where": "story.lua:84"
+  },
+  "xbb2df156": {
+   "source": "The gable window, shuttered and half hidden in ivy.",
+   "text": "Das Giebelfenster, mit Läden verschlossen und halb im Efeu versteckt.",
+   "where": "story.lua:84"
+  },
+  "x443dd734": {
+   "source": "The clocks were Julian's idea.",
+   "text": "Die Uhren waren Julians Idee.",
+   "where": "story.lua:86"
+  },
+  "xfd128989": {
+   "source": "Toby copies the room's recordings to Julian every night.",
+   "text": "Toby kopiert die Aufnahmen aus dem Raum jeden Abend für Julian.",
+   "where": "story.lua:87"
+  },
+  "xbd943778": {
+   "source": "I recorded the box. Its tune is six notes; the pins are clear on video.",
+   "text": "Ich habe die Dose aufgenommen. Ihre Melodie hat sechs Töne; die Stifte sind im Video gut zu sehen.",
+   "where": "story.lua:89"
+  },
+  "x708f9eb2": {
+   "source": "Video: the music box at one.",
+   "text": "Video: die Spieldose um eins.",
+   "where": "story.lua:90"
+  },
+  "xb17c9ce3": {
+   "source": "From the seam: row five, row three, row one, row three, row five, row eight, counting rows from the bottom.",
+   "text": "Von der Naht aus: Reihe fünf, Reihe drei, Reihe eins, Reihe drei, Reihe fünf, Reihe acht, die Reihen von unten gezählt.",
+   "where": "story.lua:92"
+  },
+  "xd4fa5a19": {
+   "source": "Photo: fresh boot prints in the passage. Size eleven, maybe.",
+   "text": "Foto: frische Stiefelabdrücke im Gang. Größe fünfundvierzig, vielleicht.",
+   "where": "story.lua:95"
+  },
+  "xf544d088": {
+   "source": "Big boot prints in a hundred years of dust.",
+   "text": "Große Stiefelabdrücke in hundert Jahren Staub.",
+   "where": "story.lua:95"
+  },
+  "x27e565ec": {
+   "source": "Behind the bookcase: a passage, fresh boot prints and a lock with eight keys: HER SONG.",
+   "text": "Hinter dem Bücherregal: ein Gang, frische Stiefelabdrücke und ein Schloss mit acht Tasten: IHR LIED.",
+   "where": "story.lua:97"
+  },
+  "x8dc924c1": {
+   "source": "Josiah's notebook: \"Her song opens the lift.\"",
+   "text": "Josiahs Notizbuch: „Ihr Lied öffnet den Aufzug.“",
+   "where": "story.lua:99"
+  },
+  "xedbb579d": {
+   "source": "Photo: the page of Josiah's notebook.",
+   "text": "Foto: die Seite aus Josiahs Notizbuch.",
+   "where": "story.lua:100"
+  },
+  "xd447496a": {
+   "source": "1937. I have taught the house her song, since I cannot sing it to her. Her song opens the lift. Low to the left, as on my cylinders; begin at the seam.",
+   "text": "1937. Ich habe dem Haus ihr Lied beigebracht, da ich es ihr nicht vorsingen kann. Ihr Lied öffnet den Aufzug. Tief nach links, wie auf meinen Walzen; beginne an der Naht.",
+   "where": "story.lua:101"
+  },
+  "x3a128d45": {
+   "source": "The lift came down after a hundred years. Its note: \"Send my Clerk. He knows the latch.\"",
+   "text": "Der Aufzug kam nach hundert Jahren herunter. Sein Zettel: „Schickt meinen Schreiber. Er kennt den Riegel.“",
+   "where": "story.lua:103"
+  },
+  "x67e13039": {
+   "source": "Odile is Ada's granddaughter. Ada became an aircraft engineer.",
+   "text": "Odile ist Adas Enkelin. Ada wurde Flugzeugingenieurin.",
+   "where": "story.lua:104"
+  },
+  "x94e1b30a": {
+   "source": "Julian, on camera: \"I go home at six every night.\"",
+   "text": "Julian, vor der Kamera: „Ich gehe jeden Abend um sechs nach Hause.“",
+   "where": "story.lua:106"
+  },
+  "x46a3f820": {
+   "source": "Video: my interview with Julian.",
+   "text": "Video: mein Interview mit Julian.",
+   "where": "story.lua:107"
+  },
+  "x214c2364": {
+   "source": "Julian: Magical. During the day. I go home at six every night, sharp.",
+   "text": "Julian: Magisch. Tagsüber. Ich gehe jeden Abend um sechs nach Hause, pünktlich.",
+   "where": "story.lua:107"
+  },
+  "x67c1884f": {
+   "source": "Someone's chiseling through the attic stairs. Julian.",
+   "text": "Jemand meißelt sich durch die Dachbodentreppe. Julian.",
+   "where": "story.lua:109"
+  },
+  "x936c65e7": {
+   "source": "The Skylark. Ada's letter. Josiah's reply.",
+   "text": "Die Skylark. Adas Brief. Josiahs Antwort.",
+   "where": "story.lua:110"
+  },
+  "x23c29602": {
+   "source": "Friday: the Skylark flew.",
+   "text": "Freitag: Die Skylark ist geflogen.",
+   "where": "story.lua:111"
+  },
+  "x97f2202d": {
+   "source": "Escape the Inventor's Study",
+   "text": "Entkomme aus dem Arbeitszimmer des Erfinders",
+   "where": "story.lua:116"
+  },
+  "x93629ade": {
+   "source": "Find out where the music is coming from",
+   "text": "Finde heraus, woher die Musik kommt",
+   "where": "story.lua:117"
+  },
+  "x4db2448b": {
+   "source": "Ask Beatrice about Larkmoor's past",
+   "text": "Frag Beatrice nach Larkmoors Vergangenheit",
+   "where": "story.lua:119",
+   "who": "beatrice"
+  },
+  "xae658170": {
+   "source": "Ask Gus about the noises",
+   "text": "Frag Gus nach den Geräuschen",
+   "where": "story.lua:120",
+   "who": "gus"
+  },
+  "x27d70ffa": {
+   "source": "Match the old photographs (the study and the kitchen)",
+   "text": "Ordne die alten Fotos zu (das Arbeitszimmer und die Küche)",
+   "where": "story.lua:121"
+  },
+  "x7efe51f1": {
+   "source": "Optional: match the third old photograph",
+   "text": "Freiwillig: Ordne das dritte alte Foto zu",
+   "where": "story.lua:122"
+  },
+  "x33a3d986": {
+   "source": "Tell Grandpa about the music",
+   "text": "Erzähl Opa von der Musik",
+   "where": "story.lua:123"
+  },
+  "xb870e8b5": {
+   "source": "Be in the parlor at one",
+   "text": "Sei um eins im Salon",
+   "where": "story.lua:124"
+  },
+  "x3dc30694": {
+   "source": "Follow the footsteps",
+   "text": "Folge den Schritten",
+   "where": "story.lua:127"
+  },
+  "xbcd37e68": {
+   "source": "See what's behind the bookcase",
+   "text": "Sieh nach, was hinter dem Bücherregal ist",
+   "where": "story.lua:128"
+  },
+  "x52ee7458": {
+   "source": "Work out HER SONG",
+   "text": "Finde IHR LIED heraus",
+   "where": "story.lua:131"
+  },
+  "x9566e17a": {
+   "source": "Find where the lift stops",
+   "text": "Finde heraus, wo der Aufzug anhält",
+   "where": "story.lua:132"
+  },
+  "xd0accb2d": {
+   "source": "See what the lift brought down",
+   "text": "Sieh nach, was der Aufzug heruntergebracht hat",
+   "where": "story.lua:133"
+  },
+  "x43172d78": {
+   "source": "Get the Clerk's key",
+   "text": "Hol den Schlüssel des Schreibers",
+   "where": "story.lua:134"
+  },
+  "x8f87d0a4": {
+   "source": "Optional: show Odile the photo",
+   "text": "Freiwillig: Zeig Odile das Foto",
+   "where": "story.lua:135",
+   "who": "odile"
+  },
+  "xf8fb58c0": {
+   "source": "Optional: interview Julian for the show",
+   "text": "Freiwillig: Interviewe Julian für die Show",
+   "where": "story.lua:136"
+  },
+  "x308f90c4": {
+   "source": "Fix the Clerk's feet",
+   "text": "Repariere die Füße des Schreibers",
+   "where": "story.lua:139"
+  },
+  "x6f683266": {
+   "source": "Send the Clerk up",
+   "text": "Schick den Schreiber nach oben",
+   "where": "story.lua:140"
+  },
+  "xd77bb8f6": {
+   "source": "Open the case",
+   "text": "Öffne die Glashaube",
+   "where": "story.lua:141"
+  },
+  "xa7ccc45c": {
+   "source": "[Faint music, somewhere nearby.]",
+   "text": "[Leise Musik, irgendwo in der Nähe.]",
+   "where": "story.lua:174",
+   "who": "narrator"
+  },
+  "xd2fd57bf": {
+   "source": "Music? At one in the morning?",
+   "text": "Musik? Um eins in der Nacht?",
+   "where": "story.lua:175",
+   "who": "player"
+  },
+  "x4408f204": {
+   "source": "[Tuesday morning.]",
+   "text": "[Dienstagmorgen.]",
+   "where": "story.lua:178",
+   "who": "narrator"
+  },
+  "x6e0ed743": {
+   "source": "[Wednesday, ten to one in the morning.]",
+   "text": "[Mittwoch, zehn vor eins in der Nacht.]",
+   "where": "story.lua:181",
+   "who": "narrator"
+  },
+  "x9d7b1b4d": {
+   "source": "Twelve-fifty. Camera, cardigan. Parlor.",
+   "text": "Zehn vor eins. Kamera, Strickjacke. Salon.",
+   "where": "story.lua:182",
+   "who": "player"
+  },
+  "x7c4448b3": {
+   "source": "[Wednesday morning.]",
+   "text": "[Mittwochmorgen.]",
+   "where": "story.lua:185",
+   "who": "narrator"
+  },
+  "x44176bf3": {
+   "source": "[Thursday, one in the morning. A shout from downstairs.]",
+   "text": "[Donnerstag, ein Uhr nachts. Ein Schrei von unten.]",
+   "where": "story.lua:192",
+   "who": "narrator"
+  },
+  "x88083843": {
+   "source": "Gus?",
+   "text": "Gus?",
+   "where": "story.lua:193",
+   "who": "player"
+  },
+  "xf1f9cb8e": {
+   "source": "Not with music playing. I have to see.",
+   "text": "Nicht, während Musik spielt. Ich muss nachsehen.",
+   "where": "story.lua:205"
+  },
+  "x5a0e57ce": {
+   "source": "Back to sleep. If I can.",
+   "text": "Wieder schlafen. Wenn ich kann.",
+   "where": "story.lua:206"
+  },
+  "xf9dc4a57": {
+   "source": "Those old photos are bugging me.",
+   "text": "Diese alten Fotos lassen mir keine Ruhe.",
+   "where": "story.lua:209"
+  },
+  "x9f0e2012": {
+   "source": "I should tell Grandpa about the music first.",
+   "text": "Ich sollte Opa zuerst von der Musik erzählen.",
+   "where": "story.lua:210"
+  },
+  "xc031366e": {
+   "source": "Alarm set for twelve-fifty. Parlor at one.",
+   "text": "Wecker auf zehn vor eins gestellt. Um eins in den Salon.",
+   "where": "story.lua:211"
+  },
+  "x3fff1ad8": {
+   "source": "Not before one. The parlor.",
+   "text": "Nicht vor eins. Der Salon.",
+   "where": "story.lua:214"
+  },
+  "x12205dcd": {
+   "source": "Not yet. Where did those footsteps go?",
+   "text": "Noch nicht. Wohin sind diese Schritte verschwunden?",
+   "where": "story.lua:215"
+  },
+  "x4e5725d5": {
+   "source": "Sleep. Then find out whose song.",
+   "text": "Schlafen. Dann herausfinden, wessen Lied.",
+   "where": "story.lua:216"
+  },
+  "x02d235e6": {
+   "source": "Not till I know what that lock opens.",
+   "text": "Nicht, bevor ich weiß, was dieses Schloss öffnet.",
+   "where": "story.lua:219"
+  },
+  "x1287a5c3": {
+   "source": "If I'm sending the Clerk, I need his key.",
+   "text": "Wenn ich den Schreiber schicke, brauche ich seinen Schlüssel.",
+   "where": "story.lua:220"
+  },
+  "x5745918c": {
+   "source": "Tomorrow, the Clerk. Tonight, sleep. If I can.",
+   "text": "Morgen der Schreiber. Heute Nacht schlafen. Wenn ich kann.",
+   "where": "story.lua:221"
+  },
+  "xfe70cf39": {
+   "source": "Sleep? Someone's breaking into the workshop!",
+   "text": "Schlafen? Jemand bricht in die Werkstatt ein!",
+   "where": "story.lua:224"
+  },
+  "x84b71da0": {
+   "source": "Not now.",
+   "text": "Nicht jetzt.",
+   "where": "story.lua:226"
+  },
+  "x25f88002": {
+   "source": "Margo! Are you at Larkmoor? Isn't it splendid?",
+   "text": "Margo! Bist du in Larkmoor? Ist es nicht herrlich?",
+   "where": "story.lua:237"
+  },
+  "xcef1ab5f": {
+   "source": "Josiah Hollin built it in 1891. Toys that walked, sang, turned cartwheels.",
+   "text": "Josiah Hollin hat es 1891 gebaut. Spielzeug, das lief, sang und Räder schlug.",
+   "where": "story.lua:238"
+  },
+  "x00fd1420": {
+   "source": "Then in 1924 he stopped. Never made another toy. Never said why.",
+   "text": "Dann, 1924, hörte er auf. Hat nie wieder ein Spielzeug gemacht. Hat nie gesagt, warum.",
+   "where": "story.lua:239"
+  },
+  "xc9732e94": {
+   "source": "Maybe he got bored.",
+   "text": "Vielleicht war ihm langweilig.",
+   "where": "story.lua:240"
+  },
+  "x4f67611a": {
+   "source": "Nobody gets bored of cartwheels. Have fun, and take notes for me!",
+   "text": "Radschlagen wird niemandem langweilig. Viel Spaß, und mach dir Notizen für mich!",
+   "where": "story.lua:241"
+  },
+  "xa89a0fc6": {
+   "source": "Grandpa, who's \"A.Q.\"? There was a photo in the room. 1924.",
+   "text": "Opa, wer ist „A.Q.“? Im Raum war ein Foto. 1924.",
+   "where": "story.lua:246"
+  },
+  "xc057d90e": {
+   "source": "A.Q.... Ada Quill! Josiah's apprentice. A girl, very clever.",
+   "text": "A.Q.... Ada Quill! Josiahs Lehrling. Ein Mädchen, sehr klug.",
+   "where": "story.lua:247"
+  },
+  "xac2d194c": {
+   "source": "She vanished the very week he stopped making toys.",
+   "text": "Sie verschwand genau in der Woche, in der er aufhörte, Spielzeug zu machen.",
+   "where": "story.lua:248"
+  },
+  "x4b48fefd": {
+   "source": "The constable questioned him. He never said a word. The village said the worst.",
+   "text": "Der Wachtmeister hat ihn verhört. Er hat kein Wort gesagt. Das Dorf hat das Schlimmste geglaubt.",
+   "where": "story.lua:249"
+  },
+  "xcefae8d9": {
+   "source": "That's awful.",
+   "text": "Das ist furchtbar.",
+   "where": "story.lua:250"
+  },
+  "x5480e403": {
+   "source": "It's in my volume twelve, in a footnote. I never liked that footnote.",
+   "text": "Es steht in meinem zwölften Band, in einer Fußnote. Ich mochte diese Fußnote nie.",
+   "where": "story.lua:251"
+  },
+  "x84a3c6df": {
+   "source": "Grandpa, a music box played here at one in the morning. By itself.",
+   "text": "Opa, hier hat um eins in der Nacht eine Spieldose gespielt. Von selbst.",
+   "where": "story.lua:258"
+  },
+  "x3ba0f73d": {
+   "source": "At one! Now that rings a bell. Or a chime.",
+   "text": "Um eins! Da klingelt bei mir was. Oder läutet.",
+   "where": "story.lua:259"
+  },
+  "x813a5e3a": {
+   "source": "Years ago I found an old interview, from 1958, with Larkmoor's housekeeper.",
+   "text": "Vor Jahren habe ich ein altes Interview gefunden, von 1958, mit Larkmoors Haushälterin.",
+   "where": "story.lua:260"
+  },
+  "xe075ce58": {
+   "source": "She said the parlor box played at one every night while Josiah lived.",
+   "text": "Sie sagte, die Dose im Salon spielte jede Nacht um eins, solange Josiah lebte.",
+   "where": "story.lua:261"
+  },
+  "x02825630": {
+   "source": "He'd sit beside it in his dressing gown. After he died, it never played again.",
+   "text": "Er saß im Morgenmantel daneben. Nach seinem Tod hat sie nie wieder gespielt.",
+   "where": "story.lua:262"
+  },
+  "x30949eb0": {
+   "source": "There's a wire from the tall clock into the parlor wall.",
+   "text": "Von der Standuhr läuft ein Draht in die Wand des Salons.",
+   "where": "story.lua:264"
+  },
+  "xd147e8c9": {
+   "source": "Clockwork calling clockwork. Very Hollin.",
+   "text": "Uhrwerk ruft Uhrwerk. Sehr Hollin.",
+   "where": "story.lua:265"
+  },
+  "x27477b38": {
+   "source": "So if I'm in the parlor at one...",
+   "text": "Wenn ich also um eins im Salon bin...",
+   "where": "story.lua:267"
+  },
+  "xbdef4831": {
+   "source": "Take your camera. And a cardigan.",
+   "text": "Nimm deine Kamera mit. Und eine Strickjacke.",
+   "where": "story.lua:268"
+  },
+  "x3ee28d72": {
+   "source": "You sound busy. Found your Ada?",
+   "text": "Du klingst beschäftigt. Hast du deine Ada gefunden?",
+   "where": "story.lua:276"
+  },
+  "x0c88f5de": {
+   "source": "I think she flew. Her model in the photo has wings.",
+   "text": "Ich glaube, sie ist geflogen. Ihr Modell auf dem Foto hat Flügel.",
+   "where": "story.lua:277"
+  },
+  "xa7d4dad6": {
+   "source": "Wings! Oh, that reminds me. An air show, 1979. I was twenty-five.",
+   "text": "Flügel! Oh, da fällt mir was ein. Eine Flugschau, 1979. Ich war fünfundzwanzig.",
+   "where": "story.lua:278"
+  },
+  "x0db79dc9": {
+   "source": "An old engineer, sharp as a tack. She said her first wings were clock springs.",
+   "text": "Eine alte Ingenieurin, scharfsinnig wie nur was. Sie sagte, ihre ersten Flügel seien Uhrfedern gewesen.",
+   "where": "story.lua:279"
+  },
+  "xef1c2b3f": {
+   "source": "Made in a toymaker's attic, she said. Mrs. Fairweather, her name was.",
+   "text": "Gemacht auf dem Dachboden eines Spielzeugmachers, sagte sie. Frau Fairweather hieß sie.",
+   "where": "story.lua:280"
+  },
+  "x3b1f8e6c": {
+   "source": "Fairweather? Grandpa, that's Odile's name.",
+   "text": "Fairweather? Opa, so heißt Odile.",
+   "where": "story.lua:282"
+  },
+  "x373b99f5": {
+   "source": "Is it? Well. I do tell a good story by accident.",
+   "text": "Wirklich? Na so was. Ich erzähle eben aus Versehen gute Geschichten.",
+   "where": "story.lua:283"
+  },
+  "x63c00ab9": {
+   "source": "Mmph. Margo? It's the middle of the night.",
+   "text": "Mmh. Margo? Es ist mitten in der Nacht.",
+   "where": "story.lua:291"
+  },
+  "x8dbd8102": {
+   "source": "Grandpa, someone's breaking into the workshop. I'm getting there first.",
+   "text": "Opa, jemand bricht in die Werkstatt ein. Ich will zuerst da sein.",
+   "where": "story.lua:292"
+  },
+  "xfb24a2f4": {
+   "source": "Then don't stand there talking to me! Go! Call me after!",
+   "text": "Dann steh nicht herum und rede mit mir! Los! Ruf mich danach an!",
+   "where": "story.lua:293"
+  },
+  "xf314b6a6": {
+   "source": "Well? Did it fly?",
+   "text": "Und? Ist sie geflogen?",
+   "where": "story.lua:297"
+  },
+  "x9cf35e71": {
+   "source": "It flew. Ada's name is on it.",
+   "text": "Sie ist geflogen. Adas Name steht darauf.",
+   "where": "story.lua:298"
+  },
+  "x1e9fd10f": {
+   "source": "Then I'll rewrite that footnote. In fact, I'll write a chapter.",
+   "text": "Dann schreibe ich diese Fußnote neu. Ach was, ich schreibe ein ganzes Kapitel.",
+   "where": "story.lua:299"
+  },
+  "xa5fb0657": {
+   "source": "Margo! I'm in the middle of a sentence. A long one. Call me when there's news.",
+   "text": "Margo! Ich bin mitten in einem Satz. Einem langen. Ruf an, wenn es Neuigkeiten gibt.",
+   "where": "story.lua:322"
+  },
+  "x488d7498": {
+   "source": "And another thing, Grandpa.",
+   "text": "Und noch etwas, Opa.",
+   "where": "story.lua:329"
+  },
+  "x32e5ba9e": {
+   "source": "Script card: Act One",
+   "text": "Skriptkarte: Erster Akt",
+   "where": "story.lua:343"
+  },
+  "x3039d699": {
+   "source": "ACT ONE. The year is 1924. Your rival arrives at midnight to steal the inventor's patent. Find it before he does, and escape his study. The inventor's toys will help those who listen.",
+   "text": "ERSTER AKT. Wir schreiben das Jahr 1924. Euer Rivale kommt um Mitternacht, um das Patent des Erfinders zu stehlen. Findet es vor ihm und entkommt aus seinem Arbeitszimmer. Die Spielsachen des Erfinders helfen denen, die zuhören.",
+   "where": "story.lua:344"
+  },
+  "xc356f4a8": {
+   "source": "HOLLIN'S PATENT JACK LOCK. Each toy remembers the year it was born. Give each its last figure, then turn me.\n\n(A drawing of the jack-in-the-box: four dials, marked elephant, horse, top and soldier, and a crank in its side.)",
+   "text": "HOLLINS PATENTIERTES SPRINGTEUFELSCHLOSS. Jedes Spielzeug erinnert sich an das Jahr seiner Geburt. Gib jedem seine letzte Ziffer, dann dreh mich.\n\n(Eine Zeichnung des Springteufels: vier Zahlenräder, markiert mit Elefant, Pferd, Kreisel und Soldat, und eine Kurbel an der Seite.)",
+   "where": "story.lua:346"
+  },
+  "xe7d15d32": {
+   "source": "Josiah's notebook",
+   "text": "Josiahs Notizbuch",
+   "where": "story.lua:347"
+  },
+  "x55f4ec41": {
+   "source": "1937. I have taught the house her song, since I cannot sing it to her. Her song opens the lift. Low to the left, as on my cylinders; begin at the seam. The rest is up to whoever listens.",
+   "text": "1937. Ich habe dem Haus ihr Lied beigebracht, da ich es ihr nicht vorsingen kann. Ihr Lied öffnet den Aufzug. Tief nach links, wie auf meinen Walzen; beginne an der Naht. Der Rest liegt bei dem, der zuhört.",
+   "where": "story.lua:348"
+  },
+  "x997906ac": {
+   "source": "A note in the dumbwaiter car",
+   "text": "Ein Zettel in der Aufzugskabine",
+   "where": "story.lua:349"
+  },
+  "x53c1c6ee": {
+   "source": "Send my Clerk. He knows the latch. J.H.",
+   "text": "Schickt meinen Schreiber. Er kennt den Riegel. J.H.",
+   "where": "story.lua:349"
+  },
+  "x2f75435f": {
+   "source": "Ada's letter, 1924",
+   "text": "Adas Brief, 1924",
+   "where": "story.lua:350"
+  },
+  "x6e94d069": {
+   "source": "Mr. Hollin, I am leaving tonight on the one o'clock mail. I have a place at the aircraft works, and I mean to keep it. The Skylark is yours, I suppose, since I built it in your workshop. But it is not a Hollin toy. It flew because I made it fly. I won't be anybody's secret. Please don't come looking for me until you can put my name on it. Thank you for teaching me. I mean that too. Ada Quill.",
+   "text": "Herr Hollin, ich reise heute Nacht mit der Ein-Uhr-Post ab. Ich habe eine Stelle in den Flugzeugwerken, und ich gedenke, sie zu behalten. Die Skylark gehört wohl Ihnen, da ich sie in Ihrer Werkstatt gebaut habe. Aber sie ist kein Hollin-Spielzeug. Sie ist geflogen, weil ich sie fliegen ließ. Ich will niemandes Geheimnis sein. Bitte suchen Sie nicht nach mir, bis Sie meinen Namen daraufsetzen können. Danke, dass Sie mich gelehrt haben. Auch das meine ich so. Ada Quill.",
+   "where": "story.lua:351"
+  },
+  "xd2214243": {
+   "source": "Josiah's reply, 1938 (never sent)",
+   "text": "Josiahs Antwort, 1938 (nie abgeschickt)",
+   "where": "story.lua:352"
+  },
+  "xe02855bf": {
+   "source": "Ada, I have your letter by heart. You were right, and I was a proud old fool. I shut the workshop the day you left, because I could not bear to make toys with my name on them and not yours on the best of them. I have never known where to send this. So I have hidden the way here inside my toys, and I have asked the house to sing your song at the hour you left. Whoever finds this: her name is Ada Quill, and she made the Skylark. Please tell everyone. Josiah Hollin.",
+   "text": "Ada, ich kenne Ihren Brief auswendig. Sie hatten recht, und ich war ein stolzer alter Narr. Ich habe die Werkstatt an dem Tag geschlossen, an dem Sie gingen, denn ich ertrug es nicht, Spielzeug mit meinem Namen darauf zu machen und nicht mit Ihrem auf dem besten davon. Ich wusste nie, wohin ich dies schicken soll. Also habe ich den Weg hierher in meinen Spielsachen versteckt und das Haus gebeten, Ihr Lied zu der Stunde zu singen, in der Sie gingen. Wer auch immer dies findet: Ihr Name ist Ada Quill, und sie hat die Skylark gebaut. Bitte erzählen Sie es allen. Josiah Hollin.",
+   "where": "story.lua:353"
+  },
+  "x41326b00": {
+   "source": "Hint time!",
+   "text": "Tippzeit!",
+   "where": "story.lua:378"
+  },
+  "x7e9d24db": {
+   "source": "Okay, a bigger nudge.",
+   "text": "Okay, ein größerer Schubs.",
+   "where": "story.lua:378"
+  },
+  "x3a3587dd": {
+   "source": "Here's the answer, but you didn't hear it from me.",
+   "text": "Hier ist die Lösung, aber von mir habt ihr's nicht.",
+   "where": "story.lua:378"
+  },
+  "x0c39ffcc": {
+   "source": "That's all I've got for that one. You can do it!",
+   "text": "Mehr hab ich für das hier nicht. Ihr schafft das!",
+   "where": "story.lua:387"
+  },
+  "x1b359614": {
+   "source": "Toby's waiting to start the briefing.",
+   "text": "Toby wartet darauf, mit der Einweisung anzufangen.",
+   "where": "story.lua:394"
+  },
+  "x77f9c78b": {
+   "source": "Through the green door. The room's waiting.",
+   "text": "Durch die grüne Tür. Der Raum wartet.",
+   "where": "story.lua:395"
+  },
+  "x0172d9f6": {
+   "source": "That elephant is the lock. Somewhere in this room she shows you how she likes to stand.",
+   "text": "Die Elefantin ist das Schloss. Irgendwo in diesem Raum zeigt sie dir, wie sie am liebsten steht.",
+   "where": "story.lua:397"
+  },
+  "xeb19c58b": {
+   "source": "Have a look at the big parade poster.",
+   "text": "Sieh dir das große Paradeplakat an.",
+   "where": "story.lua:398"
+  },
+  "xc4b1d01f": {
+   "source": "Trunk up, ears forward, tail curled.",
+   "text": "Rüssel hoch, Ohren nach vorn, Schwanz geringelt.",
+   "where": "story.lua:399"
+  },
+  "x2274228d": {
+   "source": "The songbird hasn't sung in years. Something you've found winds things up.",
+   "text": "Der Singvogel hat seit Jahren nicht gesungen. Etwas, das du gefunden hast, zieht Dinge auf.",
+   "where": "story.lua:401"
+  },
+  "x3d557fd7": {
+   "source": "Each of its notes has a color on the post. Sing it back on the cabinet.",
+   "text": "Jeder seiner Töne hat eine Farbe an der Stange. Spiel sein Lied auf der Vitrine nach.",
+   "where": "story.lua:402"
+  },
+  "x18dfb149": {
+   "source": "Green, orange, yellow, red, blue.",
+   "text": "Grün, Orange, Gelb, Rot, Blau.",
+   "where": "story.lua:403"
+  },
+  "x18d7814c": {
+   "source": "Every toy on that shelf has a birthday stamped underneath.",
+   "text": "Jedes Spielzeug auf dem Regal hat einen Geburtstag unten eingestanzt.",
+   "where": "story.lua:405"
+  },
+  "xe07374b2": {
+   "source": "Oldest on the left. Pick each one up and look at its base.",
+   "text": "Die Ältesten links. Nimm jedes in die Hand und sieh dir seinen Boden an.",
+   "where": "story.lua:406"
+  },
+  "xf29362a0": {
+   "source": "Elephant, horse, top, soldier.",
+   "text": "Elefant, Pferd, Kreisel, Soldat.",
+   "where": "story.lua:407"
+  },
+  "x05c1b4f0": {
+   "source": "The patent drawing from the cabinet explains this lock.",
+   "text": "Die Patentzeichnung aus der Vitrine erklärt dieses Schloss.",
+   "where": "story.lua:409"
+  },
+  "x3f2b014e": {
+   "source": "Each dial wants the last figure of its toy's year.",
+   "text": "Jedes Zahlenrad will die letzte Ziffer vom Jahr seines Spielzeugs.",
+   "where": "story.lua:410"
+  },
+  "xbe6ce864": {
+   "source": "Nine, five, two, one. Then the crank.",
+   "text": "Neun, fünf, zwei, eins. Dann die Kurbel.",
+   "where": "story.lua:411"
+  },
+  "x93fe7fe3": {
+   "source": "That music came from this floor. The parlor?",
+   "text": "Die Musik kam von diesem Stockwerk. Der Salon?",
+   "where": "story.lua:412"
+  },
+  "x9c9f5c2f": {
+   "source": "Nothing more tonight. Back to bed.",
+   "text": "Heute Nacht nichts mehr. Zurück ins Bett.",
+   "where": "story.lua:413"
+  },
+  "x30cc2b52": {
+   "source": "Beatrice runs the archive. She'd know the house's history.",
+   "text": "Beatrice leitet das Archiv. Sie müsste die Geschichte des Hauses kennen.",
+   "where": "story.lua:414"
+  },
+  "x4f4e58b5": {
+   "source": "Beatrice's three puzzling photos were all taken here at Larkmoor.",
+   "text": "Beatrices drei rätselhafte Fotos wurden alle hier in Larkmoor aufgenommen.",
+   "where": "story.lua:416"
+  },
+  "x3262afed": {
+   "source": "Take each one to its place. Look for where the camera stood.",
+   "text": "Bring jedes an seinen Ort. Such die Stelle, wo die Kamera stand.",
+   "where": "story.lua:417"
+  },
+  "xf82f477e": {
+   "source": "Study: the bookcase. Kitchen: beside the range. Lawn: the gable window.",
+   "text": "Arbeitszimmer: das Bücherregal. Küche: neben dem Herd. Rasen: das Giebelfenster.",
+   "where": "story.lua:418"
+  },
+  "xf7552176": {
+   "source": "Grandpa always has a story. Call him about the music.",
+   "text": "Opa hat immer eine Geschichte. Ruf ihn wegen der Musik an.",
+   "where": "story.lua:419"
+  },
+  "xd389f6a0": {
+   "source": "Bed early. Then the parlor, at one.",
+   "text": "Früh ins Bett. Dann der Salon, um eins.",
+   "where": "story.lua:420"
+  },
+  "xcd2c36ab": {
+   "source": "The parlor, at one. Camera ready.",
+   "text": "Der Salon, um eins. Kamera bereit.",
+   "where": "story.lua:421"
+  },
+  "xda05c6fa": {
+   "source": "Those footsteps went downstairs. Follow them.",
+   "text": "Diese Schritte gingen nach unten. Folge ihnen.",
+   "where": "story.lua:423"
+  },
+  "xa9730cfa": {
+   "source": "In the old photo, Josiah's hand turns the owl's head on the study bookcase.",
+   "text": "Auf dem alten Foto dreht Josiahs Hand den Kopf der Eule auf dem Bücherregal im Arbeitszimmer.",
+   "where": "story.lua:424"
+  },
+  "xa2e33fc9": {
+   "source": "Turn the owl in the study, then go through the gap behind the bookcase.",
+   "text": "Dreh die Eule im Arbeitszimmer, dann geh durch den Spalt hinter dem Bücherregal.",
+   "where": "story.lua:425"
+  },
+  "x2cb7850a": {
+   "source": "That's enough for one night. Bed.",
+   "text": "Das reicht für eine Nacht. Ins Bett.",
+   "where": "story.lua:426"
+  },
+  "x07ef7caa": {
+   "source": "Tell Beatrice what I found behind the bookcase.",
+   "text": "Erzähl Beatrice, was ich hinter dem Bücherregal gefunden habe.",
+   "where": "story.lua:427"
+  },
+  "xa2fa0811": {
+   "source": "Eight keys, like a little piano. Where have you heard a six-note song?",
+   "text": "Acht Tasten, wie ein kleines Klavier. Wo hast du ein Lied mit sechs Tönen gehört?",
+   "where": "story.lua:429"
+  },
+  "x92942f47": {
+   "source": "Your video of the music box shows the pins. Bottom row is the leftmost key. Start at the seam.",
+   "text": "Dein Video von der Spieldose zeigt die Stifte. Die unterste Reihe ist die Taste ganz links. Fang an der Naht an.",
+   "where": "story.lua:430"
+  },
+  "xbe0d2798": {
+   "source": "Five, three, one, three, five, eight.",
+   "text": "Fünf, drei, eins, drei, fünf, acht.",
+   "where": "story.lua:431"
+  },
+  "x8d91e07b": {
+   "source": "The car stopped behind the kitchen wall. One of the old photos showed a hatch there.",
+   "text": "Die Kabine hat hinter der Küchenwand angehalten. Eines der alten Fotos zeigte dort eine Luke.",
+   "where": "story.lua:433"
+  },
+  "x58e93a28": {
+   "source": "Gus could help me move that dresser.",
+   "text": "Gus könnte mir helfen, die Anrichte zu verschieben.",
+   "where": "story.lua:434"
+  },
+  "x9a144370": {
+   "source": "The hatch is open. What did the lift bring down?",
+   "text": "Die Luke ist offen. Was hat der Aufzug heruntergebracht?",
+   "where": "story.lua:435"
+  },
+  "xbb1dd92f": {
+   "source": "The Clerk needs a key. Who holds the old keys?",
+   "text": "Der Schreiber braucht einen Schlüssel. Wer hat die alten Schlüssel?",
+   "where": "story.lua:436"
+  },
+  "xe90798e1": {
+   "source": "Tomorrow, the Clerk. Bed.",
+   "text": "Morgen der Schreiber. Ins Bett.",
+   "where": "story.lua:437"
+  },
+  "x8a2a9052": {
+   "source": "That shout came from downstairs. The study?",
+   "text": "Der Schrei kam von unten. Aus dem Arbeitszimmer?",
+   "where": "story.lua:438"
+  },
+  "x58762f12": {
+   "source": "Gus said the man ran into the wall. Did he drop anything?",
+   "text": "Gus sagte, der Mann sei in die Wand gerannt. Hat er etwas fallen lassen?",
+   "where": "story.lua:440"
+  },
+  "x2369bf19": {
+   "source": "The cam came wrapped in a note. You photographed it.",
+   "text": "Die Nocke war in einen Zettel gewickelt. Du hast ihn fotografiert.",
+   "where": "story.lua:442"
+  },
+  "x3bf7a55f": {
+   "source": "The note says where the notch should point.",
+   "text": "Der Zettel sagt, wohin die Kerbe zeigen soll.",
+   "where": "story.lua:443"
+  },
+  "x84766296": {
+   "source": "Notch to the sun, then wind him.",
+   "text": "Kerbe zur Sonne, dann zieh ihn auf.",
+   "where": "story.lua:444"
+  },
+  "xe8f24dba": {
+   "source": "That box wants to know how heavy the load is.",
+   "text": "Der Kasten will wissen, wie schwer die Last ist.",
+   "where": "story.lua:446"
+  },
+  "x64cf0a05": {
+   "source": "The Clerk's weight is stamped under his foot. Make it out of the weights.",
+   "text": "Das Gewicht des Schreibers ist unter seinem Fuß eingestanzt. Stell es aus den Gewichten zusammen.",
+   "where": "story.lua:447"
+  },
+  "xd890fcd3": {
+   "source": "Four, two and one. Then crank up twice.",
+   "text": "Vier, zwei und eins. Dann zweimal hochkurbeln.",
+   "where": "story.lua:448"
+  },
+  "x856610ca": {
+   "source": "The Clerk pulled the latch. The pantry ceiling, then the case in the workshop: you've seen this model before, in an old photograph.",
+   "text": "Der Schreiber hat den Riegel gezogen. Die Decke der Kammer, dann die Glashaube in der Werkstatt: Dieses Modell hast du schon gesehen, auf einem alten Foto.",
+   "where": "story.lua:450"
+  },
+  "x533c4799": {
+   "source": "Ada's photo from the songbird shows it on her bench. Set the brass lark the same way.",
+   "text": "Adas Foto aus dem Singvogel zeigt es auf ihrer Werkbank. Stell die Messinglerche genauso ein.",
+   "where": "story.lua:451"
+  },
+  "x3c8fbb5e": {
+   "source": "Head forward, wings raised, tail fanned.",
+   "text": "Kopf nach vorn, Flügel erhoben, Schwanz aufgefächert.",
+   "where": "story.lua:452"
+  },
+  "x0e5ad5fe": {
+   "source": "The letters on the bench. Read them both.",
+   "text": "Die Briefe auf der Werkbank. Lies sie beide.",
+   "where": "story.lua:453"
+  },
+  "x276813a6": {
+   "source": "Welcome, welcome! I'm Toby, your host. You're our very first players!",
+   "text": "Willkommen, willkommen! Ich bin Toby, euer Gastgeber. Ihr seid unsere allerersten Spieler!",
+   "where": "story.lua:464",
+   "who": "toby"
+  },
+  "xecd1cce6": {
+   "source": "Mingle a minute. Come and see me when you're ready for the briefing.",
+   "text": "Mischt euch ruhig kurz unter die Leute. Kommt zu mir, wenn ihr bereit für die Einweisung seid.",
+   "where": "story.lua:465",
+   "who": "toby"
+  },
+  "x7bfcac5a": {
+   "source": "The Inventor's Study",
+   "text": "Das Arbeitszimmer des Erfinders",
+   "where": "study.lua:12"
+  },
+  "x103bfda1": {
+   "source": "A paneled study crowded with wonders: a desk with a tin elephant, a songbird in a gilt cage, a glass cabinet, a shelf of old toys and, in the corner, a life-sized clockwork clerk at a standing desk. A brass intercom horn hangs by the door. To the right of the fireplace a tall bookcase is topped by a carved owl.",
+   "text": "Ein getäfeltes Arbeitszimmer voller Wunder: ein Schreibtisch mit einer Blechelefantin, ein Singvogel in einem vergoldeten Käfig, eine Glasvitrine, ein Regal mit altem Spielzeug und in der Ecke ein lebensgroßer Aufzieh-Schreiber an einem Stehpult. An der Tür hängt ein Sprechtrichter aus Messing. Rechts vom Kamin steht ein hohes Bücherregal, gekrönt von einer geschnitzten Eule.",
+   "where": "study.lua:18"
+  },
+  "x71ce98aa": {
+   "source": "The Clerk's moved. He was in the corner. Now he's facing the bookcase, and his back is open.",
+   "text": "Der Schreiber hat sich bewegt. Er stand in der Ecke. Jetzt schaut er zum Bücherregal, und sein Rücken ist offen.",
+   "where": "study.lua:25"
+  },
+  "x215d332e": {
+   "source": "The Clerk again. And the bookcase owl, just like the photo.",
+   "text": "Wieder der Schreiber. Und die Eule auf dem Bücherregal, genau wie auf dem Foto.",
+   "where": "study.lua:29"
+  },
+  "xeffea4cd": {
+   "source": "Desk with elephant",
+   "text": "Schreibtisch mit Elefantin",
+   "where": "study.lua:36"
+  },
+  "x6670ecf2": {
+   "source": "Toby has reset the elephant for the next group.",
+   "text": "Toby hat die Elefantin für die nächste Gruppe zurückgesetzt.",
+   "where": "study.lua:38"
+  },
+  "xf852dd7d": {
+   "source": "Songbird cage",
+   "text": "Käfig des Singvogels",
+   "where": "study.lua:41"
+  },
+  "x789f9c67": {
+   "source": "The songbird, wound down again. Toby keeps the key now.",
+   "text": "Der Singvogel, wieder abgelaufen. Toby verwahrt den Schlüssel jetzt.",
+   "where": "study.lua:44"
+  },
+  "x96fbc3bf": {
+   "source": "Glass cabinet",
+   "text": "Glasvitrine",
+   "where": "study.lua:46"
+  },
+  "x06f7fb88": {
+   "source": "The cabinet's locked again for the next group.",
+   "text": "Die Vitrine ist für die nächste Gruppe wieder verschlossen.",
+   "where": "study.lua:49"
+  },
+  "x87e7ca63": {
+   "source": "Toy shelf",
+   "text": "Spielzeugregal",
+   "where": "study.lua:51"
+  },
+  "xe231cd8a": {
+   "source": "The toys are back out of order, ready for the next group.",
+   "text": "Die Spielsachen stehen wieder durcheinander, bereit für die nächste Gruppe.",
+   "where": "study.lua:54"
+  },
+  "x88d54e49": {
+   "source": "Door",
+   "text": "Tür",
+   "where": "study.lua:56"
+  },
+  "xf236364a": {
+   "source": "Intercom",
+   "text": "Sprechanlage",
+   "where": "study.lua:61"
+  },
+  "x55cda3ee": {
+   "source": "A brass horn. Toby only listens during sessions.",
+   "text": "Ein Messingtrichter. Toby hört nur während der Sessions zu.",
+   "where": "study.lua:64"
+  },
+  "x5f657736": {
+   "source": "Mantel clock",
+   "text": "Kaminuhr",
+   "where": "study.lua:66"
+  },
+  "x9aa9fa4c": {
+   "source": "The clock's display is dark. No hurry, then.",
+   "text": "Die Anzeige der Uhr ist dunkel. Dann eilt es wohl nicht.",
+   "where": "study.lua:70"
+  },
+  "x5180dfa7": {
+   "source": "{time} left.",
+   "text": "Noch {time}.",
+   "where": "study.lua:72"
+  },
+  "x7f47f19d": {
+   "source": "The countdown display is dark.",
+   "text": "Die Countdown-Anzeige ist dunkel.",
+   "where": "study.lua:74"
+  },
+  "x7e3358a8": {
+   "source": "Fireplace",
+   "text": "Kamin",
+   "where": "study.lua:76"
+  },
+  "x8cb0566c": {
+   "source": "Swept clean. Julian doesn't trust players with fire.",
+   "text": "Sauber gefegt. Julian traut Spielern kein Feuer zu.",
+   "where": "study.lua:77"
+  },
+  "xffb8a565": {
+   "source": "A clockwork clerk at a standing desk. The sign says DO NOT TOUCH. Real, then.",
+   "text": "Ein Aufzieh-Schreiber an einem Stehpult. Auf dem Schild steht NICHT BERÜHREN. Also echt.",
+   "where": "study.lua:87"
+  },
+  "x84c5ab4a": {
+   "source": "Back in his corner. Somebody puts him back every morning.",
+   "text": "Wieder in seiner Ecke. Irgendwer stellt ihn jeden Morgen zurück.",
+   "where": "study.lua:88"
+  },
+  "x6970d8f2": {
+   "source": "A clockwork clerk at a standing desk. DO NOT TOUCH, says the sign.",
+   "text": "Ein Aufzieh-Schreiber an einem Stehpult. NICHT BERÜHREN, sagt das Schild.",
+   "where": "study.lua:89"
+  },
+  "x40b329f9": {
+   "source": "Come on, then. Seven pounds of clerk.",
+   "text": "Na komm. Sieben Pfund Schreiber.",
+   "where": "study.lua:99"
+  },
+  "xf83538fb": {
+   "source": "He's moved. His back panel is open, and there's a gap where a part should be.",
+   "text": "Er hat sich bewegt. Seine Rückwand ist offen, und wo ein Teil sein sollte, ist eine Lücke.",
+   "where": "study.lua:103"
+  },
+  "x5bf296ea": {
+   "source": "Carved owl",
+   "text": "Geschnitzte Eule",
+   "where": "study.lua:105"
+  },
+  "x505b23ab": {
+   "source": "A carved owl. It's not part of the room, says the little sign.",
+   "text": "Eine geschnitzte Eule. Sie gehört nicht zum Raum, sagt das kleine Schild.",
+   "where": "study.lua:107"
+  },
+  "x9a81c9f5": {
+   "source": "The owl's head is turned. The bookcase stands open.",
+   "text": "Der Kopf der Eule ist gedreht. Das Bücherregal steht offen.",
+   "where": "study.lua:108"
+  },
+  "x375cf2c2": {
+   "source": "Its head is carved in place, or seems to be.",
+   "text": "Ihr Kopf ist fest geschnitzt, so scheint es.",
+   "where": "study.lua:109"
+  },
+  "xcaff2d45": {
+   "source": "[The bookcase swings out an inch.]",
+   "text": "[Das Bücherregal schwingt einen Spalt weit auf.]",
+   "where": "study.lua:111",
+   "who": "narrator"
+  },
+  "x9f149fda": {
+   "source": "The bookcase is a door.",
+   "text": "Das Bücherregal ist eine Tür.",
+   "where": "study.lua:112"
+  },
+  "x0abb6384": {
+   "source": "Bookcase",
+   "text": "Bücherregal",
+   "where": "study.lua:115"
+  },
+  "x2cbf6693": {
+   "source": "Old ledgers and toy catalogs. The owl on top watches the room.",
+   "text": "Alte Kassenbücher und Spielzeugkataloge. Die Eule oben wacht über den Raum.",
+   "where": "study.lua:117"
+  },
+  "x82aa6c9b": {
+   "source": "Gap behind the bookcase",
+   "text": "Spalt hinter dem Bücherregal",
+   "where": "study.lua:118"
+  },
+  "xc40bf6cc": {
+   "source": "A",
+   "text": "A",
+   "where": "study.lua:123"
+  },
+  "xf578f76e": {
+   "source": "Something brass",
+   "text": "Etwas aus Messing",
+   "where": "study.lua:124"
+  },
+  "x75da40d2": {
+   "source": "The cam! He dropped it.",
+   "text": "Die Nocke! Er hat sie fallen lassen.",
+   "where": "study.lua:129"
+  },
+  "x82fbf5cd": {
+   "source": "blue",
+   "text": "blau",
+   "by_script": true
+  },
+  "x011decbc": {
+   "source": "green",
+   "text": "grün",
+   "by_script": true
+  },
+  "x05bf6449": {
+   "source": "yellow",
+   "text": "gelb",
+   "by_script": true
+  },
+  "x45b473eb": {
+   "source": "orange",
+   "text": "orange",
+   "by_script": true
+  },
+  "x40f480dc": {
+   "source": "red",
+   "text": "rot",
+   "by_script": true
+  },
+  "x28217089": {
+   "source": "circle",
+   "text": "Kreis",
+   "by_script": true
+  },
+  "xb4b61246": {
+   "source": "square",
+   "text": "Quadrat",
+   "by_script": true
+  },
+  "x05025085": {
+   "source": "triangle",
+   "text": "Dreieck",
+   "by_script": true
+  },
+  "xb16f10a7": {
+   "source": "diamond",
+   "text": "Raute",
+   "by_script": true
+  },
+  "xd13b2f71": {
+   "source": "star",
+   "text": "Stern",
+   "by_script": true
+  },
+  "x43430b20": {
+   "source": "up",
+   "text": "hoch",
+   "by_script": true
+  },
+  "x9b99e7dd": {
+   "source": "level",
+   "text": "waagrecht",
+   "by_script": true
+  },
+  "x3db9b915": {
+   "source": "down",
+   "text": "unten",
+   "by_script": true
+  },
+  "xceeac39a": {
+   "source": "flat",
+   "text": "angelegt",
+   "by_script": true
+  },
+  "xab1a365f": {
+   "source": "out",
+   "text": "abstehend",
+   "by_script": true
+  },
+  "xb45fa81a": {
+   "source": "forward",
+   "text": "nach vorn",
+   "by_script": true
+  },
+  "x28ff8847": {
+   "source": "straight",
+   "text": "gerade",
+   "by_script": true
+  },
+  "x14e09c9a": {
+   "source": "curled",
+   "text": "geringelt",
+   "by_script": true
+  },
+  "x5bb421a2": {
+   "source": "back",
+   "text": "zurück",
+   "by_script": true
+  },
+  "xe36ec59b": {
+   "source": "folded",
+   "text": "angelegt",
+   "by_script": true
+  },
+  "xd35ec4c9": {
+   "source": "open",
+   "text": "offen",
+   "by_script": true
+  },
+  "xca7086c5": {
+   "source": "raised",
+   "text": "erhoben",
+   "by_script": true
+  },
+  "x4f516a81": {
+   "source": "low",
+   "text": "tief",
+   "by_script": true
+  },
+  "x3dddb9fd": {
+   "source": "high",
+   "text": "hoch",
+   "by_script": true
+  },
+  "xd495c185": {
+   "source": "fanned",
+   "text": "aufgefächert",
+   "by_script": true
+  },
+  "xe04e3f61": {
+   "source": "sun",
+   "text": "Sonne",
+   "by_script": true
+  },
+  "xf184ae40": {
+   "source": "moon",
+   "text": "Mond",
+   "by_script": true
+  },
+  "x0eaa25e3": {
+   "source": "heart",
+   "text": "Herz",
+   "by_script": true
+  }
+ }
+}

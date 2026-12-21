@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# toggles by level: on easy two states, one press each.
+wait 300
+click difficulty:easy
+click place:lights_levels
+click puzzle:cell:1:1
+click puzzle:cell:1:2
+wait 300
+expect solved lights_levels

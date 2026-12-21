@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# Zones found by a click: one says a line, one dug sets a flag; a dig that finds nothing uses a dig; the detector
+# reads full over a zone still to find.
+wait 300
+click place:search
+move puzzle:zone:chest
+expect value detector near=100
+click puzzle:zone:hole1
+expect value tally dug=1
+expect part zone:hole1 pressed
+click puzzle:zone:note
+skip
+expect value tally found=1
+click puzzle:zone:chest
+expect solved search
+expect flag chest_found true

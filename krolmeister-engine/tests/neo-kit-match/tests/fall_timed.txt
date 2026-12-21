@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# A level pair turned upright by rotating (its turn button moved by the layout), then left to fall in time: it
+# lands on the green below, three greens go, and the count of greens collected solves it.
+wait 300
+click place:fall_timed
+expect value cell:1:1 piece=green
+expect value cell:1:2 piece=green
+click puzzle:move:turn
+expect value cell:2:1 piece=green
+expect value cell:1:2 piece=false
+wait 600
+expect solved fall_timed

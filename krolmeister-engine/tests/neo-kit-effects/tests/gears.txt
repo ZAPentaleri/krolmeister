@@ -1,0 +1,34 @@
+# Part of the Krolmeister Project (2019-2026).
+# gears: turning A turns B the other way and C (half as large) twice as far; D is not meshed until the lever moves it
+# (move_to) to a peg beside C. Three gears each meshed with both others jam: nothing turns, the one
+# clicked turned back.
+wait 300
+click place:gears
+wait 50
+expect value gear:a driven=true
+expect value gear:b dir=-1
+expect value gear:c driven=true
+expect value gear:d driven=false
+click puzzle:gear:a
+expect value gear:a angle=90
+expect value gear:b angle=270
+expect value gear:c angle=180
+expect value gear:d angle=nil
+click puzzle:gear:b
+expect value gear:a angle=90
+click puzzle:lever
+expect value gear:d pos=peg:5
+wait 50
+expect value gear:d driven=true
+expect value gear:d dir=-1
+click puzzle:gear:a
+expect value gear:d angle=180
+expect value gear:c angle=0
+click puzzle:leave
+click place:jam
+wait 50
+expect value gear:a jammed=true
+expect value gear:b driven=false
+click puzzle:gear:a
+expect value gear:a angle=0
+expect value gear:c angle=nil

@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path stuck = reset: 1, 3, 4 reaches the end with board 2 still hanging: begun again by itself; then
+# 1, 2, 3, 4 takes every board.
+wait 300
+click difficulty:easy
+click place:boards
+click puzzle:node:1
+click puzzle:node:3
+click puzzle:node:4
+expect part node:4 selected
+wait 1000
+expect said The boards fall.
+skip
+expect part node:3 normal
+click puzzle:node:1
+click puzzle:node:2
+click puzzle:node:3
+click puzzle:node:4
+expect solved boards

@@ -1,0 +1,146 @@
+# Part of the Krolmeister Project (2019-2026).
+# Languages and voices played: recorded lines timed by their recordings, a speaker's folder and filter, cue marks
+# at their cue times, babble for a line with no recording, music lowered under a voice, the voices' loudness, the
+# language changed in the options (lines, a made line, replies, the interface's words, a sign's picture, a recording
+# of its own), a typeface that lacks a script's letters, and a first start's choice from the system's language.
+wait 300
+expect test language is en
+expect test language font is arial
+expect option language en
+expect option voice_volume 100
+expect test language picture pictures/sign.png is 10 10
+expect test language id Hello there. is l_hello
+expect test language id Your guide. is xd25ffaf8
+
+# A recorded line: 1000 ms, its caption 300 more.
+click place:hello
+wait 100
+expect said caption voice: l_hello 1000 ms
+expect test language caption recorded is yes
+wait 1100
+expect test language caption is Hello there.
+wait 300
+expect test language caption is none
+
+# Cue marks: the recording's 2000 ms in two parts, the second at its cue time (1200 ms, the source's table).
+click place:two
+wait 600
+expect test language caption is First part.
+expect test language caption part is 1
+wait 800
+expect test language caption is Second part.
+expect said caption: Guide: First part. Second part.
+wait 1200
+expect test language caption is none
+
+# No recording: the babble, timed by reading.
+click place:quiet
+wait 100
+expect test language caption recorded is no
+expect notsaid caption voice: l_quiet
+wait 3000
+expect test language caption is none
+
+# A recording in its speaker's folder, heard through the speaker's filter.
+click place:radio
+wait 100
+expect said caption voice: l_radio 800 ms
+expect test language filtered voices/en/radio/l_radio.wav radio is yes
+expect test language filtered voices/en/l_hello.wav - is no
+wait 1200
+
+# Music lowered under a recorded line, and brought back after it.
+click place:music
+wait 300
+expect test language music is 70
+click place:hello
+wait 500
+expect test language music is 28
+wait 1500
+expect test language music is 70
+
+# A line made from parts.
+click place:letters
+wait 100
+expect said caption: Ada: I have 3 letters.
+skip
+
+# The voices' loudness, in the options.
+click button:menu
+click menu:options
+click option:voice_volume
+expect option voice_volume 75
+# The language: German.
+click option:language
+expect option language de
+expect test language is de
+expect test language drawn Sprache: Deutsch is yes
+key 27
+wait 100
+expect test language picture pictures/sign.png is 20 10
+click place:hello
+wait 100
+expect said caption voice: l_hello 1500 ms
+expect said caption: Führer: Hallo.
+expect said caption source: Guide: Hello there.
+wait 1800
+click place:two
+wait 1000
+expect test language caption is Erster Teil.
+wait 600
+expect test language caption is Zweiter Teil.
+wait 1400
+click place:letters
+wait 100
+expect said caption: Ada: Ich habe 3 Briefe.
+expect said caption source: Ada: I have 3 letters.
+skip
+click place:chat
+wait 100
+expect said caption: Führer: Frag mich, was du willst.
+skip
+click reply:1
+wait 100
+expect test language caption line is l_who
+expect said caption: Ada: Wer bist du?
+skip
+wait 300
+click button:menu
+wait 100
+expect test language drawn Menü is yes
+expect test language drawn Optionen is yes
+key 27
+wait 100
+expect test language untranslated is
+
+# Greek in a typeface with no Greek letters: each taken from the interface's own; a character no typeface has.
+click button:menu
+click menu:options
+click option:language
+expect option language el
+expect test language font is courier
+expect test language glyphs el is 0
+expect test language glyphs zz is 1
+expect test language picture pictures/sign.png is 30 10
+key 27
+click place:hello
+wait 100
+expect said caption: Guide: Γειά σου.
+skip
+
+# A first start: the system's language chosen first, Enter takes it, and the game begins.
+expect test language first_start de-AT is choosing de
+wait 100
+expect target language:de
+expect target language:el
+key 13
+wait 100
+expect test language is de
+expect option language de
+expect scene hall
+expect test language first_start fr-FR is choosing en
+wait 100
+click language:el
+wait 100
+expect test language is el
+expect scene hall

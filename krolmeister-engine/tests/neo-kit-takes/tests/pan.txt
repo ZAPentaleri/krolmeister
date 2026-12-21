@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# pan: the view dragged left and up shows the picture from 100, 50; dragged far, it stops at the picture's edge.
+wait 300
+click place:pan
+drag 300 200 200 150
+expect value view x=100
+expect value view y=50
+drag 300 200 0 0
+expect value view x=300
+expect value view y=200
+drag 100 100 300 250
+expect value view x=100
+expect value view y=50
+click puzzle:done
+expect solved pan

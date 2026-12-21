@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path with on_revisit = lose: every point lit once, point to point round the star.
+wait 300
+click difficulty:easy
+click place:star
+click puzzle:node:1
+click puzzle:node:3
+click puzzle:node:5
+click puzzle:node:2
+click puzzle:node:4
+wait 300
+expect solved star

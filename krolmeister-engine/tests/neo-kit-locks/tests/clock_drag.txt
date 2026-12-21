@@ -1,0 +1,7 @@
+# Part of the Krolmeister Project (2019-2026).
+# A clock's minute hand dragged a quarter turn: 12:15, judged as it turns.
+wait 300
+click difficulty:easy
+click place:clock_drag
+drag 600 165 690 250
+expect solved clock_drag

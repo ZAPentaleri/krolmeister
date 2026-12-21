@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# trace, free drawing: a pad with no stencil keeps every stroke (drawn with a brush whose width follows its speed);
+# two strokes solve it. A click is no stroke.
+wait 300
+click place:pad
+click 300 250
+expect value pad strokes=0
+down 150 150
+move 250 200
+move 400 180
+up
+expect value pad strokes=1
+expect value pad stroke=0
+down 150 350
+move 160 352
+move 170 354
+move 180 356
+up
+expect var traces 2
+expect solved pad

@@ -1,0 +1,53 @@
+# Part of the Krolmeister Project (2019-2026).
+# The Case File, compiled by the editor, played to its win: the memo read (a spot noted), Mr. Hale asked, Mrs. Penn
+# heard, a wrong link, the deduction, and the cabinet that only shows once the ledger's place is known.
+#   krolneo OUT/case-file --script samples/case-file/tests/walkthrough.txt --fonts FONTS
+wait 300
+expect scene office
+expect notarget place:cabinet
+click place:memo
+expect reading memo 1
+expect item memo
+click doc:spot:noon
+expect knows moved_noon
+skip
+click doc:next
+expect reading memo 2
+click doc:close
+click place:hale
+skip
+click reply:1
+skip
+expect knows hale_lunch
+click reply:1
+skip
+expect knows hale_key
+click reply:1
+skip
+expect notalk
+click place:penn
+skip
+expect knows penn_audit
+click button:journal
+click journal:notebook
+click fact:hale_lunch
+click fact:penn_audit
+click notebook:link
+expect said link: hale_lunch+penn_audit -> wrong
+click notebook:clear
+click fact:moved_noon
+click fact:hale_key
+click notebook:link
+expect deduced cabinet
+expect knows ledger_cabinet
+click journal:close
+skip
+# The memo again, from the bar.
+click item:memo
+expect reading memo 1
+click doc:close
+expect target place:cabinet
+click place:cabinet
+skip
+expect said won: The ledger is found.
+expect knowledge

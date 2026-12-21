@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (tilt), one move allowed: tipped down, the move is spent and the puzzle is lost (and reset).
+wait 300
+click place:tilt_lose
+click puzzle:arrow:down
+wait 100
+expect lost tilt_lose
+expect flag solved.tilt_lose nil
+expect value piece:A pos=cell:2:2

@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# Sums: numbers placed so that the rows are right but the columns are not; one and two swapped (one dragged)
+# solves it.
+wait 300
+click difficulty:easy
+click place:square
+click puzzle:piece:2
+click puzzle:cell:1:1
+click puzzle:piece:1
+click puzzle:cell:1:2
+click puzzle:piece:3
+click puzzle:cell:2:1
+click puzzle:piece:4
+click puzzle:cell:2:2
+expect value sum:col:1 5
+expect part sum:row:1 correct
+click puzzle:piece:2
+click puzzle:tray
+drag puzzle:piece:1 puzzle:cell:1:1
+expect value piece:1 pos=cell:1:1
+click puzzle:piece:2
+click puzzle:cell:1:2
+expect solved square

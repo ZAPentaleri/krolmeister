@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# The goal facing: two linked pairs of beacons, each turned a quarter by a click; the first pair turned to point at
+# each other (right, then left) is not enough; the second pair turned the same way solves.
+wait 300
+click place:beacons
+click puzzle:node:1
+expect value node:1 angle=90
+click puzzle:node:2
+click puzzle:node:2
+click puzzle:node:2
+expect value node:2 angle=270
+click puzzle:node:3
+click puzzle:node:4
+click puzzle:node:4
+expect value node:4 angle=180
+expect target puzzle:node:4
+click puzzle:node:4
+expect solved beacons

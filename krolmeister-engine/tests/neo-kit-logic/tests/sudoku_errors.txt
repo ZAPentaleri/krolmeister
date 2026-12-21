@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# A sudoku with its solution: a wrong entry counts an error (and flashes); the second loses (leave, a flag).
+wait 300
+click difficulty:easy
+click place:sudoku_errors
+click puzzle:cell:1:2
+type 2
+click puzzle:cell:1:4
+type 3
+expect part cell:1:4 wrong
+expect value cell:1:4 3
+click puzzle:cell:2:1
+type 1
+wait 100
+expect lost sudoku_errors
+expect flag sudoku_lost

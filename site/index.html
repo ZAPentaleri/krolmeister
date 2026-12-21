@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- Part of the Krolmeister Project (2019-2026). The web site's front page (site/assemble.py fills in the
+     repository's addresses). No cookies, trackers, analytics or outside requests. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krolmeister</title>
+<meta name="description" content="Krolmeister: a free, open-source engine for point-and-click mystery adventures, with three demo games to play in the browser.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+  <h1>Krolmeister</h1>
+  <p class="lead">A free, open-source engine for first-person point-and-click mystery adventures, for Android,
+     Windows and the web browser. It plays new games made with its own editor, and the classic Nancy Drew games from
+     your own copies.</p>
+  <nav>
+    <a class="button primary" href="#demos">Play a demo</a>
+    <a class="button" href="@RELEASES_URL@">Downloads</a>
+    <a class="button" href="editor/">NEO editor</a>
+    <a class="button" href="@REPO_URL@">Source code</a>
+  </nav>
+</header>
+
+<main>
+<section id="demos">
+  <h2>Play a demo now</h2>
+  <p>Three short original mysteries, made to show what the engine does. Each one plays here in your browser:
+     nothing to install, nothing to sign up for. Margo Ashby, a travel writer's granddaughter and his research
+     assistant, takes each case.</p>
+  <div class="cards">
+    <article class="card">
+      <img src="demos/larkmoor.png" alt="" width="64" height="64">
+      <h3>The Escape Room at Larkmoor</h3>
+      <p>An escape room in a historic toymaker's mansion. Its real artifacts lead back to the inventor's old trail,
+         and to an apprentice who vanished in 1924.</p>
+      <p class="actions"><a class="button primary" href="play/?package=../demos/larkmoor.krolpkg">Play</a>
+         <a href="demos/larkmoor.krolpkg" download>Download the package</a></p>
+    </article>
+    <article class="card">
+      <img src="demos/edelgrat.png" alt="" width="64" height="64">
+      <h3>The Sealed Floor</h3>
+      <p>The cable car to the Hotel Edelgrat has been sabotaged, and the guests are stranded. The founder sealed one
+         floor of her hotel long ago. What is behind its doors?</p>
+      <p class="actions"><a class="button primary" href="play/?package=../demos/edelgrat.krolpkg">Play</a>
+         <a href="demos/edelgrat.krolpkg" download>Download the package</a></p>
+    </article>
+    <article class="card">
+      <img src="demos/northbound.png" alt="" width="64" height="64">
+      <h3>The Northbound Mail</h3>
+      <p>Five days up the coast on a mail ship, and an old expedition's compass that is not what it seems.</p>
+      <p class="actions"><a class="button primary" href="play/?package=../demos/northbound.krolpkg">Play</a>
+         <a href="demos/northbound.krolpkg" download>Download the package</a></p>
+    </article>
+  </div>
+  <p class="note">Played with a mouse and keyboard. Your progress is kept in this browser only. The demos are
+     under the MIT license, like the rest of the project.</p>
+</section>
+
+<section id="flavors">
+  <h2>Three flavors</h2>
+  <dl class="flavors">
+    <dt>EMU</dt>
+    <dd>Emulation: plays the classic Nancy Drew games (the titles made before the series moved to Unity) from
+        your own copies. A packaging tool turns your installed game or disc into one file that the engine opens.
+        Krolmeister contains none of the games.</dd>
+    <dt>NEO</dt>
+    <dd>New games: plays games made with the NEO editor, such as the demos above.</dd>
+    <dt>MONO</dt>
+    <dd>Both in one. This is the usual download.</dd>
+  </dl>
+</section>
+
+<section id="downloads">
+  <h2>Downloads</h2>
+  <p>Builds for Android, Windows and the browser are on the project's
+     <a href="@RELEASES_URL@">releases page on GitHub</a>, with the packaging tool and the demo packages. The
+     player on this site is NEO only: it plays NEO game packages that you choose from your own computer, and nothing
+     else.</p>
+  <ul>
+    <li><a href="play/">Open the browser client</a> and choose a NEO game package (<code>.krolpkg</code>).</li>
+    <li><a href="editor/">Open the NEO editor</a> to make a game. Its <strong>Play</strong> button hands the game to
+        the browser client here.</li>
+  </ul>
+</section>
+
+<section id="license">
+  <h2>License</h2>
+  <p>Krolmeister is free software under the <a href="LICENSE.txt">MIT license</a>. It includes parts made by
+     others, each under its own terms: see the <a href="THIRD_PARTY_NOTICES.txt">third-party notices</a> and
+     <a href="licenses/">their license texts</a>.</p>
+  <p>This site sets no cookies and has no trackers or analytics. Games you open and your saved games stay on your
+     own computer, in your browser.</p>
+  <p class="note">Nancy Drew is a trademark of its owners. This project is not affiliated with or endorsed by HeR
+     Interactive. It contains no part of any game.</p>
+</section>
+</main>
+
+<footer>
+  <p>The Krolmeister Project · <a href="@REPO_URL@">Source code on GitHub</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# typed by level: on hard the first field's answer is "x"; "Ada" is wrong there, "x" with 42 solves.
+wait 300
+click difficulty:hard
+click place:typed_moved
+type Ada
+click puzzle:field:2
+type 42
+click puzzle:submit
+wait 100
+expect said isn't right
+skip
+click puzzle:field:1
+type x
+click puzzle:field:2
+type 42
+click puzzle:submit
+expect solved typed_moved

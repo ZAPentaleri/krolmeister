@@ -1,0 +1,6 @@
+# Part of the Krolmeister Project (2019-2026).
+# push on ice: one press right slides the figure on, pushing the box onto the goal by the wall.
+wait 300
+click place:push_ice
+click puzzle:arrow:right
+expect solved push_ice

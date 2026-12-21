@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# walkers run = drop with one drop: the drop on the left flips the left curl right; the right curl stays left: lost.
+wait 300
+click difficulty:easy
+click place:curls_lose
+click puzzle:cell:1:1
+wait 400
+expect value cell:2:1 dir=right
+wait 800
+expect lost curls_lose
+expect flag curls_spent true

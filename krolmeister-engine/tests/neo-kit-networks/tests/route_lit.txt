@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path: landing on the lit middle node loses (the outcome leaves).
+wait 300
+click difficulty:easy
+click place:route_lit
+click puzzle:node:1
+click puzzle:node:5
+skip
+wait 300
+expect lost route_lit
+expect flag route_lit_lost

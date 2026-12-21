@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# tinting, a general change: grid cells given a picture by the layout are tinted; blue over yellow mixes green.
+wait 300
+click difficulty:easy
+click place:paint_tint_grid
+click puzzle:cell:1:1
+click puzzle:cell:1:2
+shot pieces-tint-grid.png
+click puzzle:brush:blue
+click puzzle:cell:1:1
+wait 2000
+expect solved paint_tint_grid

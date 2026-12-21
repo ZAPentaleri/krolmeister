@@ -1,0 +1,11 @@
+/* Part of the Krolmeister Project (2019-2026). A voice's fields (js/voice.js): the custom timbre's settings, in the
+   NEO design tokens (docs/spec/neo-design.md). */
+.voice-fields { display: flex; flex-direction: column; gap: var(--space-2); }
+.voice-custom { border-left: var(--line-thick) solid var(--line); padding: var(--space-1) 0 var(--space-2) var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); }
+.voice-group { margin: var(--space-2) 0 0; font-size: calc(var(--text-small) + 1px); font-weight: var(--weight-bold); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.voice-harmonics { gap: var(--space-2); }
+.voice-harmonic { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.voice-harmonic input { width: 64px !important; flex: 0 0 64px !important; }
+.voice-settings { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-2) var(--space-4); }
+.voice-setting { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); color: var(--muted); }
+.voice-setting span { font-size: var(--text-small); }

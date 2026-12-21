@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# A crane: the key lifted off the box and let down on the second stack, the box lifted and taken out.
+wait 300
+click difficulty:easy
+click place:crane
+click puzzle:crane:grab
+expect value key pos=claw:1
+click puzzle:crane:right
+expect value crane at=2
+click puzzle:crane:grab
+expect value key pos=stack:2
+click puzzle:crane:left
+click puzzle:crane:grab
+expect value box pos=claw:1
+click puzzle:crane:at:3
+click puzzle:crane:grab
+expect solved crane

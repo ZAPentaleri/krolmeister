@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# jigsaw: four numbered pieces dragged from the tray to their places; one let go off the board goes back to the
+# tray; the last one put solves it. (The board: two by two, 80-point cells from 560, 60.)
+wait 300
+click difficulty:easy
+click place:jig
+expect value piece:1 pos=tray
+drag puzzle:piece:1 600 100
+expect value piece:1 pos=cell:1:1
+drag puzzle:piece:2 700 20
+expect value piece:2 pos=tray
+drag puzzle:piece:2 680 100
+drag puzzle:piece:3 600 180
+expect var solved_count nil
+drag puzzle:piece:4 680 180
+wait 2000
+expect solved jig
+expect var solved_count 1

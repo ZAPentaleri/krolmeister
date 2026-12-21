@@ -1,0 +1,34 @@
+# Part of the Krolmeister Project (2019-2026).
+# Go fish at the hard level (seed 2): the opponent holds no card, so the player draws by the Draw button under the deck.
+# Made by playing: each move's clicks come from the Probe spot, which is clicked before every move.
+wait 300
+click difficulty:hard
+test kit seed 2
+test set play_first true
+click place:fish_lose
+wait 200
+click puzzle:probe
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:card:5
+wait 150
+click puzzle:probe
+expect value deck count=5
+click puzzle:draw
+expect value deck count=2

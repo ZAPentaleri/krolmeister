@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# Pachinko as it comes (ball, 33_preset_ball.lua): the ball is launched to the right with the power of a held
+# press; a short shot falls into the left 10 pocket, a shorter one into the middle 50; 60 of 20 to score solves it.
+wait 300
+click place:pachinko
+hold puzzle:ball:pad 400
+wait 5000
+expect value ball:score score=10
+expect value ball:score left=2
+expect value hole:1 count=1
+expect value ball x=420
+hold puzzle:ball:pad 200
+wait 5000
+expect solved pachinko

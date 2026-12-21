@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# The cave on the hard level (a setting by level): its way out is 2:1, and 2:2 is a dead end there.
+wait 300
+click difficulty:hard
+click place:cave
+click place:fwd
+click edge:right
+click place:fwd
+expect scene cave:2:2
+test go gate
+click place:cave
+expect scene cave:1:1
+click edge:right
+click place:fwd
+expect scene cave:2:1
+expect solved cave

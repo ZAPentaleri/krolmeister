@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# letter_strip swaps: D with O (another column) is refused; D with C swaps; solved.
+wait 300
+click place:strip_swap
+click puzzle:piece:D
+click puzzle:piece:O
+expect value piece:D pos=cell:1:1
+click puzzle:piece:O
+click puzzle:piece:D
+click puzzle:piece:C
+expect solved strip_swap

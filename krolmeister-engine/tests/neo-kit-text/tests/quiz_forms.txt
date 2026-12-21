@@ -1,0 +1,29 @@
+# Part of the Krolmeister Project (2019-2026).
+# quiz, two questions to a page sent by Submit, each wrong answer a wrong try at once (retry = question). Round one:
+# pick every even number, and type the capital; picking only 2 is wrong, the typed answer stays; 2 and 4 pass. Round
+# two: a given answer stamped right, and the cat found by browsing and picked.
+wait 300
+click difficulty:normal
+click place:quiz_forms
+expect target puzzle:submit
+expect notarget puzzle:answer:1
+click puzzle:choice:1:2
+type paris
+expect value answer:2 paris
+click puzzle:submit
+wait 100
+expect said isn't right
+skip
+expect value answer:2 paris
+click puzzle:choice:1:2
+click puzzle:choice:1:4
+expect part choice:1:4 selected
+click puzzle:submit
+expect notarget puzzle:choice:1:1
+expect target puzzle:right:1
+expect target puzzle:item:2
+click puzzle:right:1
+click puzzle:next:2
+click puzzle:item:2
+click puzzle:submit
+expect solved quiz_forms

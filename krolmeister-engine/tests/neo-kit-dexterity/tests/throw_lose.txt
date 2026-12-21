@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# throw: three throws (one round) that land off every target; out of throws, the puzzle is lost and begins again.
+wait 300
+click place:throw
+down 400 450
+wait 1000
+up
+wait 600
+expect value throws 2
+down 400 450
+wait 1000
+up
+wait 600
+down 400 450
+wait 1000
+up
+wait 600
+expect lost throw
+expect value throws 3

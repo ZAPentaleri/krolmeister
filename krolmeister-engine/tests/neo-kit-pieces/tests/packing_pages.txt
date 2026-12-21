@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing on two pages: the flat bar laid on the first page's board is not enough; on the second page (its tab) the
+# upright bar laid on its board, both pages filled, solves it. The first page's shape is not there on the second.
+wait 300
+click difficulty:easy
+click place:pack_pages
+drag 45 165 125 85
+expect value shape:1:1 pos=cell1:1:1
+wait 500
+expect var solved_count nil
+click puzzle:tab:tall
+expect notarget puzzle:shape:1:1
+drag 45 215 125 85
+wait 2000
+expect solved pack_pages

@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# Two differences, found on either picture; finding one marks it on both. No misses: the first grade.
+wait 300
+click place:spot
+click puzzle:diff:a:1
+expect part diff:b:1 correct
+expect value tally found=1
+click puzzle:diff:b:2
+expect solved spot
+expect flag grade_a true

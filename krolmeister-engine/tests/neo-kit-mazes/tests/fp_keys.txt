@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# fp_maze, changed: walked by the arrow keys, the map shown, the view moved.
+wait 300
+click place:fp_keys
+key 38
+key 37
+key 38
+key 39
+expect value walker pos=cell:2:2
+key 38
+wait 100
+expect solved fp_keys

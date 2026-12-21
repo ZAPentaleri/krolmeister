@@ -1,0 +1,244 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "larkmoor",
+  "title": "The Escape Room at Larkmoor",
+  "version": "1.0.0",
+  "year": 2026,
+  "maker": "The Krolmeister Project",
+  "screen": [1280, 800],
+  "scene": [1280, 720],
+  "start": "lobby",
+  "main": "main.lua",
+  "icon": "icon.png",
+  "seed": 1891,
+  "player": { "name": "Margo", "color": "sky", "voice": { "pitch": 250, "speed": 1.05, "timbre": "bright", "variation": 0.3 } },
+  "voices": {
+    "edmund": { "pitch": 150, "speed": 0.85, "timbre": "reed", "variation": 0.25 },
+    "toby": { "pitch": 215, "speed": 1.25, "timbre": "buzz", "variation": 0.35 },
+    "toby_ic": { "pitch": 215, "speed": 1.25, "timbre": "buzz", "variation": 0.35 },
+    "julian": { "pitch": 185, "speed": 0.95, "timbre": "soft", "variation": 0.2 },
+    "beatrice": { "pitch": 200, "speed": 0.9, "timbre": "reed", "variation": 0.25 },
+    "gus": { "pitch": 130, "speed": 0.8, "timbre": "buzz", "variation": 0.2 },
+    "odile": { "pitch": 220, "speed": 0.9, "timbre": "breathy", "variation": 0.3 }
+  },
+  "clock": {
+    "start_day": 1,
+    "start": "14:00",
+    "minutes_per_second": 0,
+    "periods": [["night", "00:00"], ["morning", "06:00"], ["afternoon", "12:00"], ["evening", "17:00"], ["night", "22:00"]],
+    "day_names": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "hours": 12
+  },
+  "sprites": {
+    "skylark_flap": { "picture": "pictures/skylark-flight.png", "frame_w": 200, "frame_h": 140, "frames": 2, "ms": 140 }
+  },
+  "cutscenes": {
+    "skylark_flight": {
+      "title": "The Skylark flies",
+      "under": "color",
+      "color": "black",
+      "backdrop": "pictures/workshop-launch.png",
+      "bars": 50,
+      "resume": "after",
+      "music_after": "scene",
+      "then": "skylark_landed",
+      "tracks": [
+        { "id": "camera", "kind": "camera", "keys": [
+          { "at": 0, "x": 640, "y": 360, "zoom": 1 },
+          { "at": 1400, "x": 640, "y": 420, "zoom": 1.6, "ease": "smooth" },
+          { "at": 2600, "x": 660, "y": 300 },
+          { "at": 5600, "x": 880, "y": 300, "zoom": 1.4, "path": [820, 260], "ease": "in_out" },
+          { "at": 7600, "x": 640, "y": 410, "zoom": 1.6, "ease": "in_out" },
+          { "at": 9200, "x": 640, "y": 360, "zoom": 1, "ease": "smooth" } ] },
+        { "id": "bird_rest", "kind": "picture", "picture": "skylark_flap", "x": 550, "y": 345, "keys": [
+          { "at": 0, "frame": 1 },
+          { "at": 1400, "visible": false },
+          { "at": 7600, "visible": true } ] },
+        { "id": "bird", "kind": "picture", "picture": "skylark_flap", "x": 550, "y": 345, "keys": [
+          { "at": 1400, "x": 550, "y": 345 },
+          { "at": 2600, "x": 570, "y": 220, "ease": "out" },
+          { "at": 5600, "x": 1000, "y": 210, "path": [760, 110], "ease": "in_out", "flip": "x" },
+          { "at": 7600, "x": 550, "y": 345, "path": [1150, 120, 820, 150], "ease": "in_out" },
+          { "at": 7601, "visible": false } ] },
+        { "id": "fade", "kind": "fade", "color": "black", "keys": [ { "at": 0, "opacity": 1 }, { "at": 700, "opacity": 0, "ease": "out" } ] },
+        { "id": "winding", "kind": "sound", "keys": [ { "at": 300, "sound": "sounds/crank.wav", "volume": 90 }, { "at": 1400, "sound": "sounds/flight.wav", "volume": 100 } ] },
+        { "id": "tune", "kind": "music", "keys": [ { "at": 2000, "music": "sounds/musicbox-tune.wav", "volume": 60, "fade": 1500 } ] },
+        { "id": "lines", "kind": "caption", "who": "narrator", "keys": [
+          { "at": 600, "text": "[Odile winds the Skylark. It lifts off the bench and flies the length of the workshop.]", "ms": 4600 },
+          { "at": 6000, "who": "gus", "text": "Well I never. A hundred years in a box, and it still flies." },
+          { "at": 9600, "who": "player", "text": "(to her camera) This is Margo's Detours. Today, Larkmoor finally told its story." } ] },
+        { "id": "flew", "kind": "steps", "keys": [ { "at": 1400, "handler": "skylark_flew" } ] }
+      ]
+    }
+  },
+  "take_sound": "sounds/take.wav",
+  "hints": true,
+  "hint_voice": "hint",
+  "languages": { "list": ["en", { "id": "de", "name": "Deutsch" }] },
+  "recordings": { "folder": "voices", "fallback": "babble", "duck": { "to": 40, "ms": 250 } },
+  "accessibility": [
+    { "id": "no_timers", "name": "No countdowns" },
+    "caption_hold"
+  ],
+  "credits": {
+    "music": "sounds/musicbox-tune.wav",
+    "sections": [
+      {
+        "title": "The Escape Room at Larkmoor",
+        "lines": [
+          "A Margo Ashby mystery",
+          {
+            "role": "Story and puzzles",
+            "names": [
+              "The Krolmeister Project"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cast",
+        "lines": [
+          {
+            "role": "Margo Ashby",
+            "names": [
+              "the player"
+            ]
+          },
+          {
+            "role": "Grandpa Edmund",
+            "names": [
+              "on the phone"
+            ]
+          },
+          {
+            "role": "Toby",
+            "names": [
+              "the host"
+            ]
+          },
+          {
+            "role": "Julian",
+            "names": [
+              "the designer"
+            ]
+          },
+          {
+            "role": "Beatrice",
+            "names": [
+              "the housekeeper"
+            ]
+          },
+          {
+            "role": "Gus",
+            "names": [
+              "the groundskeeper"
+            ]
+          },
+          {
+            "role": "Odile",
+            "names": [
+              "the archivist"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Made in code",
+        "kind": "art",
+        "lines": [
+          {
+            "role": "Pictures",
+            "names": [
+              "drawn by make_art.py"
+            ]
+          },
+          {
+            "role": "Sounds",
+            "names": [
+              "made by make_sounds.py"
+            ]
+          },
+          {
+            "role": "Voices",
+            "names": [
+              "babble, from each line's own words"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Music",
+        "kind": "music",
+        "lines": [
+          {
+            "role": "The music box's tune",
+            "names": [
+              "made by make_sounds.py"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Type",
+        "kind": "art",
+        "lines": [
+          {
+            "role": "Arimo",
+            "names": [
+              "The Arimo Project Authors"
+            ],
+            "note": "SIL Open Font License 1.1"
+          }
+        ]
+      },
+      {
+        "title": "Thanks",
+        "kind": "thanks",
+        "lines": [
+          "Played by Krolmeister's NEO engine",
+          "A demo of the Krolmeister Project"
+        ]
+      }
+    ],
+    "closing": "Thank you for playing."
+  },
+  "achievements": [
+    {
+      "id": "escaped",
+      "name": "Out of the study",
+      "description": "Escape the Inventor's Study.",
+      "flag": "a1_escaped"
+    },
+    {
+      "id": "no_hints",
+      "name": "On your own",
+      "description": "Escape the Inventor's Study without a hint."
+    },
+    {
+      "id": "then_and_now",
+      "name": "Then and now",
+      "description": "Match both old photographs to the house as it is."
+    },
+    {
+      "id": "music_lock",
+      "name": "The tune that opens",
+      "description": "Open the music lock.",
+      "flag": "musiclock_solved"
+    },
+    {
+      "id": "caught",
+      "name": "Caught on camera",
+      "description": "Catch the culprit on camera.",
+      "hidden": true,
+      "flag": "caught_on_camera"
+    },
+    {
+      "id": "skylark",
+      "name": "The Skylark flies",
+      "description": "See the Skylark fly.",
+      "win": true
+    }
+  ]
+}

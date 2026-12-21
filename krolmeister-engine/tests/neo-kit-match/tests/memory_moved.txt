@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# Sets of three with a card moved by the layout; found sets are taken off the table. A click on a third card while
+# a miss shows turns the miss back at once.
+wait 300
+click place:memory_moved
+click puzzle:card:1
+click puzzle:card:2
+click puzzle:card:3
+expect value card:1 shown=back
+expect value card:3 shown=sun
+click puzzle:card:1
+click puzzle:card:5
+expect value card:5 found=true
+expect value card:3 found=true
+click puzzle:card:2
+click puzzle:card:4
+click puzzle:card:6
+expect solved memory_moved

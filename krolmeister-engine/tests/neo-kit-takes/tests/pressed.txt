@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# pressed look: the piece dragged to 280, 100 is drawn there, and while pressed its look's offset moves it from
+# there (not from its home).
+wait 300
+click place:pressed
+drag puzzle:piece 300 120
+expect value piece x=280
+expect drawn piece 280 100
+down puzzle:piece
+expect drawn piece 282 103
+up
+expect drawn piece 280 100
+click puzzle:done
+expect solved pressed

@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# dots by lines to an L (dot 4 moved by the layout): 1-2 and 2-3.
+wait 300
+click difficulty:easy
+click place:dots_lines
+click puzzle:dot:1
+click puzzle:dot:2
+click puzzle:dot:2
+click puzzle:dot:3
+wait 300
+expect solved dots_lines

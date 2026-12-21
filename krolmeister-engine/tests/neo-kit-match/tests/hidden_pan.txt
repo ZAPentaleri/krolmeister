@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# A wide picture panned by dragging; one wanted at a time, letters filling a word; an object out of view is hidden
+# until the view is dragged to it.
+wait 300
+click place:hidden_pan
+expect value word:1 label=__
+expect target puzzle:object:o
+expect value object:k found=false
+click puzzle:object:o
+expect value word:1 label=O_
+drag puzzle:view 100 300
+expect value view x=200
+expect target puzzle:object:k
+click puzzle:object:k
+expect solved hidden_pan

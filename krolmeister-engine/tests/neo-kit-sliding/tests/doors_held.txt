@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# hold_ms: an arrow held 500 ms steps the figure at once, then again at 200 and 400 ms; let go, it stops. An arrow
+# key held 450 ms does the same; two presses of it then reach the exit: solved.
+wait 300
+click place:doors_held
+hold puzzle:arrow:right 500
+expect value piece:me pos=cell:1:4
+wait 400
+expect value piece:me pos=cell:1:4
+keydown 39
+wait 450
+keyup 39
+expect value piece:me pos=cell:1:7
+wait 400
+expect value piece:me pos=cell:1:7
+key 39
+key 39
+expect solved doors_held

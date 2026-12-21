@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# whack in rounds: the stage begins in round 1; one target struck ends it and round 2 begins; two more struck (a score
+# of three) end the last round, and the puzzle is solved.
+wait 300
+click place:whack3
+expect value stage:round 1
+wait 400
+click puzzle:target:1
+expect value stage:score 1
+wait 100
+expect value stage:round 2
+wait 500
+click puzzle:target:2
+expect value stage:score 2
+wait 500
+click puzzle:target:3
+expect solved whack3

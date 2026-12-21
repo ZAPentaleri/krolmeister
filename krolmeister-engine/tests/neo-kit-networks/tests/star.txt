@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path with on_revisit = lose: back on point 1, already lit, loses (the outcome leaves).
+wait 300
+click difficulty:easy
+click place:star
+click puzzle:node:1
+click puzzle:node:3
+click puzzle:node:5
+click puzzle:node:2
+click puzzle:node:1
+skip
+wait 300
+expect lost star
+expect flag star_broken

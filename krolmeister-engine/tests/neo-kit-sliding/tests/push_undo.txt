@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# push with Undo: two moves taken back one by one.
+wait 300
+click place:push_undo
+click puzzle:arrow:right
+click puzzle:arrow:right
+expect value box:1 pos=cell:2:5
+click puzzle:undo
+expect value box:1 pos=cell:2:4
+expect value piece:me pos=cell:2:3
+click puzzle:undo
+expect value piece:me pos=cell:2:2
+click puzzle:arrow:right
+click puzzle:arrow:right
+click puzzle:arrow:right
+expect solved push_undo

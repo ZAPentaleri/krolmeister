@@ -1,0 +1,10 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "neo-kit-values-test",
+  "title": "Puzzle kit part values (NEO test)",
+  "version": "1.0.0",
+  "start": "room",
+  "seed": 11
+}

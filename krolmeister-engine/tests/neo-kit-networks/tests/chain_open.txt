@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# connect chain passed on wherever a pipe opens toward its neighbor (the straight pipe moved down by the layout):
+# four turns from one click solve it on easy.
+wait 300
+click difficulty:easy
+click place:chain_open
+wait 50
+click puzzle:cell:1:1
+wait 250
+expect value cell:1:2 turn=1
+wait 500
+expect solved chain_open

@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# Every button needing the brush (the puzzle's own needs), a button moved by the layout: no press without it.
+wait 300
+click difficulty:easy
+click place:prints_all
+click puzzle:button:1
+click puzzle:button:2
+expect flag solved.prints_all nil
+click puzzle:hold_brush
+click puzzle:button:1
+click puzzle:button:2
+wait 100
+expect solved prints_all

@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# A level setting changes the arcade: on hard it lists games not yet finished too, shown disabled (and its list is
+# moved down).
+wait 300
+click difficulty:hard
+click place:arcade
+expect part arcade:whack disabled
+expect part arcade:race disabled
+expect notarget puzzle:arcade:whack
+expect notarget puzzle:arcade:empty

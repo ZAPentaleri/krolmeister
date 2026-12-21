@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# A rolling combination: the last three keys pressed count, and nothing is ever wrong.
+wait 300
+click difficulty:easy
+click place:combo
+click puzzle:button:4
+click puzzle:button:1
+click puzzle:button:1
+click puzzle:button:2
+expect notalk
+click puzzle:button:3
+wait 100
+expect solved combo

@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# Three steps to the wanted element: each result is kept on the shelf and put together again.
+wait 300
+click place:elements
+wait 100
+expect notarget puzzle:found:lava
+click puzzle:found:fire
+expect target puzzle:copy:fire
+click puzzle:found:earth
+expect target puzzle:found:lava
+expect notarget puzzle:copy:fire
+click puzzle:found:lava
+click puzzle:found:water
+expect target puzzle:found:stone
+expect var found.elements lava,stone
+click puzzle:found:stone
+click puzzle:found:air
+expect flag sand_made true
+expect solved elements

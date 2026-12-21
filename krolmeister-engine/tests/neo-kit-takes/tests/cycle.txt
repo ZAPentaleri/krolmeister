@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# cycle: dial 1 by halves (top on, bottom back, wrapping), dial 2 by left and right clicks (stopping at 1) and by
+# its + button, dial 3 turned two steps by a drag of 70 points up.
+wait 300
+click place:cycle
+click 140 170
+click 140 170
+click 140 170
+expect value dial:1 C
+click 140 170
+expect value dial:1 A
+click 140 215
+expect value dial:1 C
+right puzzle:dial:2
+expect value dial:2 1
+click puzzle:dial:2
+click puzzle:up:2
+expect value dial:2 3
+drag 540 190 540 120
+expect value dial:3 2
+click puzzle:done
+expect solved cycle

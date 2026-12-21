@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# steer: the right arrow steps the figure under a wall and past a patrolling hazard to the goal, 40 points a press.
+wait 300
+click place:steer
+wait 100
+key 39
+key 39
+key 39
+key 39
+key 39
+expect value avatar x=280
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+wait 100
+expect solved steer

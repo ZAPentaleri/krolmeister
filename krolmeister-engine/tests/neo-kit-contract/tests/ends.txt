@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# A wrong try raises `wrong` once, whether the maker's p.wrong() or the rules (wrong_on) count it; p.solve() raises
+# `solved` once.
+wait 300
+click place:ends
+click puzzle:no
+expect var wrongs 1
+skip
+click puzzle:trap
+expect var wrongs 2
+skip
+click puzzle:yes
+expect var solveds 1

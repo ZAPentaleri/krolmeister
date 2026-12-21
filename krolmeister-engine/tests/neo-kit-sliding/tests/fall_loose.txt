@@ -1,0 +1,6 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (place), loose pieces fall: A put on the top row falls to the bottom one: solved.
+wait 300
+click place:fall_loose
+drag puzzle:piece:A 194 130
+expect solved fall_loose

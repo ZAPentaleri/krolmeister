@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# beam on hexagons, a wrong turn: the mirror pressed to "|" sends the beam back west along the row, so the target
+# is not hit and the puzzle stays open.
+wait 300
+click place:hexbeam
+click puzzle:cell:1:4
+wait 300
+expect value cell:1:4 |
+expect value cell:1:3 beam=white
+expect value cell:2:3 beam=false
+expect value cell:3:3 hit=false
+expect target puzzle:leave

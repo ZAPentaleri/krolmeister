@@ -1,0 +1,27 @@
+# Part of the Krolmeister Project (2019-2026).
+# A 5 by 5 nonogram (a heart), its clues made from its solution, solved by filling cells.
+wait 300
+click difficulty:easy
+click place:nonogram
+click puzzle:cell:1:2
+click puzzle:cell:1:4
+click puzzle:cell:2:1
+click puzzle:cell:2:2
+click puzzle:cell:2:3
+click puzzle:cell:2:4
+click puzzle:cell:2:5
+click puzzle:cell:3:1
+click puzzle:cell:3:2
+click puzzle:cell:3:3
+click puzzle:cell:3:4
+click puzzle:cell:3:5
+click puzzle:cell:4:2
+click puzzle:cell:4:3
+click puzzle:cell:4:4
+click puzzle:cell:5:1
+expect value cell:5:1 1
+click puzzle:cell:5:1
+expect value cell:5:1 0
+click puzzle:cell:5:3
+wait 100
+expect solved nonogram

@@ -1,0 +1,37 @@
+# Part of the Krolmeister Project (2019-2026).
+# The second chance: a lost safe is offered again as it was when it opened (the game's state too); hints given and
+# wrong tries are carried over (Skip still shows after two); giving up takes the loss (the puzzle resets).
+wait 300
+click difficulty:easy
+click place:safe
+click button:hint
+expect said First step.
+skip
+click puzzle:count
+expect var count 1
+click puzzle:wrong
+skip
+click puzzle:lose
+expect lost safe
+expect target puzzle:second_chance:yes
+expect part count normal
+expect notarget puzzle:count
+click puzzle:second_chance:yes
+expect var count nil
+expect flag lost.safe nil
+expect target puzzle:count
+expect notarget puzzle:skip
+click button:hint
+expect said Second step.
+skip
+click puzzle:wrong
+skip
+expect target puzzle:skip
+click puzzle:lose
+click puzzle:second_chance:no
+expect notarget puzzle:second_chance:yes
+expect flag lost.safe true
+expect target puzzle:count
+click puzzle:skip
+expect solved safe
+expect flag safe_open true

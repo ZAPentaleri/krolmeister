@@ -1,0 +1,4 @@
+# Part of the Krolmeister Project (2019-2026).
+# Every deduction made by linking its facts, a wrong link refused, every page of every document opened with its spots.
+wait 300
+expect knowledge

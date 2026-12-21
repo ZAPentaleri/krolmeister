@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# Falling pieces on a hex board: a pair enters across row 1; turned a sixth clockwise, its second tile goes from the
+# east to the southeast of the pivot (2:1); dropped, the pivot falls down its column and the pair keeps its shape,
+# landing on 2:1 and 3:2 beside the green at 3:1: the group of three goes, and the greens collected solve it.
+wait 300
+click place:fall_hex
+wait 150
+expect value cell:1:1 piece=green
+expect value cell:1:2 piece=green
+click puzzle:move:turn
+expect value cell:2:1 piece=green
+expect value cell:1:2 piece=false
+click puzzle:move:drop
+wait 300
+expect solved fall_hex

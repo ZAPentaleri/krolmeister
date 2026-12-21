@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# The beach: a dig spot two digs deep, dug once, the beach walked, and dug again on coming back (its state kept
+# across the scenes): out comes the coin, which solves it.
+wait 300
+click difficulty:easy
+click place:shovel
+expect item shovel
+click place:beach
+click place:dune
+expect var dunes_dug nil
+expect noitem coin
+click place:on
+click place:back
+expect scene beach_a
+click place:dune
+expect var dunes_dug 1
+expect item coin
+expect solved beach

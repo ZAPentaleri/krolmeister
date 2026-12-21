@@ -1,0 +1,30 @@
+# Part of the Krolmeister Project (2019-2026).
+# A game saved part way through a cutscene resumes at its start: the opening saved after its flag was set, played
+# on to its end, then loaded: the flag is unset and the opening plays again from its beginning. Then the player's
+# options: with captions held, the cutscene's caption stays until clicked, and its wait holds until clicked.
+wait 300
+author {"cmd":"hello"}
+wait 1500
+expect flag intro_done true
+key 27
+click menu:save
+click slot:2
+skip
+expect said cutscene ended: intro
+key 27
+click menu:load
+click slot:2
+expect flag intro_done nil
+author {"cmd":"eval","code":"neo.var.playing = neo.cutscene.playing()"}
+expect var playing intro
+author {"cmd":"eval","code":"neo.option('caption_hold', true)"}
+wait 20000
+author {"cmd":"eval","code":"local id, t = neo.cutscene.playing() neo.var.at = t"}
+expect var at 2600
+click caption
+wait 2000
+author {"cmd":"eval","code":"neo.var.playing = neo.cutscene.playing()"}
+expect var playing intro
+click caption
+wait 1000
+expect said cutscene ended: intro

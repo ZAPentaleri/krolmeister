@@ -1,0 +1,28 @@
+# Part of the Krolmeister Project (2019-2026).
+# Strands: beads go onto the strand in turn; red, red, red is close (a wrong try said so); the last two taken off
+# in turn (the first stays, as it is not at the end), then blue and red solve it.
+wait 300
+click difficulty:easy
+click place:necklace
+click puzzle:red
+click puzzle:s:3
+expect value copy:red pos=s:1
+click puzzle:red
+click puzzle:s:2
+click puzzle:red
+click puzzle:s:3
+click puzzle:try
+expect said Close, but not quite.
+skip
+click puzzle:copy:red:5
+right puzzle:s:1
+click puzzle:copy:red
+expect value copy:red pos=s:1
+click puzzle:copy:red:3
+right puzzle:s:1
+click puzzle:blue
+click puzzle:s:3
+click puzzle:red
+click puzzle:s:3
+click puzzle:try
+expect solved necklace

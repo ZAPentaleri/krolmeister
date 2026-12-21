@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# Rounds on the same game, the board kept and the score a total: blues collected end the first round, clearing
+# the board ends the second (which has a clock of its own).
+wait 300
+click place:rounds_kept
+click puzzle:cell:2:3
+expect value round value=2
+expect value score value=40
+expect value cell:2:1 kind=red
+click puzzle:cell:2:1
+expect solved rounds_kept

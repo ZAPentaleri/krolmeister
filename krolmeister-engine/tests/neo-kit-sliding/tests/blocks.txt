@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (blocks): B is clicked down out of the way; A slides right to the exit; solved.
+wait 300
+click place:blocks
+click puzzle:block:A
+expect value block:A x=nil
+click puzzle:block:B
+expect value block:B y=167
+click puzzle:block:A
+expect solved blocks

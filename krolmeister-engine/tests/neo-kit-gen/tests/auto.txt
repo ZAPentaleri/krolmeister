@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# A board with no seed of its own follows the kit's seed: the same kit seed gives the same 4 by 4 sudoku.
+wait 300
+test kit seed 3
+click place:auto
+expect var auto .,2,1,4/.,.,.,./.,.,.,./.,1,4,.
+test kit seed 9
+click place:auto
+test kit seed 3
+click place:auto
+expect var auto .,2,1,4/.,.,.,./.,.,.,./.,1,4,.

@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# Wires joined by the connect take until the source reaches the lamp through the joint (connected, via links).
+wait 300
+click place:wires
+click puzzle:src
+click puzzle:mid
+expect target puzzle:lamp
+click puzzle:mid
+click puzzle:lamp
+expect solved wires

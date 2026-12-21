@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# Minesweeper on a graph: six places in a ring, one mine; neighbors are the places linked.
+wait 300
+click difficulty:easy
+click place:mines_ring
+click puzzle:cell:2
+expect value cell:2 around=1
+expect value cell:1 open=nil
+click puzzle:cell:5
+wait 100
+expect solved mines_ring

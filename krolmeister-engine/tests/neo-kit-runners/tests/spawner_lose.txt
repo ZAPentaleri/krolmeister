@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# A target left alone goes when its time is up, and the puzzle is lost (on_expire); it begins again.
+wait 300
+click place:whack
+wait 250
+expect target puzzle:mole:1
+wait 1500
+expect lost whack
+expect notarget puzzle:mole:2
+wait 300
+expect target puzzle:mole:1

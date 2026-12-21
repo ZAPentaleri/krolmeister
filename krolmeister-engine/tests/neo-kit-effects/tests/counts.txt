@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# formula: the readout sums the weights, the balance shows the left less the right, and a second value on the
+# readout counts the weights of 4.
+wait 300
+click place:counts
+wait 50
+expect value readout 9
+expect value tilt 1
+expect value readout fours=1
+click puzzle:w:1
+wait 50
+expect value w:1 3
+expect value readout 10
+expect value tilt 2
+click puzzle:w:3
+wait 50
+expect value readout 11
+expect value tilt 1
+expect value readout fours=0

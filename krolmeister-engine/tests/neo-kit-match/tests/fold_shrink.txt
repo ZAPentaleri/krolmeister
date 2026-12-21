@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# One fold up allowed, from a button moved by the layout: the bottom half covers the top (a 4 over a 2), two 2s
+# become a 4, and the folded half is taken off the board; a second fold is refused; a slide left makes the 8.
+wait 300
+click place:fold_shrink
+click puzzle:fold:up
+expect value cell:1:1 kind=4
+expect value cell:1:2 kind=4
+expect value cell:4:1 off=true
+expect value cell:4:1 kind=false
+click puzzle:fold:up
+expect value moves folds=1
+click puzzle:move:left
+expect solved fold_shrink

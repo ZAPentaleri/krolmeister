@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# catch: a wide fish swims across; the rod follows the pointer to the water's middle, the hook drops as the water is
+# clicked and catches the fish on its way down (two points: the score to win).
+wait 300
+click place:catch
+wait 2000
+expect value band1:1 kind=trout
+click puzzle:water
+expect value hook open=1
+wait 400
+expect solved catch

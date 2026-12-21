@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing from a bin: each drag from the bin of bars hands out a new bar (as many as fill the board: two); both laid
+# on the board (from 100, 60) solve it.
+wait 300
+click difficulty:easy
+click place:pack_bins
+expect value bin:bar left=2
+drag 55 255 125 85
+expect value shape:bar:1 pos=cell:1:1
+expect value bin:bar left=1
+expect var solved_count nil
+drag 55 255 125 135
+wait 2000
+expect solved pack_bins

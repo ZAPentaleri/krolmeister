@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# Order slots with a count of steps in their right place after a wrong order.
+wait 300
+click difficulty:easy
+click place:slots_count
+click puzzle:button:2
+click puzzle:button:4
+click puzzle:button:1
+wait 100
+skip
+expect value partial 1
+click puzzle:button:2
+click puzzle:button:1
+click puzzle:button:4
+wait 100
+expect solved slots_count

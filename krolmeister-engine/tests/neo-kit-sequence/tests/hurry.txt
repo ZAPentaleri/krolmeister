@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# A time a step: too slow between keys is wrong (said), then quick enough solves it.
+wait 300
+click difficulty:easy
+click place:hurry
+click puzzle:button:4
+wait 1200
+expect said Too slow.
+skip
+click puzzle:button:4
+click puzzle:button:3
+wait 100
+expect solved hurry

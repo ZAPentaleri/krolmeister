@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# quiz with a pass mark of 3: one wrong answer leaves 2 points at the round's end, a wrong try; the round begins
+# again with the score back to 0, and three right answers solve.
+wait 300
+click difficulty:normal
+click place:quiz_pass
+click puzzle:choice:1:1
+expect value score 0
+click puzzle:choice:1:2
+expect value score 1
+click puzzle:choice:1:2
+wait 100
+expect said isn't right
+skip
+expect value score 0
+expect value score rounds=0
+click puzzle:choice:1:2
+click puzzle:choice:1:2
+expect value score 2
+click puzzle:choice:1:2
+expect solved quiz_pass

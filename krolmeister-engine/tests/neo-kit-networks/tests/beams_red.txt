@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# beams: down through a red filter; a mirror placed from the tray at 3:1 sends it right to the red target (moved by
+# the layout), and cell 1:2 stays dark.
+wait 300
+click difficulty:easy
+click place:beams_red
+wait 50
+expect value cell:3:1 beam=red
+expect value cell:3:3 hit=false
+drag puzzle:mirror:1 130 266
+wait 300
+expect solved beams_red

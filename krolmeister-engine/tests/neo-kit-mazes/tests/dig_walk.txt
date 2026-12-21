@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# dig, changed: paces and bearings from the oak, eight bearings: south three paces, east two, and dig.
+wait 300
+click place:dig_walk
+click puzzle:bear:S
+click puzzle:pace
+click puzzle:pace
+click puzzle:pace
+click puzzle:bear:E
+click puzzle:pace
+click puzzle:pace
+expect value digger pos=cell:4:3
+click puzzle:dig
+wait 100
+expect solved dig_walk

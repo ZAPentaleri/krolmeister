@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# drive: up twice speeds the vehicle up the first road until the road's end stops it; right twice turns it, up twice
+# again takes it along the second road to the harbor.
+wait 300
+click place:drive
+wait 100
+key 38
+key 38
+expect value vehicle speed=100
+wait 4500
+expect value vehicle speed=0
+key 39
+key 39
+expect value vehicle heading=90
+key 38
+key 38
+wait 7000
+expect solved drive

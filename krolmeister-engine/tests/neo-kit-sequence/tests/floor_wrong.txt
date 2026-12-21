@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# A wrong stone is a trap: every stone comes up again and the order begins anew.
+wait 300
+click difficulty:easy
+click place:floor
+click puzzle:cell:2:4
+click puzzle:cell:1:2
+expect said grind back up
+skip
+expect part cell:2:4 normal
+click puzzle:cell:2:4
+click puzzle:cell:2:1
+click puzzle:cell:1:1
+click puzzle:cell:3:4
+wait 100
+expect solved floor

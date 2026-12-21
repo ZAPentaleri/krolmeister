@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- Part of the Krolmeister Project (2019-2026). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krolmeister NEO Editor</title>
+<link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="authoring.css">
+<link rel="stylesheet" href="lines.css">
+<link rel="stylesheet" href="timeline.css">
+<link rel="stylesheet" href="voice.css">
+</head>
+<body>
+<header class="bar">
+    <strong class="brand">NEO Editor</strong>
+    <span id="projectName" class="project-name">No project</span>
+    <span id="dirtyMark" class="dirty" hidden title="Changes not saved">●</span>
+    <nav class="actions">
+        <button id="btnNew" title="A new project">New</button>
+        <button id="btnOpen" title="Open a project folder (Chromium browsers)">Open folder</button>
+        <button id="btnImport" title="Open a project from a ZIP file">Open ZIP</button>
+        <button id="btnSave" title="Save (Ctrl+S)">Save</button>
+        <button id="btnExport" title="Download the whole project as a ZIP file">Download ZIP</button>
+        <span class="sep"></span>
+        <button id="btnUndo" title="Undo (Ctrl+Z)">Undo</button>
+        <button id="btnRedo" title="Redo (Ctrl+Y)">Redo</button>
+        <span class="sep"></span>
+        <button id="btnCheck" title="Check the project">Check</button>
+        <button id="btnPackage" title="Write the package for manual distribution">Package</button>
+        <button id="btnGraybox" title="Play with every click place, puzzle part and spot outlined with its id">Graybox</button>
+        <button id="btnSketch" title="Play with every scene and puzzle drawn as if no picture existed">Sketch only</button>
+        <button id="btnPlay" class="primary" title="Play the game in Krolmeister's browser player">Play</button>
+    </nav>
+    <input id="zipInput" type="file" accept=".zip" hidden>
+    <input id="assetInput" type="file" multiple hidden>
+</header>
+<div class="main">
+    <aside id="tree" class="tree" aria-label="Project"></aside>
+    <section id="work" class="work" aria-live="polite"></section>
+</div>
+<footer id="problems" class="problems">
+    <button id="problemsToggle" class="problems-head"><span id="problemsSummary">Not checked yet</span></button>
+    <ul id="problemsList" class="problems-list" hidden></ul>
+</footer>
+<div id="toast" class="toast" hidden></div>
+<datalist id="dl-scenes"></datalist><datalist id="dl-items"></datalist><datalist id="dl-characters"></datalist>
+<datalist id="dl-speakers"></datalist><datalist id="dl-conversations"></datalist><datalist id="dl-puzzles"></datalist>
+<datalist id="dl-flags"></datalist><datalist id="dl-vars"></datalist><datalist id="dl-journal"></datalist>
+<datalist id="dl-tasks"></datalist><datalist id="dl-handlers"></datalist><datalist id="dl-pictures"></datalist>
+<datalist id="dl-sounds"></datalist>
+<script src="js/theme.js"></script>
+<script src="js/lua.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/kit-schema.js"></script>
+<script src="js/kitpanel.js"></script>
+<script src="js/kitbase.js"></script>
+<script src="js/kit-docs.js"></script>
+<script src="js/kit-types.js"></script>
+<script src="js/format.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/look.js"></script>
+<script src="js/export.js"></script>
+<script src="js/release.js"></script>
+<script src="js/knowledge.js"></script>
+<script src="js/interface-texts.js"></script>
+<script src="js/lines.js"></script>
+<script src="js/cutscenes.js"></script>
+<script src="js/schedules.js"></script>
+<script src="js/space.js"></script>
+<script src="js/project.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/code-editor.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/layers.js"></script>
+<script src="js/scene-editor.js"></script>
+<script src="js/panorama-editor.js"></script>
+<script src="js/puzzle-layout.js"></script>
+<script src="js/map.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/clue-board.js"></script>
+<script src="js/convo-editor.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/model-page.js"></script>
+<script src="js/look-page.js"></script>
+<script src="js/release-pages.js"></script>
+<script src="js/export-page.js"></script>
+<script src="js/knowledge-pages.js"></script>
+<script src="js/script-page.js"></script>
+<script src="js/cutscene-editor.js"></script>
+<script src="js/schedules-page.js"></script>
+<script src="js/kit-browser.js"></script>
+<script src="js/play.js"></script>
+<script src="js/app.js"></script>
+<script src="js/rename.js"></script>
+<script src="js/outside-edits.js"></script>
+<script src="js/authoring.js"></script>
+<script src="js/authoring-panel.js"></script>
+<script src="js/solvability.js"></script>
+<script src="js/solvability-panel.js"></script>
+</body>
+</html>

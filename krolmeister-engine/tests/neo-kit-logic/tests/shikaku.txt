@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# Rectangles: corners clicked make a region; a region clicked twice is cleared; each region a rectangle as large as
+# its one number.
+wait 300
+click difficulty:easy
+click place:shikaku
+click puzzle:cell:1:1
+click puzzle:cell:1:2
+expect value cell:1:2 region=1
+click puzzle:cell:1:2
+click puzzle:cell:1:2
+expect value cell:1:1 region=nil
+click puzzle:cell:1:1
+click puzzle:cell:2:1
+click puzzle:cell:1:2
+click puzzle:cell:2:3
+wait 100
+expect solved shikaku

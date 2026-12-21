@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# pegs, lost when stuck: after the first jump no jump is left; lost, and reset.
+wait 300
+click place:pegs_stuck
+click puzzle:peg:1
+click puzzle:cell:1:3
+wait 100
+expect lost pegs_stuck
+expect flag solved.pegs_stuck nil
+expect value peg:1 pos=cell:1:1

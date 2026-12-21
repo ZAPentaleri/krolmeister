@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# beams with letters: the beam passes C and A; the mirror turned sends it down through R and T, spelling CART.
+wait 300
+click difficulty:easy
+click place:beam_word
+wait 50
+expect value cell:2:4 beam=false
+expect target puzzle:cell:1:4
+click puzzle:cell:1:4
+wait 300
+expect solved beam_word

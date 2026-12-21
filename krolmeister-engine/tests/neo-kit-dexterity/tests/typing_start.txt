@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# typing_test as its schema's start: balloons rise carrying A at a speed given as a range of one value; three popped win.
+wait 300
+click place:typing4
+wait 300
+expect value carrier:1 label=A
+type A
+expect value stage:score 1
+wait 400
+type a
+wait 400
+type A
+expect solved typing4

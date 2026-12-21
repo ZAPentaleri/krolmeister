@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# A dial turned to any angle by dragging it round: a turn to the left (270) does not open it; back to the top and on
+# to the right (90, within 10) does.
+wait 300
+click difficulty:easy
+click place:dials_free
+drag 360 150 310 200
+expect value dial:1 angle=270
+drag 310 200 360 150
+drag 360 150 410 200
+expect solved dials_free

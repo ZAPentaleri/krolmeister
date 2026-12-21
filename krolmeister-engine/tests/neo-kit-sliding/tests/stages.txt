@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide, stages: 2.1 reached (stage 1), a move away from it, Undo back to the stage; then .21: solved.
+wait 300
+click place:stages
+click puzzle:piece:1
+expect value piece:1 pos=cell:1:3
+expect value stage 1
+click puzzle:piece:1
+expect value piece:1 pos=cell:1:2
+click puzzle:undo
+expect value piece:1 pos=cell:1:3
+expect value stage 1
+click puzzle:piece:2
+expect solved stages

@@ -1,0 +1,4 @@
+{ "goal": "puzzles",
+  "unsolvable": {
+    "pachinko_lose": "a target of 1000 from a single shot, more than any pocket gives: a sample made to be lost",
+    "drop_lose": "a target of 1000 from a single token, more than any hole gives: a sample made to be lost" } }

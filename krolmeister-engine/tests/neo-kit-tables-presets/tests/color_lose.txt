@@ -1,0 +1,26 @@
+# Part of the Krolmeister Project (2019-2026).
+# Capture by color lost at the hard level (strength 3), the player making the first legal move each turn.
+# Made by playing: each move's clicks come from the Probe spot, which is clicked before every move.
+wait 300
+click difficulty:hard
+test set play_first true
+click place:color_lose
+wait 200
+click puzzle:probe
+click puzzle:color:red
+wait 150
+click puzzle:probe
+click puzzle:color:yellow
+wait 150
+click puzzle:probe
+click puzzle:color:red
+wait 150
+click puzzle:probe
+click puzzle:color:yellow
+wait 150
+click puzzle:probe
+click puzzle:color:green
+wait 150
+click puzzle:probe
+wait 1000
+expect lost color_lose

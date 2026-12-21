@@ -1,0 +1,36 @@
+/* Part of the Krolmeister Project (2019-2026). */
+/* The cutscene editor and the schedules view (js/cutscene-editor.js, js/schedules-page.js), on the editor's tokens. */
+.cut-page, .sched-page { display: flex; flex-direction: column; flex: 1; min-height: 0; outline: none; }
+.cut-top { display: flex; gap: var(--space-2); align-items: center; padding: 6px 10px; border-bottom: var(--line-thin) solid var(--line); background: var(--surface); flex-wrap: wrap; }
+.cut-top .grow { flex: 1; }
+.cut-top label.row { gap: var(--space-1); }
+.cut-top input[type="range"] { width: 120px; }
+.cut-time { min-width: 120px; color: var(--muted); font-size: var(--text-small); }
+.cut-middle, .sched-middle { flex: 1; display: flex; min-height: 0; }
+.cut-stage-wrap { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; background: var(--canvas); padding: var(--space-2); overflow: hidden; }
+.cut-stage { max-width: 100%; max-height: 100%; background: #000; box-shadow: var(--shadow); cursor: crosshair; }
+.cut-side, .sched-side { width: 360px; flex: none; overflow: auto; padding: 10px 12px; border-left: var(--line-thin) solid var(--line); background: var(--surface); }
+.cut-side .form, .sched-side .form { grid-template-columns: max-content minmax(0, 1fr); }
+.cut-timeline { height: 240px; flex: none; display: flex; flex-direction: column; border-top: var(--line-thick) solid var(--line); background: var(--surface); resize: vertical; overflow: hidden; }
+.cut-ruler-row { display: flex; flex: none; border-bottom: var(--line-thin) solid var(--line); }
+.cut-corner { flex: none; display: flex; align-items: center; padding: 0 var(--space-2); border-right: var(--line-thin) solid var(--line); }
+.cut-ruler { display: block; height: 24px; cursor: col-resize; }
+.cut-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; }
+.cut-rows { display: flex; align-items: flex-start; }
+.cut-heads { flex: none; border-right: var(--line-thin) solid var(--line); }
+.cut-head { display: flex; align-items: center; gap: var(--space-1); padding: 0 var(--space-1) 0 var(--space-2); cursor: pointer; border-bottom: var(--line-thin) solid var(--line); }
+.cut-head:hover { background: var(--raised); }
+.cut-head.selected { background: var(--selected); }
+.cut-head .grow { flex: 1; }
+.cut-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--weight-bold); }
+.cut-head .hint { white-space: nowrap; }
+.cut-swatch { width: 10px; height: 10px; border-radius: 2px; flex: none; border: var(--line-thin) solid var(--line); }
+.cut-lanes { display: block; cursor: default; }
+.cut-ease { border: var(--line-thin) solid var(--line); border-radius: var(--radius-control); background: var(--surface); }
+.cut-problems .notice { font-size: var(--text-small); }
+.sched-grid-wrap { flex: 1; min-width: 0; overflow: auto; padding: var(--space-2); background: var(--ground); }
+.sched-grid { display: block; border: var(--line-thin) solid var(--line); border-radius: var(--radius-panel); }
+.sched-answer { margin-top: 14px; padding-top: var(--space-2); border-top: var(--line-thin) solid var(--line); }
+.sched-where { padding-left: 18px; margin: 6px 0; }
+.sched-where li { margin: 4px 0; }
+.sched-where button { margin-left: 2px; }

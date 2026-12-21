@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (tilt): tipped up, A goes to the top; tipped left, it leaves through the exit; solved.
+wait 300
+click place:tilt
+click puzzle:arrow:up
+expect value piece:A pos=cell:1:2
+click puzzle:arrow:left
+expect solved tilt

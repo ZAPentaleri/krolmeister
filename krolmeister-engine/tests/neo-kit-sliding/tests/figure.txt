@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (figure): the closed door stops the figure; sliding down over the switch opens it; back up, then right
+# through the door to the far end: solved.
+wait 300
+click place:figure
+click puzzle:arrow:right
+expect value piece:me pos=cell:1:2
+click puzzle:arrow:left
+expect value piece:me pos=cell:1:1
+click puzzle:arrow:down
+expect value piece:me pos=cell:3:1
+expect value door:1 pos=nil
+expect value cell:3:1 visited=true
+click puzzle:arrow:up
+click puzzle:arrow:right
+expect solved figure

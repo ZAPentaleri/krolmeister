@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# connect chain on hard wants five turns: the same click's chain of four ends unsolved.
+wait 300
+click difficulty:hard
+click place:chain_open
+wait 50
+click puzzle:cell:1:1
+wait 700
+expect value chain ended=4
+expect value chain running=false
+expect value cell:1:2 turn=2
+expect target puzzle:cell:1:1

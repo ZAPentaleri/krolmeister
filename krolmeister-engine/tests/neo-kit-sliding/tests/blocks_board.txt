@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (blocks), the board moved by the layout to (300, 120): B slides down within the moved board, and A reaching
+# the moved exit solves it.
+wait 300
+click place:blocks_board
+click puzzle:block:B
+expect value block:B y=187
+click puzzle:block:A
+expect solved blocks_board

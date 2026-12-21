@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# The ship left in the rocks' lane: each rock hit takes a life (and is gone), and with the third the puzzle is lost
+# and begins again with three lives.
+wait 300
+click difficulty:easy
+click place:dodge
+wait 1800
+expect value stage:lives 2
+wait 1000
+expect value stage:lives 1
+wait 1000
+expect lost dodge
+expect value stage:lives 3

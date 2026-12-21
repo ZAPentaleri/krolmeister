@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# An equalizer: three bands, each clicked through the volumes 0, 25, 50, 75 and 100 (starting at 50); what is heard
+# of each is a value, judged against the wanted mix.
+wait 300
+click place:eq
+expect value eq mode=play
+expect value eq:low heard=50
+click puzzle:eq:low
+click puzzle:eq:low
+click puzzle:eq:low
+click puzzle:eq:low
+expect value eq:low volume=25
+expect value eq:low heard=25
+click puzzle:eq:mid
+click puzzle:eq:mid
+expect solved eq

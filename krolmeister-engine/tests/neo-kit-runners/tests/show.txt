@@ -1,0 +1,24 @@
+# Part of the Krolmeister Project (2019-2026).
+# A demonstration (runner `show`): the pads light in turn as the puzzle opens and take no clicks while it plays;
+# Again plays it again; then the order shown is pressed and the puzzle is solved.
+wait 300
+click place:show
+wait 100
+expect part pad:green lit
+expect part pad:red normal
+expect notarget puzzle:pad:red
+wait 300
+expect part pad:red lit
+expect part pad:green normal
+wait 900
+expect part pad:blue normal
+expect target puzzle:pad:red
+click puzzle:again
+wait 50
+expect part pad:green lit
+expect notarget puzzle:pad:green
+wait 1300
+click puzzle:pad:green
+click puzzle:pad:red
+click puzzle:pad:blue
+expect solved show

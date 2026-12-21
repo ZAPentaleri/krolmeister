@@ -1,0 +1,24 @@
+# Part of the Krolmeister Project (2019-2026).
+# Stages and a second answer: 99 is the second answer (its flag, and the keypad stays open); 34 is wrong at the
+# first stage; 12 passes it (its lamp lit); 34 then opens it.
+wait 300
+click difficulty:easy
+click place:keypad_stages
+type 99
+click puzzle:enter
+expect said Nines.
+skip
+expect flag nines true
+expect flag answer.keypad_stages.nines true
+type 34
+click puzzle:enter
+expect said isn't right
+skip
+type 12
+click puzzle:enter
+expect value lock stage=2
+expect value stage:1 done=true
+expect value lock text=
+type 34
+click puzzle:enter
+expect solved keypad_stages

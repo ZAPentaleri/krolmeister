@@ -1,0 +1,4 @@
+# Part of the Krolmeister Project (2019-2026).
+# The case board and the papers audited: every deduction made by linking its facts, every page of every paper opened.
+wait 500
+expect knowledge

@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# Row and column totals: so many cells filled in each row and column.
+wait 300
+click difficulty:easy
+click place:totals
+click puzzle:cell:1:2
+click puzzle:cell:2:1
+click puzzle:cell:2:2
+wait 100
+expect solved totals

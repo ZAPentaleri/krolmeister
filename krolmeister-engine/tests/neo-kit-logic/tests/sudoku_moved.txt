@@ -1,0 +1,35 @@
+# Part of the Krolmeister Project (2019-2026).
+# A sudoku changed: a cell and a key moved by the layout, givens in another color, notes (the Notes key down: typing
+# toggles a cell's notes), and the on-screen keys; solved.
+wait 300
+click difficulty:easy
+click place:sudoku_moved
+click puzzle:pencil
+click puzzle:cell:1:4
+type 3
+type 4
+expect value cell:1:4 notes=34
+type 3
+expect value cell:1:4 notes=4
+click puzzle:pencil
+type 4
+expect value cell:1:4 4
+click puzzle:cell:1:2
+click puzzle:digit:2
+click puzzle:cell:2:1
+click puzzle:digit:3
+click puzzle:cell:2:3
+click puzzle:digit:1
+click puzzle:cell:3:2
+click puzzle:digit:1
+click puzzle:cell:3:4
+click puzzle:digit:3
+click puzzle:cell:4:1
+click puzzle:digit:4
+click puzzle:cell:4:3
+click puzzle:digit:4
+click puzzle:digit:clear
+expect value cell:4:3 nil
+click puzzle:digit:2
+wait 100
+expect solved sudoku_moved

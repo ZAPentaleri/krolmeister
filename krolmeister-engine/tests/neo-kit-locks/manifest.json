@@ -1,0 +1,11 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "neo-kit-locks-test",
+  "title": "Puzzle kit locks and codes (NEO test)",
+  "version": "1.0.0",
+  "start": "room",
+  "seed": 5,
+  "difficulty": { "levels": [ { "id": "easy", "name": "Easy" }, { "id": "hard", "name": "Hard" } ], "default": "easy" }
+}

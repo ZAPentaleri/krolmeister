@@ -1,0 +1,26 @@
+# Part of the Krolmeister Project (2019-2026).
+# typed with two fields moved by the layout, a Submit part (moved, relabeled), answers found within the text, digits
+# only in the second field, and a further answer with its own outcome; then the right answers solve.
+wait 300
+click difficulty:normal
+click place:typed_moved
+expect target puzzle:submit
+type nobody
+click puzzle:submit
+wait 100
+expect said Very funny
+expect flag joke_found true
+skip
+click puzzle:field:1
+key 8
+key 8
+key 8
+key 8
+key 8
+key 8
+type I am Ada Lovelace
+click puzzle:field:2
+type 4x23
+expect value field:2 42
+click puzzle:submit
+expect solved typed_moved

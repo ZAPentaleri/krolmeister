@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# The hedge maze, wrong: the left turn at the fork leads back to the entrance, a wrong try; so does the dead end on
+# the right. Then walked out the right way.
+wait 300
+click difficulty:easy
+click place:hedge
+click place:m1_left
+expect scene m2
+click place:m2_left
+expect scene m1
+expect said The path bends round, back to the entrance.
+skip
+expect var hedge_wrong 1
+click place:m1_right
+expect scene m1
+expect said A dead end. You find your way back to the entrance.
+skip
+expect var hedge_wrong 2
+click place:m1_left
+click place:m2_on
+click place:m3_arch
+expect solved hedge

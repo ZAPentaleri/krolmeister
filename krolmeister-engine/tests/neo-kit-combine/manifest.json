@@ -1,0 +1,10 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "neo-kit-combine-test",
+  "title": "Puzzle kit combination tables (NEO test)",
+  "version": "1.0.0",
+  "start": "room",
+  "seed": 7
+}

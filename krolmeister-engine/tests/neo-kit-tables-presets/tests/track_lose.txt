@@ -1,0 +1,54 @@
+# Part of the Krolmeister Project (2019-2026).
+# The track race lost at the hard level (strength 3), the player making the first legal move each turn.
+# Made by playing: each move's clicks come from the Probe spot, which is clicked before every move.
+wait 300
+click difficulty:hard
+test kit seed 1
+test set play_first true
+click place:track_lose
+wait 200
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:side:player
+click puzzle:track:1
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:side:player
+click puzzle:track:4
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:piece:1
+click puzzle:track:7
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:piece:1
+click puzzle:track:8
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:piece:1
+click puzzle:track:11
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:side:player
+click puzzle:track:2
+wait 150
+click puzzle:probe
+wait 1000
+expect lost track_lose

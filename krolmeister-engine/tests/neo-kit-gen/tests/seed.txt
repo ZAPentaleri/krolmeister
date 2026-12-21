@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# Every generator twice from seed 41: the two boards agree, another seed gives another board, each logic board's
+# clues allow one solution only, and the prints of a few boards stay as they were.
+wait 300
+click place:same
+expect var same yes
+expect var other_seed differs
+expect var u_sudoku 1
+expect var u_sudoku6 1
+expect var u_nonogram 1
+expect var u_number_chain 1
+expect var u_minesweeper 1
+expect var u_mines_graph 1
+expect var u_bridges 1
+expect var fp_sudoku6 6,.,.,3,.,2/.,4,.,1,.,./.,.,4,.,.,./5,.,.,2,.,./.,.,2,6,.,1/.,.,6,.,.,.
+expect var fp_nonogram 2/1,1/3,2/4/1/2,2|1,1,1/1,1,1/2/1,1/4/3,1
+expect var fp_slider 5,4,0/2,8,1/6,7,3
+expect var fp_toggles 1:2,1:4,2:2,5:4
+expect var fp_mines_graph 5,6

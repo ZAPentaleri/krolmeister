@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path: a line through 1, 3, 2 in order, drawn backward from 2 (node 2 moved by the layout).
+wait 300
+click difficulty:easy
+click place:route_order
+click puzzle:node:2
+click puzzle:node:3
+click puzzle:node:1
+wait 300
+expect solved route_order

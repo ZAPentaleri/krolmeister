@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# Code breaking changed: three pegs, the Guess button moved, markers for the right color, then solved.
+wait 300
+click difficulty:easy
+click place:code_short
+click puzzle:peg:1:1
+click puzzle:peg:1:2
+click puzzle:peg:1:3
+click puzzle:peg:1:3
+click puzzle:submit
+expect value mark:1:1 mark=color
+expect value mark:1:2 mark=color
+expect value mark:1:3 mark=nil
+click puzzle:peg:2:1
+click puzzle:peg:2:1
+click puzzle:peg:2:2
+click puzzle:peg:2:2
+click puzzle:peg:2:3
+click puzzle:submit
+wait 100
+expect solved code_short

@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# push: the arrow moves the piece right, pushing the box ahead; each value moved counts as a move; the wall stops
+# the box, and so the piece.
+wait 300
+click place:push
+click puzzle:arrow:right
+expect value cell:1:1 nil
+expect value cell:1:2 @
+expect value cell:1:3 o
+expect value moves 2
+click puzzle:arrow:right
+expect value cell:1:3 @
+expect value cell:1:4 o
+click puzzle:arrow:right
+expect value cell:1:3 @
+expect value cell:1:4 o
+expect value moves 4

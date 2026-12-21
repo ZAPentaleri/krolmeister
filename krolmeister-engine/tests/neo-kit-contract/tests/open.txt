@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# The kit's contract, played by krolneo (tools/krolneo.cpp): an empty base puzzle opens, a latching spot is pressed,
+# held and dragged (it stays down, and its action runs once), and the Done spot closes it solved. No name is
+# registered twice by the kit's files.
+wait 300
+expect var kit.clashes 0
+click place:panel
+expect target puzzle:lamp
+expect part lamp normal
+expect value lamp nil
+click puzzle:lamp
+expect part lamp pressed
+expect var lamp_clicks 1
+hold puzzle:lamp 300
+drag puzzle:lamp 500 400
+expect part lamp pressed
+expect var lamp_clicks 1
+click puzzle:done
+expect solved empty
+expect notarget puzzle:done

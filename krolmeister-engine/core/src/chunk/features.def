@@ -1,0 +1,1373 @@
+// Part of the Krolmeister Project (2019-2026).
+// The features of the games the Sikes engine runs (see features.h), one row per feature:
+//     FEATURE(name)
+// one row per layout selector that is a number for each game (0 when the game has none):
+//     LAYOUT(name)
+// one row per layout selector that names a form, one of its type's values (none when the game has none):
+//     FORM(name, Type)
+// and one row per form type, listing its values' names (the engine's enum class Type, none first):
+//     FORM_TYPE(Type, value, value, ...)
+// A package lists the features its game has and its layouts (the manifest's "features" and "layouts", written by the
+// packager): a number for a LAYOUT, the value's name for a FORM; a feature it does not list is off, a layout it does
+// not list is 0 (a form none). Forms are asked by name (Engine::form), never by their order.
+// Kept in the order the features were named.
+
+// The pointer's step is left out while a film's mark is set (see filmPointerOffNow).
+FEATURE(filmPointerMark)
+// Only the records' own words turn the main-rendering word on and off (see rendersByRecordWords).
+FEATURE(rendersByRecordWords)
+// The same, in the frame steps of the earliest games, which then keep the whole picture last shown.
+FEATURE(rendersByRecordWordsKeepScreen)
+// Every stream runs its own scene beside the others (see streamsSideBySide).
+FEATURE(streamsSideBySide)
+// Flags numbered 0 to 999 are words of their own, apart from 1000 up (see lowFlagsApart).
+FEATURE(lowFlagsApart)
+// The platform hands over the typefaces (see wantsTypefaces).
+FEATURE(wantsTypefaces)
+// The autotext and the conversation texts are kept apart (see textTablesApart).
+FEATURE(textTablesApart)
+// The scene's places are in the film's space, of which the view shows a window (see filmWindow).
+FEATURE(filmWindow)
+// The game takes the arrow keys in play (see arrowKeysInPlay).
+FEATURE(arrowKeysInPlay)
+// The scene's background turns the view by the Left and Right keys.
+FEATURE(arrowKeysTurnBackground)
+// The scene's background turns the view by a way its own events set (see stepBackgroundTurn).
+FEATURE(backgroundTurns)
+// A key going down sets the keys' own word, which holds the way it asked.
+FEATURE(arrowKeyWord)
+// The pointer is held where its step left it while the keys' word is set.
+FEATURE(pointerHeldByArrowKeys)
+// The frame has its own menu and help buttons (see framePress).
+FEATURE(frameButtons)
+// The pointer table is in sets of looks (see choosePointerSet).
+FEATURE(pointerTableInSets)
+// The cheat menu of the later games (see renderFlagSheet).
+FEATURE(cheatMenu)
+// The makers' developer mode: its keys, start-up screens and cheat sheet.
+FEATURE(developerMode)
+// A conversation's text missing from the conversation texts is asked of the autotext.
+FEATURE(conversationTextFallsBack)
+// A spoken text missing from the autotext is asked of the conversation texts.
+FEATURE(spokenTextFallsBack)
+// 3000 flags, numbered 1000 to 3999.
+FEATURE(threeThousandFlags)
+// Each playing character keeps a notebook of its own.
+FEATURE(notebookPerCharacter)
+// A new game sets the first character's "one played" flag.
+FEATURE(playedFlagAtNewGame)
+// The notebook's lists are panels the game makes (see clearLists).
+FEATURE(panelNotebook)
+// The films' lists, cleared by a new game.
+FEATURE(filmLists)
+// The torn picture's boards are remembered until a new game.
+FEATURE(tornPictureMemory)
+// The letter grid's marks are remembered until a new game.
+FEATURE(letterGridMemory)
+// The sort's state is remembered until a new game.
+FEATURE(sortingMemory)
+// A value never set reads 0.
+FEATURE(valuesReadZero)
+// Two places after the value table: the day value's lead and the count of games lost.
+FEATURE(lossCount)
+// The riddle's table goes on from the game before.
+FEATURE(riddleTableKept)
+// The "more" pages, begun as a new game from the summary's "more" scene.
+FEATURE(morePages)
+// A new game switches to the first character's looks.
+FEATURE(looksSwitchedAtNewGame)
+// A second-chance save that cannot be read ends the game with the loader's error.
+FEATURE(secondChanceLoadFatal)
+// The frame's clock of the earliest games.
+FEATURE(frameClockAsDialog)
+// The storm's lightning, each frame of play.
+FEATURE(lightningStorm)
+// Sounds anchored to a frame pan with the view.
+FEATURE(anchoredSoundPans)
+// The InterlacedVideo setting: a doubled film leaves every second row black.
+FEATURE(interlacedVideo)
+// A press or a letting go made while the picture fades is dropped.
+FEATURE(fadeDropsClicks)
+// A let-go made during a cross-fade is kept for the scene after it.
+FEATURE(fadeKeepsCrossFadeClick)
+// A fade through black rests at black before the next scene loads.
+FEATURE(blackFadeBeforeLoad)
+// The fade's veil over a change of scene (see tickColorFade).
+FEATURE(fadeVeil)
+// A change of scene readies the next scene beside the one shown, which is drawn until the next takes its place.
+FEATURE(sceneReadiedBeside)
+// When a music piece ends, another of the part's pieces is drawn.
+FEATURE(musicRedrawnAtPieceEnd)
+// The words a sound put up come down the moment its sound stops.
+FEATURE(captionEndsWithSound)
+// The panels' hot mark lights the pointer.
+FEATURE(pointerHotByPanels)
+// While the arrow keys' word is set in play the pointer's step does not run.
+FEATURE(arrowKeyFreezesPointer)
+// A frame is shown only after the records have run with main rendering on.
+FEATURE(screenKeptUntilRendered)
+// The pointer is in the effect's pictures and stays frozen while the effect runs.
+FEATURE(pointerFrozenInEffect)
+// Resource names are matched exactly, case and all.
+FEATURE(exactResourceNames)
+// A film frame that unpacks short leaves leftover pixels.
+FEATURE(shortFrameLeftover)
+// A puzzle's way out shows the pointer kind its game's table puts there, told by the partner logo's chunk.
+FEATURE(exitKindByPartnerLogo)
+// The special effect's numbers come from the boot's SPEC chunk.
+FEATURE(effectChunk)
+// The developer mode's cheat file, named by the boot's LOAD chunk.
+FEATURE(cheatFile)
+// The start-up logo's sound is not played.
+FEATURE(startupSoundUnplayed)
+// A start-up logo with a film ends only once its sound has ended.
+FEATURE(startupWaitsForSound)
+// The earliest logo sequence: one logo held until a click or its time is up.
+FEATURE(logoSequenceOneLogo)
+// The company's logo (LG0's picture) at start-up.
+FEATURE(companyLogo)
+// The partner's logo (PLGO) before the company's.
+FEATURE(partnerLogo)
+// The company's logo reads the developer keys.
+FEATURE(companyLogoKeys)
+// Two logo films at start-up (LG0 and LG1), each ended by a click.
+FEATURE(twoLogos)
+// A screen's button shows pressed for the summary's time before it acts.
+FEATURE(buttonPressTime)
+// The first turning time is 400 ms unless the summary gives its own.
+FEATURE(firstTurnTime400)
+// The hover over a scene change shows no directions.
+FEATURE(hoverWithoutDirections)
+// A scene change the package does not name shows the plain lit pointer.
+FEATURE(recordPointersLit)
+// The frame's clock chunk (CLOK) in its 774-byte form.
+FEATURE(clockChunk)
+// The frame's clock of the later early games (see frameClockSwitchable).
+FEATURE(frameClockSwitchable)
+// The interface is panels drawn at 800 by 600 (see loadPanels).
+FEATURE(panelInterface)
+// The panels as first read are kept.
+FEATURE(panelsKeptAsRead)
+// The fonts are the boot's FONT chunk.
+FEATURE(fontChunk)
+// The FONT chunk's picture names are 10 letters long.
+FEATURE(shortFontNames)
+// The FONT chunk's fonts have 46 classes and 105 letters.
+FEATURE(wideFontClasses)
+// The letter before a control character is drawn again.
+FEATURE(fontRedrawOnControl)
+// A letter's right column and bottom row are not drawn.
+FEATURE(letterEdgesLeftOut)
+// The text's line tags, as the new line's step reads them.
+FEATURE(lineTags)
+// The <r> tag.
+FEATURE(returnTag)
+// The next line's step is a quarter of the letter again.
+FEATURE(quarterLineStep)
+// A letter outside the fonts' classes ends the game with the error box.
+FEATURE(unknownLetterQuits)
+// A letter outside the fonts' classes ends the game with a message naming it and the text.
+FEATURE(refuseLettersNamed)
+// The conversation texts go into the one text table before the autotext.
+FEATURE(conversationTextsFirst)
+// The pointer is held within the bar's pop-ups and the conversation box.
+FEATURE(popupPointerHold)
+// The pointer's hold also takes the shape shown.
+FEATURE(pointerHoldByShape)
+// A conversation is under way while a conversation record runs.
+FEATURE(talkByConversationRecord)
+// The pointer is held within the screen less the shown shape's size.
+FEATURE(pointerHeldByShownSize)
+// The pointer moves at most a set travel each step.
+FEATURE(pointerTravelLimit)
+// The pointer held off the view's rows, and below them while a conversation runs.
+FEATURE(pointerHeldOffViewRows)
+// The frame's button presses sound on channel 23.
+FEATURE(framePressOwnChannel)
+// The frame's buttons as the earliest game hovers them.
+FEATURE(frameButtonsExactRects)
+// The pointer is held where its step last left it while the keys' word or an edge's way is set.
+FEATURE(pointerKeptAtStep)
+// The overhead map shown over the view.
+FEATURE(overheadMap)
+// The pointer's step in play keeps its own place, which a click then takes.
+FEATURE(pointerStepKeepsPlace)
+// A list of the interface takes the wheel and its keys first.
+FEATURE(panelListKeys)
+// The wheel's turn is offered to the panels.
+FEATURE(panelWheel)
+// The wheel scrolls the text box.
+FEATURE(textBoxWheel)
+// The cheat mode's keys F5 to F8 and F10.
+FEATURE(cheatModeKeys)
+// The conversation page's thumb is held and dragged.
+FEATURE(conversationPageThumb)
+// The thumb's hold ends once the pointer is off its hover area.
+FEATURE(thumbHoldEndsOffThumb)
+// The map button is hit by the pointer's picture.
+FEATURE(mapButtonByPicture)
+// The turning strips reach outside the view.
+FEATURE(turningStripsOffView)
+// An edge turns the view while a button is held, at the button time.
+FEATURE(edgeTurnHeldButton)
+// Each playing character has its own item remarks and sounds.
+FEATURE(itemRemarksPerCharacter)
+// A click goes to every record whose conditions hold.
+FEATURE(clickToEveryRecord)
+// The first record that takes a click keeps it from the rest.
+FEATURE(firstRecordKeepsClick)
+// An item's own remark writes its words only with captions on, up for the inventory's time.
+FEATURE(itemRemarkWordsTimed)
+// A record's own remark for the item wanted.
+FEATURE(ownItemRemark)
+// An item remark's words are at most 60 letters.
+FEATURE(shortItemRemarks)
+// An item remark plays at its record's stored volume.
+FEATURE(remarkSoundStored)
+// An item is taken into the hand only when its entry keeps it there.
+FEATURE(itemKeptInHandByEntry)
+// The item looked at is taken out of the inventory while its close-up is up.
+FEATURE(lookedItemTakenOut)
+// The item's close-up opens at the item's own frame.
+FEATURE(itemCloseUpFrame)
+// The inventory pop-up with its own controls (see stepInventoryControls).
+FEATURE(inventoryPopup)
+// Opening the menu stops channels 0 to 13.
+FEATURE(menuStopsChannels)
+// A secondary film turns the frame's buttons off.
+FEATURE(secondaryFilmButtonsOff)
+// While a pop-up is up the click goes to it alone.
+FEATURE(popupTakesClicks)
+// A disabled item speaks its remark.
+FEATURE(disabledItemRemark)
+// The item-enable record's forms tell the remark's rules.
+FEATURE(itemEnableForms)
+// A remark's words come down after the inventory's time.
+FEATURE(remarkWordsTimedByInventory)
+// The "cannot" sound plays at the inventory's volume.
+FEATURE(cannotVolumeFromInventory)
+// An item kept by its entry's keep word opens its close-up scene.
+FEATURE(itemCloseUpByKeep)
+// The end of a call's stream lets the phone's dialog be used again.
+FEATURE(callStreamFreesPhone)
+// A change of scene writes the main-rendering word from its sound word.
+FEATURE(changeWritesRendering)
+// A change of scene to a frame above 20 or a scene not in the archive is refused with a warning.
+FEATURE(sceneRefusedAtChange)
+// The scenes' palettes, put in force as a scene loads.
+FEATURE(scenePalettes)
+// Scene 32767 is no change of scene.
+FEATURE(noSceneIs32767)
+// A change of scene after a sound waits until the sound is over.
+FEATURE(changeWaitsForSound)
+// A change asked after the last step is refused.
+FEATURE(lateChangeRefused)
+// A pop with no scene pushed ends the game with the error message.
+FEATURE(popWithoutPushEnds)
+// Pushed scenes are kept on a stack; a pop with none gives a warning.
+FEATURE(sceneStack)
+// The scene pushed keeps the top it was entered at.
+FEATURE(pushedSceneKeepsTop)
+// The game's warning boxes for faults in its data.
+FEATURE(programWarnings)
+// A warning names the scene by its number, not its name.
+FEATURE(sceneWarningsByNumber)
+// The films' manager's loose films (see LooseFilm).
+FEATURE(looseFilms)
+// A change to the scene already shown loads it again.
+FEATURE(sameSceneReloads)
+// The scene's turning times, unless the boot summary gives its own.
+FEATURE(sceneTurnTimes)
+// The scene's NO_BG word for a scene with no picture.
+FEATURE(noBackgroundWord)
+// A switch's "one played" flags are written as the next scene begins.
+FEATURE(playedFlagsAtScene)
+// Records listed to go with the scene are dropped as it is left.
+FEATURE(recordsDroppedWithScene)
+// Conversation records are not among those dropped with the scene.
+FEATURE(conversationRecordsKept)
+// The makers' figures show the frame a scene was entered at.
+FEATURE(figuresByFrame)
+// Records are handed over between scenes with and without art.
+FEATURE(recordsHandedOver)
+// A record going with the scene is torn down.
+FEATURE(recordsTornDown)
+// The scene's record lists (see runLists).
+FEATURE(recordLists)
+// A scene's picture that cannot be found ends the game.
+FEATURE(missingSceneArtFatal)
+// The scene's start always plays its sound, on channel 0.
+FEATURE(sceneSoundAlwaysPlays)
+// The scene's sound stop leaves channel 0.
+FEATURE(sceneStopKeepsChannel0)
+// The scene's sound stop takes channels up to 8.
+FEATURE(sceneStopsEightChannels)
+// A new scene stops none of the scene's sound channels.
+FEATURE(sceneKeepsChannels)
+// The engine counts the days itself and writes the count into the day value.
+FEATURE(dayCount)
+// An alarm at no time never acts; one that clears its timer does so after every alarm due.
+FEATURE(alarmsActTogether)
+// An alarm's sound writes its words from the text tables.
+FEATURE(alarmWords)
+// The alarm's words are written as plain words.
+FEATURE(alarmWordsPlain)
+// The alarm's words are written whatever the captioning setting.
+FEATURE(alarmWordsUncaptioned)
+// The alarm's words are written in the strip while captions are on.
+FEATURE(alarmWordsInStrip)
+// The alarm's words are put up as they are.
+FEATURE(alarmWordsAsTheyAre)
+// A record of the wrong size gives its warnings again at every later run.
+FEATURE(recordWarningsReread)
+// A record of the wrong size stops the run.
+FEATURE(wrongSizeRecordStops)
+// A repeating record whose conditions do not hold goes back to its first state.
+FEATURE(repeatingRecordRestarts)
+// A puzzle's records draw on a layer of their own.
+FEATURE(puzzleLayer)
+// A record naming a picture that is missing stops by itself.
+FEATURE(missingArtStopsRecord)
+// Every record of the list runs each frame, the first change asked being the one made.
+FEATURE(everyRecordEachFrame)
+// The records after one that asks for a change of scene still run that frame, and a change asked later in it
+// replaces the one waiting.
+FEATURE(recordsRunPastChange)
+// The panel font's byte after its weight: the text size scales the font.
+FEATURE(panelFontScales)
+// The items are read from the inventory file the boot names.
+FEATURE(inventoryFile)
+// The inventory's items keep the numbers the file gives them (see syncInventoryButtons).
+FEATURE(inventoryIndexSync)
+// The conversation box shows as each line starts and hides as its record goes.
+FEATURE(convoBoxPerLine)
+// The conversation box shows while any conversation is open.
+FEATURE(convoBoxWhileOpen)
+// The form of the interface library the panels follow (none: no panels).
+FORM(panelLibrary, PanelLibrary)
+// The engine's handlers refuse actions by the first panel library's tables.
+FEATURE(refusedActionsByInventoryPick)
+// The inventory's pick is told by its handler's actions 101 and 102.
+FEATURE(inventoryPickByAction)
+// The inventory's own handler (see inventoryAction).
+FEATURE(inventoryHandler)
+// An item's count bound to a value (see enterBoundValues).
+FEATURE(boundItemValues)
+// Disabling the game's window pauses every stream and sound channel.
+FEATURE(windowPause)
+// The window mode setting (standard, windowed, wide).
+FEATURE(windowModeSetting)
+// The text size setting (Engine_Font).
+FEATURE(textSizeSetting)
+// Hiding a channel's panel pauses its sound; showing it lets it go on.
+FEATURE(channelPanelsPause)
+// The interface's clock follows the 24-hour setting.
+FEATURE(clock24Setting)
+// The load and save boxes as the first panel library keeps their lists.
+FEATURE(loadListResetOnCommit)
+// The car's remembered state is kept in a saved game.
+FEATURE(carKeptInSave)
+// The torn picture's boards, the letter grid's marks and the decoder's line are kept in a saved game.
+FEATURE(puzzleMemorySaved)
+// Each playing character keeps its own phone.
+FEATURE(phonePerCharacter)
+// A load puts the frame's clock away.
+FEATURE(clockAwayAtLoad)
+// A load stops no sound of its own; the loaded scene's entry stops what it stops.
+FEATURE(loadKeepsSounds)
+// A load stops channels 0 to 13 only.
+FEATURE(loadStopsSceneChannels)
+// A load with a game under way keeps the hand and the box as they were.
+FEATURE(handKeptAtLoad)
+// A load keeps the phone's scene up as it was.
+FEATURE(phoneSceneKept)
+// A load starts the next minute afresh.
+FEATURE(minuteRestartsAtLoad)
+// A load sets the "one played" flags again.
+FEATURE(playedFlagsAtLoad)
+// The saved scene is entered with its own continue-sound word.
+FEATURE(savedContinueSound)
+// The film window's top the scene was entered at is saved.
+FEATURE(windowTopSaved)
+// The time spent in the scene is saved.
+FEATURE(sceneTimeSaved)
+// Each playing character keeps its own looks.
+FEATURE(looksPerCharacter)
+// A load shows the phone book's panel.
+FEATURE(phoneBookPanel)
+// The reply marks a conversation sets and its conditions test (see markReply).
+FEATURE(replyMarks)
+// A reply mark keeps when it was set, which its condition also tests.
+FEATURE(replyMarkTimes)
+// Flag -1 reads 0.
+FEATURE(flagMinusOneReadsZero)
+// Rules told apart by the boot summary's earlier form (see BootData::noLateNightSummary).
+FEATURE(summaryWithoutLateNightRules)
+// An item coming in goes in front of the row.
+FEATURE(newItemsFirst)
+// The pop-up's description says whether an item goes last while it is up.
+FEATURE(inventoryAddLast)
+// An add that is news plays channel 23 again.
+FEATURE(addNewsReplaysChannel)
+// Only an add that is news is heard.
+FEATURE(quietPutBack)
+// An item already in the row is no news.
+FEATURE(itemInRowNoNews)
+// The inventory box of the early games (see refreshFrameInventory).
+FEATURE(inventoryBox)
+// Each playing character keeps its own items and hand.
+FEATURE(inventoryPerCharacter)
+// The day value is the last one written and the midnights passed since.
+FEATURE(dayValueLeads)
+// The sound loader tests a file's head and takes it only with the right mark.
+FEATURE(soundFileHeadTest)
+// The remark last played on the remark channel is kept.
+FEATURE(lastRemarkKept)
+// A sound that cannot be loaded gives the sound layer's error box.
+FEATURE(soundLoadErrorBox)
+// A sound that cannot be opened gives the sound library's error box.
+FEATURE(soundOpenErrorBox)
+// A puzzle's own film plays its track.
+FEATURE(puzzleFilmTrack)
+// Sounds placed in space, the listener turning with the view.
+FEATURE(positionalSound)
+// The listener's place and turn come from the scene summary.
+FEATURE(listenerFromSummary)
+// A listener with no facing faces forward.
+FEATURE(listenerFacesForward)
+// The sound layer's volume law: the shipped libraries of the earliest games, or one of the buffer laws.
+FORM(soundLaw, SoundLaw)
+// The purse shows the first resource, not the money's own.
+FEATURE(purseShowsFirstResource)
+// A record's words are written only on the text box on the frame.
+FEATURE(captionOnlyInFrameTextBox)
+// The conversation pop-up comes and goes with each conversation record.
+FEATURE(conversationPopupPerRecord)
+// A conversation's rows are set by the conversation layout's pen.
+FEATURE(conversationPen)
+// The text box's own layouts: the caption's and the conversation's, each with its pen and rooms.
+FEATURE(textLayouts)
+// Every slider's wheel step is 20.
+FEATURE(sliderStep20)
+// A caption may take the conversation's layout.
+FEATURE(talkLayoutForCaptions)
+// A text row stays strictly short of the layout's page right less its right room.
+FEATURE(textWidthStrict)
+// The text box writes in the summary's font.
+FEATURE(textBoxFontFromSummary)
+// The typing mark blinks.
+FEATURE(typingMarkBlinks)
+// Questions before a slot is replaced or loaded.
+FEATURE(slotQuestions)
+// A save keeps a picture taken for it.
+FEATURE(savePictures)
+// A screen's button shows pressed and acts once its press time and sound are over.
+FEATURE(screenButtonPress)
+// The saved notice leaves the screen as it was before.
+FEATURE(savedNoticeAsBefore)
+// The saved notice shows an empty pointer and centers by halves less one.
+FEATURE(noticeEmptyPointer)
+// The saved notice's pointer kind is 23 (else 24).
+FEATURE(noticePointer23)
+// The saved notice is copied to the screen's top-left corner.
+FEATURE(noticeAtCorner)
+// The purse's form (its places and decimals).
+FORM(purseForm, PurseForm)
+// The set-up page starts its trial sounds as it opens and keeps them until it is left.
+FEATURE(trialSoundsAtOpening)
+// The look page (see openLookPage).
+FEATURE(lookPage)
+// Each screen clears the makers' figures as it opens.
+FEATURE(screensClearFigures)
+// The load and save screen's picture is keyed by the see-through index.
+FEATURE(loadSaveKeyedPicture)
+// The credits' pictures scroll step by step.
+FEATURE(creditsScroll)
+// Going back to play puts its palettes and storm in force again.
+FEATURE(returnToPlayRestores)
+// A bar icon's command may name a character not played.
+FEATURE(iconsPerCharacter)
+// A record's opening of the bar's inventory, notebook or phone is asked and made at the next step.
+FEATURE(barOpeningAsked)
+// The game's error box lists the streams' scenes.
+FEATURE(errorBoxListsStreams)
+// A game lost goes back to the point last kept for a second chance.
+FEATURE(secondChances)
+// The title's launcher before the start-up screens.
+FEATURE(launcher)
+// The logo screen puts the logo picture's palette in force.
+FEATURE(logoPalette)
+// The logo is held 167 seconds.
+FEATURE(logoHeldLong)
+// The developer key at start-up is V (else N).
+FEATURE(developerKeyV)
+// With DebugOutput on, C at start-up loads with cheat mode on.
+FEATURE(debugStartKeyC)
+// The start-up keys turn the developer mode on.
+FEATURE(startKeysTurnOn)
+// The start-up keys' new game opens the menu.
+FEATURE(startKeysOpenMenu)
+// The start-up keys turn the cheat mode on.
+FEATURE(startKeysCheatMode)
+// The start-up keys load the cheat save.
+FEATURE(startKeysLoadCheatSave)
+// The makers' figures are centered.
+FEATURE(figuresCentered)
+// The set-up page's Done takes the frame's press time and channel 23.
+FEATURE(setupPressFrameTime)
+// The set-up page's Done shows pressed and acts after its press time and sound.
+FEATURE(setupDoneShowsPress)
+// A menu button that does not work plays the menu sound.
+FEATURE(menuRefusalSound)
+// The help screen of the earliest games.
+FEATURE(helpDoneLitOnHover)
+// The gamma's share is taken in double precision.
+FEATURE(gammaShareDouble)
+// The modern view's controls are square, on plain black (the facts' controls "squareOnBlack").
+FEATURE(controlsSquareOnBlack)
+// The modern view's controls are violet, on plum (the facts' controls "violetOnPlum").
+FEATURE(controlsVioletOnPlum)
+// The phone's scene word makes a line a call's.
+FEATURE(phoneSceneWord)
+// The edges have one turning look.
+FEATURE(oneEdgeTurnLook)
+// The scene answers the pointer during a conversation.
+FEATURE(scenesAnswerDuringTalk)
+// The pointer table may be in sets of one shape per type (see pointerTypeTable).
+FEATURE(pointerTypeSets)
+// The pointer is chosen by the earliest game's own step (see choosePointerByViewRows).
+FEATURE(pointerKindByViewRows)
+// The records set the pointer shown in place of the scene's.
+FEATURE(pointerSetByRecords)
+// The frame's menu and help buttons light the pointer.
+FEATURE(frameButtonsLightPointer)
+// The camera's viewfinder.
+FEATURE(camera)
+// An edge sets its pointer only while the view turns (AutoMove or a button held).
+FEATURE(edgePointerOnlyWhenTurning)
+// The edges show no pointer.
+FEATURE(noEdgePointer)
+// A second turning time of 77 shows the other pair of edge pointers.
+FEATURE(otherEdgePointers)
+// A turning word of 77 swaps the edge pointers.
+FEATURE(edgePointersSwap)
+// Every puzzle's hover asks its parts before its way out.
+FEATURE(hoverPartsFirst)
+// A puzzle's way out of shape 9 shows 10 (else 19).
+FEATURE(exitShape10)
+// A way out that sets only its shape keeps "lit" as the frame began it.
+FEATURE(exitKeepsLit)
+// A puzzle may take its part's shape from its record's data.
+FEATURE(partShapeFromData)
+// The pointer picture's right column and bottom row are not drawn.
+FEATURE(pointerEdgesLeftOut)
+// The pointer table's form: its arrow and edge pointers' kinds.
+FORM(pointerTable, PointerTable)
+// A switch to the character already played does nothing.
+FEATURE(switchToSelfIgnored)
+// The character taken on has its bar put back to its start.
+FEATURE(barResetAtSwitch)
+// A character's looks begin their scenes on streams (see switchLookScenes).
+FEATURE(lookScenesOnStreams)
+// A character counts as played once played, not once kept.
+FEATURE(characterPlayedMark)
+// The item in hand goes back into the inventory at a switch.
+FEATURE(handBackAtSwitch)
+// A look may have a boot file of its own, read as it is taken on.
+FEATURE(lookBootFiles)
+// A look's texts are asked again as it is taken on.
+FEATURE(lookTextsAskedAgain)
+// A task added to the list lights the icon without testing the level or the replacing text.
+FEATURE(taskAddAlwaysNews)
+// The notebook's lines keep their margins and marks as the later layouts set them.
+FEATURE(notebookMargins)
+// The view turns by the scene summary's wrap and step words.
+FEATURE(viewTurnsByWords)
+// An arrow key in play is taken no further.
+FEATURE(arrowKeysStopThere)
+// The earliest game's map, its button and its scenes.
+FEATURE(mapFixedScenes)
+// The map read from the boot's MAP chunk, its button the summary's.
+FEATURE(mapScenesFromChunk)
+// The frame's clock in its 774-byte form.
+FEATURE(frameClock774)
+// The earliest game's frame clock.
+FEATURE(frameClock694)
+// The clock record's mode ends the clock's wait.
+FEATURE(clockRecordEndsWait)
+// The earliest game's inventory box: its keyed objects' picture, its curtains and slider.
+FEATURE(inventoryBoxKeyedPicture)
+// The inventory box's icons light under the pointer and hide while it is shut.
+FEATURE(inventoryBoxLitIcons)
+// The frame's buttons have no lit looks.
+FEATURE(frameButtonsUnlit)
+// The open inventory's slots light under the pointer.
+FEATURE(inventorySlotsLit)
+// A screen picture is a fixed part of the view, taken as a JPEG.
+FEATURE(screenPictureOfView)
+// A screen picture is the record's rectangle, taken as a bitmap.
+FEATURE(screenPictureBmp)
+// A scene with art of its own holds its records' ticks until it shows.
+FEATURE(recordTicksHeld)
+// A change of scene's fade takes the scene being left first.
+FEATURE(fadeTakesLeavingFirst)
+// The text box on the frame has ornaments, a page and a font of its own.
+FEATURE(frameTextBoxOrnaments)
+// Other records' words are written on the text box on the frame.
+FEATURE(plainTextInFrameTextBox)
+// A stream begun with no scene is ended at once.
+FEATURE(streamEndsWithNoScene)
+// A conversation's end goes back to the scene pushed outside the cheat mode too.
+FEATURE(conversationEndMarkAlways)
+// The cheat mode's fast conversations.
+FEATURE(fastConversationMark)
+// The DebugOutput setting keeps the game's trace in Krolmeister's own log.
+FEATURE(traceFileLog)
+// The set-up page's brightness setting.
+FEATURE(gammaSetting)
+// The scene's own flags begin at the tenth.
+FEATURE(sceneFlagsFromTenth)
+// The reply marks are 1 when not set and 2 when set.
+FEATURE(replyMarksOneTwo)
+// The cheat sheet's flags and marks are 1 false and 2 true.
+FEATURE(twoValuedFlags)
+// The S key turns the makers' figures' sheet.
+FEATURE(figuresKeyS)
+// The cheat sheet counts the item in hand among the items, and its apply empties the hand.
+FEATURE(cheatHandAsItem)
+// The later cheat sheet: its file named by the package, its table's values, other characters' amounts, its scene
+// test and its applying at a load.
+FEATURE(cheatSheetPerCharacter)
+// The cheat sheet's logic conditions are the reply marks.
+FEATURE(cheatLogicMarks)
+// The cheat sheet's timer.
+FEATURE(cheatTimer)
+// The cheat sheet has twenty timers (else ten).
+FEATURE(cheatTwentyTimers)
+// The cheat sheet's timer page clears its trigger.
+FEATURE(cheatTriggerReset)
+// A spin button's press commits the cheat sheet's box.
+FEATURE(cheatSpinCommits)
+// The earliest game's developer keys (see developerKeyScreens).
+FEATURE(devModeByBackspace)
+// The makers' figures show without the cheat mode.
+FEATURE(figuresWithoutCheatMode)
+// The makers' figures of the earliest game: its time of day, its letters and its build line.
+FEATURE(figuresLightByTimeWord)
+// The build line's numbers are the summary's words.
+FEATURE(figuresSummaryWords)
+// The TestingModeEnabled setting, read and kept with nothing done with it.
+FEATURE(testingModeStub)
+// How many flags each scene has of its own.
+LAYOUT(sceneFlagCount)
+// Time added to a timer drops what was below a second.
+FEATURE(timerWholeSeconds)
+// A timer's commands other than start act on a held timer too: only a timer that is off ignores them.
+FEATURE(timerCommandsWhileHeld)
+// An alarm the same as one already set is not added again; a timer holds 20 at most.
+FEATURE(alarmsNotDoubled)
+// A resource try that fails ends the record, with no change of scene.
+FEATURE(failedTryEndsRecord)
+// A resource record's 255 is the number itself.
+FEATURE(resourceNumber255)
+// A value above the resource's most becomes 0.
+FEATURE(resourceOverMostZero)
+// A resource record says its own remark.
+FEATURE(resourceRemarks)
+// A number shown is cut toward zero and shown as the remainder by its digits.
+FEATURE(numberShownCut)
+// A number shown is cut toward zero, a value never set shown as 0.
+FEATURE(numberShownWhole)
+// An item remark command other than 2 is logged.
+FEATURE(remarkCommandsLogged)
+// A place wanting an item shows the record's words with its own sound.
+FEATURE(recordRemarkWords)
+// An item's close-up scene 0 is refused.
+FEATURE(closeUpSceneZeroRefused)
+// The summary's lengths of time are named from 5000 up in the conditions.
+FEATURE(namedTimeLengths)
+// The earliest condition test: "or" joins only marked neighbors, unknown kinds hold, held marks, the flag's time, the
+// player clock's own compares and the timers' tests.
+FEATURE(conditionsHeldOnceMet)
+// With conditionsHeldOnceMet: an "or" mark joins its condition with the next one, whatever the next one's mark.
+FEATURE(orMarkJoinsNext)
+// Each condition of a record, once it holds, is not tested again until the record ends (the held marks alone).
+FEATURE(conditionHeldMarks)
+// The game has one timer: every timer record and timer condition works it, whatever timer it names, and the timer
+// conditions compare its time whether or not it runs (a stopped timer reads 0).
+FEATURE(oneTimer)
+// A condition of an unknown kind quits the game.
+FEATURE(unknownConditionQuits)
+// With DebugOutput on, an item or event condition's value other than 1 or 2 gives a box.
+FEATURE(conditionValueBox)
+// The player-time condition's modifier compare (see compareByModifier).
+FEATURE(conditionModifier)
+// Equal within a hundredth includes the hundredth itself.
+FEATURE(equalWithinHundredthInclusive)
+// The hand condition's value says whether the item is to be in hand.
+FEATURE(handConditionValue)
+// The time-of-day condition tests the clock's three-valued word.
+FEATURE(timeOfDayThreeValued)
+// The day (the time-of-day condition and the makers' figures) is 6:00 to 17:59 by the clock, not the summary's bounds.
+FEATURE(daytimeSixToSixPm)
+// A value condition reads 255 as a number and tests equality within a thousandth.
+FEATURE(valueConditionLoose)
+// The timer condition compares the timer's state.
+FEATURE(timerConditionState)
+// The timer condition holds while the timer is not off, and the conditions on a timer's time (at, below, above)
+// compare it while the timer is not off, held included.
+FEATURE(timerConditionNotOff)
+// The type-ran condition tests its own label's type and the further ones.
+FEATURE(typeRanByLabel)
+// A record that runs past its end reads on into the bytes after it.
+FEATURE(recordsReadOn)
+// Every run kind but 1 runs again, by the kinds that say so.
+FEATURE(runAgainByRecordType)
+// A record's conditions come before its own data.
+FEATURE(conditionsFirst)
+// The rectangle reader takes the four numbers as written.
+FEATURE(rectsAsWritten)
+// A record past its end leaves the condition loader a count wrapped below zero.
+FEATURE(recordOverrunWraps)
+// Conditions that are not whole give the condition loader's error box.
+FEATURE(conditionErrorBox)
+// The resource record's own pointer's first kind (0: none).
+LAYOUT(resourcePointer)
+// A conversation line joins at most four further sounds.
+FEATURE(fourFurtherSoundsMost)
+// The joined sounds' words are written with the line's.
+FEATURE(joinedSoundWords)
+// Each further part's words are written, a <n> before each.
+FEATURE(joinedSoundWordsOnLines)
+// A line names its first and end rows of its sheet.
+FEATURE(lineSheetRows)
+// A conversation that reads past its record's end is kept, its leftover going to the condition loader.
+FEATURE(conversationReadsPastEnd)
+// A conversation that starts while another has the floor is ended at once.
+FEATURE(busyConversationEnds)
+// That shows the conversations' warning with DebugOutput on.
+FEATURE(busyConversationWarning)
+// A line with a film starts its sound a frame after the record begins.
+FEATURE(lineFilmStartsLate)
+// The replies are written as the line starts and answer from then.
+FEATURE(repliesFromLineStart)
+// Only a type-57 line looks its sheet up.
+FEATURE(sheetOnlyForType57)
+// A missing sheet ends the game through the error routine.
+FEATURE(missingSheetEndsByError)
+// A type-57 line opens its sheet and what it names as it starts, the game ending if one is missing.
+FEATURE(sheetOpenedAtStart)
+// The sheet's error names the archive after the sheet.
+FEATURE(sheetErrorNamesArchive)
+// The sheet is loaded as the line starts.
+FEATURE(sheetLoadedAtLineStart)
+// The Cal files the boot preloads are not looked up again.
+FEATURE(preloadedCalFiles)
+// A film of the sheet's list missing gives its place in the list.
+FEATURE(sheetFilmListErrors)
+// Each step of a line's speaking sets the main-rendering word.
+FEATURE(lineSetsRendering)
+// A reply chosen while the line plays ends it at once.
+FEATURE(replyEndsLine)
+// The fast mark cuts a line on a click of the text box.
+FEATURE(fastConvoByTextBox)
+// A type-57 line says only its first part, then the replies.
+FEATURE(firstPartOnly)
+// A picked reply leaves the box as it was.
+FEATURE(replyBoxKept)
+// A picked reply disables every other one.
+FEATURE(replyDisablesOthers)
+// A picked reply first stops the line's channel 12.
+FEATURE(replyStopsLineChannel)
+// A picked reply only sets its flag; the box keeps the replies until the end.
+FEATURE(replyOnlySetsFlag)
+// A picked reply waits for the line's rows to end.
+FEATURE(replyWaitsForLine)
+// With the line cut, the reply's sound is stopped once found playing.
+FEATURE(cutStopsReply)
+// The record's end turns main rendering off.
+FEATURE(endTurnsRenderingOff)
+// The record's full end clears the main-rendering word.
+FEATURE(fullEndClearsRendering)
+// A line is said on channel 24 and the reply on 25 (else 12 and 13).
+FEATURE(speechOnChannels24And25)
+// A reply is added only while the list holds fewer than 30, and not twice.
+FEATURE(replyListLimit)
+// The reply list is made afresh as the line begins.
+FEATURE(replyListFresh)
+// A sheet may list films for the head and body.
+FEATURE(filmSheets)
+// The slots are drawn in order, with no swap of each pair.
+FEATURE(slotsInOrder)
+// A cel's key color is left out.
+FEATURE(celsKeyed)
+// The line's film head of the earliest game.
+FEATURE(filmHeadWithPalette)
+// The Character Speech setting: a line with it off is said by the head's clock.
+FEATURE(characterSpeechSetting)
+// A line with a head is said by the head's clock.
+FEATURE(lineClockFramed)
+// A framed line ends as the head's clock reaches its end.
+FEATURE(framedLineByClock)
+// The Player Speech setting.
+FEATURE(playerSpeechSetting)
+// The set-up page's speech boxes.
+FEATURE(speechSettings)
+// A line takes the conversation clock when Character Speech is off or the summary asks.
+FEATURE(lineClockWhenSpeechOff)
+// A line with a silent sound runs by the timer.
+FEATURE(silentLinesByTimer)
+// The head's rectangles where the override byte is 2, whatever the kind.
+FEATURE(headRectsByOverride)
+// A cel is drawn with its bitmap's stride word.
+FEATURE(celStrideWord)
+// The early conversation's film form.
+FORM(conversationFilm, ConversationFilm)
+// The early conversation's cel rules.
+FORM(celRules, CelRules)
+// A film's end writes the record's rendering word with its change.
+FEATURE(filmEndWritesRendering)
+// A film's start keeps and sets the word that leaves the pointer's step out.
+FEATURE(filmPointerStepWord)
+// A film of pointer mode 2 hides the pointer until the record is torn down.
+FEATURE(filmHidesPointer)
+// A film's start takes the frame's menu and help buttons off until its end.
+FEATURE(secondaryFilmMark)
+// A film with no layer of its record's is drawn at layer 8.
+FEATURE(filmLayer8)
+// A film is drawn at its record's own layer word.
+FEATURE(filmLayerWord)
+// A film's place may be drawn at random within the frame's area.
+FEATURE(filmRandomPlace)
+// The film record's own sound plays.
+FEATURE(filmRecordOwnSound)
+// A film's clip area takes clicks and hovers.
+FEATURE(filmClipArea)
+// While a film with pointer 200 plays, its item is kept in hand.
+FEATURE(filmKeepsItemInHand)
+// Only a clip whose header asks it takes the frame's placement as its click place.
+FEATURE(clipPlaceByHeader)
+// A character film is held, not stopped, as the scene is left for its talk.
+FEATURE(filmHeldAtTalk)
+// A random film keeps and sets the word that leaves the pointer's step out.
+FEATURE(randomFilmPointerWord)
+// The random films' control marks (stop, hold, go) and their clips' placement at the clip's start.
+FEATURE(randomFilmMarks)
+// Film commands left under a name for a film record to take.
+FEATURE(filmCommands)
+// A random film is drawn at its record's own layer.
+FEATURE(randomFilmOwnLayer)
+// The random film control's last word writes the main-rendering word.
+FEATURE(controlWritesRendering)
+// The film record types made only once (none: no type).
+FORM(madeOnceTypes, MadeOnceTypes)
+// How a character film's frames are keyed (none: with the key's rim cleared).
+FORM(characterFilmKey, CharacterFilmKey)
+// A character film's drawing depth.
+LAYOUT(characterFilmDepth)
+// A waiting text's display modes take it down by the record's wait mode.
+FEATURE(waitingTextModes)
+// A waiting text is put in the caption control by its display word.
+FEATURE(waitingTextCaptionControl)
+// A waiting text is routed by its display word to the box, the strip or the raised bar.
+FEATURE(waitingTextRouted)
+// A waiting text in the strip shows only with captions on.
+FEATURE(waitingTextNeedsCaptions)
+// A color word of 1 starts the text in the font's second color.
+FEATURE(textSecondColor)
+// A text scroll may win the game.
+FEATURE(textScrollWins)
+// A text scroll is drawn at layer 10.
+FEATURE(textScrollLayer10)
+// A win keeps the scene in place.
+FEATURE(winKeepsScene)
+// The clock record's earliest modes (set and add, the day word left).
+FEATURE(clockRecordKeepsDay)
+// A clock record of an unknown form ends at once.
+FEATURE(clockRecordUnknownEnds)
+// The clock record's set and add modes.
+FEATURE(clockRecordModes)
+// The clock record's modes 3 to 6 switch the frame's clock off and on.
+FEATURE(clockRecordSwitches)
+// The fade record's later form, its flag set as it is torn down.
+FEATURE(fadeEasedBySine)
+// A sound naming a music part draws a piece of it.
+FEATURE(musicPartsOnSound)
+// A sound record runs on until its channel is quiet.
+FEATURE(soundRecordRunsUntilQuiet)
+// A sound record's words are placed by the later rules.
+FEATURE(soundWordsPlaceByte)
+// Route 1 with an empty text still raises the caption pop-up.
+FEATURE(emptyRouteRaisesCaption)
+// A sound's words go in the caption control as it starts.
+FEATURE(soundWordsInControl)
+// A sound's words go in the box, kept with its channel.
+FEATURE(soundWordsInBox)
+// Route 1 puts a sound's words on the raised task bar.
+FEATURE(captionTallBarRoute)
+// The grouped sound record's first form.
+FEATURE(soundGroupWordsAlwaysShown)
+// The grouped sound record's second form.
+FEATURE(soundGroupWordsByCaptions)
+// A sound's own share over 100 is kept.
+FEATURE(soundShareOver100)
+// A stop of channel 20 or 21 stops channels 0 or 1 to 13; its flag set by any value but 0.
+FEATURE(stopSoundGroupsFlagOne)
+// A stop of channel 20 or 21 stops channels 0 or 1 to 13.
+FEATURE(stopSoundGroups)
+// The sound record's places of the earliest game.
+FEATURE(soundHotspotsWithoutChange)
+// The scene change of the earliest game (see readPaletteSceneChange).
+FEATURE(sceneChangeWithPalette)
+// An overlay is keyed unless its transparency word is 2.
+FEATURE(overlayKeyedOn2)
+// An overlay with transparency word 1 is plain.
+FEATURE(overlayPlainOn1)
+// A picture not in the game is passed over.
+FEATURE(missingPictureSkipped)
+// A rollover's click holds every rollover until a click's change is made.
+FEATURE(rolloverClickHeld)
+// A picture named for an autotext surface is that surface.
+FEATURE(autotextSurfaces)
+// The screen file record hides the pointer while it waits for a frame.
+FEATURE(screenFileHoldsPointer)
+// An event-flags place takes the click whatever the cursor.
+FEATURE(flagClickAnyCursor)
+// A record's data after its own fields is passed over.
+FEATURE(trailingDataSkipped)
+// The value-sum record's later form.
+FEATURE(valueSumBySignedIndex)
+// The value-test record's later form.
+FEATURE(valueTestBySignedIndex)
+// The value tested is cut to a whole number.
+FEATURE(valueTestedWhole)
+// A scene change record's frame above 20 is refused.
+FEATURE(sceneFrameRefusedByRecord)
+// The phone's mail of the first form.
+FEATURE(phoneMailRewrites)
+// The phone link record's later form.
+FEATURE(journalEntryNamesPage)
+// A win may open the studio's page.
+FEATURE(studioPage)
+// A collection not made gives the error routine's warning.
+FEATURE(collectionWarnings)
+// The index that means "none" is 255 (else 121).
+FEATURE(noneIndex255)
+// The caption goes on the raised task bar.
+FEATURE(captionTallBar)
+// The caption takes the conversation's layout.
+FEATURE(captionInTalkLayout)
+// Two volumes that differ are the sound's two sides.
+FEATURE(soundSides)
+// The cursor below which an event-flags place takes a click.
+LAYOUT(flagCursorLimit)
+// A waiting text's time includes its last millisecond.
+FEATURE(waitingTextTimeInclusive)
+// A sound's words in the strip are written whatever the captioning setting.
+FEATURE(stripWordsUncaptioned)
+// Typed letters are told to the record as they are typed.
+FEATURE(typedLettersTold)
+// The password puzzle's text is written from the box's left on its bottom row.
+FEATURE(passwordTextFromBoxLeft)
+// Solving the torn picture clears every kept board.
+FEATURE(tornPictureSolvedClears)
+// Some puzzles' sounds play only while the main-rendering word is set and their channel is quiet.
+FEATURE(soundsNeedRendering)
+// A puzzle's marked sound is not begun again while its channel plays.
+FEATURE(markedSoundsWaitChannel)
+// A held piece is kept in the saved game.
+FEATURE(heldPieceSaved)
+// The conveyor's hose.
+FEATURE(beltHose)
+// The outcome follows as soon as its sound has stopped.
+FEATURE(outcomeAtSoundEnd)
+// The pegs puzzle's tilting board.
+FEATURE(pegsTiltingBoard)
+// The rotating lock's later rules.
+FEATURE(rotatingLockExitUnlit)
+// The lock's end first sets the main-rendering word to 1.
+FEATURE(lockEndSetsRendering)
+// Solving does not clear the kept board.
+FEATURE(keptBoardStays)
+// The board games' earliest form: taps, played cards and the reset.
+FEATURE(boardGamesPacedBySounds)
+// The puzzle zones' earliest form: a moving thing's place, empty areas, remark sounds and Enter held.
+FEATURE(zonesByThingRect)
+// A pointer zone acts only after the pointer has been in it for its time.
+FEATURE(pointerZoneDelay)
+// The moving things' earliest form (ball, needle, car).
+FEATURE(movingThingsPixelWalls)
+// The animation is loaded only when its place has height and its name is a file's.
+FEATURE(animLoadedByPlace)
+// The things puzzle's form of the earlier summary.
+FEATURE(thingsFormTen)
+// Every judging fills the slot.
+FEATURE(slotFilledAtJudging)
+// The text's view stops at the end of the text when its picture is missing.
+FEATURE(textScrollStopsAtEnd)
+// The multi-build keeps its slot's scene.
+FEATURE(multiBuildSlotScene)
+// A click on the multi-build's finish area that judges the things right leaves by the exit all the same, unless the
+// puzzle finishes itself: the solved outcome's flag is set by the judging, the exit's scene and flag by the leaving.
+FEATURE(buildFinishClickLeaves)
+// A puzzle record's end sets the main-rendering word to 1 before it leaves.
+FEATURE(puzzleEndSetsRendering)
+// The quiz's boxes are the interface library's narrow text.
+FEATURE(narrowQuizText)
+// The quiz named for keeping keeps nothing: its boxes start empty each time it comes up.
+FEATURE(quizBoxesStartEmpty)
+// The later puzzle classes are drawn at layer 10.
+FEATURE(puzzleLayer10)
+// The phone's form (none: none of these).
+FORM(phoneForm, PhoneForm)
+// The earliest form of the boot file.
+FEATURE(bootSummaryWithPalette)
+// The summary's three build words give the version box's last line.
+FEATURE(summaryBuildWords)
+// The summary gives the rectangle of the raised task bar's words.
+FEATURE(tallCaptionBar)
+// The summary gives where the menu's "more" pages begin.
+FEATURE(summaryMoreScene)
+// Where the developer mode's cheat file name is in the LOAD chunk.
+LAYOUT(cheatFileNameAt)
+// Where a start-up logo chunk's place is.
+LAYOUT(logoPlaceAt)
+// How long the company logo's picture name is.
+LAYOUT(logoNameLength)
+// Where the summary's raised task bar rectangle is.
+LAYOUT(tallBarAt)
+// Where the summary's inventory box is.
+LAYOUT(inventoryBoxAt)
+// Where the summary's time a button shows pressed is (0: none there).
+LAYOUT(pressTimeAt)
+// Where the summary's conversation film clock byte is (0: none there).
+LAYOUT(talkClockAt)
+// Where the summary's first scene is (its frame, vertical offset and start time after it).
+LAYOUT(firstSceneAt)
+// How long the summary is at least when it is kept whole, its fields at their own places (0: not kept so).
+LAYOUT(wholeSummaryLeast)
+// Where the whole summary's text box rectangle is.
+LAYOUT(summaryTextBoxAt)
+// Where the whole summary's frame menu button is (its help button 16 on).
+LAYOUT(frameButtonsAt)
+// Where the whole summary's edges that turn the view are (across, then down).
+LAYOUT(viewEdgesAt)
+// Where the whole summary's length of a minute is.
+LAYOUT(minuteLengthAt)
+// Where the whole summary's turning times' byte is (its two times after it).
+LAYOUT(turnTimesAt)
+// The earliest form of the scene files.
+FEATURE(sceneSummaryWithPalettes)
+// Record type 108 sets the main-rendering word as it starts.
+FEATURE(renderingType108)
+// Types 94, 132 and 140 set the main-rendering word as they start.
+FEATURE(renderingTypesOwn)
+
+// The developer mode's tables.
+// The cheat sheet's form (none: as liveEditsTitledBySet).
+FORM(cheatForm, CheatSheetForm)
+// The flag that keeps the movement setting (0: none), and its number for "off".
+LAYOUT(movementFlag)
+LAYOUT(movementOffValue)
+// The pages of the sheets, a SheetPages (engine_cheat.cpp): 1 allInOneSheet, 2 eventSheets, 3 eventSheetsShortSecond,
+// 4 groupsLogicSlider, 5 groupsSlider, 6 groupsSliderValues, 7 timersSliderValues, 8 timersValues.
+LAYOUT(sheetPages)
+// The X key opens the events sheet, whose title is the events' own.
+FEATURE(devEventsSheet)
+// The Events page lists the award, empty and said-comment classes.
+FEATURE(devEventsAwardClasses)
+// The Events page's timer class runs to 1120 (else 1110).
+FEATURE(devTwentyTimerLabels)
+// The Events page's generic class runs to 1060 (else 1040).
+FEATURE(devLongGenericLabels)
+// An Inventory box stands for the item numbered as the box, less 1001.
+FEATURE(devItemsByNumber)
+// The Values page's boxes edit the values its windows' indexes point at.
+FEATURE(devValuesByWindow)
+// The Variable Table's boxes 20 to 29 edit the floats, 30 to 39 the words 20 to 29.
+FEATURE(devValuesFloatsBetween)
+// What is typed in the Variable Table's box 1046 goes to float 19's box instead.
+FEATURE(devFloatBoxMisrouted)
+// The developer mode's switch sounds on channels 23 and 24 (else 20 and 23).
+FEATURE(devToggleSoundsOn23And24)
+// Ctrl+V asks for the version box.
+FEATURE(devVersionBoxKey)
+// M lists the open films.
+FEATURE(devFilmsKey)
+// Ctrl+X ends the program.
+FEATURE(devQuitByControlX)
+// F10 ends the program.
+FEATURE(devQuitByF10)
+// F8 and M open the map; while it is up only they act.
+FEATURE(devMapKeys)
+// F turned on shows the figures too.
+FEATURE(devFastShowsFigures)
+// E ends a conversation's films at once.
+FEATURE(devEndConversationKey)
+// How many timers T steps through (0: no T).
+LAYOUT(devTimerCount)
+// How many sheets the number keys open (0: none).
+LAYOUT(devSheetKeys)
+// F4 loads the continue game.
+FEATURE(devContinueKey)
+// F2, F3, F6 and F7 open the menu, the load and save screen, the setup screen and the credits.
+FEATURE(devScreenKeys)
+// F7 and F8 load and keep the quick save.
+FEATURE(devQuickSaveKeys)
+// The figures' clock line.
+FORM(figuresClock, FiguresClockLine)
+// The figures' scene line (none: plain).
+FORM(figuresSceneLine, FiguresSceneLine)
+// The figures' light word comes from the minutes of the day.
+FEATURE(figuresLightByMinutes)
+// The figures' player line.
+FORM(figuresPlayer, FiguresPlayerLine)
+// The figures are typeset in the game's own face.
+FEATURE(figuresTypeset)
+// The flag that marks the game won, written to the settings once (0: none).
+LAYOUT(wonFlag)
+// Where the summary's version box font word is (the figures' font before it; 0: none).
+LAYOUT(versionFontAt)
+// How many quotes the QUOT chunk holds.
+LAYOUT(quoteCount)
+// The record readers' warnings (none: no warnings).
+FORM(warningsForm, WarningsForm)
+// Where the reply's scene follows the sound's name field, in bytes after it (0: no rule).
+LAYOUT(replySceneAt)
+// The reply logic's item values are 2 for an item in hand and 1 for one not (else 1 and 0).
+FEATURE(replyItemValuesHeld)
+// Each reply's text is copied into the record (through the text helper where the program has one) and read from it.
+FEATURE(replyLookupCopies)
+// Each playing character has a boot file of its own: the list of characters names the first played and each character
+// (no slot byte), and each character's look holds its own scenes, not the journal's files.
+FEATURE(characterBootFiles)
+// The list of characters begins with the interface's main panel file.
+FEATURE(characterListNamesMainPanel)
+// The boot summary is the interface panels' form (the four file names, the first scene, the day, the "more" scene, the
+// web address, the turning edges, the minute).
+FEATURE(panelSummary)
+// That summary names an inventory file after the flags' (and its title field is four bytes shorter).
+FEATURE(summaryInventoryFile)
+// That summary has no titles, no byte after them and no player's name.
+FEATURE(summaryWithoutTitles)
+// The boot's HINT chunk gives a new game's hints left at each difficulty.
+FEATURE(hintsAtStartChunk)
+// The boot's MAP chunk is kept whole for the map screen.
+FEATURE(mapScreenChunk)
+// The boot's GLOB chunk is a sound of its own (the clock's click).
+FEATURE(bootGlobSound)
+// The boot's BUOK chunk is the item box's taking sound.
+FEATURE(bootOkSound)
+// The boot's TABL chunk is kept whole: the table-index records' table.
+FEATURE(puzzleTableChunk)
+// The boot summary is read in the form with the first scene and start time early in it (as is any summary of the
+// title-strings size).
+FEATURE(summaryWithStartFields)
+// The frame's buttons' pressed looks are rectangles of the objects' picture given in the summary (at 388 and 404).
+FEATURE(frameButtonLooksInSummary)
+// The summary names no font or flags files: the conversation texts' name is at 157.
+FEATURE(summaryWithoutFontFiles)
+// The boot's INV chunk is copied whole into the inventory's own block (inventoryChunkForm).
+FEATURE(inventoryChunkWhole)
+// Among those, the item size that fits what follows the head tells the layout (195 bytes: oneRemarkWithCloseUp;
+// 365: threeRemarksWithCloseUp).
+FEATURE(inventoryFormByItemSize)
+// The item box's put-back sound is the BULS chunk's (else GLOB's).
+FEATURE(putBackSoundInBuls)
+// The boot's BUOK chunk is the sound played as an item comes into the inventory.
+FEATURE(itemSoundChunk)
+// The frame buttons' looks and the press time follow the inventory box's rectangle in the summary.
+FEATURE(frameButtonsAfterInventoryBox)
+// The clock starts switched off by CLOK's byte at 774.
+FEATURE(clockOffByte)
+// The GLOB chunk's sound is the open inventory's put-back sound, on its own channel.
+FEATURE(putBackSoundGlob)
+// The boot's PCAL chunk lists the Cal files opened beforehand (at most 30; none or more ends the game).
+FEATURE(calListChunk)
+// PCAL's names are 10 bytes (else 33).
+FEATURE(shortCalNames)
+// The text boxes are read from the boot's UICO and SCTB chunks.
+FEATURE(textBoxChunks)
+// The framed text box's size is given by words of its description (with the summary that has no late-night hour).
+FEATURE(textBoxSizeFromWords)
+// The text box's description gives its fonts and indent at 514 to 518.
+FEATURE(textBoxLitFontWords)
+// The keypad phone may lack the two words its text is written at (with the summary that has no late-night hour).
+FEATURE(phoneWithoutFontText)
+// The play's frame is FR0's picture, drawn whole.
+FEATURE(framePictureChunk)
+// A pop-up's text rectangle is given within its place.
+FEATURE(popupTextInPlace)
+// With the pop-up's in-scene word set, the inventory's area and slots are the view's, moved by its corner.
+FEATURE(inventorySlotsInView)
+// The inventory pop-up has its own controls.
+FEATURE(inventoryControls)
+// The inventory pop-up's byte at 1280 says new items go last.
+FEATURE(inventoryAddLastByte)
+// The setup screen's 468-byte form has three boxes.
+FEATURE(setupScreenThreeBoxes)
+// The pointer table has five looks a kind (else four).
+FEATURE(fivePointerLooks)
+// The frame's clock is a button (with a CLOK chunk of 774 bytes or more).
+FEATURE(clickingFrameClock)
+// The slot screen's form with a notice picture, told by its size.
+FEATURE(slotScreenWithNotice)
+// Saved games are kept in slots on a screen of the boot's own (with the small record sizes).
+FEATURE(slotSaveScreen)
+// That screen has one font and no lit or switched-off looks, its rectangles of 16-bit words; its buttons' sounds depend
+// on what is saved.
+FEATURE(slotScreenWithoutLitLooks)
+// The load/save screen's ending field is 32 bytes (else 5).
+FEATURE(saveScreenLongEnding)
+// The scene summary's wrap and step words (at 104 and 112) turn the view.
+FEATURE(sceneViewWrapWords)
+// The scene summary's wrap and step words (at 136 and 152) turn the view, and its turning strips' widths are the words
+// at 156 (beside) and 158 (above and below).
+FEATURE(sceneTurnStripWords)
+// The pointer turns the view by the turning strips (see Engine::turnWay) with no film window, asked while the pointer's
+// shape lies over the view.
+FEATURE(turningStripsByShape)
+// The scene summary's film and sound names are 10 bytes, in the frame games' form.
+FEATURE(sceneSummaryShortNames)
+// The scene summary holds two volume words; the second is played.
+FEATURE(sceneSummaryTwoVolumes)
+// Entering a scene sets flags 44 to 53, 63 to 73 and 75 to 84 to 1.
+FEATURE(sceneSetsFlags44To84)
+// Entering a scene sets flags 0 to 30 to 1.
+FEATURE(sceneSetsFlags0To30)
+// The build puzzles put a piece in hand down where the pointer was on the frame before the click.
+FEATURE(buildDropsAtLastPointer)
+// The build puzzles' pointer over a handle is unlit.
+FEATURE(buildHandleShapeUnlit)
+// The drop-test build puzzle tests areas of kinds 0 and 1 by the held thing's half sizes.
+FEATURE(dropTestFitsByHalfSizes)
+// The sewing machine's pointer is the record's over the cloth's part of the screen.
+FEATURE(sewingPointerOverCloth)
+// The sewing machine's thread is pure black, one pixel wide.
+FEATURE(sewingBlackThread)
+// The meter chooses its frame by a fraction (and -1 divides by the timer's first clearing alarm).
+FEATURE(meterFractionFrames)
+// The maze chase moves its pursuers turn by turn.
+FEATURE(mazeChaseTurnByTurn)
+// The maze chase sets pointer shapes of its own.
+FEATURE(mazeChaseOwnPointers)
+// The maze chase without an exit byte slides the piece off to the right.
+FEATURE(mazeChaseSlidesOff)
+// The maze chase plays its sounds only on a quiet channel.
+FEATURE(mazeChaseQuietChannelSounds)
+// The torn picture's record has the short layout.
+FEATURE(rippedLetterShortRecord)
+// The sliding blocks' record has no slot byte; a run-out of 20 is the uncovering form.
+FEATURE(tileMoveNoSlotByte)
+// The block that must get out may go back into the slot.
+FEATURE(tileMoveLeaverReentersSlot)
+// The grid keypad: one key sound a click; a key that stays down comes up when clicked again; one that springs back
+// withholds the pointers 300 ms.
+FEATURE(gridKeypadPressRules)
+// The grid keypad has as many keys as its grid, up to 100 (else the first 30).
+FEATURE(gridKeypadHundredKeys)
+// A keypad's key pressed withholds the key and Enter pointers for 300 ms.
+FEATURE(keypadPointersWithheld)
+// The ordering puzzle shows lights only.
+FEATURE(orderingLightsOnly)
+// The ordering puzzle's digit keys play their sound.
+FEATURE(orderingDigitKeySound)
+// The ordering puzzle's piano keys take their areas' pointer shapes.
+FEATURE(orderingPianoAreaShapes)
+// The password puzzle's way-out pointer is unlit.
+FEATURE(passwordExitUnlit)
+// The password puzzle has fewer keys.
+FEATURE(passwordFewKeys)
+// The password puzzle's text is written from the field's left, on its bottom row.
+FEATURE(passwordTextFromLeft)
+// The memory puzzle's page change replays channel 23, the interface's click.
+FEATURE(memoryPageChangeClick)
+// The matching game's score has no cap.
+FEATURE(matchUncappedScore)
+// The telephone's pointer over a key is the plain one, lit, whatever the line does; over the way out 10, unlit.
+FEATURE(telephonePlainPointers)
+// The turning puzzle's pointer over a piece is the hotspot hand (1).
+FEATURE(turningHotspotHand)
+// The multi-answer turning puzzle closes when its time is up.
+FEATURE(turningClosesOnTimeUp)
+// The quiz keeps its boxes' text in slots (unless kept by name).
+FEATURE(quizKeptInSlots)
+// The safe dial waits while busy, keeps a row as long as the answer, draws its turns from its first picture and its
+// reset only pressed, and leaves swapped areas as they are.
+FEATURE(safeDialWaitsWhileBusy)
+// The safe dial's pointers are numbers of the game's own table.
+FEATURE(safeDialOwnPointerNumbers)
+// The safe dial's forms 3 and 4 turn in 250 and 500 ms.
+FEATURE(safeDialSlowTurns)
+// The override lock's pointers are numbers of the game's own table.
+FEATURE(overrideLockOwnPointerNumbers)
+// The override lock shows the hotspot pointer over a button, none while a press runs.
+FEATURE(overrideLockHotspotPointer)
+// That pointer is the cursor hotspot (else the hand, 1).
+FEATURE(overrideLockCursorHotspot)
+// The item looked at is taken out of the inventory while its close-up is up and added as its close-up is left, as any
+// add is (see Engine::popScene): an item looked at that was not carried is carried from then on.
+FEATURE(viewedItemAddedOnReturn)
+// The scene's own flags are 110 to 114, set false as the scene is entered (see Engine::sceneOwnFlags).
+FEATURE(sceneSetsFlags110To114)
+// A list page's entries whose word names a scene lead there when clicked (see TextScroll).
+FEATURE(listPageLinks)
+// The layout of the boot's INV chunk copied whole (inventoryChunkWhole), an InventoryLayout: 1 noRemarks, 2 twoRemarks,
+// 3 oneRemark (the others told by the item size where inventoryFormByItemSize).
+LAYOUT(inventoryChunkForm)
+// The characters of the code page the fonts have classes for (none: none).
+FORM(fontCodePage, FontCodePage)
+// The record types that set the main-rendering word to 1 as they start (none: none of them).
+FORM(renderingStartTypes, RenderingStartTypes)
+
+// The form types: each value a form a game's program, or one part of it, follows.
+// The code page's characters with font classes: the accented letters; with the euro sign; with the euro sign and the
+// substitutes.
+FORM_TYPE(FontCodePage, accented, accentedAndEuro, accentedEuroAndSubstitutes)
+// The types that start the main-rendering word: game 14's types (see factoryMadeType); the scene changes with places,
+// the map's, films, overlays, event places and puzzles; those and the later scene changes, the hotspot flags, the
+// table-index value, the clock and every puzzle; the long list of games 10 to 12 (see startsMainRendering).
+FORM_TYPE(RenderingStartTypes, factoryMadeTypes, placedChangeTypes, hotspotFlagTypes, runnerStateTypes)
+// The phone the Phone class shows: the keypad phone with battery and signal settings; the keypad phone without them;
+// the camera phone that dials once enough digits are in; the camera phone that waits for its dial key; the camera
+// phone whose viewfinder shows only over the scene's view; the phone of the interface panels.
+FORM_TYPE(PhoneForm, keypadPhoneWithSettings, keypadPhone, cameraPhoneAutoDial, cameraPhone, cameraPhoneSceneViewfinder,
+          panelPhone)
+// The pointer table's layout (none: the arrow kind 4, the edges 14 and 15): the arrow of kind 1 off the view's rows;
+// the edges showing set 0's move arrows; the edges 12 and 13, swapped in fast-move scenes; the table laid out anew.
+FORM_TYPE(PointerTable, arrowKindOne, moveArrowEdges, turningEdges, renumbered)
+// The sound layer's volume law: the shipped DWS library; the shipped SOS library; the buffer law with the volume word
+// taken as given; the volume held to 0..1 and shared by a single-precision hundredth; shared by a hundredth at scale
+// 2857; the same with the film track's volume set; scale 2857 with no share and the film track's volume over 100;
+// scale and span 5000 at single precision.
+FORM_TYPE(SoundLaw, dwsLibrary, sosLibrary, volumeAsGiven, singleHundredthShare, hundredthShare, hundredthShareFilmVolume,
+          plainShareFilmVolume, singlePrecision)
+// The developer cheat sheet: edits acting at once, the events page titled by its set; edits acting at once, one
+// title; edits kept in a buffer and applied by OK; numbered timers with one target time each; timers with lists of
+// alarms.
+FORM_TYPE(CheatSheetForm, liveEditsTitledBySet, liveEdits, appliedOnOk, oneTargetPerTimer, timerAlarms)
+// The record readers' warnings: the journal's loader named for both lists; each list's own loader named.
+FORM_TYPE(WarningsForm, journalModuleForBoth, moduleForEachList)
+// Where the purse writes its amount: 15 in and 8 below the middle; 20 in and at the middle.
+FORM_TYPE(PurseForm, nearMiddle, atMiddle)
+// The interface library the panels follow: panels stop clicks and set the pointer themselves; clicks pass down and
+// the scripts set the pointer; the same with the library's own control actions and marks and fonts scaled by the text
+// size.
+FORM_TYPE(PanelLibrary, stopsClicks, passesClicks, passesClicksScaledFonts)
+// The conversation records whose cel sheets are drawn: the small cel head's; the full records'; the full and the terse
+// records'.
+FORM_TYPE(CelRules, smallCelHead, fullCels, fullAndTerseCels)
+// The conversation record that plays a film: conversation:video; conversation:full-video.
+FORM_TYPE(ConversationFilm, video, fullVideo)
+// How a character film's frames are keyed: by the 5-6-5 word, either byte matching; the exact key as decoded, no rim.
+FORM_TYPE(CharacterFilmKey, pixelWord565, asDecoded)
+// The film record types made only once: 41 to 43, 45, 47 and 53; 41 to 45 and 47; 42 to 44 and 47.
+FORM_TYPE(MadeOnceTypes, withType53, types41To45, types42To44)
+// The figures' clock line: with the timer's time; with its index; with its index and milliseconds; those without the
+// scene.
+FORM_TYPE(FiguresClockLine, timerTime, timerIndex, timerIndexMilliseconds, noScene)
+// The figures' player line: without the day's minutes, the marks apart; with them; with them and the marks joined;
+// without them, the marks joined.
+FORM_TYPE(FiguresPlayerLine, plain, dayMinutes, dayMinutesJoinedMarks, joinedMarks)
+// The figures' scene line (none: plain): with the background's name; the scene's numbers and description first.
+FORM_TYPE(FiguresSceneLine, backgroundName, sceneDescription)

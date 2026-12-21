@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# scored talk by level: on easy 2 points pass.
+wait 300
+click difficulty:easy
+click place:talk_game
+skip
+click puzzle:reply:2
+skip
+skip
+click puzzle:reply:1
+skip
+skip
+expect solved talk_game

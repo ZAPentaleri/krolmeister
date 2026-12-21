@@ -1,0 +1,15 @@
+newmtl wood
+Kd 1.0000 1.0000 1.0000
+d 1.0000
+map_Kd music-box.png
+newmtl brass
+Kd 1.0000 1.0000 1.0000
+d 1.0000
+map_Kd music-box.png
+newmtl lid
+Kd 0.9200 0.8600 0.8000
+d 1.0000
+map_Kd music-box.png
+newmtl key
+Kd 0.9500 0.8000 0.4000
+d 1.0000

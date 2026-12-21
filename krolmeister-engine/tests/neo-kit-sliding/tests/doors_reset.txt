@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# A wrong way: the figure made red opens the door, then the board is left and opened again; the figure is blue
+# once more and the door shut, so a step beside it does not open it.
+wait 300
+click place:doors
+click puzzle:arrow:down
+click puzzle:arrow:left
+expect value piece:me color=red
+click puzzle:arrow:up
+click puzzle:arrow:right
+expect value door:1 pos=nil
+test go room
+wait 300
+click place:doors
+expect value piece:me color=blue
+expect value door:1 pos=cell:1:3
+click puzzle:arrow:right
+expect value door:1 pos=cell:1:3
+click puzzle:arrow:right
+expect value piece:me pos=cell:1:2

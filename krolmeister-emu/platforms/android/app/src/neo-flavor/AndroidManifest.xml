@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Part of the Krolmeister Project (2019-2026). -->
+<!-- The NEO flavor's additions to the app's manifest (app/build.gradle.kts, -PkrolFlavor=NEO): the package browser,
+     which reads the original games' files, is left out. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+        <activity
+            android:name=".BrowserActivity"
+            tools:node="remove" />
+    </application>
+
+</manifest>

@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# Skee-ball in two rounds, each with a target of its own (30, then 40) and one ball: the first round won, the second
+# lost (a wrong try, the round begun again), then won.
+wait 300
+click place:skee_rounds
+hold puzzle:ball:pad 400
+wait 4000
+expect value ball:score round=2
+hold puzzle:ball:pad 300
+wait 4000
+expect said That isn't right.
+skip
+expect value ball:score round=2
+expect value ball:score score=0
+hold puzzle:ball:pad 500
+wait 4000
+expect solved skee_rounds

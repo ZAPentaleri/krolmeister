@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# set_value add_change on both rings, scale 2, held at most 9: two Ups make both rings 4 (solved).
+wait 300
+click place:lock_both
+click puzzle:up
+expect value ring:left 2
+click puzzle:up
+expect solved lock_both

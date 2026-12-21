@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (place), falling: A put where B belongs falls back home; put right it stays; B put right: solved.
+wait 300
+click place:fall
+drag puzzle:piece:A 194 194
+expect value piece:A pos=cell:1:1
+drag puzzle:piece:A 130 194
+expect value piece:A pos=cell:2:1
+drag puzzle:piece:B 194 194
+expect solved fall

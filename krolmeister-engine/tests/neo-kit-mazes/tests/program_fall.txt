@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# program_path, wrong: a program that walks into the pit fails; the figure is back at the start, the program kept,
+# and a command clicked in it is taken out.
+wait 300
+click place:program_fall
+click puzzle:cmd:right
+click puzzle:cmd:forward
+click puzzle:cmd:forward
+click puzzle:cmd:left
+click puzzle:cmd:forward
+click puzzle:cmd:forward
+click puzzle:run
+wait 2600
+expect said It fell.
+expect value figure pos=cell:1:1
+expect value figure facing=E
+expect value prog:6 forward
+skip
+click puzzle:prog:6
+expect value prog:6 false

@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# typed on the screen's keys A to E (in lower case): C, A, B, then Enter on the screen solves.
+wait 300
+click difficulty:normal
+click place:onscreen
+wait 100
+click puzzle:typekey:3
+click puzzle:typekey:1
+click puzzle:typekey:2
+expect value field:1 cab
+click puzzle:typekey:enter
+expect solved onscreen

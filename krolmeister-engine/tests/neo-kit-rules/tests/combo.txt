@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# A rolling sequence (the last three keys count, no reset), and losing by moves: six moves without the combination
+# lose it, and with no outcome given the puzzle resets and stays open.
+wait 300
+click place:combo
+click puzzle:key:4
+click puzzle:key:4
+click puzzle:key:4
+click puzzle:key:4
+click puzzle:key:4
+click puzzle:key:4
+wait 100
+expect lost combo
+expect target puzzle:key:1
+click puzzle:key:4
+click puzzle:key:1
+click puzzle:key:2
+click puzzle:key:3
+expect solved combo

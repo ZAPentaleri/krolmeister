@@ -1,0 +1,57 @@
+# Part of the Krolmeister Project (2019-2026).
+# The store's screenshots: the walkthrough's opening played to three places, a shot at each
+#   python krolmeister-engine/tools/neo_export.py store larkmoor.krolpkg --shots krolmeister-neo/demos/larkmoor/tests/shots.txt
+wait 300
+skip
+skip
+skip
+expect scene lobby
+shot store-1-lobby.png
+expect item camera
+# ── Act 1: the lobby; Grandpa's first call before the phone is collected ──
+right item:phone
+expect talk
+skip
+skip
+skip
+expect notalk
+expect flag call1 true
+click place:sign_in
+skip
+skip
+skip
+expect flag k_odile_name true
+click place:study_door
+expect said Not yet!
+skip
+skip
+skip
+# 1. Toby's briefing; the phone goes in the basket
+click place:toby
+skip
+skip
+skip
+click reply:1
+skip
+skip
+skip
+expect flag a1_briefed true
+expect noitem phone
+expect notalk
+# 2. Into the study: the countdown starts, the second chance is kept
+click place:study_door
+skip
+skip
+skip
+expect scene study
+shot store-2-study.png
+expect flag room_started true
+expect said checkpoint: room_start
+shot larkmoor-study.png
+# 3. The parade poster
+click place:poster
+expect scene poster
+skip
+skip
+skip
+shot store-3-poster.png

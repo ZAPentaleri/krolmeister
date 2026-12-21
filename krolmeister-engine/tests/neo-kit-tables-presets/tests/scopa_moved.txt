@@ -1,0 +1,36 @@
+# Part of the Krolmeister Project (2019-2026).
+# Scopa with its options, layout or level changed (see main.lua), won at strength 1.
+# Made by playing: each move's clicks come from the Probe spot, which is clicked before every move.
+wait 300
+click difficulty:easy
+test kit seed 1
+click place:scopa_moved
+wait 200
+click puzzle:probe
+click puzzle:card:14
+click puzzle:card:8
+wait 150
+click puzzle:probe
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:card:13
+wait 150
+click puzzle:probe
+click puzzle:card:9
+click puzzle:card:13
+click puzzle:card:4
+wait 150
+click puzzle:probe
+click puzzle:card:17
+click puzzle:card:5
+wait 150
+click puzzle:probe
+click puzzle:card:6
+wait 150
+click puzzle:probe
+click puzzle:card:16
+wait 150
+click puzzle:probe
+wait 1000
+expect solved scopa_moved

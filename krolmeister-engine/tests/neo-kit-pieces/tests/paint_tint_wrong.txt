@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# paint over picture regions washed with the paint's color, judged on Try: both red is a wrong try; the second
+# repainted blue, Try solves it.
+wait 300
+click difficulty:easy
+click place:paint_tint_try
+click puzzle:region:a
+click puzzle:region:b
+click puzzle:try
+expect var wrong 1
+skip
+click puzzle:brush:blue
+click puzzle:region:b
+expect value region:b color=blue
+shot pieces-wash.png
+click puzzle:try
+wait 2000
+expect solved paint_tint_try

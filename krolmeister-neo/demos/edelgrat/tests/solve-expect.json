@@ -1,0 +1,2 @@
+{ "goal": "win", "winnable": true,
+  "options": { "max_commands": 4000000, "explore_states": 400, "dead_end_states": 50 } }

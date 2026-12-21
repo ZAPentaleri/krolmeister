@@ -1,0 +1,6 @@
+# Part of the Krolmeister Project (2019-2026).
+# The pictures moved by the layout carry their differences; only the second picture's count.
+wait 300
+click place:spot_moved
+click puzzle:diff:b:1
+expect solved spot_moved

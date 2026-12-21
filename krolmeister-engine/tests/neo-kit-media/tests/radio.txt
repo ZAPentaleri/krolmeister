@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# A radio: a dial clicked through frequencies; the station's band is heard fully at 96 and half at 4 away.
+wait 300
+click place:radio
+expect value station heard=0
+click puzzle:dial
+expect value station heard=50
+click puzzle:dial
+expect solved radio

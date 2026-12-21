@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# fp_maze with a switch: worked twice, the passage shuts again; opened once more, the walker goes down and along the
+# middle row to a wrong way, which leads back to the start with a wrong try.
+wait 300
+click place:fp_switch
+click puzzle:fp:use
+click puzzle:fp:use
+expect value view switch:1:1:S=false
+click puzzle:fp:forward
+expect value walker pos=cell:1:1
+click puzzle:fp:use
+click puzzle:fp:forward
+click puzzle:fp:left
+click puzzle:fp:forward
+click puzzle:fp:forward
+expect said A draft pushes you back.
+skip
+expect value walker pos=cell:1:1
+expect flag solved.fp_switch nil

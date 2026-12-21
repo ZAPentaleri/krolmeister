@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# quiz by level: on easy the pass mark is 2, so one wrong answer of three still passes.
+wait 300
+click difficulty:easy
+click place:quiz_pass
+click puzzle:choice:1:1
+click puzzle:choice:1:2
+click puzzle:choice:1:2
+expect solved quiz_pass

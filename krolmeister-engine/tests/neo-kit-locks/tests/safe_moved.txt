@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# A safe dial moved by the layout, opened as it comes right (no handle): right to 8.
+wait 300
+click difficulty:easy
+click place:safe_moved
+expect notarget puzzle:handle
+click 550 250
+click 550 250
+expect solved safe_moved

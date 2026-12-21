@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# Zones: a recipe in a bowl that uses its pieces up. Salt put in the trash goes back to the tray; the sugar source
+# gives nothing until the scoop is in hand; two scoops of sugar and the egg make the recipe and solve it.
+wait 300
+click difficulty:easy
+click place:kitchen
+click puzzle:piece:2
+click puzzle:trash:1
+expect value piece:2 pos=tray
+click puzzle:sugar
+click puzzle:zone:bowl
+click puzzle:use_scoop
+click puzzle:sugar
+click puzzle:zone:bowl
+click puzzle:sugar
+click puzzle:zone:bowl
+click puzzle:piece:1
+click puzzle:zone:bowl
+expect solved kitchen

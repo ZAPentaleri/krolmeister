@@ -1,0 +1,117 @@
+# Part of the Krolmeister Project (2019-2026).
+# One puzzle of each family opened, played, left and opened again; each opens again as it began, and the Check
+# panel finds every definition as the game wrote it.
+wait 300
+click place:classic
+click puzzle:up:1
+click puzzle:up:1
+expect value dial:1 value=2
+click puzzle:leave
+click place:classic
+expect value dial:1 value=0
+click puzzle:leave
+click place:locks
+click puzzle:key:1
+click puzzle:key:2
+click puzzle:leave
+click place:locks
+click puzzle:leave
+click place:sequence
+wait 1500
+click puzzle:pad:green
+click puzzle:leave
+click place:sequence
+click puzzle:leave
+# the crane moves its claw (the layout) and is solved; opened again, the key is back on the box.
+click place:arrange
+click puzzle:crane:grab
+expect value key pos=claw:1
+click puzzle:crane:right
+click puzzle:crane:grab
+expect value key pos=stack:2
+click puzzle:crane:left
+click puzzle:crane:grab
+click puzzle:crane:at:3
+click puzzle:crane:grab
+expect solved arrange
+click place:arrange
+expect value key pos=stack:1
+expect value box pos=stack:1
+click puzzle:crane:right
+click puzzle:leave
+# hexagons: the figure walks east and back, pushes the box southeast (the base push); opened again, as it began.
+click place:sliding
+click puzzle:cell:1:2
+expect value piece:me pos=cell:1:2
+click puzzle:arrow:w
+key 67
+expect solved sliding
+click place:sliding
+expect value piece:me pos=cell:1:1
+expect value box:1 pos=cell:2:1
+key 67
+expect solved sliding
+click place:networks
+click puzzle:cell:2:2
+click puzzle:leave
+click place:networks
+expect value cell:2:2 value=0
+click puzzle:leave
+click place:logic
+click puzzle:letter:K
+click puzzle:letter:Z
+expect value misses count=1
+click puzzle:leave
+click place:logic
+expect value misses count=0
+click puzzle:leave
+click place:text
+click puzzle:card:cook
+click puzzle:leave
+click place:text
+click puzzle:leave
+click place:match
+click puzzle:card:1
+click puzzle:card:4
+click puzzle:leave
+click place:match
+expect value tally found=0
+click puzzle:leave
+click place:dexterity
+wait 1000
+click puzzle:leave
+click place:dexterity
+click puzzle:leave
+click place:mazes
+wait 300
+click puzzle:leave
+click place:tables
+click puzzle:card:1
+click puzzle:leave
+click place:tables
+click puzzle:leave
+click place:ball
+wait 500
+click puzzle:leave
+click place:ball
+click puzzle:leave
+click place:pieces
+drag puzzle:piece:1 400 300
+click puzzle:leave
+click place:pieces
+click puzzle:leave
+# the arcade frees its actors from the layout as it plays; opened again, the ship starts where the layout puts it.
+click place:arcade
+wait 500
+click puzzle:leave
+click place:arcade
+expect value ship x=700
+click puzzle:leave
+# a runner moves the ball (the layout gives its start); opened again, it starts there again.
+click place:runners
+wait 500
+click puzzle:leave
+click place:runners
+click puzzle:leave
+click place:check
+expect var changed 0

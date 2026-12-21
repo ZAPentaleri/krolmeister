@@ -1,0 +1,6 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (tiles) with line: a click on 1 moves 1 and 2 toward the gap at once.
+wait 300
+click place:tiles_line
+click puzzle:piece:1
+expect solved tiles_line

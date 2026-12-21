@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# Keys judged when the length is reached (check full), read by their labels: 3 1 2 is wrong and clears; 3 1 4 solves.
+wait 300
+click place:code
+click puzzle:key:3
+click puzzle:key:1
+expect target puzzle:key:2
+click puzzle:key:2
+expect said isn't right
+skip
+click puzzle:key:3
+click puzzle:key:1
+click puzzle:key:4
+expect solved code

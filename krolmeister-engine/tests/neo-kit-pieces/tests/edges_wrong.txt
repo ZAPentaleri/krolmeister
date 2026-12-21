@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# edges with marks that go together (A and a: a head and a tail) and a border mark, judged on Try, the pieces
+# swapped where they lie: swapped, the tail meets no head and Try is wrong; swapped back, Try solves it.
+wait 300
+click difficulty:easy
+click place:edge_pairs
+click puzzle:piece:1
+click puzzle:piece:2
+expect value piece:1 pos=cell:1:2
+click puzzle:try
+expect var wrong 1
+skip
+click puzzle:piece:1
+click puzzle:piece:2
+expect value piece:1 pos=cell:1:1
+click puzzle:try
+wait 2000
+expect solved edge_pairs

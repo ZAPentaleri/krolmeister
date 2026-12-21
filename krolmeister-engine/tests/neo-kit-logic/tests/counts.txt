@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# Counts: the number is how many lit cells touch it; and a mark between two cells: they match (0 and 0 too).
+wait 300
+click difficulty:easy
+click place:counts
+expect notarget puzzle:cell:1:1
+click puzzle:cell:2:2
+click puzzle:cell:1:2
+wait 100
+expect value cell:1:2 1
+click puzzle:cell:1:2
+click puzzle:cell:2:1
+wait 100
+expect value cell:2:1 1
+click puzzle:cell:2:1
+wait 100
+expect solved counts

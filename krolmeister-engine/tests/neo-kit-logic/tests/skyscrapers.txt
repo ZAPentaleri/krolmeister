@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# Skyscrapers (projections): no repeats in a line, and the clues from the top and the left count the towers seen.
+wait 300
+click difficulty:easy
+click place:skyscrapers
+click puzzle:cell:1:2
+type 2
+click puzzle:cell:2:2
+type 3
+click puzzle:cell:2:3
+type 1
+click puzzle:cell:3:1
+type 3
+click puzzle:cell:3:2
+type 1
+wait 100
+expect solved skyscrapers

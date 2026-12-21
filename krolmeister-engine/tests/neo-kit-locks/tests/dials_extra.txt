@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# A second answer: 9 9 9 sets its flag and leaves the dials open; then 3 7 2 opens them.
+wait 300
+click difficulty:easy
+click place:dials
+click puzzle:down:1
+click puzzle:down:2
+click puzzle:down:3
+click puzzle:try
+expect said Nines.
+skip
+expect flag nines true
+click puzzle:up:1
+click puzzle:up:1
+click puzzle:up:1
+click puzzle:up:1
+click puzzle:down:2
+click puzzle:down:2
+click puzzle:up:3
+click puzzle:up:3
+click puzzle:up:3
+click puzzle:try
+expect solved dials

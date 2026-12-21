@@ -1,0 +1,51 @@
+# Part of the Krolmeister Project (2019-2026).
+# Slots, a tray, a source and pages, played by krolneo: pieces from the tray put in order (a kind refused, a wrong
+# order tried first), a source's one copy drawn and carried to another page, a recipe held, the puzzle solved.
+wait 300
+click place:slots
+expect value piece:1 pos=tray
+expect target puzzle:slot:1
+expect notarget puzzle:bin:1
+click puzzle:piece:1
+click puzzle:slot:1
+click puzzle:piece:2
+click puzzle:slot:2
+click puzzle:piece:3
+click puzzle:slot:3
+click puzzle:probe
+expect var row 3,1,2
+click puzzle:try
+expect var tries 1
+expect notarget puzzle:solved
+click puzzle:piece:1
+click puzzle:piece:2
+expect var why full
+click puzzle:tray
+expect value piece:1 pos=tray
+click puzzle:piece:2
+click puzzle:slot:1
+click puzzle:piece:3
+click puzzle:slot:2
+click puzzle:piece:1
+click puzzle:slot:3
+click puzzle:probe
+expect var row 1,2,3
+click puzzle:draw
+expect var drawn piece:4
+expect value piece:4 pos=hand
+click puzzle:slot:1
+expect var why full
+click puzzle:draw
+expect var drawn nil
+click puzzle:tab:bin
+expect notarget puzzle:slot:1
+expect target puzzle:bin:1
+click puzzle:probe
+expect var page bin
+click puzzle:bin:1
+expect value piece:4 pos=bin:1
+click puzzle:probe
+expect var zone false
+click puzzle:tab:shelf
+click puzzle:try
+expect solved slots

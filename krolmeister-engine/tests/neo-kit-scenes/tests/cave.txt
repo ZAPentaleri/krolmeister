@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# The cave, a grid of scenes the puzzle builds (cave:R:C, facing N, E, S, W): forward along the sign's way, a turn to
+# the right, forward again to the way out at 2:2.
+wait 300
+click difficulty:easy
+click place:cave
+expect scene cave:1:1
+expect facing E
+click place:fwd
+expect scene cave:1:2
+expect facing E
+click edge:right
+expect facing S
+click place:fwd
+expect scene cave:2:2
+expect solved cave

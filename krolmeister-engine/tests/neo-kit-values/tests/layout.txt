@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# The same board changed by the maker's layout: every cell takes only 0 and 1, the middle cell moved, starting at 1
+# and put in a group, a dial linked to one partner only, and the token placed elsewhere. Played by krolneo.
+wait 300
+click place:changed
+expect value cell:2:2 1
+expect value token:1 pos=cell:2:2
+click puzzle:cell:2:2
+expect value cell:2:2 0
+expect value cell:1:2 1
+click puzzle:cell:2:2
+expect value cell:2:2 1
+expect value cell:1:2 0
+click puzzle:b:corner
+expect value cell:2:2 0
+expect value cell:1:1 1
+click puzzle:dial:a
+expect value dial:a 2
+expect value dial:b 1
+expect value dial:c 1
+click puzzle:b:col3
+expect value token:1 0

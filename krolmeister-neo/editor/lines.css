@@ -1,0 +1,20 @@
+/* Part of the Krolmeister Project (2019-2026). The Script and languages page (js/script-page.js), on the NEO design
+   tokens (docs/spec/neo-design.md). */
+.lines-page { max-width: 1280px; }
+.lines-tools { margin: var(--space-2) 0; gap: var(--space-3); }
+.lines-tools label.row { gap: var(--space-1); color: var(--muted); font-size: var(--text-small); }
+.lines-table { max-width: none; }
+.lines-table td { border-top: var(--line-thin) solid var(--line); padding: var(--space-1); }
+.lines-table td.mono { color: var(--muted); white-space: nowrap; }
+.lines-source { min-width: 220px; max-width: 360px; white-space: pre-wrap; }
+.lines-target { min-width: 260px; }
+.lines-target textarea { width: 100%; min-height: var(--control-height); }
+.lines-note, .lines-cues { flex: 1 1 140px; font-size: var(--text-small); }
+.lines-where { color: var(--accent); text-decoration: none; font-size: var(--text-small); }
+.lines-where:hover { text-decoration: underline; }
+.lines-rec { white-space: nowrap; }
+.ln-chip { display: inline-block; padding: 0 var(--space-2); border-radius: var(--radius-control); font-size: var(--text-small);
+    border: var(--line-thin) solid currentColor; line-height: 20px; }
+.ln-done { color: var(--success); }
+.ln-missing, .ln-stale { color: var(--warning); }
+.ln-wrong { color: var(--danger); }

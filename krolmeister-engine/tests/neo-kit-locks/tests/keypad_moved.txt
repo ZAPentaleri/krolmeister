@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# A keypad of letters, moved by its layout (key A at the bottom left), masked, tried as the length is reached: A B C
+# typed on the keyboard is wrong; Dee, A (clicked where the layout put it) and B solve it.
+wait 300
+click difficulty:easy
+click place:keypad_moved
+expect notarget puzzle:enter
+wait 100
+type abc
+wait 100
+expect said isn't right
+skip
+expect value lock count=0
+click puzzle:key:4
+click 92 332
+expect value lock text=DA
+click puzzle:key:2
+expect solved keypad_moved

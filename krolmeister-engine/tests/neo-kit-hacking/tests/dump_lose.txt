@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# memory_dump locked out after two wrong guesses: the outcome leaves it and sets a flag; lost.dump_lose is set.
+wait 300
+click difficulty:normal
+click place:dump_lose
+wait 100
+click puzzle:word:2
+expect value dump left=1
+click puzzle:word:2
+expect value dump left=1
+click puzzle:word:3
+wait 100
+expect lost dump_lose
+expect flag dump_locked true
+expect notarget puzzle:dump

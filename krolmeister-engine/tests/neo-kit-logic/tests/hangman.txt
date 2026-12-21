@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# Hangman: letters chosen on screen fill the word; a letter chosen is used up.
+wait 300
+click difficulty:easy
+click place:hangman
+click puzzle:letter:K
+expect value slot:1 K
+expect notarget puzzle:letter:K
+click puzzle:letter:I
+click puzzle:letter:T
+wait 100
+expect solved hangman

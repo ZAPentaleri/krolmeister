@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# Zones with a budget: the plain tent and the rope (5 and 3) fit the budget of 10 and make the cart's recipe.
+wait 300
+click difficulty:easy
+click place:shop
+expect value budget 0
+click puzzle:plain
+click puzzle:zone:cart
+expect value budget 5
+click puzzle:rope
+click puzzle:zone:cart
+expect solved shop

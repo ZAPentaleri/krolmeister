@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# Words along paths of touching letters, in two rounds; the list moved by the layout; a letter clicked again is
+# taken back.
+wait 300
+click difficulty:easy
+click place:words_rounds
+click puzzle:cell:1:2
+click puzzle:cell:1:1
+click puzzle:cell:1:1
+click puzzle:cell:1:1
+click puzzle:cell:2:2
+expect value round done=1
+expect value cell:1:1 X
+expect value word:1 label=ZYX
+click puzzle:cell:2:1
+click puzzle:cell:1:2
+click puzzle:cell:1:1
+wait 100
+expect solved words_rounds

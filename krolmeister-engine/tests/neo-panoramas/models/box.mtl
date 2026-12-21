@@ -1,0 +1,12 @@
+newmtl wood
+Kd 1.0000 1.0000 1.0000
+d 1.0000
+map_Kd box.png
+newmtl brass
+Kd 1.0000 1.0000 1.0000
+d 1.0000
+map_Kd box.png
+newmtl lid
+Kd 0.9000 0.8500 0.8000
+d 1.0000
+map_Kd box.png

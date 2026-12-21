@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# beams: the mirror at the row's end, turned, sends the beam down to the target.
+wait 300
+click difficulty:easy
+click place:beams
+wait 50
+expect value cell:1:2 beam=white
+expect value cell:3:3 hit=false
+click puzzle:cell:1:3
+wait 300
+expect solved beams

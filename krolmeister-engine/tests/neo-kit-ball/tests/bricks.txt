@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# Bricks: the ball served straight up off the paddle (which follows the pointer) breaks the column of bricks above
+# it one by one, coming back to the paddle each time; the last one broken solves it.
+wait 300
+click place:bricks
+click puzzle:ball:pad
+wait 1000
+expect value ball:score score=10
+expect value brick:3:1 hits=0
+wait 4000
+expect solved bricks

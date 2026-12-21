@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# Goals changed: two colors, three slots, neighbors differing (red green red); a wrong order played back as it was.
+wait 300
+click difficulty:easy
+click place:rules_pairs
+click puzzle:button:r
+click puzzle:button:r
+click puzzle:button:g
+wait 100
+expect said isn't right
+skip
+expect value playback played=button:r,button:r,button:g
+click puzzle:playback
+wait 100
+expect part button:r lit
+wait 1200
+click puzzle:button:g
+click puzzle:button:r
+click puzzle:button:g
+wait 100
+expect solved rules_pairs

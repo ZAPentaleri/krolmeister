@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# A generated 5 by 5 minesweeper (seed 2, three mines, the middle and its neighbors clear, one safe cell shown).
+wait 300
+click difficulty:easy
+click place:gen_mines
+expect value cell:1:3 open=1
+click puzzle:cell:3:3
+expect value cell:4:1 open=1
+expect value cell:1:4 open=nil
+click puzzle:cell:1:4
+click puzzle:cell:1:1
+wait 100
+expect solved gen_mines

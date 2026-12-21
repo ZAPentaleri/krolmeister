@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# chat lost after two misses: the outcome leaves it and sets a flag; lost.chat_lose is set.
+wait 300
+click difficulty:normal
+click place:chat_lose
+wait 100
+type hello
+key 13
+type anyone?
+key 13
+wait 100
+expect lost chat_lose
+expect flag chat_closed true
+expect notarget puzzle:entry

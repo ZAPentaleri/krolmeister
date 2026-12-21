@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# A rope through every pulley once, but 7 long along the links (1 4 3 2: 1, 2 and 4), not 9: a wrong try.
+wait 300
+click place:rope
+click puzzle:node:1
+click puzzle:node:4
+click puzzle:node:3
+click puzzle:node:2
+click puzzle:try
+expect said isn't right
+skip
+expect flag solved.rope nil

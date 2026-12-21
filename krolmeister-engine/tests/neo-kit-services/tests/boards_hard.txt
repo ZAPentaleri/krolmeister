@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# A board by level, hard: three buttons, and no second chance (losing resets the puzzle; the loss stands).
+wait 300
+click difficulty:hard
+click place:board
+expect target puzzle:a
+expect target puzzle:c
+click puzzle:a
+expect lost board
+expect notarget puzzle:second_chance:yes
+click puzzle:c
+expect solved board

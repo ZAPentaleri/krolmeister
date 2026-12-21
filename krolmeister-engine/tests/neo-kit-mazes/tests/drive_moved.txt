@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# drive, changed: the layout moves the destination to the top of the first road, so the way up is enough.
+wait 300
+click place:drive_moved
+wait 100
+key 38
+key 38
+wait 4500
+expect solved drive_moved

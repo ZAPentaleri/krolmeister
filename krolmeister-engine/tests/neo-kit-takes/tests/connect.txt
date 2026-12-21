@@ -1,0 +1,29 @@
+# Part of the Krolmeister Project (2019-2026).
+# connect: 1 to 3; 3 to 1 would cross it (refused); 1 to 1 takes 1 off 3 (one to one); 2 to 2 by a drag. A wrong
+# try takes every link apart; joined again, solved.
+wait 300
+click place:connect
+click puzzle:left:1
+click puzzle:right:3
+expect value left:1 joined=right:3
+click puzzle:left:3
+click puzzle:right:1
+expect value left:3 joined=nil
+click puzzle:left:1
+click puzzle:right:1
+expect value left:1 joined=right:1
+expect value right:3 joined=
+drag puzzle:left:2 puzzle:right:2
+expect value left:2 joined=right:2
+click puzzle:done
+expect said Not yet.
+skip
+expect value left:1 joined=nil
+click puzzle:right:1
+click puzzle:left:1
+click puzzle:left:2
+click puzzle:right:2
+click puzzle:left:3
+click puzzle:right:3
+click puzzle:done
+expect solved connect

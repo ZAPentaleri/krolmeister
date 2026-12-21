@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# signal_align whose wave's height follows another part's value out of 100 (as a media band's loudness would): the
+# maker's own part, stepped 0, 50, 100, brings the triangle wave up to its target; no meter shown.
+wait 300
+click difficulty:normal
+click place:signal_driven
+wait 100
+click puzzle:gain
+expect value gain value=50
+expect target puzzle:gain
+click puzzle:gain
+expect solved signal_driven

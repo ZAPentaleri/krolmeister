@@ -1,0 +1,770 @@
+# Part of the Krolmeister Project (2019-2026).
+# The Northbound Mail, a losing state and its retry point, played by krolneo (krolmeister-engine/core/tools/krolneo.cpp):
+#   krolneo krolmeister-neo/demos/northbound --script krolmeister-neo/demos/northbound/tests/lose_late.txt --fonts krolmeister-engine/core/third_party/fonts
+# L4, late for the opening: not in the museum with the cairn's record by 17:00. Trying again starts the afternoon at Kvalhamn over.
+# The opening follows tests/walkthrough.txt.
+wait 300
+# (The level is chosen as a new game begins.)
+click difficulty:navigator
+expect difficulty navigator
+expect scene s_gangway
+shot nb-gangway.png
+# -- Day 1 --
+click place:board
+expect said I should film the handover first.
+wait 200
+skip
+click place:parcel
+wait 200
+skip
+expect flag ph_handover true
+click place:board
+wait 200
+skip
+expect scene s_lounge
+expect facing forward
+click place:edmund
+expect talk
+wait 200
+skip
+click reply:2
+wait 200
+skip
+click reply:3
+wait 200
+skip
+expect notalk
+expect flag f_d1_met_edmund true
+click place:lidal
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect flag k_lidal_details true
+click reply:3
+wait 200
+skip
+expect flag f_d1_met_lidal true
+expect said arriving at Silvik
+wait 200
+skip
+click edge:right
+expect facing aft
+click place:poster
+expect scene c_poster
+click place:photo
+wait 200
+skip
+expect flag ph_poster true
+expect flag k_rescue_year true
+click edge:back
+click place:stairs
+expect scene s_corridor_aft
+click place:forward
+expect scene s_corridor_fore
+click place:gangway
+wait 200
+skip
+click reply:1
+expect scene p1_square
+click place:netloft
+expect scene p1_netloft
+click place:knotboard
+expect scene c_knotboard
+click place:photo
+wait 200
+skip
+expect flag ph_knotboard true
+click edge:back
+click place:door
+expect scene p1_square
+click place:newsstand
+wait 200
+skip
+expect flag f_d1_paper_heard true
+click place:gangway
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect scene s_cabin
+expect said The captain's dinner is served
+click place:door
+click place:stairs
+expect scene s_saloon
+expect talk
+wait 200
+skip
+click reply:3
+wait 200
+skip
+click reply:1
+wait 200
+skip
+click reply:1
+wait 200
+skip
+click reply:1
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect flag f_dinner_done true
+expect scene s_cabin
+expect talk
+wait 200
+skip
+expect notalk
+expect flag k_bells true
+click place:bunk
+wait 200
+skip
+expect scene s_mailroom
+expect talk
+wait 200
+skip
+click reply:3
+wait 200
+skip
+expect scene c_brick
+click place:seal
+wait 200
+skip
+click place:knot
+wait 200
+skip
+click place:paper
+wait 200
+skip
+click place:photo
+wait 200
+skip
+expect flag ph_brick true
+click edge:back
+click place:door
+click place:up
+click place:aft
+click place:d214
+expect scene s_cabin
+click place:bunk
+wait 200
+skip
+# -- Day 2 --
+expect flag card8 true
+expect scene s_cabin
+click place:door
+click place:stairs
+expect scene s_saloon
+click place:edmund
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect flag card3 true
+expect flag card6 true
+click reply:2
+wait 200
+skip
+click place:runa
+wait 200
+skip
+expect flag card4 true
+click reply:3
+wait 200
+skip
+click place:lunds
+wait 200
+skip
+expect flag card5 true
+click reply:2
+wait 200
+skip
+click place:door
+click place:forward
+expect scene s_corridor_fore
+click place:maren
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect flag card2 true
+click reply:2
+wait 200
+skip
+expect flag f_d2_maren_done true
+click place:counter
+expect scene s_purser
+click place:tove
+wait 200
+skip
+click reply:2
+wait 200
+skip
+click reply:2
+wait 200
+skip
+click reply:2
+wait 200
+skip
+click reply:2
+wait 200
+skip
+expect flag f_d2_tove_done true
+expect flag card7 true
+click place:casebook
+click puzzle:timeline
+click button:hint
+wait 200
+skip
+click puzzle:card:8
+click puzzle:slot:3
+click puzzle:check
+wait 200
+skip
+expect said That's the first eight bells.
+click puzzle:card:1
+click puzzle:slot:1
+click puzzle:card:2
+click puzzle:slot:3
+click puzzle:card:3
+click puzzle:slot:4
+click puzzle:card:4
+click puzzle:slot:4
+click puzzle:card:5
+click puzzle:slot:5
+click puzzle:card:6
+click puzzle:slot:6
+click puzzle:card:7
+click puzzle:slot:7
+click puzzle:card:8
+click puzzle:slot:11
+shot nb-timeline.png
+click puzzle:check
+wait 200
+skip
+expect flag f_timeline_solved true
+expect said arriving at Brannfjord
+wait 200
+skip
+click place:leave
+click place:gangway
+wait 200
+skip
+click reply:1
+expect scene p2_lane
+click place:postoffice
+expect scene p2_postoffice
+click place:facade
+wait 200
+skip
+click place:oldcodes
+wait 200
+skip
+expect flag ph_postoffice true
+expect flag k_oldcodes true
+click place:postmistress
+wait 200
+skip
+click place:door
+expect scene p2_lane
+click place:window
+wait 200
+skip
+expect flag k_vestby_rask true
+click place:gangway
+wait 200
+skip
+click reply:2
+wait 200
+skip
+expect flag f_vestby_aboard true
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect scene s_lounge
+expect facing aft
+expect flag f_music_done true
+click place:runa
+wait 200
+skip
+click reply:1
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect flag f_runa_verse true
+click reply:1
+wait 200
+skip
+click place:stairs
+click place:d214
+expect scene s_cabin
+wait 200
+skip
+expect said That singer's good.
+wait 200
+skip
+expect notalk
+# -- Night 2: hide in the linen locker; watch Vestby from the mail room door; back by the locker --
+click place:door
+click place:forward
+click place:locker
+expect scene s_locker
+wait 200
+skip
+click place:wait
+wait 200
+skip
+expect said Five bells.
+click place:wait
+wait 200
+skip
+expect said A door clicks, forward.
+click place:out
+click place:down
+expect scene s_lower
+click place:door
+expect scene s_mailroom_watch
+wait 200
+skip
+expect flag f_n2_done true
+shot nb-night2.png
+click place:wait
+wait 200
+skip
+click place:wait
+wait 200
+skip
+click place:wait
+wait 200
+skip
+click place:wait
+wait 200
+skip
+expect said The flashlight goes out.
+click place:back
+expect scene s_lower
+click place:up
+click place:locker
+expect scene s_locker
+wait 200
+skip
+click place:wait
+wait 200
+skip
+click place:wait
+wait 200
+skip
+expect said The stool creaks.
+click place:out
+click place:aft
+click place:d214
+expect scene s_cabin
+expect flag f_n2_done true
+test var catches
+click place:bunk
+wait 200
+skip
+# -- Day 3 --
+expect flag f_n2_done true
+click place:door
+click place:aftdeck
+expect scene s_deck_aft
+click place:eskil
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect scene s_bridgewing
+wait 200
+skip
+click puzzle:flag:good
+click puzzle:flag:voyage
+click puzzle:hoist
+wait 200
+skip
+expect said They're looking at each other
+click puzzle:flag:thanks
+click puzzle:flag:good
+click puzzle:flag:voyage
+click puzzle:hoist
+wait 200
+skip
+expect said Now they're asking something.
+click puzzle:flag:no
+click puzzle:flag:mail
+shot nb-flags.png
+click puzzle:hoist
+wait 200
+skip
+expect flag f_flags_done true
+wait 600
+wait 200
+skip
+expect talk
+expect item item_flagcard
+click reply:1
+wait 200
+skip
+click reply:1
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect flag k_knot_packet true
+click reply:1
+wait 200
+skip
+expect flag f_eskil_latch true
+click reply:1
+wait 200
+skip
+expect said arriving at Kalvoy
+wait 200
+skip
+click place:back
+click place:gangway
+wait 200
+skip
+click reply:1
+expect scene p3_quay
+click place:path
+expect scene p3_lighthouse
+click place:painting
+click place:photo
+wait 200
+skip
+expect flag ph_painting true
+click edge:back
+click place:casebook
+click puzzle:photo:ph_poster
+click puzzle:photo:ph_painting
+click puzzle:compare
+click puzzle:painting
+wait 200
+skip
+click puzzle:headland
+wait 200
+skip
+click puzzle:row:1
+click puzzle:word:help
+click puzzle:word:coming
+click puzzle:word:land
+shot nb-painting.png
+click puzzle:read
+wait 200
+skip
+expect flag f_painting_decoded true
+click place:back
+expect scene p3_quay
+click place:gangway
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect scene s_lounge
+click place:edmund
+wait 200
+skip
+click reply:1
+wait 200
+skip
+click reply:2
+wait 200
+skip
+click edge:right
+click place:stairs
+click place:d214
+wait 200
+skip
+expect flag k_kari_grandson true
+wait 200
+skip
+# -- Night 3: the radio room while the watchman sits (before five bells): Kalvoy Radio's message for Vestby;
+# then wait out the watchman's round, and Vestby's cabin while he is at the radio room --
+click place:door
+click place:forward
+click place:radio
+wait 200
+skip
+expect scene s_radio
+click place:receiver
+expect value voice heard=0
+click puzzle:try
+wait 200
+expect said Not clear enough to write down.
+skip
+click puzzle:ctl:1
+click puzzle:ctl:1
+click puzzle:ctl:1
+wait 100
+expect value ctl:1 value=4
+expect value voice heard=100
+click puzzle:ctl:2
+click puzzle:ctl:2
+click puzzle:ctl:2
+click puzzle:ctl:2
+click puzzle:ctl:2
+expect value ctl:2 value=150
+wait 100
+click puzzle:try
+wait 200
+skip
+expect flag solved.receiver true
+expect flag k_case_hint true
+click place:back
+click place:aft
+click place:d214
+expect scene s_cabin
+click place:listen
+wait 200
+skip
+expect said Five bells.
+click place:listen
+wait 200
+skip
+click place:listen
+wait 200
+skip
+click place:listen
+wait 200
+skip
+expect said The stool creaks.
+click place:door
+click place:forward
+click place:d235
+wait 200
+skip
+expect scene s_vestby_cabin
+click place:case
+click puzzle:up:1
+click puzzle:down:2
+click puzzle:up:4
+click puzzle:try
+wait 200
+skip
+expect flag f_case_opened true
+click puzzle:leave
+click place:door
+click place:aft
+click place:d214
+expect scene s_cabin
+test var catches
+click place:bunk
+wait 200
+skip
+# -- Day 4 --
+expect flag k_plate_secret true
+click place:door
+click place:stairs
+expect scene s_lounge
+click place:lidal
+wait 200
+skip
+click reply:1
+wait 200
+skip
+click reply:2
+wait 200
+skip
+expect flag f_d4_lidal_kari true
+click edge:right
+click place:stairs
+click place:forward
+click place:counter
+click place:tove
+wait 200
+skip
+click reply:2
+wait 200
+skip
+expect said arriving at Lysnes
+wait 200
+skip
+click place:leave
+click place:gangway
+wait 200
+skip
+click reply:1
+expect scene p4_station
+click place:log
+wait 200
+skip
+expect flag k_telegram1901 true
+click puzzle:leave
+click place:gangway
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect scene s_mailroom
+wait 200
+skip
+click place:table
+click puzzle:parcel:1
+click puzzle:bin:KVH-1
+wait 200
+skip
+expect said That's a harbor code, love.
+click puzzle:parcel:1
+click puzzle:bin:KVH-2
+click puzzle:parcel:2
+click puzzle:bin:KVH-1
+click puzzle:parcel:3
+click puzzle:bin:KVH-R
+click puzzle:parcel:4
+click puzzle:bin:KVH-PR
+click puzzle:parcel:5
+click puzzle:bin:QUERY
+click puzzle:parcel:6
+click puzzle:bin:KVH-1
+click puzzle:parcel:7
+click puzzle:bin:KVH-2
+click puzzle:parcel:8
+click puzzle:bin:KVH-R
+click puzzle:parcel:9
+click puzzle:bin:KVH-1
+click puzzle:parcel:10
+click puzzle:bin:KVH-PR
+wait 200
+skip
+expect flag solved.sorting true
+expect scene c_query
+click place:label
+wait 200
+skip
+wait 600
+wait 200
+skip
+expect talk
+wait 200
+skip
+click reply:1
+wait 200
+skip
+wait 200
+skip
+click reply:1
+wait 200
+skip
+wait 200
+skip
+click reply:1
+wait 200
+skip
+wait 200
+skip
+click reply:1
+wait 200
+skip
+wait 200
+skip
+expect flag f_lidal_confessed true
+click reply:1
+wait 200
+skip
+wait 200
+skip
+expect scene c_engraving
+click place:read
+wait 200
+skip
+click place:photo
+wait 200
+skip
+wait 600
+wait 200
+skip
+expect scene s_cabin
+wait 200
+skip
+click place:bunk
+wait 200
+skip
+# -- Day 5 --
+expect scene s_cabin
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect flag f_d5_news true
+click place:door
+click place:forward
+click place:bridge
+expect scene s_bridgewing
+wait 200
+skip
+click puzzle:turn:30
+click puzzle:turn:30
+click puzzle:draw
+click puzzle:mark:skerry
+click puzzle:turn:-30
+click puzzle:turn:-10
+click puzzle:turn:-10
+click puzzle:draw
+click puzzle:camp
+wait 200
+skip
+expect said They don't meet.
+click puzzle:clear
+click puzzle:mark:spire
+click puzzle:turn:30
+click puzzle:turn:30
+click puzzle:turn:30
+click puzzle:turn:30
+click puzzle:turn:30
+click puzzle:turn:30
+click puzzle:draw
+click puzzle:mark:skerry
+click puzzle:turn:30
+click puzzle:turn:30
+click puzzle:turn:30
+click puzzle:turn:30
+click puzzle:turn:30
+click puzzle:turn:30
+click puzzle:draw
+shot nb-chart.png
+click puzzle:camp
+wait 200
+skip
+expect flag f_chart_solved true
+expect said arriving at Kvalhamn
+wait 200
+skip
+# -- L4: ashore with the knife, but no cove: 17:00 comes --
+click place:back
+click place:gangway
+wait 200
+skip
+expect item item_knife
+expect scene p5_quay
+test advance 280
+wait 1500
+wait 200
+skip
+expect said Church bells in the town
+test advance 30
+wait 1500
+wait 200
+skip
+expect said lost: Through the museum windows
+click ending:try_again
+wait 300
+expect scene s_bridgewing
+expect flag f_chart_solved true
+expect flag f_tin_open nil
+test var phase
+state

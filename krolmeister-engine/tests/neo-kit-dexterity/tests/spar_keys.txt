@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# spar, changed: blocked by keys, one a place (1 the top); each block opens the opponent for a moment, and the
+# opening struck scores two more. A block (1) and an opening (2) win at 3.
+wait 300
+click place:spar2
+wait 400
+expect value attack:1 kind=attack
+key 49
+expect value stage:score 1
+expect value stage:lives 1
+wait 50
+click puzzle:opening:1
+expect solved spar2

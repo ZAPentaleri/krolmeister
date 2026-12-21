@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path: every link once, from node 1, spelling CODEC.
+wait 300
+click difficulty:easy
+click place:route
+click puzzle:node:1
+click puzzle:node:2
+click puzzle:node:3
+click puzzle:node:4
+expect target puzzle:node:1
+click puzzle:node:1
+wait 300
+expect solved route

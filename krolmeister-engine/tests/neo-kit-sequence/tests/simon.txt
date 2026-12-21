@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# Simon to level 3: the order drawn from the seed (red, yellow, green), one step more each round; no clicks
+# while a round is shown.
+wait 300
+click difficulty:easy
+click place:simon
+expect notarget puzzle:pad:red
+wait 900
+expect value round 1
+click puzzle:pad:red
+wait 1300
+expect value round 2
+click puzzle:pad:red
+click puzzle:pad:yellow
+wait 1700
+expect value round 3
+click puzzle:pad:red
+click puzzle:pad:yellow
+click puzzle:pad:green
+wait 100
+expect solved simon

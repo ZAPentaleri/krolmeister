@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# typed, lost after two wrong tries: the outcome leaves the puzzle and sets a flag; lost.typed_lose is set.
+wait 300
+click difficulty:normal
+click place:typed_lose
+type tower
+key 13
+wait 100
+expect said isn't right
+skip
+type beacon
+key 13
+wait 100
+skip
+expect lost typed_lose
+expect flag locked_out true
+expect notarget puzzle:field:1

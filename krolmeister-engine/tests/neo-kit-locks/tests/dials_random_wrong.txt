@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# Dials by chance: the faces drawn are never all right (random_right is false), so Try at once is a wrong try, and
+# the dials keep the faces drawn.
+wait 300
+click difficulty:easy
+click place:dials_random
+wait 100
+click puzzle:try
+expect said isn't right
+skip
+expect value dial:2 2
+expect value dial:3 3
+expect flag solved.dials_random nil

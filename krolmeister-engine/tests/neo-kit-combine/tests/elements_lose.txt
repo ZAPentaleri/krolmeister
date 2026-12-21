@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# A pair the table names nothing for: the pieces go back and it is a wrong try; a piece clicked in its slot goes back
+# too; the second wrong try loses the puzzle, and its outcome leaves.
+wait 300
+click place:elements_lose
+wait 100
+click puzzle:found:air
+expect target puzzle:copy:air
+click puzzle:copy:air
+expect notarget puzzle:copy:air
+click puzzle:found:water
+click puzzle:found:water
+expect said Nothing happens.
+expect notarget puzzle:copy:water
+skip
+click puzzle:found:air
+click puzzle:found:air
+skip
+expect lost elements_lose
+expect flag spoiled true
+expect notarget puzzle:found:air

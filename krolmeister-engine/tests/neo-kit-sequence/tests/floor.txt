@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# The paving floor: twelve stones lettered A to L, stepped on in the order H, E, A, L; each stays down.
+wait 300
+click difficulty:easy
+click place:floor
+click puzzle:cell:2:4
+expect part cell:2:4 pressed
+click puzzle:cell:2:1
+click puzzle:cell:1:1
+click puzzle:cell:3:4
+wait 100
+expect solved floor

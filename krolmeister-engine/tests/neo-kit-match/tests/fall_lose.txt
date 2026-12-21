@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# A one-column well: the first pair dropped by the space key fills it, the next lands with its top above the
+# board, and the play is lost.
+wait 300
+click place:fall_lose
+wait 150
+key 32
+expect value cell:3:1 kind=red
+expect value cell:2:1 kind=green
+key 32
+wait 100
+expect lost fall_lose
+expect flag topped true

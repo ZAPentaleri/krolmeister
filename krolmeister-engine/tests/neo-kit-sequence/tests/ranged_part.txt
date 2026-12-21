@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# A step within a range of another part's value: 1 counts only while the gauge reads 3 or 4. At 1 it is wrong; the
+# gauge turned to 3, 1 then 2 solve it.
+wait 300
+click difficulty:easy
+click place:ranged_part
+click puzzle:button:1
+expect said isn't right
+skip
+click puzzle:gauge
+click puzzle:gauge
+expect value gauge 3
+click puzzle:button:1
+click puzzle:button:2
+wait 100
+expect solved ranged_part

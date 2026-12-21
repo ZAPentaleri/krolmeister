@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# push on hexagons: a click on the cell to the east moves the figure; the west arrow brings it back; C (southeast)
+# pushes the box onto its goal: solved.
+wait 300
+click place:hex
+click puzzle:cell:1:2
+expect value piece:me pos=cell:1:2
+click puzzle:arrow:w
+expect value piece:me pos=cell:1:1
+key 67
+expect solved hex

@@ -1,0 +1,7 @@
+{
+  "winnable": true,
+  "problems": ["dead end", "unsolved puzzle", "unreached"],
+  "unreached": ["attic"],
+  "unsolved": ["hatch"],
+  "dead_end_step": "click item:key then click place:fire"
+}

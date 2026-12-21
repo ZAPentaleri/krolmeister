@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# A drag whose drop solves the puzzle, let go over the scene's toggle panel: the toggle puzzle does not open.
+wait 300
+click place:finish
+drag puzzle:piece:1 puzzle:slot:1
+expect solved finish
+wait 100
+expect notarget puzzle:done
+expect target place:toggle

@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# A board by level, easy: two buttons, and a second chance taken at once (no question) when A loses it:
+# the lost flag is gone with the rest of the game's state.
+wait 300
+click difficulty:easy
+click place:board
+expect target puzzle:a
+expect target puzzle:b
+expect notarget puzzle:c
+click puzzle:a
+expect notarget puzzle:second_chance:yes
+expect flag lost.board nil
+click puzzle:b
+expect solved board

@@ -1,0 +1,10 @@
+{ "goal": "puzzles",
+  "unsolvable": {
+    "swap_moves": "one move against a target score of 1000: a sample made to run out of moves",
+    "generated": "a target score of 2000 on a generated board: a sample of the board, not of winning it",
+    "hex": "a target score of 1000 on a 3 by 3 board: a sample of the turn, not of winning it",
+    "same_stuck": "no group to clear: a sample made to be stuck",
+    "fold_lose": "a sample made to be lost",
+    "fall_lose": "a sample made to be lost",
+    "rounds_lose": "a sample made to be lost",
+    "search_lens": "the zone needs a compass the game never gives: a sample of the refusal" } }

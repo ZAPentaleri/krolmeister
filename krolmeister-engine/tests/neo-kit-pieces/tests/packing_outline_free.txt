@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing by outline, a general change: a bar turned to any angle by a drag on its handle (above it), a quarter
+# turn round its middle, then laid upright in an upright outline.
+wait 300
+click difficulty:easy
+click place:pack_free
+expect value shape:1 angle=0
+drag 70 263 130 305
+expect value shape:1 angle=90
+drag 70 330 325 135
+wait 2000
+expect solved pack_free

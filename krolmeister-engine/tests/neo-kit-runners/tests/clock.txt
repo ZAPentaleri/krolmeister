@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# Clocks (runner `clock`): one counting down 2 s shown as a number (moved and recolored by the layout), one counting
+# up as a bar; at zero the puzzle is lost, resets, and both begin again.
+wait 300
+click place:clock
+wait 100
+expect value clock:timer 2
+expect value clock:up 0
+wait 1000
+expect value clock:timer 1
+expect value clock:up 1
+wait 1000
+expect lost clock
+expect value clock:timer 2
+expect value clock:up 0

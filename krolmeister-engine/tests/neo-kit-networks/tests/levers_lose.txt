@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# gated levers with five presses: presses on a lever still waiting do nothing but are not counted; five that leave it
+# unsolved lose it.
+wait 300
+click difficulty:easy
+click place:levers_lose
+click puzzle:cell:1:3
+click puzzle:cell:1:1
+click puzzle:cell:1:1
+click puzzle:cell:1:1
+click puzzle:cell:1:1
+click puzzle:cell:1:1
+wait 300
+expect lost levers_lose
+expect flag levers_jammed

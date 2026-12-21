@@ -1,0 +1,33 @@
+# Part of the Krolmeister Project (2019-2026).
+# Takes over structures. Board: piece 1 slides right into the empty cell; piece 2, at the right edge, slides left.
+# Shelf: piece 1 dragged from slot 1 to slot 3; a copy from the well picked and dropped in slot 2; the well's last
+# copy picked and refused by full slot 3; piece 1 dragged to slot 2 is refused too.
+wait 300
+click place:board
+click puzzle:piece:1
+expect value piece:1 pos=cell:1:2
+click puzzle:piece:2
+expect value piece:2 pos=cell:2:2
+click puzzle:piece:2
+expect value piece:2 pos=cell:2:3
+click puzzle:piece:2
+expect value piece:2 pos=cell:2:2
+click puzzle:done
+expect solved board
+click place:shelf
+expect value piece:1 pos=slot:1
+drag puzzle:piece:1 puzzle:slot:3
+expect value piece:1 pos=slot:3
+click puzzle:well
+expect var picks 1
+click puzzle:slot:2
+expect value piece:2 pos=slot:2
+click puzzle:well
+click puzzle:slot:3
+expect var drops 2
+click puzzle:slot:1
+expect var drops 3
+drag puzzle:piece:1 puzzle:slot:2
+expect value piece:1 pos=slot:3
+click puzzle:done
+expect solved shelf

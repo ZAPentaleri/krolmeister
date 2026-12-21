@@ -1,0 +1,32 @@
+# Part of the Krolmeister Project (2019-2026).
+# Rules and services together: Silver twice finds the extra answer (its flag, 5 tokens) and the chest stays open;
+# Boom loses it and the second chance (given inside `lose`) puts the game back as the chest opened (silver, boom and
+# the tokens gone, the extra answer to be found again); Silver twice and Gold three times then open it.
+wait 300
+click difficulty:easy
+click place:chest
+click puzzle:silver
+click puzzle:silver
+wait 100
+expect flag found_secret true
+expect var tokens 5
+expect target puzzle:gold
+click puzzle:boom
+wait 100
+expect lost chest
+expect target puzzle:second_chance:yes
+click puzzle:second_chance:yes
+wait 100
+expect var silver nil
+expect var boom nil
+expect var tokens nil
+expect flag found_secret nil
+click puzzle:silver
+click puzzle:silver
+wait 100
+expect var tokens 5
+click puzzle:gold
+click puzzle:gold
+click puzzle:gold
+wait 100
+expect solved chest

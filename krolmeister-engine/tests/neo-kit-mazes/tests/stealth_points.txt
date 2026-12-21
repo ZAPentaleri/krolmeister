@@ -1,0 +1,42 @@
+# Part of the Krolmeister Project (2019-2026).
+# stealth, changed: in points, a watcher looking down at the way; the player steps under it behind a hiding place.
+wait 300
+click place:stealth_points
+wait 100
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+expect value player x=380
+expect flag lost.stealth_points nil
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+wait 100
+expect solved stealth_points

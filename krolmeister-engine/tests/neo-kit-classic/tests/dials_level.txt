@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# On the hard level the first dial is given (set right and fixed, no arrows): only the second is turned.
+wait 300
+click difficulty:hard
+click place:dials
+wait 50
+expect value dial:1 4
+expect notarget puzzle:up:1
+click puzzle:up:2
+click puzzle:up:2
+click puzzle:try
+expect solved dials

@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# Mini golf changed: the hole moved to the left and relabeled by the layout, a bumper set in the middle, the ball
+# recolored. A shot pulled back down and to the right goes up and to the left past the bumper into the hole.
+wait 300
+click place:golf_moved
+down 640 520
+move 711 633
+up
+wait 400
+expect value ball x=527
+wait 3000
+expect solved golf_moved

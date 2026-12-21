@@ -1,0 +1,6 @@
+# Part of the Krolmeister Project (2019-2026).
+# letter_strip by rows: row 1 shifted until column 1 spells CAT; solved.
+wait 300
+click place:strip_cols
+click puzzle:shift:row:1:left
+expect solved strip_cols

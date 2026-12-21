@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# Dials turned by their arrows: 3 0 0 is wrong; 3 7 2 (the middle dial turned back past 0) opens it.
+wait 300
+click difficulty:easy
+click place:dials
+click puzzle:up:1
+click puzzle:up:1
+click puzzle:up:1
+click puzzle:try
+expect said isn't right
+skip
+click puzzle:down:2
+click puzzle:down:2
+click puzzle:down:2
+expect value dial:2 7
+click puzzle:up:3
+click puzzle:up:3
+click puzzle:try
+expect solved dials

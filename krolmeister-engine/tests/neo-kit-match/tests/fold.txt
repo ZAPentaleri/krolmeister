@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# A fold to the left: the right half laid over the left, two 2s becoming a 4 and a 4 landing on an empty cell;
+# then a slide joins the two 4s into the 8 that solves it.
+wait 300
+click place:fold
+click puzzle:fold:left
+expect value cell:1:1 kind=4
+expect value cell:1:2 kind=4
+expect value cell:1:4 kind=false
+expect value moves folds=1
+key 37
+expect solved fold

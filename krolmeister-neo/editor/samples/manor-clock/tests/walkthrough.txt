@@ -1,0 +1,28 @@
+# Part of the Krolmeister Project (2019-2026).
+# The Manor Clock, compiled by the editor, played to its win: the opening cutscene (passed with skip, its wait
+# clicked), the cook in the kitchen on Monday morning, sleep refused, the waiting panel opened from the menu, the
+# tall clock waited at until nine, and the cook found among the herbs.
+#   krolneo OUT/manor-clock --script samples/manor-clock/tests/walkthrough.txt --fonts FONTS
+wait 300
+expect said cutscene: opening
+skip
+expect said cutscene ended: opening
+expect flag opening_seen true
+click place:to_kitchen
+click place:cook_stove
+skip
+click edge:back
+click place:bed
+expect said far too early
+skip
+key 27
+click menu:wait
+expect target wait:1
+click wait:back
+click place:clock
+expect said waited: 60 minutes, 09:00
+skip
+click place:to_garden
+click place:cook_herbs
+skip
+expect said won:

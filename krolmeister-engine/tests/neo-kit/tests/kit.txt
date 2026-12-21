@@ -1,0 +1,82 @@
+# Part of the Krolmeister Project (2019-2026).
+# The puzzle kit, countdown, hints, timers, the clock and checkpoints, played by krolneo (tools/krolneo.cpp).
+wait 2100
+test var ticks
+click button:hint
+expect said Start with the order panel.
+skip
+click place:order
+click puzzle:piece:1
+click puzzle:piece:2
+click puzzle:piece:2
+click puzzle:piece:3
+expect flag solved.order true
+click place:match
+click puzzle:left:1
+click puzzle:right:1
+expect said isn't right
+skip
+click puzzle:left:1
+click puzzle:right:2
+click puzzle:left:2
+click puzzle:right:1
+expect flag solved.match true
+click place:sequence
+wait 1200
+click puzzle:button:green
+click puzzle:button:red
+click puzzle:button:blue
+expect flag solved.sequence true
+click place:custom
+click puzzle:square
+expect flag solved.custom true
+# hints in steps, inside a puzzle
+click place:lock
+click button:hint
+expect said The order panel has the figures.
+skip
+click button:hint
+expect said One, then two.
+skip
+click button:hint
+expect said It opens on 12.
+skip
+click puzzle:up:1
+click puzzle:up:2
+click puzzle:up:2
+click puzzle:try
+expect flag solved.lock true
+# a journal entry with a photo, a recording and its text alternative
+click place:camera
+click button:journal
+click journal:play:gate
+shot kit-journal.png
+click journal:close
+expect said The gate, chained shut.
+skip
+# a play-time timer stops in a conversation; the other timer runs on
+test var play_ticks
+test var ticks
+click place:guard
+wait 3000
+test var play_ticks
+test var ticks
+skip
+click reply:1
+skip
+# the Relaxed option (no_timers, declared by the old manifest key): no countdown runs
+click button:menu
+click menu:options
+click option:no_timers
+expect said option: no_timers = true
+expect option no_timers true
+click menu:back
+click menu:resume
+test advance 15
+expect flag ten_pm true
+state
+click place:doom
+expect said lost: The trap closed.
+click ending:try_again
+expect flag solved.order nil
+state

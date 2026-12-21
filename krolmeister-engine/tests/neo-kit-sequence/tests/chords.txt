@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# Chords: keys held down together, then Play; a wrong chord is wrong.
+wait 300
+click difficulty:easy
+click place:chords
+click puzzle:button:c
+click puzzle:play
+expect said isn't right
+skip
+expect part button:c normal
+click puzzle:button:e
+click puzzle:button:c
+expect part button:c pressed
+click puzzle:play
+click puzzle:button:d
+click puzzle:play
+click puzzle:button:g
+click puzzle:button:c
+click puzzle:button:e
+click puzzle:play
+wait 100
+expect solved chords

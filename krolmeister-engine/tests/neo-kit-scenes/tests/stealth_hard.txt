@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# The yard on the hard level (the patrol's time by level): the guard comes in under a second, so the walker hides at
+# once; still hidden while he stands there, it goes on to the back door.
+wait 300
+click difficulty:hard
+click place:yard
+click place:y1_on
+click place:crate
+wait 1000
+expect var yard_caught nil
+click place:y2_on
+expect solved yard

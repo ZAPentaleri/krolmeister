@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# paint over regions with a picture, tinted by the paint (multiply): each painted to its answer, which solves it.
+wait 300
+click difficulty:easy
+click place:paint_tint
+click puzzle:region:a
+expect value region:a color=red
+shot pieces-tint.png
+click puzzle:brush:blue
+expect var solved_count nil
+click 390 130
+wait 2000
+expect solved paint_tint

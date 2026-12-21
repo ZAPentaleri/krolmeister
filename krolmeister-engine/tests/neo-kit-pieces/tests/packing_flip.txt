@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing with flipping: an S shape clicked is flipped into a Z, then fills the Z-shaped board (from 100, 60).
+wait 300
+click difficulty:easy
+click place:pack_flip
+expect value shape:1 flipped=false
+click 95 245
+expect value shape:1 flipped=true
+drag 45 245 125 85
+wait 2000
+expect solved pack_flip

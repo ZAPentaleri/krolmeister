@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# watch: a figure peeks out at each window in turn; each clicked as it shows; the second wins.
+wait 300
+click place:watch
+wait 400
+expect value figure:1 kind=figure
+click puzzle:figure:1
+expect value stage:score 1
+wait 600
+click puzzle:figure:2
+expect solved watch

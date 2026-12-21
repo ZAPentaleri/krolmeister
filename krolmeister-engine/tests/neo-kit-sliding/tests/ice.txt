@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (ice): A dragged right stops at the wall; dragged down it slides to the bottom row.
+wait 300
+click place:ice
+drag puzzle:piece:A 200 130
+expect value piece:A pos=cell:1:2
+drag puzzle:piece:A 194 250
+expect solved ice

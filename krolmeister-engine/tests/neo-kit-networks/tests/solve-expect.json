@@ -1,0 +1,7 @@
+{ "goal": "puzzles",
+  "unsolvable": {
+    "lights_lose": "lost after two presses, and no two presses light the board: a sample made to be lost",
+    "levers_lose": "lost after five presses, fewer than the levers need: a sample made to be lost",
+    "chain_lose": "one charge, and its chain ends at four turns of the five wanted: a sample made to be lost",
+    "curls_lose": "one drop, and it cannot turn both curls: a sample made to be lost",
+    "gears_dir": "a three-gear train turns the output the driver's way, not the other: a sample that is never solved" } }

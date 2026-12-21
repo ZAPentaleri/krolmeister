@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# trace_race: a node not linked is refused; the player hops 1, 2, 4, 6, 7 ahead of the trace and reaches the target.
+wait 300
+click difficulty:normal
+click place:race
+wait 100
+click puzzle:node:4
+expect value piece:me pos=node:1
+click puzzle:node:2
+expect value piece:me pos=node:2
+click puzzle:node:4
+click puzzle:node:6
+expect value piece:trace pos=node:1
+click puzzle:node:7
+expect solved race

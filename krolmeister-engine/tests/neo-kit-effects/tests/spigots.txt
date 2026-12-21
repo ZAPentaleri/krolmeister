@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# step_targets by a part's value: three pulls on the first spigot and a release turn its wheel A to D (not yet
+# right), and the count is cleared; four more pulls go round to C. The second spigot pulled once and released turns
+# its wheel back from C to B: solved.
+wait 300
+click place:spigots
+click puzzle:spigot:1
+click puzzle:spigot:1
+click puzzle:spigot:1
+expect value pulls:1 3
+click puzzle:release
+expect value wheel:1 D
+expect value pulls:1 0
+expect value wheel:2 C
+click puzzle:spigot:1
+click puzzle:spigot:1
+click puzzle:spigot:1
+click puzzle:spigot:1
+click puzzle:release
+expect value wheel:1 C
+click puzzle:spigot:2
+click puzzle:release
+expect solved spigots

@@ -1,0 +1,72 @@
+# Part of the Krolmeister Project (2019-2026).
+# Three Rooms, as the editor compiles it, played through by krolneo (a test build):
+#   node tests/check.js samples/three-rooms OUT      then      krolneo OUT/three-rooms --script samples/three-rooms/tests/walkthrough.txt --fonts FONTS
+wait 500
+expect scene hall
+expect facing north
+click place:study_door_locked
+expect said Locked.
+skip
+click place:pell
+expect talk
+skip
+click reply:1
+skip
+expect notarget reply:2
+click reply:1
+skip
+expect notalk
+click place:desk
+expect scene drawer
+click place:key
+expect item key
+skip
+click edge:back
+expect scene hall
+click item:key
+click place:study_door_locked
+expect flag study_open true
+skip
+expect scene study
+wait 3500
+expect said A cold draft
+skip
+click place:safe
+click puzzle:leave
+click edge:back
+expect scene hall
+click place:study_door
+expect scene study
+click edge:back
+click place:pell
+skip
+click reply:1
+skip
+expect flag heard_code_hint true
+click reply:1
+skip
+click edge:right
+expect facing south
+click place:intercom
+expect said Deliveries
+skip
+click place:front_door_carving
+expect said 1947
+skip
+click edge:left
+click place:study_door
+expect scene study
+click place:safe
+click puzzle:up:1
+click puzzle:down:2
+click puzzle:up:3
+click puzzle:up:3
+click puzzle:up:3
+click puzzle:up:3
+click puzzle:down:4
+click puzzle:down:4
+click puzzle:down:4
+click puzzle:try
+expect said won:
+expect flag solved.safe true
+state

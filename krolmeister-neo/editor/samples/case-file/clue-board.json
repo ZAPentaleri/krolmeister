@@ -1,0 +1,32 @@
+{
+  "format": "krolmeister-clue-board",
+  "version": 1,
+  "title": "The Case File",
+  "cards": [
+    { "id": "truth", "type": "truth", "title": "Mr. Hale hid the ledger", "x": 420, "y": 20,
+      "text": "Mr. Hale moved the ledger into his own cabinet at noon, the hour he says he was at lunch, before the auditors could see it.",
+      "found": [], "needed_at": { "kind": "place", "ref": "office/cabinet" } },
+    { "id": "hale", "type": "suspect", "title": "Mr. Hale", "x": 240, "y": 200, "text": "The clerk.", "found": [] },
+    { "id": "penn", "type": "suspect", "title": "Mrs. Penn", "x": 640, "y": 200, "text": "The owner.", "found": [] },
+    { "id": "m_hale", "type": "motive", "title": "What the ledger shows", "x": 40, "y": 380, "text": "The audit would find his own entries.", "found": [{ "kind": "conversation", "ref": "penn" }] },
+    { "id": "means_key", "type": "means", "title": "The cabinet key", "x": 240, "y": 380, "text": "On his chain; nobody else has one.", "found": [{ "kind": "fact", "ref": "hale_key" }] },
+    { "id": "opp_noon", "type": "opportunity", "title": "Noon", "x": 440, "y": 380, "text": "The office empty over lunch.", "found": [{ "kind": "document", "ref": "memo" }] },
+    { "id": "a_hale", "type": "alibi", "title": "'At lunch, the whole hour'", "x": 240, "y": 560, "text": "His word only.", "found": [{ "kind": "reply", "ref": "hale/hello/1" }] },
+    { "id": "rh_penn", "type": "red_herring", "title": "The audit on Monday", "x": 640, "y": 380, "text": "She needs the ledger more than anyone.", "found": [{ "kind": "fact", "ref": "penn_audit" }] },
+    { "id": "c_noon", "type": "clue", "title": "Moved at noon", "x": 440, "y": 740, "text": "The memo says the ledger went to safekeeping at noon.", "found": [{ "kind": "fact", "ref": "moved_noon" }] },
+    { "id": "c_key", "type": "clue", "title": "Only he has the key", "x": 240, "y": 740, "text": "Mr. Hale keeps the cabinet key on his chain.", "found": [{ "kind": "reply", "ref": "hale/hello/2" }] },
+    { "id": "c_cabinet", "type": "clue", "title": "It's in his cabinet", "x": 640, "y": 740, "text": "Worked out in the notebook.", "found": [{ "kind": "deduction", "ref": "cabinet" }] }
+  ],
+  "links": [
+    { "from": "truth", "to": "hale", "label": "culprit" },
+    { "from": "truth", "to": "c_noon", "label": "" },
+    { "from": "truth", "to": "c_key", "label": "" },
+    { "from": "truth", "to": "c_cabinet", "label": "" },
+    { "from": "hale", "to": "m_hale", "label": "" },
+    { "from": "hale", "to": "means_key", "label": "" },
+    { "from": "hale", "to": "opp_noon", "label": "" },
+    { "from": "hale", "to": "a_hale", "label": "" },
+    { "from": "penn", "to": "rh_penn", "label": "" },
+    { "from": "c_key", "to": "means_key", "label": "shows" }
+  ]
+}

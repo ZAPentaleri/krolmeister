@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# throw, changed: counted down from 30. A throw at half power falls short of the bull (a miss); one on the ring takes
+# 10 off; one on the bull takes the last 20, to exactly zero.
+wait 300
+click place:throw2
+expect value stage:score 30
+down 640 300
+wait 500
+up
+wait 600
+expect value stage:score 30
+expect value throws 2
+down 640 370
+wait 1000
+up
+wait 600
+expect value stage:score 20
+down 640 300
+wait 1000
+up
+wait 600
+expect solved throw2

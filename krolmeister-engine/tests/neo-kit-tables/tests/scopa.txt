@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# Capture by sum with fourteen cards played by the opponent against itself: cards take pile cards adding
+# up to their value, a sweep scores, hands are dealt again, and red wins on cards and points.
+wait 300
+click place:scopa
+wait 8100
+expect value side:red cards=8
+expect value side:blue cards=6
+expect value side:blue score=1
+expect value table:turn winner=red

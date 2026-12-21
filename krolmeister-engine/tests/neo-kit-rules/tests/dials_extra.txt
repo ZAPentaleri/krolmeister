@@ -1,0 +1,25 @@
+# Part of the Krolmeister Project (2019-2026).
+# Dials judged on every change: one goal holds at the start (one light lit); a second answer (all threes) is found
+# first, sets its flag and leaves the puzzle open; then the first answer solves it.
+wait 300
+click place:dials
+wait 100
+expect part light:1 lit
+click puzzle:dial:1
+click puzzle:dial:1
+click puzzle:dial:2
+click puzzle:dial:2
+click puzzle:dial:3
+click puzzle:dial:3
+wait 100
+expect said A second answer.
+skip
+expect flag alt_found true
+expect flag answer.dials.alt true
+expect target puzzle:dial:1
+click puzzle:dial:1
+click puzzle:dial:1
+wait 100
+expect part light:2 lit
+click puzzle:dial:3
+expect solved dials

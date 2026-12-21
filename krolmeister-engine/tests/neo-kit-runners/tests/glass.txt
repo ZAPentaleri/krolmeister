@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# An hourglass of 3 s turned over after about 2 s: the time run becomes the sand left, so it runs out about 4 s
+# after the start, and the bell rung then is right.
+wait 300
+click place:glass
+wait 1700
+click puzzle:flip:a
+expect value clock:a 2
+wait 2050
+expect value clock:a 0
+click puzzle:ring
+expect solved glass

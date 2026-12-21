@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# a general change for bins, the turntable and flipping: a free parallelogram from a bin of one is laid on the
+# turntable, flipped there by its Flip button, and laid over the outline (its mirror image), which solves it.
+wait 300
+click difficulty:easy
+click place:pack_tt_free
+expect value bin:par left=1
+drag 105 255 680 110
+expect value shape:par:1 pos=turntable
+expect value bin:par left=0
+click puzzle:flip
+expect value shape:par:1 flipped=true
+shot pieces-turntable.png
+drag 680 110 375 85
+wait 2000
+expect solved pack_tt_free

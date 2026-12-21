@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# Balance with targets, the second platform moved by the layout and each showing its weight: five dragged onto
+# the second, three and four onto the first.
+wait 300
+click difficulty:easy
+click place:targets
+drag puzzle:w5 puzzle:pan:b
+expect value w5 pos=pan:b
+expect value pan:b total=5
+click puzzle:w3
+click puzzle:pan:a
+expect value pan:a total=3
+click puzzle:w4
+click puzzle:pan:a
+expect solved targets

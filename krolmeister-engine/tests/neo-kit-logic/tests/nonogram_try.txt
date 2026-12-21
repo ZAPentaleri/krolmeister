@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# A nonogram judged on Try, placed and sized by its options: Try too soon is a wrong try; a right click marks a cell
+# with a cross (and again takes it off); then solved.
+wait 300
+click difficulty:easy
+click place:nonogram_try
+click puzzle:cell:1:2
+click puzzle:try
+expect said isn't right
+skip
+right puzzle:cell:1:1
+expect value cell:1:1 x
+right puzzle:cell:1:1
+expect value cell:1:1 0
+right puzzle:cell:3:3
+click puzzle:cell:2:1
+click puzzle:cell:2:2
+click puzzle:cell:2:3
+click puzzle:cell:3:2
+click puzzle:try
+expect solved nonogram_try

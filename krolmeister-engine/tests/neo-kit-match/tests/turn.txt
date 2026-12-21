@@ -1,0 +1,6 @@
+# Part of the Krolmeister Project (2019-2026).
+# The eight cells round the one clicked turn clockwise, making a line of three.
+wait 300
+click place:turn
+click puzzle:cell:2:2
+expect solved turn

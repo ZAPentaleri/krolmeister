@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# throw with kinds of shot counted apart: two pebbles thrown at the window (two hits, the pebbles' count reached,
+# one pebble left); then the stone chosen and thrown: its hit reaches its count too, and the puzzle is solved.
+wait 300
+click place:throw3
+expect value kind:pebble chosen=true
+hold puzzle:board 1000
+wait 600
+expect value hits:pebble 1
+expect value kind:pebble left=2
+hold puzzle:board 1000
+wait 600
+expect value hits:pebble 2
+click puzzle:kind:stone
+expect value kind:stone chosen=true
+hold puzzle:board 1000
+wait 600
+expect solved throw3

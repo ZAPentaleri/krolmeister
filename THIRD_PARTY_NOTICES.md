@@ -1,0 +1,49 @@
+# Third-party notices
+
+The parts made by others that Krolmeister includes, and their licenses, for anyone distributing or building it.
+Krolmeister itself is under the MIT license (see [LICENSE](LICENSE)); each part below is under its own terms. Their full
+license texts are kept beside them in `krolmeister-engine/core/third_party/`, and are included with every build that
+contains them.
+
+| Part | Version | Where | License |
+|---|---|---|---|
+| Lua | 5.1.5 | `third_party/lua/` | MIT-style (Copyright © 1994-2012 Lua.org, PUC-Rio; see `COPYRIGHT`) |
+| Box2D | 2.0.1 | `third_party/box2d/` | zlib-style (Copyright © 2006-2007 Erin Catto; see `License.txt`) |
+| FDLIBM | 5.3 | `third_party/fdlibm/` | Sun Microsystems' notice: free to use, copy, modify and distribute, provided the notice is preserved (in each file; see `README.txt`) |
+| stb_image, stb_truetype, stb_vorbis | — | `third_party/stb/` | MIT or public domain, at the user's choice (Copyright © 2017 Sean Barrett; see `LICENSE`) |
+| Arimo (font) | — | `third_party/fonts/arimo/` | SIL Open Font License 1.1 (see `OFL.txt`) |
+| DejaVu Sans and DejaVu Sans Condensed (fonts) | — | `third_party/fonts/dejavu/` | Bitstream Vera and Arev font licenses; DejaVu changes in the public domain (see `LICENSE`) |
+| TeX Gyre Cursor (font) | — | `third_party/fonts/tex-gyre-cursor/` | GUST Font License 1.0 (see `GUST-FONT-LICENSE.txt`) |
+
+## Packager programs
+
+The packager programs (`krolmeister-package.exe` and `krolmeister-package-cli.exe`, built by
+`krolmeister-package/build.ps1`) are made with PyInstaller. They carry a Python runtime and the libraries below, each
+under its own terms. Each library's full license text ships with its source distribution on the Python Package Index
+(`https://pypi.org/project/<name>/`).
+
+| Part | Version | Role | License |
+|---|---|---|---|
+| Python | 3.13 | runtime | Python Software Foundation License 2.0 |
+| Tcl/Tk (through Python's tkinter) | 8.6 | the packager's window | BSD-style Tcl/Tk license |
+| PyInstaller bootloader | 6.22 | starts the program | GPL 2.0 or later, with an exception that allows distributing programs built with it under any license |
+| py7zr | 1.1 | reads .7z disc images | LGPL 2.1 or later |
+| pyppmd, pybcj, inflate64, multivolumefile | 1.3, 1.0, 1.0, 0.2 | py7zr's compression methods and split archives | LGPL 2.1 or later |
+| backports.zstd | 1.8 | py7zr's Zstandard support | Python Software Foundation License 2.0 |
+| brotli | 1.2 | py7zr's Brotli support | MIT |
+| pycryptodomex | 3.24 | py7zr's encrypted archives | BSD 2-clause, with parts in the public domain |
+| psutil | 7.2 | used by py7zr | BSD 3-clause |
+| texttable | 1.7 | used by py7zr | MIT |
+
+The LGPL libraries are included unmodified, as separate Python modules inside the program. Their sources are
+available from the Python Package Index at the versions named above, and `build.ps1` rebuilds the programs from this
+repository, so anyone can build them with changed versions of those libraries.
+
+## Video formats
+
+The Bink video decoders (`krolmeister-engine/core/src/media/bink1.cpp` and `bink2.cpp`) are the project's own code.
+Their constant tables (`bink1_tables.h`, `bink2_tables.h`, `bink2_flat.h`: codes, scan orders, quantizer scales and
+weights, audio band edges and run lengths) are facts of the formats. The decoding methods were learned from the public
+descriptions of the formats, among them FFmpeg's Bink decoder (first generation) and the Bink 2 decoders of Librempeg
+and NihAV, whose authors are thanked here; FFmpeg's decoder was also the reference the first-generation decoder's
+pictures and sound were checked against.

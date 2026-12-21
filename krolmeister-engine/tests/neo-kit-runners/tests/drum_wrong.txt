@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# A music box played with a wrong pin: the tune plays the pins as set (a rest where a column has none), and ends in
+# a wrong try.
+wait 300
+click place:drum
+click puzzle:cell:1:1
+click puzzle:cell:1:4
+click puzzle:knob
+wait 100
+expect part cell:1:1 lit
+wait 500
+expect part cell:2:2 normal
+expect part cell:1:1 normal
+wait 1800
+expect said isn't right

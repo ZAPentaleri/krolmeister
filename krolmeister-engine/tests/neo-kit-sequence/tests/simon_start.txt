@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# The simon preset's own start (its schema's start): red, green, blue, shown a step more each round, played back.
+wait 300
+click difficulty:easy
+click place:simon_start
+wait 900
+expect value round 1
+click puzzle:pad:red
+wait 1300
+expect value round 2
+click puzzle:pad:red
+click puzzle:pad:green
+wait 1700
+expect value round 3
+click puzzle:pad:red
+click puzzle:pad:green
+click puzzle:pad:blue
+wait 100
+expect solved simon_start

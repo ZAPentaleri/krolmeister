@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# A track, played by krolneo: a loop of six places, four steps on from the fifth come round to the third, which
+# sends a piece on to the fifth; one back from the first is the sixth; the runner is moved by hand.
+wait 300
+click place:track
+expect value runner pos=track:5
+expect value track:3 index=3
+click puzzle:probe
+expect var four track:3
+expect var sent track:5
+expect var back track:6
+click puzzle:runner
+click puzzle:track:2
+expect value runner pos=track:2

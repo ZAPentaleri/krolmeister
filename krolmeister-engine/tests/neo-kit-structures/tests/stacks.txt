@@ -1,0 +1,31 @@
+# Part of the Krolmeister Project (2019-2026).
+# Stacks, played by krolneo: two discs on three pegs, smaller on larger. Only the top disc may be taken, a larger
+# disc is refused on a smaller one, a wrong try first, a reset puts the discs back; the discs moved to the third peg solve it.
+wait 300
+click place:stacks
+expect value piece:1 pos=stack:1
+expect value piece:2 pos=stack:1
+click puzzle:try
+expect var tries 1
+click puzzle:piece:1
+expect var why not_top
+click puzzle:piece:2
+expect var why held
+click puzzle:stack:2
+expect value piece:2 pos=stack:2
+click puzzle:reset
+expect value piece:2 pos=stack:1
+click puzzle:piece:2
+click puzzle:stack:2
+expect value piece:2 pos=stack:2
+click puzzle:piece:1
+click puzzle:stack:2
+expect var why rule
+click puzzle:stack:3
+expect value piece:1 pos=stack:3
+click puzzle:piece:2
+click puzzle:stack:3
+click puzzle:probe
+expect var peg3 piece:1,piece:2
+click puzzle:try
+expect solved stacks

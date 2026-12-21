@@ -1,0 +1,7 @@
+# Part of the Krolmeister Project (2019-2026).
+# The manifest's `arcade` puts Arcade in the menu; it opens the arcade menu.
+wait 300
+click button:menu
+expect target menu:arcade
+click menu:arcade
+expect part arcade:empty normal

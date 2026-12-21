@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# Sorting with the tools bin moved and reshaped by the layout; a finished group keeps its pieces.
+wait 300
+click difficulty:easy
+click place:sort_moved
+click puzzle:piece:1
+click puzzle:zone:fruit
+click puzzle:piece:2
+click puzzle:zone:fruit
+click puzzle:piece:3
+click puzzle:zone:veg
+expect part zone:fruit correct
+expect notarget puzzle:piece:1
+expect value piece:1 pos=zone:fruit
+click puzzle:piece:4
+click puzzle:zone:tools
+expect solved sort_moved

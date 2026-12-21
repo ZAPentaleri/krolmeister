@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# trace_race at Hard (a faster trace, by level): the firewall passed first; passing the decoy at node 3 draws the
+# trace there although the player goes on by node 5 to node 6; the target is reached before the trace comes back.
+# Timed by the game clock: the trace (a link each 1000 ms at Hard, from 600 ms) reaches node 3 near 1600 ms and node 5
+# near 2600 ms; the check falls between, some 500 ms from either.
+wait 300
+click difficulty:hard
+click place:race_moved
+wait 100
+click puzzle:firewall:1
+click puzzle:firewall:1
+click puzzle:node:3
+click puzzle:node:5
+click puzzle:node:6
+wait 1100
+expect value piece:trace pos=node:3
+click 702 382
+expect solved race_moved

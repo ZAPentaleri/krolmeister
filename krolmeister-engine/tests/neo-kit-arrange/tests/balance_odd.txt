@@ -1,0 +1,26 @@
+# Part of the Krolmeister Project (2019-2026).
+# The odd coin found by weighing: coin 3 outweighs coin 1; coin 1 given as the answer is a wrong try; coin 3 in
+# the answer place solves it.
+wait 300
+click difficulty:easy
+click place:odd
+expect value c3 odd=heavier
+click puzzle:c1
+click puzzle:pan:left
+click puzzle:c3
+click puzzle:pan:right
+expect value beam tilt=level
+click puzzle:weigh
+expect value beam tilt=right
+expect value weigh left=1
+click puzzle:c1
+click puzzle:answer:1
+click puzzle:try
+expect said That coin is true.
+skip
+click puzzle:c1
+click puzzle:tray
+click puzzle:c3
+click puzzle:answer:1
+click puzzle:try
+expect solved odd

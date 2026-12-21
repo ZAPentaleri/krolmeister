@@ -1,0 +1,30 @@
+# Part of the Krolmeister Project (2019-2026).
+# Movers (runner `mover`): a guard walks the shortest way round a wall on a grid and solves the puzzle as it
+# arrives; a patrol goes to and fro along a route of cells, a ball bounces between bounds (its start moved by the
+# layout), a ghost follows a recorded path; a hound chases a hare that flees to a dead end, and catching it loses.
+# Timed by the game clock: each check falls midway between a mover's steps (a step each 600 ms for the guard's
+# walk, 500 ms for the patrol, 400 ms for the hound).
+wait 300
+click place:walk
+wait 300
+expect value guard pos=cell:1:1
+wait 1200
+expect value guard pos=cell:3:1
+wait 3500
+expect solved walk
+click place:patrol
+wait 250
+expect value guard pos=cell:1:1
+wait 1500
+expect value guard pos=cell:1:4
+wait 500
+expect value guard pos=cell:2:4
+wait 1500
+expect value guard pos=cell:1:2
+expect value ghost x=100
+test go room
+click place:chase
+wait 1000
+expect value hare pos=cell:1:6
+wait 2000
+expect lost chase

@@ -1,0 +1,29 @@
+# Part of the Krolmeister Project (2019-2026).
+# jigsaw judged on Try, its pieces picked and put by clicks: two pieces put in each other's places is a wrong try;
+# one taken back to the tray, the two put right, and Try solves it.
+wait 300
+click difficulty:easy
+click place:jig_try
+click puzzle:piece:2
+click puzzle:cell:1:1
+expect value piece:2 pos=cell:1:1
+click puzzle:piece:1
+click puzzle:cell:1:2
+click puzzle:piece:3
+click puzzle:cell:2:1
+click puzzle:piece:4
+click puzzle:cell:2:2
+click puzzle:try
+expect var wrong 1
+skip
+expect var solved_count nil
+click puzzle:piece:1
+click puzzle:tray
+expect value piece:1 pos=tray
+click puzzle:piece:2
+click puzzle:cell:1:2
+click puzzle:piece:1
+click puzzle:cell:1:1
+click puzzle:try
+wait 2000
+expect solved jig_try

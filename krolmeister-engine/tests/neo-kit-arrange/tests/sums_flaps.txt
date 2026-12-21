@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# Sums of hinged flaps: the top left flap flipped over onto the top right covers it; both read 0, and every row and
+# column meets its total.
+wait 300
+click difficulty:easy
+click place:flaps
+wait 50
+expect value cell:1:1 top=1
+expect value sum:row:1 6
+click puzzle:cell:1:1
+expect solved flaps

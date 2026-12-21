@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path in runs on hard: any kind in a run's middle (1, 4, 3 is not linked; 1, 2, 3 and 4, 5, 6 are), a press
+# that does not fit is a wrong try; the first large button moved by the layout.
+wait 300
+click difficulty:hard
+click place:bomb_levels
+click puzzle:node:1
+click puzzle:node:6
+expect said Not that one.
+skip
+click puzzle:node:4
+expect value node:4 used=true
+click puzzle:node:5
+click puzzle:node:6
+expect said Not that one.
+skip
+expect value node:6 used=nil

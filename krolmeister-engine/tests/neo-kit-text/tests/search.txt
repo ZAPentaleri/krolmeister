@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# typed, a search: "moon" lists two rows; the wrong one is a wrong try; "collins" finds The Moonstone by its keys,
+# and choosing it solves.
+wait 300
+click difficulty:normal
+click place:search
+expect notarget puzzle:result:1
+type moon
+expect target puzzle:result:2
+expect notarget puzzle:result:3
+click puzzle:result:1
+wait 100
+expect said isn't right
+skip
+type collins
+expect notarget puzzle:result:2
+click puzzle:result:1
+expect solved search

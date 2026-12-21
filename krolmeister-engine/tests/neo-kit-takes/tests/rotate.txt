@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# rotate: the tile by clicks (right click back), the wheel by its knob (eight steps) with the plate riding on it,
+# the lever dragged a quarter turn.
+wait 300
+click place:rotate
+click puzzle:tile
+expect value tile angle=90
+right puzzle:tile
+right puzzle:tile
+expect value tile angle=270
+click puzzle:knob
+expect value wheel angle=45
+expect value plate angle=45
+drag 570 190 540 230
+expect value lever angle=90
+click puzzle:done
+expect solved rotate

@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# The drop machine changed: the dropper sweeps to and fro by itself and drops where it is when clicked; no pins, a
+# funnel, two cases of other sizes and scores. A token dropped over the left falls into the 10; one dropped over the
+# right, into the 40.
+wait 300
+click place:drop_sweep
+wait 1700
+click puzzle:ball:pad
+wait 3000
+expect value ball:score score=10
+expect value case:low count=1
+wait 900
+expect value ball:pad drop_x=747
+click puzzle:ball:pad
+wait 4000
+expect solved drop_sweep

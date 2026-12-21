@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# Keys looked up in a table to spell a target; a wrong word at full length is a wrong try and clears.
+wait 300
+click difficulty:easy
+click place:table
+click puzzle:key:A
+click puzzle:key:A
+click puzzle:key:A
+expect said isn't right
+skip
+click puzzle:key:C
+expect value output E
+click puzzle:key:B
+click puzzle:key:back
+click puzzle:key:A
+type t
+wait 100
+expect solved table

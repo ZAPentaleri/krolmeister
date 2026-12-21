@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# catch, changed: two bands from the right; the near one stays empty. Enter drops the hook to the bottom; it passes
+# the empty band and takes the pike below (three points: the score to win).
+wait 300
+click place:catch3
+move puzzle:water
+wait 2300
+expect value band2:1 kind=pike
+key 13
+expect value hook open=1
+wait 900
+expect solved catch3

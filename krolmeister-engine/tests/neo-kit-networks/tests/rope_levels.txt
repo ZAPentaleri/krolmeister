@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path by length from the nodes' distances, by level: on hard 761 asks for the way by node 3 (400 + 361);
+# the way by node 2 (500, easy's answer) is not it.
+wait 300
+click difficulty:hard
+click place:rope_levels
+click puzzle:node:1
+click puzzle:node:2
+click puzzle:node:4
+wait 300
+expect flag solved.rope_levels nil
+click puzzle:clear
+click puzzle:node:1
+click puzzle:node:3
+click puzzle:node:4
+wait 300
+expect solved rope_levels

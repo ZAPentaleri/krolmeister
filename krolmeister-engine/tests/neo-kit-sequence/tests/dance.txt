@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# Dance steps on a grid, one a beat: up, right, down (a click on the cell below), down, any way (left), left;
+# by the pads, the arrow keys and a cell.
+wait 300
+click difficulty:easy
+click place:dance
+wait 850
+click puzzle:pad:up
+expect value dancer pos=cell:1:2
+wait 830
+key 39
+wait 830
+click puzzle:cell:2:3
+wait 830
+click puzzle:pad:down
+wait 830
+key 37
+expect part cell:3:2 lit
+wait 830
+click puzzle:pad:left
+wait 400
+expect solved dance

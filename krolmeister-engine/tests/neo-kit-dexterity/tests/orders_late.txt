@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# orders, changed: each order is timed (2 seconds); one not served in time is a miss, and with one life the puzzle
+# is lost and begins again.
+wait 300
+click place:orders2
+click puzzle:bin:ice
+click puzzle:plate:1
+wait 2100
+expect lost orders2
+expect value stage:lives 1

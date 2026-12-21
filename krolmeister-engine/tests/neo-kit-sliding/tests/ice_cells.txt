@@ -1,0 +1,7 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (ice), two moves allowed counted by the cell: the first slide passes two cells, spends both, and loses.
+wait 300
+click place:ice_cells
+drag puzzle:piece:A 250 130
+wait 300
+expect lost ice_cells

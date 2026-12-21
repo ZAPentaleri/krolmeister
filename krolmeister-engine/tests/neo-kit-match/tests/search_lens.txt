@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# A zone that needs an item held takes no click without it; the lens follows the pointer over the chart.
+wait 300
+click place:search_lens
+move puzzle:zone:island
+expect part lens normal
+click puzzle:zone:island
+expect value zone:island found=false

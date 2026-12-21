@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# Air hockey changed: the opponent moves (slowly, from its home by the right wall, already on its way to the puck as
+# the match begins). The player's mallet, driven up into the puck from below and to the left before the opponent
+# gets there, sends the puck past it into the top goal; first to one wins.
+wait 300
+click place:hockey2
+move 596 500
+wait 200
+expect value mallet:them x=767
+move 636 340
+wait 1000
+expect solved hockey2

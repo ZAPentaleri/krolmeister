@@ -1,0 +1,28 @@
+# Part of the Krolmeister Project (2019-2026).
+# Stages shown in turn, each its own demonstration (the first shown again after the wrong step), a stage's
+# outcome, and a wrong step back to the first stage: the whole order played again solves it.
+wait 300
+click difficulty:easy
+click place:stages_shown
+wait 100
+expect part button:1 lit
+expect notarget puzzle:button:1
+wait 700
+click puzzle:button:1
+click puzzle:button:2
+expect flag stage_one true
+wait 100
+expect part button:3 lit
+wait 700
+click puzzle:button:4
+expect said isn't right
+skip
+expect value stage 1
+wait 700
+click puzzle:button:1
+click puzzle:button:2
+wait 700
+click puzzle:button:3
+click puzzle:button:1
+wait 100
+expect solved stages_shown

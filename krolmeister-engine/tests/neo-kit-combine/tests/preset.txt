@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# The preset `combine`: two slots filled from the shelf; fire and earth give lava, lava and water give stone, the
+# kind wanted.
+wait 300
+click place:preset
+wait 100
+click puzzle:found:fire
+click puzzle:found:earth
+expect target puzzle:found:lava
+click puzzle:found:lava
+click puzzle:found:water
+wait 100
+expect solved preset

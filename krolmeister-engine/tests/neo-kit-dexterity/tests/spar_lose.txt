@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# spar: an attack not blocked strikes when its time is up; with one life the puzzle is lost and begins again.
+wait 300
+click place:spar
+wait 400
+expect target puzzle:attack:1
+wait 1100
+expect lost spar

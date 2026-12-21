@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# draw_path: node 2 refused as a start; 1, 2, 3, then back to 2 (one step back allowed), back to 1 refused; 4 (not
+# linked to 2) refused; on to 3 and 4.
+wait 300
+click place:path
+click puzzle:node:2
+expect var paths nil
+click puzzle:node:1
+click puzzle:node:2
+click puzzle:node:3
+expect var route node:1,node:2,node:3
+click puzzle:node:2
+expect var route node:1,node:2
+click puzzle:node:1
+expect var route node:1,node:2
+click puzzle:node:4
+expect var route node:1,node:2
+click puzzle:node:3
+click puzzle:node:4
+expect var route node:1,node:2,node:3,node:4
+expect part node:4 selected
+click puzzle:done
+expect solved path

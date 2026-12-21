@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# set_value: with the motor on, cuts at the carriage's place as deep as the lever's notch: 2 at the first place, 3
+# at the second, 1 at the third, which is the profile wanted.
+wait 300
+click place:lathe
+click puzzle:motor
+expect value motor on
+click puzzle:lever
+click puzzle:cut
+expect value depth:1 2
+click puzzle:carriage
+click puzzle:lever
+click puzzle:cut
+expect value depth:2 3
+click puzzle:carriage
+click puzzle:lever
+expect value lever 1
+click puzzle:cut
+wait 100
+expect solved lathe

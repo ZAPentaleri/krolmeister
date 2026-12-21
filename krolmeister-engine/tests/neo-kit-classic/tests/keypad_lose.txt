@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# Two wrong codes lose the keypad (the base's lose by tries, kept over the keypad's reset); its outcome leaves it.
+wait 300
+click difficulty:easy
+click place:keypad
+click puzzle:key:1
+click puzzle:key:1
+click puzzle:key:1
+skip
+expect target puzzle:key:1
+click puzzle:key:3
+click puzzle:key:3
+click puzzle:key:3
+skip
+wait 100
+expect lost keypad
+expect notarget puzzle:key:1

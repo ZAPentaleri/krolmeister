@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# fp_maze changed: the map shown, the Use button relabeled and moved, a switch that stays on (a second pull does
+# nothing), and a pusher in the middle of the second row that carries the walker on to the way out.
+wait 300
+click place:fp_push
+click puzzle:fp:use
+click puzzle:fp:use
+expect value view switch:1:1:S=true
+click puzzle:fp:forward
+click puzzle:fp:left
+click puzzle:fp:forward
+wait 100
+expect solved fp_push

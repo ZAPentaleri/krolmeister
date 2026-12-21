@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# connect chain with one charge, five turns wanted: the chain ends at four, the charge is spent and the puzzle is lost.
+wait 300
+click difficulty:easy
+click place:chain_lose
+wait 50
+expect value chain left=1
+click puzzle:cell:1:1
+wait 50
+expect value chain left=0
+wait 700
+expect lost chain_lose
+expect flag chain_out true

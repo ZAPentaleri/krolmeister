@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# Overlapping bins: the leek in the red region is wrong and moved to neither; apple in both, cherry in red only,
+# ball in round only solves it.
+wait 300
+click difficulty:easy
+click place:venn
+click puzzle:piece:4
+click puzzle:region:red
+click puzzle:piece:1
+click puzzle:region:both
+click puzzle:piece:2
+click puzzle:region:red
+click puzzle:piece:3
+click puzzle:region:round
+expect value piece:4 pos=region:red
+click puzzle:piece:4
+click puzzle:region:none
+expect solved venn

@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing by outline judged on Try, corner snap off: a triangle let go far off the board goes back to the tray; one
+# laid 40 points too far right spills over and leaves a gap, a wrong try; laid right, Try solves it.
+wait 300
+click difficulty:easy
+click place:pack_tan_try
+drag 60 320 340 80
+expect value shape:1 x=400
+drag 400 450 700 450
+expect value shape:2 pos=false
+drag 400 450 508 210
+expect value shape:2 x=440
+shot pieces-outline.png
+click puzzle:try
+expect var wrong 1
+skip
+drag 470 200 430 200
+expect value shape:2 x=400
+click puzzle:try
+wait 2000
+expect solved pack_tan_try

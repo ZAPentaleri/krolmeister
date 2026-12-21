@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# The kit's physics changed: gravity to the right, walls on other sides, a box, a ball and a three-cornered wedge of
+# their own sizes, the box and the ball restyled by the layout, a decoration added. All three come to rest inside the
+# goal's box against the right wall.
+wait 300
+click place:lean
+expect value crate x=400
+wait 3000
+expect value crate x=960
+expect value ball x=1000
+expect value wedge x=1019
+expect value wedge angle=32
+wait 3000
+expect solved lean

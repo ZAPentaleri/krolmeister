@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# The preset `combine` with a wrong try lost at once: water and water give nothing, said, and the puzzle is left.
+wait 300
+click place:preset_lose
+wait 100
+click puzzle:found:water
+click puzzle:found:water
+expect said Nothing happens.
+skip
+expect lost preset_lose
+expect flag fizzled true

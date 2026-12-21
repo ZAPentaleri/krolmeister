@@ -1,0 +1,36 @@
+# Part of the Krolmeister Project (2019-2026).
+# Skipping applies a cutscene's end: the opening skipped at once (its step, flag and the lamp's fade all applied, no
+# caption left), a cutscene in Lua that moves a place and keeps its look, and one that only a player who has seen it
+# may skip; and one played from a point.
+wait 300
+author {"cmd":"hello"}
+expect target cutscene:skip
+click cutscene:skip
+expect said cutscene skipped: intro
+expect flag intro_done true
+expect var intro_step 1
+author {"cmd":"eval","code":"neo.var.lamp = neo.layer('lamp', 'hall'):opacity()"}
+expect var lamp 0.4
+# The cellar door slides 120 points along its path and stays there.
+click place:door
+expect said cutscene: door_opens
+click cutscene:skip
+expect flag door_open true
+expect var door_then done
+author {"cmd":"eval","code":"neo.var.door_dx = neo.place_look('hall', 'door').dx"}
+expect var door_dx 120
+# The projector's film: not skippable until seen once to its end.
+click place:film
+expect notarget cutscene:skip
+wait 2000
+expect flag watched true
+expect said cutscene ended: must_watch
+click place:film
+expect target cutscene:skip
+click cutscene:skip
+expect said cutscene skipped: must_watch
+# Played from a point (as the editor's Play in the player does): what comes before is applied as a skip applies it.
+author {"cmd":"eval","code":"neo.cutscene.play('intro', { at = 2000 })"}
+expect var intro_step 2
+click cutscene:skip
+expect var intro_step 2

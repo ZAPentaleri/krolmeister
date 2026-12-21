@@ -1,0 +1,38 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "neo-knowledge-test",
+  "title": "Knowledge and documents (NEO test)",
+  "version": "1.0.0",
+  "maker": "The Krolmeister Project",
+  "start": "office",
+  "seed": 3,
+  "hints": true,
+  "player": { "name": "Ada", "color": "sky" },
+  "characters": { "clerk": { "name": "The clerk", "color": "gold" } },
+  "knowledge": {
+    "notebook": { "layout": "people" },
+    "wrong": "No, those two don't go together.",
+    "facts": [
+      { "id": "clerk_says_ten", "text": "The clerk says he left at ten.", "category": "alibi", "about": "clerk" },
+      { "id": "key_missing", "text": "The key to the safe is gone from its hook.", "category": "clue" }
+    ],
+    "deductions": [
+      { "id": "lied", "from": ["met_at_nine", "clerk_says_ten"], "text": "The clerk lied about when he left.",
+        "say": "He was here at nine. He lied to me.", "partial": "Something about the time...", "hint": "Two things about time don't agree." }
+    ],
+    "wrong_links": [ { "facts": ["key_missing", "clerk_says_ten"], "say": "The key has nothing to do with when he left." } ]
+  },
+  "documents": {
+    "docs": [
+      { "id": "diary", "title": "The clerk's diary", "kind": "book", "font": "arial",
+        "pages": [
+          { "heading": "Monday", "text": "Opened the shop. Quiet day." },
+          { "heading": "Tuesday", "text": "Money troubles again. If only the safe were mine.",
+            "spots": [ { "id": "money", "rect": [56, 140, 700, 120], "learn": ["motive_money"], "say": "Money troubles. A motive." } ] },
+          { "heading": "Wednesday", "text": "A page torn out after this one." }
+        ] }
+    ]
+  }
+}

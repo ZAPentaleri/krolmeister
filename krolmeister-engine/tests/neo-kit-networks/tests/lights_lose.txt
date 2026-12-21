@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# toggles with a move limit of two: two presses that leave it unsolved lose it (the outcome leaves, a flag set).
+wait 300
+click difficulty:easy
+click place:lights_lose
+click puzzle:cell:1:1
+click puzzle:cell:3:3
+wait 300
+expect lost lights_lose
+expect flag lights_out

@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (figure): sliding over a hole in the floor loses; the figure is back at its start.
+wait 300
+click place:figure_lose
+click puzzle:arrow:right
+wait 100
+expect lost figure_lose
+expect value piece:me pos=cell:1:1

@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# counter: each weight pressed counts one on the readout of presses.
+wait 300
+click place:counts
+click puzzle:w:1
+click puzzle:w:3
+click puzzle:w:3
+expect value presses 3

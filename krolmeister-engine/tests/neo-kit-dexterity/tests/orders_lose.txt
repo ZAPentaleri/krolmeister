@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# orders: a bun alone is not the order (a miss, the plate thrown out); a patty left on the grill burns, and served
+# over done with its bun it is the second miss: the puzzle is lost and begins again. Trash sends a held bun back.
+wait 300
+click place:orders
+click puzzle:bin:bun
+click puzzle:plate:1
+click puzzle:serve
+expect value stage:lives 1
+click puzzle:bin:patty
+click puzzle:station:grill
+wait 4500
+expect value piece:2 cook=over
+click puzzle:piece:2
+click puzzle:plate:2
+click puzzle:bin:bun
+click puzzle:trash
+click puzzle:bin:bun
+click puzzle:plate:1
+click puzzle:serve
+expect lost orders
+expect value stage:lives 2

@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# The draw runner, lost: only 2 picked; three numbers drawn (1, 4, then one more), never 2 and the score 0; the draw
+# over, its steps lose the puzzle.
+wait 300
+click place:lottery
+click puzzle:ball:2
+click puzzle:start
+wait 850
+expect value last 4
+expect value ball:2 hit=0
+expect value score 0
+wait 400
+expect lost lottery

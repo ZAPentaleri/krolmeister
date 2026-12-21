@@ -1,0 +1,12 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "neo-kit-services-test",
+  "title": "Puzzle kit services (NEO test)",
+  "version": "1.0.0",
+  "start": "room",
+  "seed": 11,
+  "currency": { "var": "tokens", "name": "brass tokens" },
+  "difficulty": { "levels": [ { "id": "easy", "name": "Easy" }, { "id": "hard", "name": "Hard" } ], "default": "easy" }
+}

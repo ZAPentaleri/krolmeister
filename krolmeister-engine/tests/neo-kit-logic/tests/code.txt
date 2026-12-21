@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# Code breaking: a row's pegs clicked through the colors, the row guessed; only the row in play takes clicks.
+wait 300
+click difficulty:easy
+click place:code
+click puzzle:peg:2:1
+expect value peg:2:1 nil
+click puzzle:peg:1:1
+click puzzle:peg:1:2
+click puzzle:peg:1:2
+click puzzle:peg:1:3
+click puzzle:peg:1:3
+click puzzle:peg:1:3
+click puzzle:peg:1:4
+click puzzle:peg:1:4
+click puzzle:peg:1:4
+click puzzle:peg:1:4
+click puzzle:submit
+wait 100
+expect solved code

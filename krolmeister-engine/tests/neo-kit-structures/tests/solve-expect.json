@@ -1,0 +1,8 @@
+{ "goal": "puzzles",
+  "unsolvable": {
+    "hex": "a sample of the hex grid's answers: its only spot is Probe, which writes variables; nothing in it solves it",
+    "hex_moved": "a sample of a moved hex cell: its only spot is Probe; nothing in it solves it",
+    "ring": "a sample of the ring grid's answers: its only spot is Probe; nothing in it solves it",
+    "ring_moved": "a sample of a moved ring sector: its only spot is Probe; nothing in it solves it",
+    "free": "a sample of a free grid's neighbors: its only spot is Probe; nothing in it solves it",
+    "track": "a sample of the track's walks: its only spot is Probe; nothing in it solves it" } }

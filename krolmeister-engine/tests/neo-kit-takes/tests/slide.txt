@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide: the tiles each slide one place into the gap ; bar 2 slides down until stopped,
+# bar 1 down onto it; bar 2 dragged up pushes bar 1 to the top.
+wait 300
+click place:slide
+click puzzle:tile:3
+expect value tile:3 x=340
+click puzzle:tile:2
+click puzzle:tile:1
+expect value tile:1 x=180
+click puzzle:bar:2
+expect value bar:2 y=340
+click puzzle:bar:1
+expect value bar:1 y=300
+drag puzzle:bar:2 540 200
+expect value bar:1 y=100
+expect value bar:2 y=140
+click puzzle:done
+expect solved slide

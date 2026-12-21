@@ -1,0 +1,148 @@
+{
+ "name": "Deutsch",
+ "note": "German: lines by id, the cue time of its long line's recording, the interface's words.",
+ "texts": {
+  "menu": "Menü",
+  "journal": "Tagebuch",
+  "options": "Optionen",
+  "back": "Zurück",
+  "language": "Sprache",
+  "voice_volume": "Lautstärke der Stimmen",
+  "caption_hold": "Untertitel warten auf einen Klick",
+  "on": "an",
+  "off": "aus",
+  "resume": "Fortsetzen",
+  "save": "Speichern",
+  "load": "Laden",
+  "new_game": "Neues Spiel",
+  "quit": "Beenden",
+  "choose_language": "Wähle eine Sprache"
+ },
+ "language": "de",
+ "lines": {
+  "xcf58993d": {
+   "source": "Languages and voices (NEO test)",
+   "text": "Sprachen und Stimmen (NEO-Test)",
+   "where": "manifest.json title"
+  },
+  "x9ac3a55b": {
+   "source": "Ada",
+   "text": "Ada",
+   "where": "manifest.json player.name"
+  },
+  "x478503eb": {
+   "source": "Guide",
+   "text": "Führer",
+   "where": "manifest.json characters.guide.name"
+  },
+  "x5675f954": {
+   "source": "Radio",
+   "text": "Funk",
+   "where": "manifest.json characters.radio.name"
+  },
+  "l_hello": {
+   "source": "Hello there.",
+   "text": "Hallo.",
+   "who": "guide",
+   "where": "main.lua:7"
+  },
+  "l_two": {
+   "source": "First part.|Second part.",
+   "text": "Erster Teil.|Zweiter Teil.",
+   "who": "guide",
+   "where": "main.lua:7",
+   "cues": [
+    1500
+   ]
+  },
+  "l_quiet": {
+   "source": "No recording for this one.",
+   "text": "Für diese Zeile gibt es keine Aufnahme.",
+   "who": "guide",
+   "where": "main.lua:7"
+  },
+  "l_ask": {
+   "source": "Ask me anything.",
+   "text": "Frag mich, was du willst.",
+   "who": "guide",
+   "where": "main.lua:13"
+  },
+  "l_who": {
+   "source": "Who are you?",
+   "text": "Wer bist du?",
+   "where": "main.lua:14"
+  },
+  "xd25ffaf8": {
+   "source": "Your guide.",
+   "text": "Dein Führer.",
+   "who": "guide",
+   "where": "main.lua:14"
+  },
+  "xe83b982f": {
+   "source": "The hall",
+   "text": "Die Halle",
+   "where": "main.lua:20"
+  },
+  "x9f84900a": {
+   "source": "A hall for trying languages.",
+   "text": "Eine Halle, um Sprachen auszuprobieren.",
+   "where": "main.lua:20"
+  },
+  "xeccd66bd": {
+   "source": "Greeter",
+   "text": "Begrüßer",
+   "where": "main.lua:22"
+  },
+  "xea69034b": {
+   "source": "Long speech",
+   "text": "Lange Rede",
+   "where": "main.lua:23"
+  },
+  "xbdb560bf": {
+   "source": "Quiet one",
+   "text": "Der Stille",
+   "where": "main.lua:24"
+  },
+  "x1ac93911": {
+   "source": "Wireless",
+   "text": "Funkgerät",
+   "where": "main.lua:25"
+  },
+  "l_radio": {
+   "source": "Calling all stations.",
+   "text": "An alle Stationen.",
+   "who": "radio",
+   "where": "main.lua:26"
+  },
+  "x547c290a": {
+   "source": "Letters",
+   "text": "Briefe",
+   "where": "main.lua:27"
+  },
+  "x5f0d29bf": {
+   "source": "I have {n} letters.",
+   "text": "Ich habe {n} Briefe.",
+   "where": "main.lua:28"
+  },
+  "x5cda7a31": {
+   "source": "Gramophone",
+   "text": "Grammofon",
+   "where": "main.lua:29"
+  },
+  "x6fcc9f24": {
+   "source": "Talker",
+   "text": "Redner",
+   "where": "main.lua:30"
+  },
+  "x8f6340c4": {
+   "source": "Sign",
+   "text": "Schild",
+   "where": "main.lua:31"
+  },
+  "x827117d1": {
+   "source": "The sign says OPEN.",
+   "text": "Auf dem Schild steht OFFEN.",
+   "where": "main.lua:31"
+  }
+ }
+}

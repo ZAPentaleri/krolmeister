@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# Light up: lamps light their row and column to a wall; every cell lit, no lamp lighting another, the numbered wall
+# touching that many lamps.
+wait 300
+click difficulty:easy
+click place:light_up
+click puzzle:cell:1:2
+click puzzle:cell:3:1
+wait 100
+expect value cell:3:1 1
+click puzzle:cell:2:3
+wait 100
+expect solved light_up

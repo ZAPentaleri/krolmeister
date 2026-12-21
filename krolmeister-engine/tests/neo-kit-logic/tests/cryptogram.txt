@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# A cryptogram whose letters are kept in a variable: a second cryptogram begins with them filled in.
+wait 300
+click difficulty:easy
+click place:cryptogram
+click puzzle:glyph:X
+click puzzle:key:C
+click puzzle:glyph:Y
+click puzzle:key:A
+expect value output CA_
+click puzzle:glyph:Z
+click puzzle:key:T
+wait 100
+expect solved cryptogram
+expect var glyphs X=C,Y=A,Z=T
+click place:cryptogram_again
+expect value output TAC-_
+click puzzle:glyph:W
+type s
+wait 100
+expect solved cryptogram_again

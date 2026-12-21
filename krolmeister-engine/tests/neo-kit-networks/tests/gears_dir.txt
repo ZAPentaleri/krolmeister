@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# gears whose output must turn against the driver: the train of three turns it the same way, so it is not solved;
+# a click on the driver turns the train (the gear of 50 four fifths as far, the other way).
+wait 300
+click difficulty:easy
+click place:gears_dir
+drag puzzle:gear:2 240 230
+wait 300
+expect value gear:3 driven=true
+expect value gear:3 dir=1
+expect target puzzle:gear:2
+click puzzle:gear:1
+expect value gear:1 angle=45
+expect value gear:2 angle=324
+expect value gear:3 angle=45

@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# Mini golf as it comes: the ball is pulled back from and let go; it rolls, slows and stops where it lies (a
+# stroke counted), and from there a second stroke runs it over the hole slowly enough to drop in.
+wait 300
+click place:golf
+down 640 520
+move 640 570
+up
+wait 3000
+expect value ball x=640
+expect value ball y=357
+expect value ball resting=true
+expect value ball:score used=1
+down 640 340
+move 640 430
+up
+wait 3000
+expect solved golf

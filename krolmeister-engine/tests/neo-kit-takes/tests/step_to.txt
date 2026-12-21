@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# step_to on a graph: node 3 is not linked to node 1 (refused); nodes 2, 3 and 4 in turn; Done: solved.
+wait 300
+click place:step
+click puzzle:node:3
+expect value piece:me pos=node:1
+click puzzle:node:2
+expect value piece:me pos=node:2
+click puzzle:node:3
+click puzzle:node:4
+expect value piece:me pos=node:4
+expect var moves 3
+click puzzle:done
+expect solved step

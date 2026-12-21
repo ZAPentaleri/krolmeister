@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# A click on the picture away from an object is a miss; one is allowed.
+wait 300
+click place:hidden_lose
+click puzzle:view
+wait 100
+expect lost hidden_lose
+expect flag hidden_lost true

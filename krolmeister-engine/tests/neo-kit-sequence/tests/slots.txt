@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# Order slots: each press fills the next slot; full, the order is judged, the slot in its right place marked.
+wait 300
+click difficulty:easy
+click place:slots
+click puzzle:button:r
+expect value slot:1 label=R
+click puzzle:button:g
+click puzzle:button:b
+wait 100
+expect said isn't right
+skip
+expect part slot:3 lit
+expect part slot:1 wrong
+click puzzle:button:g
+click puzzle:button:r
+click puzzle:button:b
+wait 100
+expect solved slots

@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# The kit's physics judged by a Try button: tried while the boxes still fall, it is wrong; tried once they have
+# rested for 2 seconds, it is solved.
+wait 300
+click place:stack_try
+wait 200
+click puzzle:try
+expect said That isn't right.
+expect value box:3 resting=false
+skip
+wait 3000
+expect value box:3 resting=true
+click puzzle:try
+expect solved stack_try

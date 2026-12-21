@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# Pieces swapped into order (C A B, then A C B, then A B C): each slot's piece is its value; solved once in order.
+wait 300
+click difficulty:easy
+click place:order
+expect value slot:1 C
+click puzzle:piece:1
+click puzzle:piece:2
+wait 50
+expect value slot:1 A
+expect flag solved.order nil
+click puzzle:piece:2
+click puzzle:piece:3
+expect solved order

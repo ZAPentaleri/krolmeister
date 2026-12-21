@@ -1,0 +1,6 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (rings): the ring turned once round; solved.
+wait 300
+click place:rings
+click puzzle:ring:1:cw
+expect solved rings

@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing with flipping, judged on Try: the S shape unflipped does not fit the Z-shaped board and is refused; Try
+# with nothing on the board is wrong; flipped by a click, it fits and Try solves it.
+wait 300
+click difficulty:easy
+click place:pack_flip_try
+drag 95 245 175 85
+expect value shape:1 pos=false
+click puzzle:try
+expect var wrong 1
+skip
+click 95 245
+expect value shape:1 flipped=true
+drag 45 245 125 85
+expect value shape:1 pos=cell:1:1
+click puzzle:try
+wait 2000
+expect solved pack_flip_try

@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# A belt: pieces come one at a time and are taken off into bins; one let ride off the end comes
+# round again at once when no other waits.
+wait 300
+click difficulty:easy
+click place:belt
+expect value piece:1 pos=queue:1
+wait 2500
+expect value piece:1 pos=belt:1
+click puzzle:piece:1
+click puzzle:zone:a
+expect value piece:1 pos=zone:a
+wait 1800
+expect value piece:2 pos=belt:1
+wait 6000
+expect value piece:2 pos=belt:4
+wait 2000
+expect value piece:2 pos=belt:1
+click puzzle:piece:2
+click puzzle:zone:b
+expect solved belt

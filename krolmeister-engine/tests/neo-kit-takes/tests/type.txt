@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# type: field 1 takes digits only, four at most; Back takes one off, Enter enters it. Field 2 is typed on the
+# screen's keys (C, A, T, then Back), in lower case.
+wait 300
+click place:type
+click puzzle:field:1
+type 12a3
+expect value field:1 123
+key 8
+type 345
+expect value field:1 1234
+key 13
+expect var entered 1234
+click puzzle:field:2
+click puzzle:typekey:3
+click puzzle:typekey:1
+click puzzle:typekey:20
+expect value field:2 cat
+click puzzle:typekey:back
+expect value field:2 ca
+click puzzle:done
+expect solved type

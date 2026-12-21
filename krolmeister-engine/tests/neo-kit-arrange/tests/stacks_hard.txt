@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# Stacks on the hard level: two discs.
+wait 300
+click difficulty:hard
+click place:hanoi
+expect notarget puzzle:disc:3
+click puzzle:disc:1
+click puzzle:stack:2
+click puzzle:disc:2
+click puzzle:stack:3
+click puzzle:disc:1
+click puzzle:stack:3
+expect solved hanoi

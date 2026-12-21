@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# The moment found by winding: the tape wound on at four times its speed, paused near 12 seconds (where the car
+# pulls away) and judged on Try.
+wait 300
+click place:tape
+expect value tape 0
+expect value tape mode=pause
+click puzzle:tape:wind
+expect value tape mode=wind
+wait 2900
+click puzzle:tape:pause
+expect value tape 12276
+expect value tape mode=pause
+click puzzle:try
+expect solved tape

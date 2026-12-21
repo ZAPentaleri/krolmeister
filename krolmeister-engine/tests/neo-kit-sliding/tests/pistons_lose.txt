@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (pushed), one move allowed: the push against the wall is refused and spends it: lost, the board as it was.
+wait 300
+click place:pistons_lose
+click puzzle:piston:row:1:left
+wait 100
+expect lost pistons_lose
+expect value piece:A pos=cell:1:1

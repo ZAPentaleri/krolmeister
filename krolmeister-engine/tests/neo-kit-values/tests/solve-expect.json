@@ -1,0 +1,3 @@
+{ "goal": "puzzles",
+  "unsolvable": {
+    "changed": "Done solves only with cell:2:2 at 2, and the maker's layout lets every cell hold only 0 and 1: a sample of the layout, never solved" } }

@@ -1,0 +1,90 @@
+# Part of the Krolmeister Project (2019-2026).
+# Cutscenes and schedules played: the opening cutscene through to its end (its step, flag and wait), the cook by the
+# clock (the kitchen in the morning, a conversation of her slot, the hall in the evening), the waiting panel and its
+# rules, sleep refused and then taken, the gardener out of the garden by day and in his shed at night, a cutscene on
+# entering the garden saved part way (it resumes after, as it says) and loaded.
+wait 300
+author {"cmd":"hello"}
+expect said cutscene: intro
+skip
+expect said cutscene ended: intro
+expect flag intro_done true
+expect var intro_step 1
+author {"cmd":"eval","code":"neo.var.seen = neo.cutscene.seen('intro')"}
+expect var seen 1
+# The cook: the kitchen from 06:00 to 14:00, talked to there.
+expect notarget place:cook_hall
+click place:to_kitchen
+expect target place:cook_stove
+click place:cook_stove
+skip
+expect flag met_cook true
+click edge:back
+# Waiting: an hour, then until the evening; the cook lays the table in the hall.
+click place:clock
+click wait:1
+expect said waited: 60 minutes, 09:00
+click place:clock
+click wait:2
+expect said waited: 540 minutes, 18:00
+expect target place:cook_hall
+author {"cmd":"eval","code":"neo.var.laying = neo.doing('cook') == 'laying the table'"}
+expect var laying true
+# Too early to sleep; waiting is refused while the game forbids it.
+click place:bed
+expect said I'm not tired yet.
+skip
+test set no_waiting true
+click place:clock
+expect said Not now.
+skip
+test set no_waiting false
+# The garden in the evening: no gardener (in the village); its cutscene plays as it is entered, saved part way.
+click place:to_garden
+expect scene garden
+expect said cutscene: garden_enter
+expect notarget place:gardener_beds
+key 27
+click menu:save
+click slot:1
+skip
+expect flag garden_seen true
+expect said cutscene ended: garden_enter
+# Loaded, the save resumes after the cutscene: its flag set again from the state it began in.
+test set garden_seen false
+key 27
+click menu:load
+click slot:1
+expect said cutscene skipped: garden_enter
+expect flag garden_seen true
+expect scene garden
+skip
+# Night: the gardener sleeps in his shed; sleep in the hall takes the clock to 07:00 the next day.
+click edge:back
+author {"cmd":"eval","code":"neo.clock.set(1, '23:00')"}
+click place:to_garden
+expect target place:gardener_shed
+expect notarget place:gardener_beds
+click edge:back
+click place:bed
+expect said slept: to day 2, 07:00
+# Day 2: the cook picks herbs in the garden from 09:00 to 12:00, before her every-day slot.
+author {"cmd":"eval","code":"neo.clock.set(2, '10:00')"}
+expect notarget place:cook_hall
+click place:to_garden
+expect target place:cook_herbs
+author {"cmd":"eval","code":"neo.var.at = neo.where('cook')"}
+expect var at garden
+author {"cmd":"eval","code":"neo.var.at = neo.where('cook', 3, '10:00')"}
+expect var at kitchen
+author {"cmd":"eval","code":"neo.var.at = neo.where('gardener', 2, '03:00')"}
+expect var at garden
+test set gardener_left true
+author {"cmd":"eval","code":"neo.var.at = neo.where('gardener', 2, '03:00')"}
+expect var at village
+# Until the next change here: from 10:00 on day 2, the hall's next comer is the cook, at 18:00.
+click edge:back
+click place:clock
+click wait:3
+expect said waited: 480 minutes, 18:00
+expect target place:cook_hall

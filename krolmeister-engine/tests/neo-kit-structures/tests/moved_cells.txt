@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# A hex cell and a ring sector moved by the layout: each is found, and clicked, where the layout puts it, no longer
+# where the grid first laid it.
+wait 300
+click place:hex_moved
+click puzzle:probe
+expect var at cell:1:1
+expect var old nil
+click 635 340
+expect var why empty
+click puzzle:leave
+wait 300
+click place:ring_moved
+click puzzle:probe
+expect var at cell:2:1
+click puzzle:leave

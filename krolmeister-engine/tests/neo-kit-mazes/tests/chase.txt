@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# maze_chase: each move of the player's, the pursuer takes two steps, across first; the wall under the top row keeps
+# it from coming down, and the player reaches the exit.
+wait 300
+click place:chase
+click puzzle:go:right
+expect value player pos=cell:3:2
+expect value pursuer:1 pos=cell:1:3
+click puzzle:go:right
+wait 100
+expect solved chase

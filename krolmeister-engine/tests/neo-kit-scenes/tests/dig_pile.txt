@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# The beach, sand thrown: digging by the rock throws sand on the dune in the other scene, so it takes a dig more;
+# without the shovel, nothing is dug at all.
+wait 300
+click difficulty:easy
+click place:beach
+click place:dune
+expect said You'd need something to dig with.
+skip
+test go gate
+click place:shovel
+click place:beach
+click place:dune
+click place:on
+click place:rock
+click place:back
+click place:dune
+expect noitem coin
+click place:dune
+expect item coin
+expect solved beach

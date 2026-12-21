@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# steer held: the right arrow pressed once steps the figure 40 points; held three seconds, it steps on every 150 ms
+# to the goal.
+wait 300
+click place:steer_held
+wait 100
+key 39
+expect value avatar x=120
+keydown 39
+wait 3000
+keyup 39
+wait 100
+expect solved steer_held

@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# The hedge maze, lost: three wrong tries (lose = { tries = 3 }) lose it; the walker is back at the entrance.
+wait 300
+click difficulty:easy
+click place:hedge
+click place:m1_right
+skip
+click place:m1_right
+skip
+click place:m1_left
+click place:m2_left
+skip
+expect lost hedge
+expect scene m1
+expect var hedge_wrong 3

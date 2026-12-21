@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# dots: joined 4-3-2-1, the order asked for drawn from the other end.
+wait 300
+click difficulty:easy
+click place:dots
+click puzzle:dot:4
+click puzzle:dot:3
+click puzzle:dot:2
+click puzzle:dot:1
+wait 300
+expect solved dots

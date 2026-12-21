@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# A puzzle with no id or title runs as its own kind.
+wait 300
+click place:nameless
+expect said A nameless hint.
+skip
+click puzzle:done
+expect var nameless_kind make

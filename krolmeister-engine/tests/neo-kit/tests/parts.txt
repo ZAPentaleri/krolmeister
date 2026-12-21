@@ -1,0 +1,75 @@
+# Part of the Krolmeister Project (2019-2026).
+# Puzzles changed by their layouts and options (parts moved, dials turned by a click and stopping at their ends,
+# pieces slid, pairs cleared on a wrong one, sequences that flash or fail, a latch, decorations and spots), and a
+# scene's layers (one faded in, one moved, a veil that takes no clicks), played by krolneo.
+test go parts
+expect notarget place:lamp
+# the layer moved by 200 points: its place is clicked where it is drawn
+click place:moved
+expect flag moved true
+# dials: a click on the face turns it on, stopping at the last symbol; solved as soon as right (no Try)
+click place:dials
+expect notarget puzzle:up:1
+expect notarget puzzle:try
+click puzzle:dial:1
+click puzzle:dial:1
+click puzzle:dial:1
+click puzzle:dial:1
+click puzzle:dial:1
+click puzzle:dial:2
+expect flag solved.dials true
+# order by sliding, tried with Try; the fourth slot moved by the layout
+click place:slide
+click puzzle:piece:1
+click puzzle:piece:4
+click puzzle:try
+expect flag solved.slide true
+# match: a wrong pair clears those joined
+click place:pairs
+click puzzle:left:1
+click puzzle:right:1
+expect notarget puzzle:right:1
+click puzzle:left:2
+click puzzle:right:3
+expect said isn't right
+skip
+expect target puzzle:right:1
+click puzzle:left:1
+click puzzle:right:1
+click puzzle:left:2
+click puzzle:right:2
+click puzzle:left:3
+click puzzle:right:3
+expect flag solved.pairs true
+# sequence: a wrong press flashes and begins again without words; a step repeated; a decoration; a spot of the maker's
+click place:flash
+click puzzle:bell
+expect flag bell true
+click puzzle:button:blue
+expect flag solved.flash nil
+click puzzle:button:red
+wait 400
+click puzzle:button:red
+click puzzle:button:blue
+expect flag solved.flash true
+# a wrong press that fails: the puzzle is left
+click place:fail
+click puzzle:button:red
+expect said isn't right
+skip
+expect notarget puzzle:button:blue
+# a latched lever: down once; locked as the puzzle is solved and shown 300 ms
+click place:latch
+click puzzle:lever
+expect var lever 1
+expect notarget puzzle:lever
+wait 400
+expect flag solved.latch true
+# the lamp's layer faded in; the moved layer moved back
+click place:light
+wait 600
+expect target place:lamp
+click place:lamp
+expect flag lamp true
+test layer lamp
+click place:moved

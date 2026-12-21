@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# A board made by the tiles generator from a fixed seed, refilled with tiles that make no line at once: the same
+# board every time, and a swap that makes a line scores the same every time.
+wait 300
+click place:generated
+expect value cell:1:1 kind=red
+expect value cell:2:3 kind=blue
+expect value cell:3:3 kind=red
+click puzzle:cell:2:3
+click puzzle:cell:3:3
+expect value moves made=1
+expect value score value=60

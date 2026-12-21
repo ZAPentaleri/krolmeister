@@ -1,0 +1,134 @@
+{
+  "format": "krolmeister-neo-editor",
+  "version": 1,
+  "game": {
+    "id": "three-rooms",
+    "title": "Three Rooms",
+    "version": "1.0.0",
+    "year": 2026,
+    "maker": "The Krolmeister Project",
+    "icon": "icon.png",
+    "screen": [640, 480],
+    "scene": [640, 400],
+    "start": { "scene": "hall", "facing": "north" },
+    "seed": 7,
+    "theme": { "scheme": "dark", "colors": { "accent": "#d9a95b", "accent_text": "#1a1408", "selected": "#43392a", "mark": "#ecc77e", "control_hover": "#4a4334" }, "sizes": {}, "font": "", "font_bold": "" },
+    "player": { "name": "You", "color": "sky", "voice": { "on": true, "pitch": 240, "speed": 1.1, "timbre": "soft", "variation": 0.3, "volume": 90 } },
+    "clock": { "on": true, "start_day": 1, "start": "09:00", "minutes_per_second": 0, "hours": 12 },
+    "take_sound": "sounds/chime.wav",
+    "on_start": [ { "kind": "task_add", "task": "study" } ]
+  },
+  "characters": [
+    { "id": "pell", "name": "Mr. Pell", "color": "gold", "shape": "person",
+      "voice": { "on": true, "pitch": 120, "speed": 0.9, "timbre": "reed", "variation": 0.25, "volume": 90 } },
+    { "id": "intercom", "name": "Intercom", "color": "teal", "filter": "intercom",
+      "voice": { "on": true, "pitch": 180, "speed": 1.2, "timbre": "bright", "variation": 0.3, "volume": 90 } }
+  ],
+  "items": [
+    { "id": "key", "name": "Brass key", "picture": "items/key.png", "icon": "key", "look": "A small brass key. It looks like it fits an old lock." }
+  ],
+  "flags": [
+    { "name": "study_open", "note": "The study door is unlocked." },
+    { "name": "saw_safe", "note": "The safe has been tried once." },
+    { "name": "heard_code_hint", "note": "Mr. Pell told where the code is." }
+  ],
+  "journal": [
+    { "id": "code", "text": "Mr. Pell: the safe opens on the year the house was built, carved over the front doors." },
+    { "id": "year", "text": "Carved over the front doors: 1947." },
+    { "id": "safe", "text": "The safe opened on 1947." }
+  ],
+  "tasks": [
+    { "id": "study", "text": "Get into the study." },
+    { "id": "safe", "text": "Open the safe in the study." }
+  ],
+  "handlers": [
+    { "name": "draft", "steps": [ { "kind": "say", "who": "player", "text": "A cold draft comes from somewhere." } ] }
+  ],
+  "scenes": [
+    {
+      "id": "hall", "title": "Hall", "color": "slate",
+      "facings": [
+        { "id": "north", "picture": "pictures/hall-north.png", "places": [
+          { "id": "study_door_locked", "label": "Study door", "rect": [250, 70, 140, 250], "kind": "door",
+            "when": { "any": false, "terms": [ { "kind": "flag", "name": "study_open", "is": false } ] },
+            "click": [ { "kind": "say", "who": "player", "text": "Locked." } ],
+            "uses": [ { "item": "key", "steps": [
+              { "kind": "flag", "name": "study_open", "value": true },
+              { "kind": "task_done", "task": "study" },
+              { "kind": "say", "who": "player", "text": "The key turns." },
+              { "kind": "go", "scene": "study" } ] } ] },
+          { "id": "study_door", "label": "Study door", "rect": [250, 70, 140, 250], "kind": "door",
+            "when": { "any": false, "terms": [ { "kind": "flag", "name": "study_open", "is": true } ] },
+            "click": [ { "kind": "go", "scene": "study" } ] },
+          { "id": "desk", "label": "Writing desk", "rect": [440, 220, 170, 110], "kind": "desk",
+            "click": [ { "kind": "zoom", "scene": "drawer" } ] },
+          { "id": "pell", "label": "Mr. Pell", "rect": [70, 130, 90, 200], "kind": "person",
+            "click": [ { "kind": "talk", "conversation": "pell" } ] }
+        ] },
+        { "id": "south", "color": "sand",
+          "description": "The front of the hall. Old oak doors lead outside; beside them, a brass intercom panel.",
+          "places": [
+          { "id": "front_door", "label": "Front doors", "rect": [220, 80, 200, 240], "kind": "door",
+            "look": "The way out. Not until I've seen the study.",
+            "when": { "any": false, "terms": [ { "kind": "flag", "name": "heard_code_hint", "is": false } ] } },
+          { "id": "front_door_carving", "label": "Front doors", "rect": [220, 80, 200, 240], "kind": "door",
+            "look": "Carved over the doors: 1947.",
+            "when": { "any": false, "terms": [ { "kind": "flag", "name": "heard_code_hint", "is": true } ] },
+            "click": [ { "kind": "journal", "entry": "year" }, { "kind": "say", "who": "player", "text": "Carved over the doors: 1947." } ] },
+          { "id": "intercom", "label": "Intercom", "rect": [470, 150, 60, 90], "kind": "panel",
+            "click": [ { "kind": "say", "who": "intercom", "text": "Front gate. Deliveries go round the back, thank you." } ] }
+        ] }
+      ]
+    },
+    {
+      "id": "drawer", "title": "Desk drawer", "color": "wood",
+      "description": "The desk's drawer, pulled open. Pencils, string, and something small and bright.",
+      "places": [
+        { "id": "key", "label": "Brass key", "rect": [280, 200, 80, 50], "kind": "item", "color": "gold",
+          "look": "A small brass key.", "click": [ { "kind": "give", "item": "key" } ] },
+        { "id": "pencils", "label": "Pencils", "rect": [120, 210, 110, 30], "kind": "panel", "color": "yellow",
+          "look": "Pencils, all of them blunt." }
+      ]
+    },
+    {
+      "id": "study", "title": "Study", "color": "night", "back": "hall",
+      "description": "A small study. Books to the ceiling, a reading lamp, and an iron safe in the corner.",
+      "on_enter": [
+        { "kind": "if", "when": { "any": false, "terms": [ { "kind": "lua", "code": "neo.visited(\"study\") == 1" } ] },
+          "then": [ { "kind": "task_add", "task": "safe" }, { "kind": "timer", "handler": "draft", "ms": 3000 } ] }
+      ],
+      "places": [
+        { "id": "books", "label": "Bookcase", "rect": [40, 60, 200, 260], "kind": "bookcase",
+          "look": "Ledgers, mostly. The house's accounts, back to the year it was built." },
+        { "id": "lamp", "label": "Lamp", "rect": [280, 150, 60, 120], "kind": "lamp", "look": "A green-shaded reading lamp." },
+        { "id": "safe", "label": "Safe", "rect": [420, 170, 150, 150], "kind": "safe",
+          "click": [ { "kind": "flag", "name": "saw_safe", "value": true }, { "kind": "puzzle", "puzzle": "safe" } ] }
+      ]
+    }
+  ],
+  "conversations": [
+    {
+      "id": "pell", "with": "pell", "start": "hello",
+      "on_end": [ { "kind": "clock", "minutes": 10 } ],
+      "nodes": [
+        { "id": "hello", "say": [ { "who": "", "text": "Ah, a visitor. The study is locked, I'm afraid." } ],
+          "replies": [
+            { "text": "Where might the key be?", "once": true, "say": [ { "who": "", "text": "Try the desk. I never lock the drawer." } ] },
+            { "text": "Do you know the safe's code?",
+              "when": { "any": false, "terms": [ { "kind": "flag", "name": "saw_safe", "is": true }, { "kind": "flag", "name": "heard_code_hint", "is": false } ] },
+              "steps": [ { "kind": "flag", "name": "heard_code_hint", "value": true }, { "kind": "journal", "entry": "code" } ],
+              "say": [ { "who": "", "text": "The year the house was built. It's carved over the front doors." } ] },
+            { "text": "Goodbye.", "done": true, "say": [ { "who": "", "text": "Good day." } ] }
+          ] }
+      ]
+    }
+  ],
+  "puzzles": [
+    { "id": "safe", "kind": "code", "title": "The safe's dial", "prompt": "Four figures.", "answer": "1947", "symbols": "0123456789",
+      "on_solve": [
+        { "kind": "task_done", "task": "safe" },
+        { "kind": "journal", "entry": "safe" },
+        { "kind": "win", "text": "Inside the safe: the deed to the house, and a note that says 'Well done.'" } ] }
+  ],
+  "scripts": [ "scripts/game.lua" ]
+}

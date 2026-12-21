@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# layer_order judged on Try, a click sending a pane back and a right click bringing it to the front (sky, house,
+# hill from the bottom at the start): out of order, Try is wrong; the house brought to the front, Try solves it.
+wait 300
+click difficulty:easy
+click place:layers_try
+click puzzle:try
+expect var wrong 1
+skip
+right 450 350
+expect value pane:house order=3
+expect value pane:hill order=2
+click puzzle:try
+wait 2000
+expect solved layers_try

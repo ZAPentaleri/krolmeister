@@ -1,0 +1,11 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "neo-kit-scenes-test",
+  "title": "Puzzle kit puzzles across scenes (NEO test)",
+  "version": "1.0.0",
+  "start": "gate",
+  "seed": 6,
+  "difficulty": { "levels": [ { "id": "easy", "name": "Easy" }, { "id": "hard", "name": "Hard" } ], "default": "easy" }
+}

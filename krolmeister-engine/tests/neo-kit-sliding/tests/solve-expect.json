@@ -1,0 +1,11 @@
+{ "goal": "puzzles",
+  "unsolvable": {
+    "tilt_lose": "one move allowed, two tilts needed: a sample made to be lost",
+    "push_lose": "two moves allowed, three needed to push the box home: a sample made to be lost",
+    "push_chase": "the chaser catches the figure whatever it does: a sample made to be lost",
+    "pegs_stuck": "no jump is left after the first: a sample made to be lost",
+    "shift_lose": "one move allowed, and no single shift lines the columns up: a sample made to be lost",
+    "pistons_lose": "one move allowed, and no single push sets the row: a sample made to be lost",
+    "figure_lose": "the only way to the goal slides over the hole: a sample made to be lost",
+    "ice_cells": "two cells of moves allowed, and the one slide that reaches the goal is longer: a sample made to be lost",
+    "hex_chase": "on ice the figure slides up to the chaser, which catches it: a sample made to be lost" } }

@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# typing_test: a letter no balloon carries costs a life; with one, the puzzle is lost and begins again.
+wait 300
+click place:typing
+wait 300
+type Z
+expect lost typing
+expect value stage:lives 1

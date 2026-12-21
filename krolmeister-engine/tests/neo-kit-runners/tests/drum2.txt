@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# A music box changed: bells pressed down on a 2 by 3 board, played row by row (the pressed bells of a row
+# together), the sound each part's own value, a flag as it ends.
+wait 300
+click place:drum2
+click puzzle:cell:1:2
+click puzzle:cell:2:1
+click puzzle:cell:2:3
+click puzzle:knob
+wait 100
+expect part cell:1:2 lit
+wait 500
+expect part cell:2:1 lit
+expect part cell:2:3 lit
+wait 600
+expect flag rang true

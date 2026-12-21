@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# The draw runner: 1 and 4 picked, the draw started; by the game's seed it draws 1 first (shown on `last`, marked
+# hit 1, the score 1), then 4: two picked numbers drawn, solved before the third draw.
+wait 300
+click place:lottery
+click puzzle:ball:1
+click puzzle:ball:4
+expect value ball:4 true
+click puzzle:start
+wait 450
+expect value last 1
+expect value ball:1 hit=1
+expect value score 1
+wait 400
+expect solved lottery

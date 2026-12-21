@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# A dodge game survived for 10 seconds: the ship steps right (the right arrow) out of the lane the rocks fall in,
+# into the lane of the coins, collecting them; no life is lost, and after 10 seconds the puzzle is solved.
+wait 300
+click difficulty:easy
+click place:dodge
+expect value stage:lives 3
+expect value ship x=300
+key 39
+expect value ship x=500
+wait 3200
+expect value stage:score 1
+wait 3000
+expect value stage:lives 3
+expect value stage:score 3
+wait 4000
+expect solved dodge

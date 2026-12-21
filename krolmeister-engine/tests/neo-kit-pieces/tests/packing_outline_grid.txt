@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing by outline, a general change: the board's cells (an L, from 100, 60 in 50-point cells) are the outline;
+# two squares and two triangles let go near their cells land on the 50-point grid; the two triangles share the
+# corner cell, and the L covered solves it.
+wait 300
+click difficulty:easy
+click place:pack_grid
+drag 45 245 128 88
+expect value shape:1 x=125
+expect value shape:1 y=85
+drag 107 245 122 137
+expect value shape:2 y=135
+drag 155 230 163 72
+expect value shape:3 x=175
+expect value shape:3 y=85
+expect var solved_count nil
+drag 245 262 189 102
+wait 2000
+expect solved pack_grid

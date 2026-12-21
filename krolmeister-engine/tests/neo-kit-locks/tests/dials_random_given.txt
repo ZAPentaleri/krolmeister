@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# Dials by chance, changed: the puzzle's own seed (99), faces as tables turned by a click, the first dial given (it
+# keeps its right face), judged as soon as right. Drawn: a a; the second turned on twice to c opens it.
+wait 300
+click difficulty:easy
+click place:dials_random_given
+wait 100
+expect value dial:1 b
+expect value dial:2 a
+expect value dial:3 a
+click puzzle:dial:2
+click puzzle:dial:2
+wait 100
+expect solved dials_random_given

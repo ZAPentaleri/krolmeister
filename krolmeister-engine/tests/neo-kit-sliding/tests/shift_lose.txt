@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# shift_rows with one move: a wrong shift spends it; lost, and reset.
+wait 300
+click place:shift_lose
+click puzzle:shift:row:1:right
+wait 100
+expect lost shift_lose
+expect flag solved.shift_lose nil

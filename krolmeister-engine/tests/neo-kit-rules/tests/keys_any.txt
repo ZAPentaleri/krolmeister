@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# The same keys in any order (mode any_order): every key of the list once, in another order.
+wait 300
+click place:keys_any
+click puzzle:key:1
+click puzzle:key:4
+expect target puzzle:key:2
+click puzzle:key:2
+expect solved keys_any

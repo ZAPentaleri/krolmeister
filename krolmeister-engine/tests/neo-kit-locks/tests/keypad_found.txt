@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# A found list: 22 is found (marked), 33 is wrong, 11 finds the last and opens it.
+wait 300
+click difficulty:easy
+click place:keypad_found
+type 22
+click puzzle:enter
+expect value found:2 done=true
+expect value found:1 done=false
+type 33
+click puzzle:enter
+expect said isn't right
+skip
+type 11
+click puzzle:enter
+expect solved keypad_found

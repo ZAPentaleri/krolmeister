@@ -1,0 +1,37 @@
+# Part of the Krolmeister Project (2019-2026).
+# A 6 by 6 nonogram made from seed 5, solved by play: Try with nothing lit is a wrong try, one cell lit wrongly
+# and lit again off, then the board's cells lit and Try solves it.
+wait 300
+click place:nonogram
+expect var pattern x..x.x/xxx.../xxx.xx/.xxx../x.xxxx/..xx..
+click puzzle:try
+expect said isn't right
+skip
+click puzzle:cell:6:6
+expect part cell:6:6 lit
+click puzzle:cell:6:6
+expect value cell:6:6 false
+click puzzle:cell:1:1
+click puzzle:cell:1:4
+click puzzle:cell:1:6
+click puzzle:cell:2:1
+click puzzle:cell:2:2
+click puzzle:cell:2:3
+click puzzle:cell:3:1
+click puzzle:cell:3:2
+click puzzle:cell:3:3
+click puzzle:cell:3:5
+click puzzle:cell:3:6
+click puzzle:cell:4:2
+click puzzle:cell:4:3
+click puzzle:cell:4:4
+click puzzle:cell:5:1
+click puzzle:cell:5:3
+click puzzle:cell:5:4
+click puzzle:cell:5:5
+click puzzle:cell:5:6
+click puzzle:cell:6:3
+click puzzle:cell:6:4
+expect part cell:5:6 lit
+click puzzle:try
+expect solved nonogram

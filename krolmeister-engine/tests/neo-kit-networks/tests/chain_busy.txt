@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# connect chain: while a chain runs no pipe takes a click; once it ends, a click starts a new one.
+wait 300
+click difficulty:hard
+click place:chain_open
+wait 50
+click puzzle:cell:1:1
+wait 30
+expect value chain running=true
+expect notarget puzzle:cell:1:1
+expect notarget puzzle:cell:1:2
+expect value chain clicks=1
+wait 700
+expect value chain running=false
+expect value chain ended=4
+click puzzle:cell:1:1
+wait 30
+expect value chain clicks=2
+expect value chain running=true

@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# Neighbors that differ (adjacent, filled), judged on every change, with a progress meter; and a variable's answer.
+wait 300
+click place:checker
+wait 100
+expect value progress share=0
+click puzzle:cell:1:2
+click puzzle:cell:2:1
+wait 100
+expect value progress share=0.714
+click puzzle:cell:2:3
+expect solved checker
+click place:gift
+wait 100
+expect solved gift

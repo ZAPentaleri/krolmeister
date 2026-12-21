@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# Buttons that need a tool held: the dust without the brush takes no press, so lifting with the tape is out of order.
+wait 300
+click difficulty:easy
+click place:prints
+click puzzle:button:dust
+click puzzle:hold_tape
+click puzzle:button:lift
+expect said isn't right
+skip
+expect flag solved.prints nil

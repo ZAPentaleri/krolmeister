@@ -1,0 +1,39 @@
+# Part of the Krolmeister Project (2019-2026).
+# Go fish lost at the hard level (strength 3), the player making the first legal move each turn.
+# Made by playing: each move's clicks come from the Probe spot, which is clicked before every move.
+wait 300
+click difficulty:hard
+test kit seed 9
+test set play_first true
+click place:fish_lose
+wait 200
+click puzzle:probe
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:card:16
+wait 150
+click puzzle:probe
+click puzzle:card:8
+wait 150
+click puzzle:probe
+click puzzle:card:8
+wait 150
+click puzzle:probe
+wait 1000
+expect lost fish_lose

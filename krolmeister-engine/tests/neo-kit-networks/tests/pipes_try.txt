@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# connect judged on Try: the pipe turned twice stands up again, Try is wrong, and one wrong try loses it.
+wait 300
+click difficulty:easy
+click place:pipes_try
+click puzzle:cell:1:2
+click puzzle:cell:1:2
+click puzzle:try
+skip
+wait 300
+expect lost pipes_try
+expect flag pipes_burst

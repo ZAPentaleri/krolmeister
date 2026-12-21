@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (tiles) with one random move: 2 was moved into the gap; it goes back and the board is solved.
+wait 300
+click place:tiles_shuffle
+expect value piece:2 pos=cell:1:3
+expect flag solved.tiles_shuffle nil
+click puzzle:piece:2
+expect solved tiles_shuffle

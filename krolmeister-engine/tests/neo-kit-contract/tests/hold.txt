@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# A hold that solves the puzzle while the button is still down: the release goes nowhere (not to the place under it).
+wait 300
+click place:hold
+expect var hold_opens 1
+down puzzle:gauge
+wait 400
+expect solved held
+up
+wait 100
+expect var hold_opens 1
+expect target place:hold

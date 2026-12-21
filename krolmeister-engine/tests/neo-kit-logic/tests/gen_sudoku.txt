@@ -1,0 +1,33 @@
+# Part of the Krolmeister Project (2019-2026).
+# A generated 4 by 4 sudoku (the generators' board from seed 4: one solution), solved by typing.
+wait 300
+click difficulty:easy
+click place:gen_sudoku
+expect value cell:1:2 2
+expect value cell:4:3 3
+click puzzle:cell:1:1
+type 3
+click puzzle:cell:1:3
+type 1
+click puzzle:cell:1:4
+type 4
+click puzzle:cell:2:2
+type 1
+click puzzle:cell:2:3
+type 2
+click puzzle:cell:2:4
+type 3
+click puzzle:cell:3:2
+type 3
+click puzzle:cell:3:3
+type 4
+click puzzle:cell:3:4
+type 2
+click puzzle:cell:4:1
+type 2
+click puzzle:cell:4:2
+type 4
+click puzzle:cell:4:4
+type 1
+wait 100
+expect solved gen_sudoku

@@ -1,0 +1,8 @@
+{
+ "name": "Ελληνικά",
+ "font": "courier",
+ "note": "Greek in a typeface without Greek letters: each is taken from the interface's own.",
+ "pictures": { "pictures/sign.png": "pictures/sign-el.png" },
+ "lines": { "l_hello": "Γειά σου." },
+ "texts": { "menu": "Μενού" }
+}

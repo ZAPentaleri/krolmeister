@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# The kit's physics, played by krolneo (tools/krolneo.cpp): three boxes dropped into a tray stack on its floor and
+# rest there; the goal `still` solves the puzzle once all three have rested for 2 seconds.
+wait 300
+click place:stack
+expect value box:1 resting=false
+wait 1500
+expect value box:1 y=570
+expect value box:2 y=510
+expect value box:3 y=451
+expect value box:3 resting=true
+expect value box:3 angle=0
+wait 1000
+expect value box:3 y=451
+expect target puzzle:leave
+wait 1500
+expect solved stack

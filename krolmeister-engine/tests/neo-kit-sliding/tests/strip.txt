@@ -1,0 +1,6 @@
+# Part of the Krolmeister Project (2019-2026).
+# letter_strip: column 3 shifted up; the top row reads CAT; solved.
+wait 300
+click place:strip
+click puzzle:shift:col:3:up
+expect solved strip

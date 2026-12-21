@@ -1,0 +1,17 @@
+/* Part of the Krolmeister Project (2019-2026). The inspector's look (js/authoring-panel.js), on the NEO design
+   tokens of editor.css (docs/spec/neo-design.md): a panel at the page's right while the game plays. */
+.inspector { width: 440px; flex: none; overflow: auto; background: var(--surface); border-left: var(--line-thin) solid var(--line); }
+.inspector-body { padding: var(--space-2) var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); }
+.inspector-head { display: flex; gap: var(--space-2); align-items: center; }
+.inspector-head .grow, .inspector .grow { flex: 1; }
+.inspector-controls { gap: var(--space-1); }
+.inspector-pane { display: flex; flex-direction: column; gap: var(--space-1); }
+.inspector .card { background: var(--raised); border-radius: var(--radius-panel); margin: 0; }
+.inspector .list-table td { font-size: var(--text-small); }
+.inspector .mono, .inspector-log { font-family: var(--font-mono); font-size: var(--text-small); }
+.inspector-log { display: flex; flex-direction: column; gap: 2px; }
+.inspector textarea { width: 100%; }
+.inspector .history-error td { color: var(--danger); }
+.inspector .history-scene td:nth-child(2) { font-weight: var(--weight-bold); }
+.inspector a { color: var(--accent); }
+@media (max-width: 1100px) { .inspector { width: 360px; } }

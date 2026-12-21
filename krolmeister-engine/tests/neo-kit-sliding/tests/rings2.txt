@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (rings): two rings sharing a place; the first turned on and back, then both on; solved.
+wait 300
+click place:rings2
+click puzzle:ring:1:cw
+click puzzle:ring:1:ccw
+expect value piece:p1 pos=cell:1
+click puzzle:ring:1:cw
+expect value piece:p4 pos=cell:1
+click puzzle:ring:2:cw
+expect solved rings2

@@ -1,0 +1,6 @@
+# Part of the Krolmeister Project (2019-2026).
+# A board drawn by chance from the manifest's fixed seed starts with no line made.
+wait 300
+click place:random
+test kit parts
+expect value score value=0

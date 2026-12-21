@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# beams judged on Try: Try with the mirror unturned is wrong, and loses it.
+wait 300
+click difficulty:easy
+click place:beams_try
+click puzzle:try
+skip
+wait 300
+expect lost beams_try
+expect flag beam_lost

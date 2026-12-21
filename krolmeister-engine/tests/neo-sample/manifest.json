@@ -1,0 +1,23 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "neo-sample-three-rooms",
+  "title": "Three Rooms (NEO sample)",
+  "version": "1.0.0",
+  "year": 2026,
+  "maker": "The Krolmeister Project",
+  "screen": [640, 480],
+  "scene": [640, 400],
+  "start": ["hall", "north"],
+  "main": "main.lua",
+  "icon": "icon.png",
+  "seed": 7,
+  "player": { "name": "You", "color": "sky", "voice": { "pitch": 240, "speed": 1.1, "timbre": "soft" } },
+  "voices": {
+    "pell": { "pitch": 120, "speed": 0.9, "timbre": "reed", "variation": 0.25 },
+    "intercom": { "pitch": 180, "speed": 1.2, "timbre": "bright" }
+  },
+  "clock": { "start_day": 1, "start": "09:00", "minutes_per_second": 0 },
+  "take_sound": "sounds/chime.wav"
+}

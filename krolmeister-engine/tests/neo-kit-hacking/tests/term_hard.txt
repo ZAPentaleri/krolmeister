@@ -1,0 +1,41 @@
+# Part of the Krolmeister Project (2019-2026).
+# terminal at Hard: "ping gate" is not enough; the hidden command "secret" (its outcome sets a flag) is needed too.
+# Up brings the last command back (shortened to "ping" by Back).
+wait 300
+click difficulty:hard
+click place:term_moved
+wait 100
+click puzzle:typekey:16
+click puzzle:typekey:9
+click puzzle:typekey:14
+click puzzle:typekey:7
+click puzzle:typekey:27
+click puzzle:typekey:7
+click puzzle:typekey:1
+click puzzle:typekey:20
+click puzzle:typekey:5
+click puzzle:typekey:enter
+wait 600
+expect flag gate_up true
+expect target puzzle:screen
+key 38
+click puzzle:typekey:back
+click puzzle:typekey:back
+click puzzle:typekey:back
+click puzzle:typekey:back
+click puzzle:typekey:back
+expect value screen value=ping
+click puzzle:typekey:back
+click puzzle:typekey:back
+click puzzle:typekey:back
+click puzzle:typekey:back
+click puzzle:typekey:19
+click puzzle:typekey:5
+click puzzle:typekey:3
+click puzzle:typekey:18
+click puzzle:typekey:5
+click puzzle:typekey:20
+click puzzle:typekey:enter
+wait 1500
+expect flag secret_found true
+expect solved term_moved

@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# Two clocks moved together (the second digital): two hours on the first make 2:00 and 3:00; the second alone a
+# minute back is wrong; the game clock is set to 2:00 as it is solved.
+wait 300
+click difficulty:easy
+click place:clock_linked
+click puzzle:hour:1:up
+click puzzle:hour:1:up
+expect value clock:2 180
+click puzzle:minute:2:down
+expect value clock:1 120
+click puzzle:try
+expect said isn't right
+skip
+click puzzle:minute:2:up
+click puzzle:try
+expect solved clock_linked
+expect var clock_now 02:00

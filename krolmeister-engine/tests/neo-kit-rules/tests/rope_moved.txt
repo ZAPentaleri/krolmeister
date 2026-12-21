@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# The rope changed: the goal's own links carry the lengths, the length is a range (6 to 7), a pulley is moved by the
+# layout: 1 4 3 2 (7 long) is right.
+wait 300
+click place:rope_moved
+click puzzle:node:1
+click puzzle:node:4
+click puzzle:node:3
+click puzzle:node:2
+click puzzle:try
+expect solved rope_moved

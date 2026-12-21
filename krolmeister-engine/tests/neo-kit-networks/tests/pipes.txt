@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# connect: the straight pipe turned a quarter joins the source to the target: here a right click turns it a quarter back.
+wait 300
+click difficulty:easy
+click place:pipes
+wait 50
+expect value cell:1:3 powered=false
+right puzzle:cell:1:2
+wait 300
+expect solved pipes

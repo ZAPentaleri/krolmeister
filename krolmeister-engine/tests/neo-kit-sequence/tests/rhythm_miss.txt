@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# A rhythm let pass: every beat missed, the track ends as a wrong try and begins again.
+wait 300
+click difficulty:easy
+click place:rhythm
+wait 9600
+expect said Too many beats missed.
+skip
+expect value score 0
+wait 850
+click puzzle:pad:1
+expect value score 1

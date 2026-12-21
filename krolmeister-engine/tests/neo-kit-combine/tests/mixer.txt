@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# A general change: slots and a shelf kind moved by the layout, three slots put together by a Mix part with what
+# they hold, the result made in the output place; two kinds give one result, three another.
+wait 300
+click place:mixer
+wait 100
+click puzzle:found:copper
+click puzzle:found:tin
+click puzzle:mix
+wait 100
+expect value made:alloy pos=out:1
+expect target puzzle:found:alloy
+click puzzle:found:tin
+click puzzle:found:fire
+click puzzle:found:copper
+click puzzle:mix
+wait 100
+expect solved mixer

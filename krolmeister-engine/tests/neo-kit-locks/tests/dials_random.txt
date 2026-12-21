@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# Dials that start at faces drawn by chance (the manifest's seed: 0 2 3); the first turned up once to 1 2 3 opens them.
+wait 300
+click difficulty:easy
+click place:dials_random
+wait 100
+expect value dial:1 0
+expect value dial:2 2
+expect value dial:3 3
+click puzzle:up:1
+click puzzle:try
+expect solved dials_random

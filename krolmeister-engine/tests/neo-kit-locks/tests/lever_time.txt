@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# Levers against the clock: two seconds go by with the order half done, and the puzzle is lost (its outcome leaves).
+wait 300
+click difficulty:easy
+click place:lever_time
+click puzzle:lever:1
+expect part lever:1 lit
+wait 2500
+expect lost lever_time
+expect flag too_slow true

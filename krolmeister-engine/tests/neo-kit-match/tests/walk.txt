@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# A figure walked by the buttons over the ground: the detector reads from the figure, not the pointer, rising to
+# full over the coin; digging where it stands finds the coin.
+wait 300
+click place:walk
+wait 50
+expect value detector near=33
+move puzzle:zone:coin
+wait 50
+expect value detector near=33
+click puzzle:walk:right
+click puzzle:walk:right
+click puzzle:walk:right
+click puzzle:walk:right
+click puzzle:walk:right
+wait 50
+expect value figure x=200
+expect value detector near=100
+click puzzle:walk:act
+expect flag coin_found true
+expect solved walk

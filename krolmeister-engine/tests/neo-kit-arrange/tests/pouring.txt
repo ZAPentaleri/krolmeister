@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# Pouring with a tap and a drain: four measured in the five with a five and a three.
+wait 300
+click difficulty:easy
+click place:jugs
+click puzzle:tap:tap
+click puzzle:jug:five
+expect value jug:five amount=5
+click puzzle:jug:five
+click puzzle:jug:three
+expect value jug:five amount=2
+click puzzle:jug:three
+click puzzle:drain
+click puzzle:jug:five
+click puzzle:jug:three
+expect value jug:three amount=2
+click puzzle:tap:tap
+click puzzle:jug:five
+click puzzle:jug:five
+click puzzle:jug:three
+expect solved jugs

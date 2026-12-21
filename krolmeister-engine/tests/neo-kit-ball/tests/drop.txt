@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# The drop machine: a token dropped where the table is clicked falls through the pins into a case: 10, then 30.
+wait 300
+click place:drop
+wait 300
+click 480 100
+wait 4000
+expect value ball:score score=10
+expect value ball:score left=2
+click 600 100
+wait 4000
+expect solved drop

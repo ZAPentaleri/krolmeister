@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# The goal facing, moved: the last beacon moved by the layout below the third, so the third must point down and the
+# last up (as it starts); turned right instead, the third does not do; turned on to down, it solves.
+wait 300
+click place:beacons_moved
+click puzzle:node:1
+click puzzle:node:2
+click puzzle:node:2
+click puzzle:node:2
+click puzzle:node:3
+expect value node:3 angle=90
+click puzzle:node:3
+expect solved beacons_moved

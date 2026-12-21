@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# Pieces slid, with a Try and the third slot moved by the layout: B C A tried is wrong; A slid to the front solves it.
+wait 300
+click difficulty:easy
+click place:slide
+click puzzle:try
+expect said Out of order.
+skip
+click puzzle:piece:3
+click puzzle:piece:1
+wait 50
+expect value slot:1 A
+expect value slot:3 C
+click puzzle:try
+expect solved slide

@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# Sums of lids opened, judged on Try: four and six open make ten (a wrong try); six shut and five open make nine.
+wait 300
+click difficulty:easy
+click place:lids
+click puzzle:cell:1:4
+click puzzle:cell:1:6
+expect value sum:row:1 10
+click puzzle:try
+expect said isn't right
+skip
+click puzzle:cell:1:6
+click puzzle:cell:1:5
+click puzzle:try
+expect solved lids

@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# walkers: Go with the door shut fails (said wrong, the walker back home); the door opened, Go brings it to the end.
+wait 300
+click difficulty:easy
+click place:walk
+click puzzle:go
+wait 900
+expect said It cannot get through.
+expect value walker:1 pos=cell:1:1
+skip
+click puzzle:cell:1:3
+expect value cell:1:3 open=1
+click puzzle:go
+wait 500
+expect solved walk

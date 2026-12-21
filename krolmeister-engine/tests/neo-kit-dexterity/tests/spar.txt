@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# spar: attacks come at the three guard places in turn; each blocked by a click before it strikes; two blocks win.
+wait 300
+click place:spar
+wait 400
+expect value attack:1 kind=attack
+click puzzle:attack:1
+expect value stage:score 1
+wait 500
+click puzzle:attack:2
+expect solved spar

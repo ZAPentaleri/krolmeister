@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# connect by wires to a pattern: 1-2 and 2-3 is not it; 2-3 taken back and 1-3 drawn is.
+wait 300
+click difficulty:easy
+click place:wires_pattern
+click puzzle:node:1
+click puzzle:node:2
+click puzzle:node:2
+click puzzle:node:3
+wait 100
+expect target puzzle:node:3
+click puzzle:node:2
+click puzzle:node:3
+click puzzle:node:1
+click puzzle:node:3
+wait 300
+expect solved wires_pattern

@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# A word search: a word chosen by its first and last letters (from either end), or by a drag; found words lit.
+wait 300
+click difficulty:easy
+click place:words
+click puzzle:cell:1:1
+click puzzle:cell:1:3
+expect value word:1 found=1
+expect value cell:1:2 found=1
+click puzzle:cell:3:3
+click puzzle:cell:3:1
+expect value word:2 found=1
+drag puzzle:cell:1:1 puzzle:cell:3:1
+wait 100
+expect solved words

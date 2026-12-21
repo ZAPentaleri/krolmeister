@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (tiles): 1 slides left into the gap, then 2 up; solved.
+wait 300
+click place:tiles
+click puzzle:piece:1
+expect value piece:1 pos=cell:1:1
+click puzzle:piece:2
+expect solved tiles

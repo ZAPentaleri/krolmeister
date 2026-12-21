@@ -1,0 +1,7 @@
+# Part of the Krolmeister Project (2019-2026).
+# The same sudoku's board on the hard level: fewer givens.
+wait 300
+click difficulty:hard
+click place:sudoku_moved
+expect target puzzle:cell:1:3
+expect notarget puzzle:cell:2:3

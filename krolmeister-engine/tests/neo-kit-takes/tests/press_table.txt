@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# press lengths through a table: .. reads 1 and - reads 2; with no separator the marks run on; the last two letters
+# are kept, so 1, 2, 1 leave 21; Done: solved.
+wait 300
+click place:morse_table
+click puzzle:key
+click puzzle:key
+wait 600
+expect value key text=1
+hold puzzle:key 400
+wait 600
+expect value key text=12
+expect value key marks=..-
+click puzzle:key
+click puzzle:key
+wait 600
+expect value key text=21
+click puzzle:done
+expect solved morse_table

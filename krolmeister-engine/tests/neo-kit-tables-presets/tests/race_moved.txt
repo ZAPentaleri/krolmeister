@@ -1,0 +1,63 @@
+# Part of the Krolmeister Project (2019-2026).
+# The battle race with its options and layout changed (see main.lua), won at strength 1: a card taken from
+# the rival, a place that carries on, a battle lost (back) and one won onto the end.
+# Made by playing: each move's clicks come from the Probe spot, which is clicked before every move.
+wait 300
+click difficulty:easy
+test kit seed 1
+click place:race_moved
+wait 200
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:mine:1
+click puzzle:track:4
+wait 150
+click puzzle:probe
+click puzzle:cards:rival1
+wait 150
+expect value side:player hand=4
+click puzzle:probe
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:mine:1
+click puzzle:track:6
+wait 150
+expect value side:player place=8
+click puzzle:probe
+click puzzle:card:5
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:mine:1
+click puzzle:track:11
+wait 150
+click puzzle:probe
+click puzzle:cards:rival1
+click puzzle:card:17
+wait 150
+expect value side:player place=8
+click puzzle:probe
+click puzzle:card:11
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:mine:1
+click puzzle:track:11
+wait 150
+click puzzle:probe
+click puzzle:cards:rival1
+click puzzle:card:15
+wait 150
+click puzzle:probe
+wait 1000
+expect solved race_moved

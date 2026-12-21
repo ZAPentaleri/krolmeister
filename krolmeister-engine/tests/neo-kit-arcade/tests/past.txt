@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# Walking past a hazard: the guard is moved up and down by a mover runner (the stage reads where it is); the walker
+# steps right through its path while it is at the far end, and reaching the door solves the puzzle.
+wait 300
+click difficulty:easy
+click place:past
+wait 700
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+key 39
+expect value walker x=900
+wait 200
+expect solved past

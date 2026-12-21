@@ -1,0 +1,37 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "neo-kit-text-test",
+  "title": "Puzzle kit quiz and text presets (NEO test)",
+  "version": "1.0.0",
+  "start": "room",
+  "seed": 9,
+  "characters": {
+    "clerk": {
+      "name": "Clerk",
+      "color": "gold"
+    },
+    "ada": {
+      "name": "Ada",
+      "color": "rose"
+    }
+  },
+  "difficulty": {
+    "levels": [
+      {
+        "id": "easy",
+        "name": "Easy"
+      },
+      {
+        "id": "normal",
+        "name": "Normal"
+      },
+      {
+        "id": "hard",
+        "name": "Hard"
+      }
+    ],
+    "default": "normal"
+  }
+}

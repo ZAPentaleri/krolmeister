@@ -1,0 +1,30 @@
+# Part of the Krolmeister Project (2019-2026).
+# beam: from the source to the right, the mirror at the row's end sends it up and off the board until it is turned;
+# then it goes down to the target. On a second board, a red filter colors the beam, and the red target is hit
+# only once the mirror under it sends it across.
+wait 300
+click place:beam
+wait 50
+expect value cell:1:2 beam=white
+expect value cell:2:3 beam=false
+expect value cell:3:3 hit=false
+expect part cell:1:2 lit
+expect part cell:2:2 normal
+click puzzle:cell:1:3
+wait 50
+expect value cell:2:3 beam=white
+expect value cell:3:3 hit=true
+expect part cell:3:3 lit
+click puzzle:cell:1:3
+wait 50
+expect value cell:3:3 hit=false
+expect part cell:3:3 normal
+click puzzle:leave
+click place:beam2
+wait 50
+expect value cell:2:1 beam=white
+expect value cell:3:1 beam=red
+expect value cell:3:3 hit=false
+click puzzle:cell:3:1
+wait 300
+expect solved beam2

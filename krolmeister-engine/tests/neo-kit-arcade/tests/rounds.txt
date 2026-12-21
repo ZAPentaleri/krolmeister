@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# Rounds: the first lasts 2 seconds, the second (faster) 2 more; after the second the puzzle is solved.
+wait 300
+click difficulty:easy
+click place:rounds
+key 39
+expect value stage:round 1
+wait 2300
+expect value stage:round 2
+wait 2200
+expect solved rounds

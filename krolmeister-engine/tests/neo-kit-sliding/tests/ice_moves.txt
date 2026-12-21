@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (ice), two moves allowed: A slides right over two cells (one move), then down over two (the second); solved.
+wait 300
+click place:ice_moves
+drag puzzle:piece:A 250 130
+expect value piece:A pos=cell:1:3
+wait 100
+drag puzzle:piece:A 258 250
+expect solved ice_moves

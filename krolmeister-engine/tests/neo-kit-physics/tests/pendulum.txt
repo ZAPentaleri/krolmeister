@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# A joint: a bob held at its distance from a pin swings down and comes to rest right below it.
+wait 300
+click place:pendulum
+wait 500
+expect value bob resting=false
+wait 8000
+expect solved pendulum

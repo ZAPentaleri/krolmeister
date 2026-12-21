@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# Pairs joined (each left one's value the right one joined to it); a wrong pair is said and clears them all; then
+# the three pairs solve it.
+wait 300
+click difficulty:easy
+click place:match
+click puzzle:left:1
+click puzzle:right:2
+wait 50
+expect value left:1 meow
+click puzzle:left:2
+click puzzle:right:1
+expect said They don't go together.
+skip
+wait 50
+expect value left:1 nil
+click puzzle:left:1
+click puzzle:right:2
+click puzzle:left:2
+click puzzle:right:3
+click puzzle:left:3
+click puzzle:right:1
+expect solved match

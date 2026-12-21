@@ -1,0 +1,220 @@
+# Part of the Krolmeister Project (2019-2026).
+# Panoramas and models played: a sphere turned by a key, the wheel, the edges and a drag, its places by direction,
+# by polygon and on the screen; a cube whose facings are directions (the edges turn to them, a drag comes to the
+# nearest, a facing's own rectangles stand where it looks, a facing's screen place only there); a lens turned to its
+# side (turn_model) by a drag; an item looked at closely and turned over to find a region seen only from below, a
+# hidden part shown; a sketch room; a box read from glTF and from GLB with regions by part and by point; a cylinder
+# held to its picture's height; a half strip held within its yaws; a save and a load keeping the view.
+wait 300
+expect scene gallery
+expect answer pano = 0 0 75
+shot gallery-start.png
+click place:lamp
+expect flag lamp true
+skip
+click place:hud
+expect flag map true
+key 39
+wait 400
+expect answer pano = 15 0 75
+wheel 1
+wait 100
+expect answer pano = 15 0 64
+wheel -1
+wait 100
+expect answer pano = 15 0 75
+click edge:right
+wait 500
+click edge:right
+wait 500
+expect answer pano = 105 0 75
+expect target place:scope
+click place:scope
+expect flag saw_ship true
+skip
+drag 640 360 340 360
+expect answer pano = 123 0 75
+click edge:right
+wait 500
+click edge:right
+wait 500
+expect answer pano = -147 0 75
+shot gallery-door.png
+click place:door
+wait 300
+# The cube: facings as directions.
+expect scene room
+expect facing north
+expect answer pano = 0 0 80
+expect target place:window
+expect notarget place:table
+shot room-north.png
+click edge:right
+wait 500
+expect facing east
+expect answer pano = 90 0 80
+click place:table
+expect item box
+skip
+click edge:right
+wait 500
+expect facing south
+click place:badge
+expect flag badge true
+click edge:right
+wait 500
+expect facing west
+expect var west 1
+drag 1000 360 400 360
+expect facing west
+drag 1000 360 400 360
+expect facing north
+expect answer pano = -15 0 80
+key 39
+wait 300
+key 39
+wait 300
+key 39
+wait 300
+key 39
+wait 300
+expect answer pano = 45 0 80
+# The lens: turned until its marked side faces the player.
+click place:lens
+wait 200
+expect answer pano = 45 0 80
+shot lens-start.png
+drag 640 330 460 330
+wait 300
+expect solved lens
+expect flag lens true
+# The music box looked at closely: turned over, the keyhole underneath; the crank shows the key.
+right item:box
+wait 200
+skip
+expect scene inspect:box
+expect notarget region:keyhole
+key 38
+key 38
+key 38
+key 38
+key 38
+key 38
+wait 100
+expect answer model item:box = 0 -90 1.00
+shot box-under.png
+click region:keyhole
+expect flag found_keyhole true
+skip
+click region:crank
+expect flag wound true
+skip
+shot box-key.png
+click edge:back
+wait 300
+expect scene room
+# The store room: a sketch, its facings by the edges.
+click place:store
+wait 300
+expect scene store
+shot store-sketch.png
+click place:crate
+wait 300
+expect scene boxview
+expect target region:front
+click region:front
+expect flag emblem true
+key 38
+key 38
+key 38
+key 38
+key 38
+key 38
+wait 100
+click region:keyhole
+expect flag gltf_keyhole true
+click place:glb
+wait 300
+expect scene glbview
+shot glb.png
+click region:lid
+expect flag glb_lid true
+click edge:back
+wait 300
+expect scene boxview
+click edge:back
+wait 300
+expect scene store
+click edge:left
+wait 500
+expect facing out
+click place:exit
+wait 300
+# The shore: a cylinder held to its picture's height.
+expect scene room
+expect facing north
+click edge:left
+wait 500
+expect facing west
+click place:shore_door
+wait 300
+expect scene shore
+key 37
+wait 300
+key 37
+wait 300
+key 37
+wait 300
+key 37
+wait 300
+key 38
+wait 300
+expect answer pano = -60 4 70
+shot shore.png
+click place:boat
+expect flag boat true
+key 39
+wait 300
+key 39
+wait 300
+key 39
+wait 300
+key 39
+wait 300
+click place:strip
+wait 300
+# The half strip: its yaw held within its picture.
+expect scene strip
+key 37
+wait 300
+key 37
+wait 300
+key 37
+wait 300
+key 37
+wait 300
+key 37
+wait 300
+expect answer pano = -60 0 60
+expect notarget edge:left
+key 39
+wait 300
+key 39
+wait 300
+key 39
+wait 300
+key 39
+wait 300
+click place:back
+wait 300
+expect scene room
+# A save keeps the view.
+key 39
+wait 300
+test save 1
+key 39
+wait 300
+expect answer pano = 30 0 80
+test load 1
+wait 100
+expect answer pano = 15 0 80

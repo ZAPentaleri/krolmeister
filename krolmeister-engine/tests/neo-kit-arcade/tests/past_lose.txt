@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# The walker stops in the guard's path: the guard comes through it, the only life is lost, and so the puzzle.
+wait 300
+click difficulty:easy
+click place:past
+key 39
+key 39
+expect value walker x=400
+wait 2500
+expect lost past
+expect value walker x=200

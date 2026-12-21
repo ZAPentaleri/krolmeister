@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# terminal drawn on a warped layer (a monitor at an angle), with scanlines: a declared command solves.
+wait 300
+click difficulty:normal
+click place:term_warp
+wait 100
+type whoami
+key 13
+expect solved term_warp

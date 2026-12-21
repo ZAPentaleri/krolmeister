@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# Two turning discs, one moved by the layout, each shifting every other letter, set until the text reads ATTACK.
+wait 300
+click difficulty:easy
+click place:discs
+click puzzle:disc:1
+click puzzle:disc:1
+click puzzle:disc:2
+wait 100
+expect solved discs

@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing with runs: the bar 1-2 dragged from the tray (from 20, 190) to the top row of the board (50-point cells from
+# 100, 60), the bar 3-4 to the bottom row: rows add up to 3 and 7, columns to 4 and 6; solved.
+wait 300
+click difficulty:easy
+click place:pack_runs
+drag 45 215 125 85
+expect value shape:1 pos=cell:1:1
+expect var solved_count nil
+drag 157 215 125 135
+wait 2000
+expect solved pack_runs

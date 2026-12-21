@@ -1,0 +1,626 @@
+# Part of the Krolmeister Project (2019-2026). MIT license.
+# The Escape Room at Larkmoor, played start to credits by krolneo (krolmeister-engine/core/tools/krolneo.cpp), the
+# shortest route of walkthrough.md with checks at each step:
+#   krolneo krolmeister-neo/demos/larkmoor --script krolmeister-neo/demos/larkmoor/tests/walkthrough.txt
+#           --fonts krolmeister-engine/core/third_party/fonts [--shots FOLDER]
+wait 300
+skip
+skip
+skip
+expect scene lobby
+expect item camera
+# ── Act 1: the lobby; Grandpa's first call before the phone is collected ──
+right item:phone
+expect talk
+skip
+skip
+skip
+expect notalk
+expect flag call1 true
+click place:sign_in
+skip
+skip
+skip
+expect flag k_odile_name true
+click place:study_door
+expect said Not yet!
+skip
+skip
+skip
+# 1. Toby's briefing; the phone goes in the basket
+click place:toby
+skip
+skip
+skip
+click reply:1
+skip
+skip
+skip
+expect flag a1_briefed true
+expect noitem phone
+expect notalk
+# 2. Into the study: the countdown starts, the second chance is kept
+click place:study_door
+skip
+skip
+skip
+expect scene study
+expect flag room_started true
+expect said checkpoint: room_start
+shot larkmoor-study.png
+# 3. The parade poster
+click place:poster
+expect scene poster
+skip
+skip
+skip
+expect flag k_elephant_pose true
+click edge:back
+# 4. P1: the elephant lock; a wrong try first, then trunk up, ears forward, tail curled
+click place:desk
+click puzzle:drawer
+expect said The drawer rattles
+skip
+skip
+skip
+click puzzle:trunk
+click puzzle:ears
+click puzzle:ears
+click puzzle:tail
+click puzzle:tail
+click puzzle:drawer
+expect flag a1_drawer_open true
+expect scene desk_open
+click place:drawer
+skip
+skip
+skip
+expect item room_key
+click puzzle:leave
+click edge:back
+expect scene study
+# an intercom hint from Toby (counted)
+click place:intercom
+expect said Hint time!
+skip
+skip
+skip
+# 5. P2: the songbird sings; its drawer holds the photo and the card
+click place:songbird
+expect scene songbird
+click place:keyhole
+expect said I need a key
+skip
+skip
+skip
+click item:room_key
+click place:keyhole
+wait 4500
+skip
+skip
+skip
+expect flag a1_bird_sung true
+shot larkmoor-songbird.png
+click place:base_drawer
+skip
+skip
+skip
+expect flag a1_trail1_found true
+expect item ada_photo_orig
+click edge:back
+# 6. The cabinet: a wrong song, then green, orange, yellow, red, blue
+click place:cabinet
+click place:buttons
+click puzzle:red
+click puzzle:red
+click puzzle:red
+click puzzle:red
+click puzzle:red
+expect said [Buzz.]
+skip
+skip
+skip
+click puzzle:green
+click puzzle:orange
+click puzzle:yellow
+click puzzle:red
+click puzzle:blue
+skip
+skip
+skip
+expect flag a1_cabinet_open true
+click place:doors
+skip
+skip
+skip
+expect item patent_drawing
+click puzzle:leave
+click edge:back
+# 7. P3: the toy shelf; the soldier's cam, then elephant, horse, top, soldier
+click place:shelf
+click place:elephant
+expect said 1889
+skip
+skip
+skip
+click place:soldier
+skip
+skip
+skip
+expect flag a1_cam_found true
+expect item cam_orig
+click place:arrange
+click puzzle:piece:1
+click puzzle:piece:3
+click puzzle:piece:2
+click puzzle:piece:4
+click puzzle:piece:3
+click puzzle:piece:4
+skip
+skip
+skip
+expect flag a1_shelf_done true
+click place:shelf_drawer
+skip
+skip
+skip
+expect item crank
+click edge:back
+# 8. P4: the jack lock: crank fitted, dials 9 5 2 1
+click place:door
+expect scene exitdoor
+click place:dials
+click puzzle:try
+expect said nothing to turn
+skip
+skip
+skip
+click puzzle:leave
+click item:crank
+click place:socket
+skip
+skip
+skip
+expect flag crank_fitted true
+click place:dials
+click puzzle:down:1
+click puzzle:up:2
+click puzzle:up:2
+click puzzle:up:2
+click puzzle:up:2
+click puzzle:up:2
+click puzzle:up:3
+click puzzle:up:3
+click puzzle:up:4
+click puzzle:try
+expect flag a1_escaped true
+expect said Pop!
+skip
+skip
+skip
+# 9. The debrief: Julian takes the finds back; Margo stays; the phone comes back
+expect talk
+expect scene lobby
+click reply:1
+skip
+skip
+skip
+expect noitem ada_photo_orig
+expect noitem cam_orig
+expect item phone
+expect said 1 hint!
+# ── Night 1 ──
+expect scene guestroom
+expect said Faint music
+# 10. The parlor: the lid closes, footsteps in the wall
+click place:bed
+expect said Not with music playing
+skip
+skip
+skip
+click edge:back
+expect scene landing
+click place:parlor
+skip
+skip
+skip
+expect flag n1_done true
+click edge:back
+# Gus in the hall, and the Clerk moved
+click edge:back
+expect scene lobby
+skip
+skip
+skip
+expect flag n1_gus true
+click place:study_door
+skip
+skip
+skip
+expect flag n1_clerk_moved true
+click place:door
+click place:stairs
+# 11. To bed
+click place:guestroom
+click place:bed
+skip
+skip
+skip
+expect said Tuesday morning
+# ── Day 2 ──
+# 12. Beatrice: the archive and the three old photos
+click edge:back
+click place:archive
+click place:beatrice
+skip
+skip
+skip
+click reply:2
+skip
+skip
+skip
+expect flag d2_beatrice_album true
+expect item oldphoto_study
+click reply:2
+skip
+skip
+skip
+expect notalk
+# the bed refuses until the photos and the call are done
+click edge:back
+click place:guestroom
+click place:bed
+expect said Those old photos
+skip
+skip
+skip
+click edge:back
+# 13. Gus: the clocks
+click edge:back
+click place:kitchen
+expect scene kitchen
+click place:gus
+skip
+skip
+skip
+click reply:2
+skip
+skip
+skip
+expect flag d2_gus_clocks true
+click reply:4
+skip
+skip
+skip
+# 14. Camera spot B: the hatch beside the range
+click place:camera_spot_b
+skip
+skip
+skip
+click puzzle:old
+expect said Same as it was.
+skip
+skip
+skip
+click puzzle:change
+skip
+skip
+skip
+expect flag photoB_done true
+expect flag k_kitchen_hatch true
+# 15. Camera spot A: the door under the owl
+click edge:back
+click place:study_door
+click place:camera_spot_a
+skip
+skip
+skip
+shot larkmoor-album.png
+click puzzle:change
+skip
+skip
+skip
+expect flag photoA_done true
+expect flag k_owl_door true
+# the owl is turned only at night in this route; the tall clock's wire first
+click place:door
+click place:stairs
+click place:tall_clock
+skip
+skip
+skip
+expect flag k_clock_wire true
+# 16. Grandpa: call 2 caught up, then call 3
+right item:phone
+skip
+skip
+skip
+expect flag call2 true
+expect flag call3 true
+expect flag e3_clock_story true
+expect said And another thing, Grandpa.
+# 17. To bed: Night 2
+click place:guestroom
+click place:bed
+skip
+skip
+skip
+expect said Twelve-fifty
+# ── Night 2 ──
+# 18. The parlor at one: the box plays; record it
+click edge:back
+click place:parlor
+skip
+skip
+skip
+expect flag n2_box_open true
+click place:music_box
+expect scene musicbox
+shot larkmoor-musicbox.png
+click item:camera
+click place:cylinder
+skip
+skip
+skip
+expect flag n2_recorded true
+click edge:back
+click edge:back
+# 19. Down to the lobby: the study door is open
+click edge:back
+skip
+skip
+skip
+click place:study_door
+skip
+skip
+skip
+# 20. The owl opens the bookcase
+click place:owl
+skip
+skip
+skip
+expect flag passage_open true
+click place:gap
+skip
+skip
+skip
+expect scene passage
+# 21. The boot prints photographed; the music lock seen
+click item:camera
+click place:bootprints
+skip
+skip
+skip
+expect flag n2_bootprints_photo true
+click place:winch
+skip
+skip
+skip
+expect flag n2_winch_seen true
+click puzzle:leave
+# 22. To bed: Day 3
+click edge:back
+click place:door
+click place:stairs
+click place:guestroom
+click place:bed
+skip
+skip
+skip
+expect said Wednesday morning
+# ── Day 3 ──
+# 23. Beatrice: the passage; Josiah's notebook
+click edge:back
+click place:archive
+click place:beatrice
+skip
+skip
+skip
+click reply:3
+skip
+skip
+skip
+expect flag d3_notebook_seen true
+click puzzle:leave
+# 24. The music lock: 5 3 1 3 5 8 (a wrong song first)
+click edge:back
+click edge:back
+click place:study_door
+click place:gap
+click place:winch
+click puzzle:key:1
+click puzzle:key:1
+click puzzle:key:1
+click puzzle:key:1
+click puzzle:key:1
+click puzzle:key:1
+expect said The keys spring back
+skip
+skip
+skip
+click puzzle:key:5
+click puzzle:key:3
+click puzzle:key:1
+click puzzle:key:3
+click puzzle:key:5
+click puzzle:key:8
+skip
+skip
+skip
+expect flag musiclock_solved true
+expect flag car_down true
+# 25. Gus moves the dresser
+click edge:back
+click place:door
+click place:kitchen
+click place:gus
+skip
+skip
+skip
+click reply:1
+skip
+skip
+skip
+expect flag dresser_moved true
+click reply:2
+skip
+skip
+skip
+# 26. The car's note
+click place:hatch
+click place:car
+skip
+skip
+skip
+expect flag car_note_read true
+click puzzle:leave
+# 27. Beatrice: the Clerk's key
+click edge:back
+click edge:back
+click place:stairs
+click place:archive
+click place:beatrice
+click reply:3
+skip
+skip
+skip
+expect item clerk_key
+click reply:3
+skip
+skip
+skip
+expect notalk
+# 28. To bed: Night 3 (the second chance kept on waking)
+click edge:back
+click place:guestroom
+click place:bed
+skip
+skip
+skip
+expect flag n3_started true
+expect said checkpoint: night3_start
+# ── Night 3 ──
+# 29. Gus in the study; the race starts
+click edge:back
+click edge:back
+click place:study_door
+skip
+skip
+skip
+expect flag race_started true
+# 30. The cam on the floor; the Clerk's works
+click place:cam_floor
+skip
+skip
+skip
+expect item cam
+click place:clerk_night
+click item:cam
+click puzzle:shaft
+skip
+skip
+skip
+expect flag cam_fitted true
+# 31. A wrong walk, then notch to the sun, and wind him
+click item:clerk_key
+click puzzle:keyhole
+expect said walks in a slow circle
+skip
+skip
+skip
+click puzzle:shaft
+click puzzle:shaft
+click item:clerk_key
+click puzzle:keyhole
+skip
+skip
+skip
+expect flag clerk_tested true
+# 32. Take the Clerk down to the kitchen hatch
+click place:clerk_night
+skip
+skip
+skip
+expect item clerk
+click place:door
+click place:kitchen
+click place:hatch
+# 33. The Clerk in the car; 4 + 2 + 1 lb; up twice (a wrong weight first)
+click item:clerk
+click place:car
+skip
+skip
+skip
+expect flag clerk_in_car true
+click place:controls
+click puzzle:w8
+click puzzle:up
+expect said Margo grabs the brake
+skip
+skip
+skip
+click puzzle:w8
+click puzzle:w4
+click puzzle:w2
+click puzzle:w1
+click puzzle:up
+skip
+skip
+skip
+click puzzle:up
+skip
+skip
+skip
+expect flag ladder_down true
+# 34. The pantry ladder
+click edge:back
+click edge:back
+click place:stairs
+click place:pantry
+click place:ladder
+skip
+skip
+skip
+expect scene workshop
+shot larkmoor-workshop.png
+# 35. P10: the lark lock: head forward, wings raised, tail fanned
+click place:case
+click puzzle:head
+click puzzle:wings
+click puzzle:wings
+click puzzle:wings
+click puzzle:tail
+click puzzle:tail
+click puzzle:tail
+skip
+skip
+skip
+expect flag case_open true
+# 36. The two letters
+click place:ada_letter
+click puzzle:leave
+click place:josiah_letter
+click puzzle:leave
+skip
+skip
+skip
+# 37. The evidence: the boot prints
+expect talk
+click reply:1
+skip
+skip
+skip
+expect flag caught_on_camera true
+expect flag ending_done true
+# 38. The epilogue, Grandpa's last call, the case summary
+skip
+skip
+skip
+skip
+skip
+skip
+expect flag epilogue_flew true
+expect flag call6 true
+expect said won: The Skylark flew
+shot larkmoor-end.png
+state

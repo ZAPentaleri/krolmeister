@@ -1,0 +1,141 @@
+# Part of the Krolmeister Project (2019-2026).
+# Knowledge and documents played: a letter read from a place (zoomed, its transcript, its spots), facts learned at
+# places, replies and conversation parts, the notebook's wrong links and deductions, the documents' list, a diary
+# read from the bar, a paper not kept, a save and a load, the board layout, a deduction's hint, and the win.
+wait 300
+expect scene office
+expect item diary
+expect noknows met_at_nine
+# The letter on the desk.
+click place:desk
+expect reading letter 1
+expect document letter
+click doc:zoom_in
+click doc:zoom_in
+click doc:zoom_out
+click doc:read
+shot letter-read.png
+click doc:read
+click doc:zoom_out
+click doc:spot:nine
+expect knows met_at_nine
+expect said learned: met_at_nine (document:letter/1)
+click doc:next
+expect reading letter 2
+click doc:spot:ps
+expect flag read_ps true
+skip
+key 37
+expect reading letter 1
+click doc:close
+expect reading none
+expect var letter_closed 1
+# The hook, the drawer.
+click place:hook
+expect knows key_missing
+expect said learned: key_missing (place:office/hook)
+skip
+click place:drawer
+expect knows drawer_note
+expect knows hidden_fact
+skip
+# The clerk: a reply and a part that teach.
+click place:clerk
+skip
+click reply:1
+skip
+expect knows clerk_says_ten
+expect said learned: clerk_says_ten (reply:clerk/hello/1)
+click reply:1
+skip
+expect said learned: key_missing
+click reply:2
+skip
+expect notalk
+# A deduction's hint, once its facts are all known.
+click button:hint
+expect said Two things about time don't agree.
+skip
+# The notebook: a wrong link with words of its own, one with the game's words, then the deductions.
+click button:journal
+click journal:notebook
+shot notebook-people.png
+click fact:key_missing
+click fact:clerk_says_ten
+click notebook:link
+expect said link: key_missing+clerk_says_ten -> wrong
+expect nodeduced lied
+click notebook:clear
+click fact:met_at_nine
+click fact:drawer_note
+click notebook:link
+expect said link: met_at_nine+drawer_note -> wrong
+expect notarget fact:hidden_fact
+click notebook:clear
+click fact:met_at_nine
+click fact:clerk_says_ten
+click notebook:link
+expect deduced lied
+expect knows deduction.lied
+click fact:deduction.lied
+click fact:key_missing
+click notebook:link
+expect deduced took_key
+expect knows clerk_took_key
+expect flag suspect_known true
+expect nodeduced auto_motive
+# The documents kept: the letter opened from the list, and back to the list.
+click journal:documents
+shot documents.png
+click document:letter
+expect reading letter
+expect said He was here at nine. He lied to me.
+skip
+click doc:close
+expect reading none
+click journal:close
+# The diary, from the bar: a spot teaches the motive, and a deduction makes itself.
+click item:diary
+expect reading diary 1
+click doc:next
+click doc:spot:money
+expect knows motive_money
+expect deduced auto_motive
+skip
+key 27
+expect reading none
+# A paper read but not kept.
+click place:clipping
+expect reading clipping
+expect nodocument clipping
+click doc:read
+shot clipping.png
+click doc:close
+# Saved and loaded: what was learned and kept stays with the save.
+click button:menu
+click menu:save
+click slot:1
+skip
+click button:menu
+click menu:new
+wait 300
+expect noknows met_at_nine
+expect nodocument letter
+click button:menu
+click menu:load
+click slot:1
+skip
+expect knows met_at_nine
+expect deduced took_key
+expect document letter
+# The notebook as a board.
+click place:board
+click button:journal
+click journal:notebook
+shot notebook-board.png
+expect target fact:met_at_nine
+expect target fact:clerk_took_key
+click journal:close
+# The safe, once the clerk is known to have taken the key.
+click place:safe
+expect said won: Case closed.

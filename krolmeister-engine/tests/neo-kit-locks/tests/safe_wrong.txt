@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# A safe tried at the wrong stops: said wrong, and the stops start again.
+wait 300
+click difficulty:easy
+click place:safe
+click 250 200
+click 250 200
+click 150 200
+expect value dial stops=R8,L9
+click puzzle:handle
+expect said isn't right
+skip
+expect value dial stops=

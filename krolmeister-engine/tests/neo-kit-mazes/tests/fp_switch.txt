@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# fp_maze with a switch: the wall ahead at the start stops the walker; the switch on it opens the passage below, and
+# down, left, along leads out of the vault.
+wait 300
+click place:fp_switch
+click puzzle:fp:forward
+expect value walker pos=cell:1:1
+click puzzle:fp:use
+expect value view switch:1:1:S=true
+expect flag passage_open true
+click puzzle:fp:forward
+expect value walker pos=cell:2:1
+click puzzle:fp:forward
+click puzzle:fp:left
+expect value walker facing=E
+click puzzle:fp:forward
+click puzzle:fp:forward
+wait 100
+expect solved fp_switch

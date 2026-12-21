@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# Two rounds with their own boards and targets: the first done, its flag set, the second board laid and the
+# score begun again; the second done solves it.
+wait 300
+click place:rounds
+expect value round value=1
+click puzzle:cell:1:3
+click puzzle:cell:2:3
+expect flag round_one true
+expect value round value=2
+expect value round done=1
+expect value score value=0
+expect value cell:1:1 kind=green
+click puzzle:cell:1:3
+click puzzle:cell:2:3
+expect solved rounds

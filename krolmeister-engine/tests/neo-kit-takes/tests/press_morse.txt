@@ -1,0 +1,29 @@
+# Part of the Krolmeister Project (2019-2026).
+# press lengths as Morse: a long press and a pause read T; Done is wrong and clears it (its words clicked away); three short, three long and
+# three short presses, each group ended by a pause, read SOS; Done: solved.
+wait 300
+click place:morse
+hold puzzle:key 400
+wait 600
+expect value key text=T
+click puzzle:done
+expect value key marks=
+click 760 300
+click puzzle:key
+click puzzle:key
+click puzzle:key
+expect value key marks=...
+wait 600
+expect value key text=S
+hold puzzle:key 400
+hold puzzle:key 400
+hold puzzle:key 400
+wait 600
+expect value key text=SO
+click puzzle:key
+click puzzle:key
+click puzzle:key
+wait 600
+expect value key text=SOS
+click puzzle:done
+expect solved morse

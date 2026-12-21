@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing judged on Try: one shape on the board, turned a quarter (right click), is a wrong try; a shape that would
+# overlap it is refused; turned back round and the other shape set, Try solves it.
+wait 300
+click difficulty:easy
+click place:pack_try
+drag 45 215 590 85
+right 590 85
+expect value shape:1 angle=90
+expect value shape:1 pos=cell:1:1
+click puzzle:try
+expect var wrong 1
+skip
+drag 207 215 690 85
+expect value shape:2 pos=false
+right 640 135
+right 640 135
+right 640 135
+expect value shape:1 angle=0
+drag 207 215 690 85
+click puzzle:try
+wait 2000
+expect solved pack_try

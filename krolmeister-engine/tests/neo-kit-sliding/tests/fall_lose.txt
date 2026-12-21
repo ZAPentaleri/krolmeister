@@ -1,0 +1,7 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (place), a fall counts a wrong try and one is allowed: lost.
+wait 300
+click place:fall_lose
+drag puzzle:piece:A 194 194
+wait 100
+expect lost fall_lose

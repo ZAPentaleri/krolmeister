@@ -1,0 +1,43 @@
+# Part of the Krolmeister Project (2019-2026).
+# Replay for a score: Whack is solved with 3 hits (its score said, 6 brass tokens earned, its own on_solve run);
+# replayed from the arcade with 5 hits, the score is kept and 10 more tokens earned, but the game is otherwise as it
+# was (hits 3, on_solve not run again), and the arcade opens again with the best score.
+wait 300
+click difficulty:easy
+click place:whack
+click puzzle:hit
+click puzzle:hit
+click puzzle:hit
+click puzzle:done
+expect solved whack
+skip
+expect said Score: 3 Best: 3
+expect said You earn 6 brass tokens.
+expect var tokens 6
+expect var whack_wins 1
+click place:arcade
+expect target puzzle:arcade:whack
+click puzzle:arcade:whack
+expect target puzzle:hit
+click puzzle:hit
+click puzzle:hit
+click puzzle:hit
+click puzzle:hit
+click puzzle:hit
+expect var hits 5
+click puzzle:done
+skip
+expect said Score: 5 Best: 5
+expect said You earn 10 brass tokens.
+expect var hits 3
+expect var tokens 16
+expect var whack_wins 1
+expect target puzzle:arcade:whack
+click puzzle:arcade:whack
+click puzzle:hit
+click puzzle:leave
+expect var hits 3
+expect var tokens 16
+expect target puzzle:arcade:whack
+click puzzle:leave
+expect notarget puzzle:arcade:whack

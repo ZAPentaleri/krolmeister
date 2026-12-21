@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# zoom: the wheel over the view zooms it by quarters up to its most (2), and back; the wheel elsewhere does nothing.
+wait 300
+click place:zoom
+move puzzle:view
+wheel 1
+expect value view zoom=1.25
+wheel 1
+wheel 1
+wheel 1
+expect value view zoom=2
+wheel -1
+expect value view zoom=1.6
+move 700 50
+wheel 1
+expect value view zoom=1.6
+expect var moves 5
+click puzzle:done
+expect solved zoom

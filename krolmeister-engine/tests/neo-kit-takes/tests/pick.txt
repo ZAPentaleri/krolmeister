@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# pick: piece 1 picked and put in slot 1; the jar gives two beans (then none) for slot 2; piece 2 picked and put
+# back by a right click, so slot 3 stays empty.
+wait 300
+click place:pick
+click puzzle:piece:1
+expect var picks 1
+click puzzle:slot:1
+expect value slot:1 holds=piece:1
+click puzzle:jar
+click puzzle:slot:2
+click puzzle:jar
+click puzzle:slot:2
+expect value slot:2 holds=bean,bean
+click puzzle:jar
+expect value jar count=0
+expect var picks 3
+click puzzle:piece:2
+right 700 60
+click puzzle:slot:3
+expect value slot:3 count=nil
+click puzzle:done
+expect solved pick

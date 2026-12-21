@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# throw with kinds, lost: the stone chosen and thrown wide of the window (its one throw used, a hit for neither
+# kind), then three pebbles thrown wide: out of every kind's throws, the puzzle is lost.
+wait 300
+click place:throw3
+click puzzle:kind:stone
+hold 360 120 1000
+wait 600
+expect value kind:stone left=0
+expect value hits:stone 0
+click puzzle:kind:pebble
+expect value kind:pebble chosen=true
+hold 360 120 1000
+wait 600
+hold 360 120 1000
+wait 600
+hold 360 120 1000
+wait 600
+expect lost throw3

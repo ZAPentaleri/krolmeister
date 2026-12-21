@@ -1,0 +1,7 @@
+# Part of the Krolmeister Project (2019-2026).
+# jigsaw, a level setting: on the hard level the turned jigsaw has three columns and six pieces.
+wait 300
+click difficulty:hard
+click place:jig_turn
+expect value cell:1:3 col=3
+expect value piece:6 kind=piece

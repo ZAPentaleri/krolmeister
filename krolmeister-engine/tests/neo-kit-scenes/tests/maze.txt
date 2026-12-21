@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# The hedge maze, a scene puzzle over the game's own scenes: walked out (left, straight on, through the arch) to the
+# garden, which solves it.
+wait 300
+click difficulty:easy
+click place:hedge
+expect scene m1
+click place:m1_left
+expect scene m2
+click place:m2_on
+expect scene m3
+click place:m3_arch
+expect scene garden
+expect solved hedge
+expect flag hedge_explored true
+expect said You're in the garden.

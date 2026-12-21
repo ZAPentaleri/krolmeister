@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# The switches on the hard level, whose bars want six: four and two solve it.
+wait 300
+click difficulty:hard
+click place:switches
+click puzzle:switch:a
+click puzzle:switch:b
+wait 100
+expect solved switches

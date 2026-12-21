@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# toggle: switches from the puzzle's takes (sw:1 moved by the layout, with a lit look), and a latching one that
+# shows selected. A wrong try first.
+wait 300
+click place:toggle
+click puzzle:done
+expect said Not yet.
+skip
+expect flag solved.toggle nil
+click puzzle:sw:1
+expect value sw:1 true
+expect part sw:1 lit
+click puzzle:sw:2
+click puzzle:sw:2
+expect value sw:2 false
+click puzzle:sw:3
+click puzzle:sw:3
+expect value sw:3 on
+expect part sw:3 selected
+expect var toggles 4
+click puzzle:done
+expect solved toggle

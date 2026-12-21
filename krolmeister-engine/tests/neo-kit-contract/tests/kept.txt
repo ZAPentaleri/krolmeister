@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# A base puzzle opens on the maker's own table: a change the maker makes to it is seen, its enter runs once, and it
+# opens again from the same table with its parts.
+wait 300
+click place:kept
+expect part knob normal
+expect var kept_enters 1
+click puzzle:change
+expect var kept_same 1
+expect said Changed words.
+skip
+click puzzle:leave
+click place:kept
+expect part knob normal
+expect var kept_enters 2

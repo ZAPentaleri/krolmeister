@@ -1,0 +1,68 @@
+# Part of the Krolmeister Project (2019-2026).
+# NEO's second kit scene, played by krolneo (tools/krolneo.cpp): close-ups left by going, decorations, items that
+# act, a scene color that is a function, a custom puzzle's pointer and polygon, its tick during captions, the
+# countdown as a bar, the clock's pace, hints started over, neo.keep across trying again, and one skip through a
+# conversation's parts.
+wait 300
+test go more
+expect scene more
+expect notarget place:plant
+# a close-up left by going: no way back from the scene gone to
+click place:box
+expect scene inside
+expect target edge:back
+click place:out
+expect scene more
+expect notarget edge:back
+click place:dusk
+expect flag dusk true
+# an item that acts when clicked, and one that declines (taken in hand)
+click place:things
+click item:card
+expect flag card_read true
+click item:stone
+state
+right 640 300
+# a stepped hint, started over
+click button:hint
+expect said First step.
+skip
+click button:hint
+expect said Second step.
+skip
+click place:reset
+expect var steps 0
+click button:hint
+skip
+# the clock's pace
+click place:fast
+wait 2000
+click place:still
+expect var rate 0
+state
+# a custom puzzle: its tick runs during its caption; the pointer in scene points; a title kept clear of the countdown
+click place:draw
+wait 500
+shot kit-more-puzzle.png
+click 640 300
+expect var px 640
+expect var py 300
+test go more
+expect notarget puzzle:leave
+shot kit-more-scene.png
+# the countdown as a bar
+click place:bar
+shot kit-more-bar.png
+# neo.keep: trying again from the checkpoint keeps it
+click place:save_point
+click place:try
+click ending:try_again
+click place:try
+click ending:try_again
+click place:count
+expect var tries 2
+# one skip through every part of a conversation
+click place:chat
+skip
+expect said Three, the last.
+expect notalk

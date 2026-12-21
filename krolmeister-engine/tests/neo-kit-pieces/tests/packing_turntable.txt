@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing with a turntable: a bar laid on the turntable (600, 60) is turned upright by the Turn button, then laid on
+# the upright board (from 100, 60), which solves it.
+wait 300
+click difficulty:easy
+click place:pack_tt
+drag 45 265 650 110
+expect value shape:1 pos=turntable
+click puzzle:turn
+expect value shape:1 angle=90
+drag 650 60 125 85
+wait 2000
+expect solved pack_tt

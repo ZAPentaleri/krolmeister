@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing with runs turned: each bar turned upright by a right click (1 over 2, 3 over 4) and laid in a column, so the
+# columns add up to 3 and 7; solved.
+wait 300
+click difficulty:easy
+click place:pack_runs_turn
+right 45 215
+expect value shape:1 angle=90
+drag 45 215 125 85
+expect value shape:1 pos=cell:1:1
+right 157 215
+drag 157 215 175 85
+wait 2000
+expect solved pack_runs_turn

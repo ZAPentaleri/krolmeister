@@ -1,0 +1,7 @@
+// Part of the Krolmeister Project (2019-2026).
+// Made by the build from the parts in src/lua/framework/: the Lua of games 26 to 32's manager framework, as text inside the program,
+// written as prelude.cpp.in writes the prelude.
+namespace krol::lua {
+extern const char kFramework[];
+const char kFramework[] = {@KROL_FRAMEWORK_BYTES@ 0};
+}  // namespace krol::lua

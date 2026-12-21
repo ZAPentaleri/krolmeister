@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# A music box: pins set on the drum (3:1, 2:2, 1:4), played back column by column, judged as the tune ends.
+wait 300
+click place:drum
+click puzzle:cell:3:1
+click puzzle:cell:2:2
+click puzzle:cell:1:4
+click puzzle:knob
+wait 100
+expect part cell:3:1 lit
+wait 500
+expect part cell:2:2 lit
+expect part cell:3:1 normal
+wait 1800
+expect solved drum

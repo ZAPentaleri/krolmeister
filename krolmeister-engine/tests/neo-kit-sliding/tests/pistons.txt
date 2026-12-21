@@ -1,0 +1,6 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (pushed), a piston: the one at the left end of row 1 pushes A and B one place on: solved.
+wait 300
+click place:pistons
+click puzzle:piston:row:1:left
+expect solved pistons

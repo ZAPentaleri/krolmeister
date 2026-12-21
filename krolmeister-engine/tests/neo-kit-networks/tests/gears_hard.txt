@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# gears by level: on hard the pegs stand wider apart, so only the gear of 60 meshes on the middle peg.
+wait 300
+click difficulty:hard
+click place:gears_hard
+drag puzzle:gear:2 250 230
+wait 100
+expect value gear:3 driven=false
+drag puzzle:gear:2 400 465
+drag puzzle:gear:4 250 230
+wait 300
+expect solved gears_hard

@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# Hangman with two misses allowed: the second miss loses (left, a flag).
+wait 300
+click difficulty:easy
+click place:hangman_lose
+click puzzle:letter:A
+expect value misses count=1
+click puzzle:letter:I
+click puzzle:letter:B
+wait 100
+expect lost hangman_lose
+expect flag hanged

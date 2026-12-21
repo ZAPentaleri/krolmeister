@@ -1,0 +1,25 @@
+# Part of the Krolmeister Project (2019-2026).
+# terminal moved by its layout, amber with scanlines and glow, an on-screen keyboard typing in small letters: the
+# reply is typed out (still typing, then a click on the screen shows the rest); "ping gate" (a case of the command)
+# solves at Normal as soon as the reply is shown.
+wait 300
+click difficulty:normal
+click place:term_moved
+wait 100
+click puzzle:typekey:16
+click puzzle:typekey:9
+click puzzle:typekey:14
+click puzzle:typekey:7
+expect value screen value=ping
+click puzzle:typekey:27
+click puzzle:typekey:1
+click puzzle:typekey:back
+click puzzle:typekey:7
+click puzzle:typekey:1
+click puzzle:typekey:20
+click puzzle:typekey:5
+click puzzle:typekey:enter
+expect value screen typing=true
+click puzzle:screen
+expect flag gate_up true
+expect solved term_moved

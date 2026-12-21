@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# Keys pressed together: 1 and 2 are wrong (the keys come up again); 5, 3 and 1, in any order, open it.
+wait 300
+click difficulty:easy
+click place:keypad_toggle
+click puzzle:key:1
+click puzzle:key:2
+expect part key:1 pressed
+expect value key:1 on=true
+click puzzle:enter
+expect said isn't right
+skip
+expect value key:1 on=false
+click puzzle:key:5
+click puzzle:key:3
+click puzzle:key:1
+click puzzle:enter
+expect solved keypad_toggle

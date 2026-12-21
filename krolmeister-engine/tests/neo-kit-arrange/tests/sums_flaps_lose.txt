@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# Flaps: the flap below flipped up covers the top left (its number shows there, but neither counts); a press there
+# takes the top flap back home; two flips and unsolved: lost.
+wait 300
+click difficulty:easy
+click place:flaps_lose
+wait 50
+click puzzle:cell:2:1
+expect value cell:1:1 top=2
+expect value cell:1:1 covered=true
+expect value cell:1:1 value=0
+expect value cell:2:1 top=0
+expect value sum:col:1 0
+click puzzle:cell:1:1
+wait 100
+expect lost flaps_lose
+expect flag flaps_jammed true

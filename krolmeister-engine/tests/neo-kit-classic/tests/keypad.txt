@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# A keypad without Enter: the code is tried as soon as three are typed; the display's text is its value.
+wait 300
+click difficulty:easy
+click place:keypad
+expect notarget puzzle:enter
+expect target puzzle:clear
+click puzzle:key:3
+click puzzle:key:1
+wait 50
+expect value display 31
+click puzzle:key:4
+expect solved keypad

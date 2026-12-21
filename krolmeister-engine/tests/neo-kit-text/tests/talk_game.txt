@@ -1,0 +1,24 @@
+# Part of the Krolmeister Project (2019-2026).
+# scored talk over one of the game's conversations, its replies moved by the layout: 2 points of the 4 needed run
+# the failing outcome (a flag and a line), and the talk begins again; 2 and 2 then solve.
+wait 300
+click difficulty:normal
+click place:talk_game
+expect said You wanted to see me
+skip
+click puzzle:reply:1
+skip
+skip
+click puzzle:reply:2
+skip
+skip
+expect flag talk_failed true
+expect said That went badly
+skip
+click puzzle:reply:1
+skip
+skip
+click puzzle:reply:1
+skip
+skip
+expect solved talk_game

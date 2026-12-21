@@ -1,0 +1,29 @@
+# Part of the Krolmeister Project (2019-2026).
+# jigsaw, a general change: pieces in a heap and turned (right click a quarter turn on), the board moved by its
+# options (two by two, 70-point cells from 100, 40) and cell 2:2 moved by the layout to 500, 120. A piece put right
+# shows lit and stays; one put in its place but turned wrong does not, until it is turned right, which solves it.
+wait 300
+click difficulty:easy
+click place:jig_turn
+expect value piece:1 angle=0
+expect value piece:2 angle=180
+drag puzzle:piece:1 135 75
+expect value piece:1 pos=cell:1:1
+expect part piece:1 lit
+expect notarget puzzle:piece:1
+right puzzle:piece:2
+right puzzle:piece:2
+expect value piece:2 angle=0
+drag puzzle:piece:2 205 75
+right puzzle:piece:3
+drag puzzle:piece:3 135 145
+expect part piece:3 lit
+drag puzzle:piece:4 535 155
+expect value piece:4 pos=cell:2:2
+expect value piece:4 angle=90
+expect var solved_count nil
+right puzzle:piece:4
+right puzzle:piece:4
+right puzzle:piece:4
+wait 2000
+expect solved jig_turn

@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# chat by level: on hard the node that solves is another, so reaching "done" leaves the chat open.
+wait 300
+click difficulty:hard
+click place:chat_moved
+wait 100
+type cellars and keys
+key 13
+wait 100
+expect value transcript node=done
+expect target puzzle:entry

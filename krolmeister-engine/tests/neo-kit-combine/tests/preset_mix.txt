@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# The preset `combine` changed: three slots put together by a relabeled Mix part moved by the layout, the result
+# made in an output place, solved once two kinds have been made.
+wait 300
+click place:preset_mix
+wait 100
+expect target puzzle:mix
+click puzzle:found:copper
+click puzzle:found:tin
+click puzzle:mix
+wait 100
+expect value made:alloy pos=out:1
+click puzzle:found:tin
+click puzzle:found:fire
+click puzzle:found:copper
+click puzzle:mix
+wait 100
+expect solved preset_mix

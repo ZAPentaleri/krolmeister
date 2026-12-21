@@ -1,0 +1,26 @@
+# Part of the Krolmeister Project (2019-2026).
+# flow: the source pipe opens right, the straight pipe stands up and down until turned a quarter, then the end pipe
+# fills. On a second board, power runs along links from the plant through the valve to the house once it opens.
+wait 300
+click place:flow
+wait 50
+expect value cell:1:1 powered=true
+expect value cell:1:2 powered=false
+expect value cell:1:3 powered=false
+click puzzle:cell:1:2
+wait 50
+expect value cell:1:2 turn=1
+expect value cell:1:3 powered=true
+expect part cell:1:3 lit
+click puzzle:cell:1:2
+wait 50
+expect value cell:1:3 powered=false
+expect part cell:1:3 normal
+click puzzle:leave
+click place:flow2
+wait 50
+expect value node:plant power=true
+expect value node:house power=false
+click puzzle:node:valve
+wait 300
+expect solved flow2

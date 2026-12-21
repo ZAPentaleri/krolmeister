@@ -1,0 +1,169 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "edelgrat-sealed-floor",
+  "title": "The Sealed Floor",
+  "version": "1.0.0",
+  "year": 2026,
+  "maker": "The Krolmeister Project",
+  "icon": "icon.png",
+  "screen": [1280, 800],
+  "scene": [1280, 720],
+  "start": "room14",
+  "main": "main.lua",
+  "seed": 1925,
+  "player": { "name": "Margo", "color": "sky", "voice": { "pitch": 230, "speed": 1.05, "timbre": "bright", "variation": 0.3 } },
+  "characters": {
+    "edmund": { "name": "Grandpa Edmund", "color": "gold" },
+    "paula": { "name": "Paula", "color": "rose" },
+    "anselm": { "name": "Dr. Vogt", "color": "silver" },
+    "celeste": { "name": "Celeste", "color": "plum" },
+    "jonas": { "name": "Jonas", "color": "orange" },
+    "greta": { "name": "Greta", "color": "cream" },
+    "moser": { "name": "Sgt. Moser", "color": "teal" },
+    "all": { "name": "Everyone", "color": "sand" }
+  },
+  "voices": {
+    "edmund": { "pitch": 110, "speed": 0.9, "timbre": "soft", "variation": 0.3 },
+    "paula": { "pitch": 190, "speed": 1.1, "timbre": "bright", "variation": 0.25 },
+    "anselm": { "pitch": 100, "speed": 0.85, "timbre": "reed", "variation": 0.2 },
+    "celeste": { "pitch": 175, "speed": 0.95, "timbre": "soft", "variation": 0.35 },
+    "jonas": { "pitch": 125, "speed": 1.0, "timbre": "buzz", "variation": 0.25 },
+    "greta": { "pitch": 200, "speed": 0.8, "timbre": "breathy", "variation": 0.3 },
+    "moser": { "pitch": 165, "speed": 1.0, "timbre": "hollow", "variation": 0.2 },
+    "all": { "pitch": 170, "speed": 1.0, "timbre": "soft", "variation": 0.5 }
+  },
+  "clock": {
+    "start_day": 1,
+    "start": "23:40",
+    "minutes_per_second": 0,
+    "hours": 24,
+    "day_names": ["Friday", "Saturday", "Sunday"],
+    "periods": [["night", "00:00"], ["morning", "06:00"], ["afternoon", "12:00"], ["evening", "18:00"], ["night", "22:00"]]
+  },
+  "hints": true,
+  "hint_voice": "edmund",
+  "accessibility": [
+    "no_timers",
+    "countdown_number",
+    "caption_speed"
+  ],
+  "texts": { "the_end": "Case closed" },
+  "credits": {
+    "style": "pages",
+    "sections": [
+      {
+        "title": "The Sealed Floor",
+        "lines": [
+          "A Margo Ashby mystery",
+          {
+            "role": "Story and puzzles",
+            "names": [
+              "The Krolmeister Project"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cast",
+        "lines": [
+          {
+            "role": "Margo Ashby",
+            "names": [
+              "the player"
+            ]
+          },
+          {
+            "role": "Grandpa Edmund",
+            "names": [
+              "on the phone"
+            ]
+          },
+          {
+            "role": "Paula",
+            "names": [
+              "the manager"
+            ]
+          },
+          {
+            "role": "Dr. Vogt",
+            "names": [
+              "a guest"
+            ]
+          },
+          {
+            "role": "Celeste",
+            "names": [
+              "a guest"
+            ]
+          },
+          {
+            "role": "Jonas",
+            "names": [
+              "the porter"
+            ]
+          },
+          {
+            "role": "Greta",
+            "names": [
+              "the cook"
+            ]
+          },
+          {
+            "role": "Sgt. Moser",
+            "names": [
+              "the police"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Made in code",
+        "kind": "art",
+        "lines": [
+          {
+            "role": "Pictures",
+            "names": [
+              "drawn by make_art.py"
+            ]
+          },
+          {
+            "role": "Sounds",
+            "names": [
+              "made by make_sounds.py"
+            ]
+          },
+          {
+            "role": "Voices",
+            "names": [
+              "babble, from each line's own words"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Type",
+        "kind": "art",
+        "lines": [
+          {
+            "role": "Arimo",
+            "names": [
+              "The Arimo Project Authors"
+            ],
+            "note": "SIL Open Font License 1.1"
+          }
+        ]
+      },
+      {
+        "title": "Thanks",
+        "kind": "thanks",
+        "lines": [
+          "Played by Krolmeister's NEO engine",
+          "A demo of the Krolmeister Project"
+        ]
+      }
+    ],
+    "closing": "Thank you for playing."
+  }
+}

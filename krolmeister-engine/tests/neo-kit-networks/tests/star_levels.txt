@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path by level: on hard a lit point is a wrong try only (said), the route begins on point 2; cleared, it is solved.
+wait 300
+click difficulty:hard
+click place:star_levels
+click puzzle:node:2
+click puzzle:node:4
+click puzzle:node:1
+click puzzle:node:2
+expect said That point is lit already.
+skip
+click puzzle:clear
+click puzzle:node:2
+click puzzle:node:4
+click puzzle:node:1
+click puzzle:node:3
+click puzzle:node:5
+wait 300
+expect solved star_levels

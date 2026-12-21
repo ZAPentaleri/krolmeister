@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# throw: held a second on the board, the throw is near full power and lands where the pointer is: the bull, 50, wins.
+wait 300
+click place:throw
+hold puzzle:board 1000
+expect value board power=94
+wait 600
+expect solved throw

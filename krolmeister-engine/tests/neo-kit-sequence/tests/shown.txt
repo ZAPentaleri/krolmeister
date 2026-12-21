@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# The order shown first (no clicks while it plays), again on the Show part, and after a wrong try.
+wait 300
+click difficulty:easy
+click place:shown
+wait 100
+expect notarget puzzle:button:3
+wait 1000
+expect target puzzle:button:3
+click puzzle:show
+wait 100
+expect notarget puzzle:button:1
+wait 1000
+click puzzle:button:1
+expect said isn't right
+skip
+wait 1000
+click puzzle:button:3
+click puzzle:button:1
+wait 100
+expect solved shown

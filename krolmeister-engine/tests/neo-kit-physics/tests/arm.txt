@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# A pinned joint with a motor and limits: the arm turns at 90 degrees a second about its middle and stops at 90
+# degrees, where it rests.
+wait 300
+click place:arm
+wait 500
+expect value arm angle=50
+expect value arm x=640
+wait 1500
+expect solved arm

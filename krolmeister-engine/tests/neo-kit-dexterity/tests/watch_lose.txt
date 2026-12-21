@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# watch: a click on a window with no one in it is a miss; with one life, the puzzle is lost and begins again.
+wait 300
+click place:watch
+wait 400
+click puzzle:window:3
+expect lost watch
+expect value stage:lives 1

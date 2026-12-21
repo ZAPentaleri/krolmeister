@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# Code breaking with two tries: markers for the right place; the second wrong row loses (left, a flag).
+wait 300
+click difficulty:easy
+click place:code_lose
+click puzzle:peg:1:1
+click puzzle:peg:1:2
+click puzzle:submit
+expect value mark:1:1 mark=place
+expect value mark:1:2 mark=nil
+expect value guess exact=1
+click puzzle:peg:2:1
+click puzzle:peg:2:2
+click puzzle:submit
+wait 100
+expect lost code_lose
+expect flag code_lost

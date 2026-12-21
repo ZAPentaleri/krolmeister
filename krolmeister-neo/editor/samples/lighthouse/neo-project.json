@@ -1,0 +1,956 @@
+{
+  "format": "krolmeister-neo-editor",
+  "version": 1,
+  "game": {
+    "id": "lighthouse",
+    "title": "The Lighthouse",
+    "version": "1.0.0",
+    "year": 2026,
+    "maker": "The Krolmeister Project",
+    "icon": "",
+    "screen": [
+      1280,
+      800
+    ],
+    "scene": [
+      1280,
+      720
+    ],
+    "start": {
+      "scene": "keeper_room",
+      "facing": "north"
+    },
+    "seed": 5,
+    "player": {
+      "name": "You",
+      "color": "sky"
+    },
+    "model_triangles": 5000,
+    "on_start": [
+      {
+        "kind": "say",
+        "who": "player",
+        "text": "The lamp is dark, and the sea is rising. Find the lens."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "music_box",
+      "name": "Music box",
+      "icon": "box",
+      "look": "The keeper's music box. Something rattles inside.",
+      "inspect": {
+        "file": "models/music-box.obj",
+        "start_yaw": 20,
+        "start_pitch": 15,
+        "zoom": 1,
+        "parts": [
+          {
+            "name": "key",
+            "hidden": true,
+            "shown_when": {
+              "any": false,
+              "terms": [
+                {
+                  "kind": "flag",
+                  "name": "key_out",
+                  "is": true
+                },
+                {
+                  "kind": "flag",
+                  "name": "key_taken",
+                  "is": false
+                }
+              ]
+            }
+          }
+        ],
+        "regions": [
+          {
+            "id": "keyhole",
+            "label": "Keyhole",
+            "part": "keyhole",
+            "face": [
+              0,
+              -1,
+              0
+            ],
+            "click": [
+              {
+                "kind": "say",
+                "who": "player",
+                "text": "A keyhole underneath! I wind it... and a key slides out."
+              },
+              {
+                "kind": "flag",
+                "name": "key_out",
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "key",
+            "label": "Brass key",
+            "part": "key",
+            "when": {
+              "any": false,
+              "terms": [
+                {
+                  "kind": "flag",
+                  "name": "key_taken",
+                  "is": false
+                }
+              ]
+            },
+            "click": [
+              {
+                "kind": "give",
+                "item": "brass_key"
+              },
+              {
+                "kind": "flag",
+                "name": "key_taken",
+                "value": true
+              },
+              {
+                "kind": "say",
+                "who": "player",
+                "text": "A small brass key."
+              }
+            ]
+          },
+          {
+            "id": "lid",
+            "label": "Lid",
+            "part": "lid",
+            "look": "A lighthouse carved on the front.",
+            "click": [
+              {
+                "kind": "say",
+                "who": "player",
+                "text": "It won't open from the top."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "brass_key",
+      "name": "Brass key",
+      "icon": "key",
+      "look": "A small brass key from the music box."
+    }
+  ],
+  "flags": [
+    {
+      "name": "cabinet_open",
+      "initial": false,
+      "note": ""
+    },
+    {
+      "name": "lens_set",
+      "initial": false,
+      "note": ""
+    },
+    {
+      "name": "key_out",
+      "initial": false,
+      "note": ""
+    },
+    {
+      "name": "key_taken",
+      "initial": false,
+      "note": ""
+    },
+    {
+      "name": "saw_ship",
+      "initial": false,
+      "note": ""
+    },
+    {
+      "name": "lamp_lit",
+      "initial": false,
+      "note": ""
+    }
+  ],
+  "scenes": [
+    {
+      "id": "keeper_room",
+      "title": "The keeper's room",
+      "color": "wood",
+      "panorama": {
+        "picture": "pano/keeper-room.png",
+        "fov": 80,
+        "start_yaw": 0,
+        "start_pitch": 0
+      },
+      "facings": [
+        {
+          "id": "north",
+          "yaw": 0,
+          "places": []
+        },
+        {
+          "id": "east",
+          "yaw": 90,
+          "places": []
+        },
+        {
+          "id": "south",
+          "yaw": 180,
+          "places": []
+        },
+        {
+          "id": "west",
+          "yaw": -90,
+          "places": []
+        }
+      ],
+      "places": [
+        {
+          "id": "window",
+          "label": "Window",
+          "rect": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "kind": "window",
+          "click": [
+            {
+              "kind": "say",
+              "who": "player",
+              "text": "The sea, gray and endless. Somewhere out there, a ship."
+            }
+          ],
+          "uses": [],
+          "look": "The sea, gray and endless.",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "at": [
+            0,
+            5,
+            40,
+            30
+          ]
+        },
+        {
+          "id": "music_box",
+          "label": "Music box",
+          "rect": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "kind": "box",
+          "click": [
+            {
+              "kind": "give",
+              "item": "music_box"
+            },
+            {
+              "kind": "say",
+              "who": "player",
+              "text": "The keeper's music box. Heavy for its size."
+            },
+            {
+              "kind": "inspect",
+              "item": "music_box"
+            }
+          ],
+          "uses": [],
+          "look": "",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "at": [
+            90,
+            -15,
+            10,
+            7
+          ]
+        },
+        {
+          "id": "table",
+          "label": "Table",
+          "rect": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "kind": "table",
+          "click": [],
+          "uses": [],
+          "look": "The keeper's table, scrubbed white.",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "at": [
+            90,
+            -25,
+            50,
+            16
+          ]
+        },
+        {
+          "id": "door_shut",
+          "label": "Stairs up",
+          "rect": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "kind": "door",
+          "click": [
+            {
+              "kind": "say",
+              "who": "player",
+              "text": "The stairs to the lamp. No use going up without its lens."
+            }
+          ],
+          "uses": [],
+          "look": "",
+          "when": {
+            "any": false,
+            "terms": [
+              {
+                "kind": "flag",
+                "name": "lens_set",
+                "is": false
+              }
+            ]
+          },
+          "at": [
+            180,
+            -2,
+            26,
+            56
+          ]
+        },
+        {
+          "id": "door",
+          "label": "Stairs up",
+          "rect": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "kind": "door",
+          "click": [
+            {
+              "kind": "go",
+              "scene": "lantern"
+            }
+          ],
+          "uses": [],
+          "look": "",
+          "when": {
+            "any": false,
+            "terms": [
+              {
+                "kind": "flag",
+                "name": "lens_set",
+                "is": true
+              }
+            ]
+          },
+          "at": [
+            180,
+            -2,
+            26,
+            56
+          ]
+        },
+        {
+          "id": "cabinet_locked",
+          "label": "Cabinet",
+          "rect": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "kind": "cabinet",
+          "click": [
+            {
+              "kind": "say",
+              "who": "player",
+              "text": "Locked. A small brass keyhole."
+            }
+          ],
+          "uses": [
+            {
+              "item": "brass_key",
+              "steps": [
+                {
+                  "kind": "flag",
+                  "name": "cabinet_open",
+                  "value": true
+                },
+                {
+                  "kind": "take",
+                  "item": "brass_key"
+                },
+                {
+                  "kind": "say",
+                  "who": "player",
+                  "text": "The key turns. Inside: the lamp's lens, out of its frame."
+                }
+              ]
+            }
+          ],
+          "look": "",
+          "when": {
+            "any": false,
+            "terms": [
+              {
+                "kind": "flag",
+                "name": "cabinet_open",
+                "is": false
+              }
+            ]
+          },
+          "at": [
+            -90,
+            -5,
+            34,
+            50
+          ]
+        },
+        {
+          "id": "cabinet",
+          "label": "Cabinet",
+          "rect": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "kind": "cabinet",
+          "click": [
+            {
+              "kind": "puzzle",
+              "puzzle": "lens"
+            }
+          ],
+          "uses": [],
+          "look": "",
+          "when": {
+            "any": false,
+            "terms": [
+              {
+                "kind": "flag",
+                "name": "cabinet_open",
+                "is": true
+              },
+              {
+                "kind": "flag",
+                "name": "lens_set",
+                "is": false
+              }
+            ]
+          },
+          "at": [
+            -90,
+            -5,
+            34,
+            50
+          ]
+        },
+        {
+          "id": "cabinet_empty",
+          "label": "Cabinet",
+          "rect": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "kind": "cabinet",
+          "click": [
+            {
+              "kind": "say",
+              "who": "player",
+              "text": "Empty now."
+            }
+          ],
+          "uses": [],
+          "look": "",
+          "when": {
+            "any": false,
+            "terms": [
+              {
+                "kind": "flag",
+                "name": "lens_set",
+                "is": true
+              }
+            ]
+          },
+          "at": [
+            -90,
+            -5,
+            34,
+            50
+          ]
+        },
+        {
+          "id": "hatch",
+          "label": "Hatch",
+          "rect": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "kind": "exit",
+          "click": [
+            {
+              "kind": "go",
+              "scene": "storeroom"
+            }
+          ],
+          "uses": [],
+          "look": "",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "at": [
+            30,
+            -20,
+            24,
+            10
+          ]
+        }
+      ],
+      "layers": []
+    },
+    {
+      "id": "storeroom",
+      "title": "The storeroom",
+      "color": "sand",
+      "description": "A cramped storeroom under the keeper's room: coils of rope, oil cans, and a crate of spare lenses. A ladder leads back up.",
+      "panorama": {
+        "picture": "",
+        "fov": 80
+      },
+      "places": [
+        {
+          "id": "crate",
+          "label": "Crate",
+          "rect": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "kind": "crate",
+          "click": [
+            {
+              "kind": "say",
+              "who": "player",
+              "text": "Spare lenses, every one of them cracked."
+            }
+          ],
+          "uses": [],
+          "look": "",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "at": [
+            0,
+            -20,
+            40,
+            24
+          ]
+        },
+        {
+          "id": "ladder",
+          "label": "Ladder up",
+          "rect": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "kind": "stairs",
+          "click": [
+            {
+              "kind": "go",
+              "scene": "keeper_room"
+            }
+          ],
+          "uses": [],
+          "look": "",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "at": [
+            180,
+            10,
+            20,
+            60
+          ]
+        }
+      ],
+      "facings": [],
+      "layers": []
+    },
+    {
+      "id": "lantern",
+      "title": "The lantern gallery",
+      "color": "sea",
+      "panorama": {
+        "picture": "pano/lantern.png",
+        "fov": 75,
+        "start_yaw": 180,
+        "start_pitch": 0,
+        "zoom_min": 40,
+        "zoom_max": 75
+      },
+      "on_enter": [
+        {
+          "kind": "look",
+          "yaw": 90,
+          "pitch": 0,
+          "ms": 1500
+        }
+      ],
+      "places": [
+        {
+          "id": "lamp",
+          "label": "Lamp",
+          "rect": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "kind": "lamp",
+          "click": [
+            {
+              "kind": "if",
+              "when": {
+                "any": false,
+                "terms": [
+                  {
+                    "kind": "flag",
+                    "name": "saw_ship",
+                    "is": true
+                  }
+                ]
+              },
+              "then": [
+                {
+                  "kind": "flag",
+                  "name": "lamp_lit",
+                  "value": true
+                },
+                {
+                  "kind": "cutscene",
+                  "cutscene": "beam"
+                }
+              ]
+            },
+            {
+              "kind": "if",
+              "when": {
+                "any": false,
+                "terms": [
+                  {
+                    "kind": "flag",
+                    "name": "saw_ship",
+                    "is": false
+                  }
+                ]
+              },
+              "then": [
+                {
+                  "kind": "say",
+                  "who": "player",
+                  "text": "Before I light it, I should see what's out there."
+                }
+              ]
+            }
+          ],
+          "uses": [],
+          "look": "",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "dirs": [
+            -10,
+            -4,
+            10,
+            -4,
+            15,
+            -10,
+            15,
+            -20,
+            10,
+            -26,
+            -10,
+            -26,
+            -15,
+            -20,
+            -15,
+            -10
+          ]
+        },
+        {
+          "id": "telescope",
+          "label": "Telescope",
+          "rect": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "kind": "machine",
+          "click": [
+            {
+              "kind": "flag",
+              "name": "saw_ship",
+              "value": true
+            },
+            {
+              "kind": "say",
+              "who": "player",
+              "text": "A ship, heading straight for the rocks! The light. Now."
+            }
+          ],
+          "uses": [],
+          "look": "",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "at": [
+            90,
+            -6,
+            16,
+            14
+          ]
+        },
+        {
+          "id": "down",
+          "label": "Door down",
+          "rect": [
+            0,
+            0,
+            10,
+            10
+          ],
+          "kind": "door",
+          "click": [
+            {
+              "kind": "go",
+              "scene": "keeper_room",
+              "facing": "south"
+            }
+          ],
+          "uses": [],
+          "look": "",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "at": [
+            180,
+            -5,
+            24,
+            50
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "id": "backdrop"
+        },
+        {
+          "id": "gull",
+          "name": "Gull",
+          "at": [
+            40,
+            22,
+            12,
+            6
+          ],
+          "picture": "pictures/gull.png"
+        },
+        {
+          "id": "glow",
+          "name": "Glow",
+          "at": [
+            0,
+            -15,
+            44,
+            36
+          ],
+          "picture": "pictures/glow.png",
+          "opacity": 0.8,
+          "blend": "add",
+          "when": {
+            "any": false,
+            "terms": [
+              {
+                "kind": "flag",
+                "name": "saw_ship",
+                "is": true
+              }
+            ]
+          },
+          "clickthrough": true
+        },
+        {
+          "id": "places"
+        },
+        {
+          "id": "dusk",
+          "name": "Dusk",
+          "color": "#1a2440",
+          "opacity": 0.18,
+          "clickthrough": true
+        }
+      ],
+      "facings": []
+    }
+  ],
+  "conversations": [],
+  "puzzles": [
+    {
+      "id": "lens",
+      "kind": "turn_model",
+      "title": "The lamp's lens",
+      "prompt": "Turn the lens until its arrow faces you, then let go.",
+      "kit": {
+        "model": "models/lens.glb",
+        "face": [
+          1,
+          0,
+          0
+        ],
+        "tolerance": 15,
+        "start_pitch": 10
+      },
+      "on_solve": [
+        {
+          "kind": "flag",
+          "name": "lens_set",
+          "value": true
+        },
+        {
+          "kind": "say",
+          "who": "player",
+          "text": "The lens clicks into its frame. Now, up to the lamp."
+        }
+      ]
+    }
+  ],
+  "scripts": [],
+  "cutscenes": [
+    {
+      "id": "beam",
+      "title": "The beam swings out to sea",
+      "note": "",
+      "under": "scene",
+      "color": "black",
+      "backdrop": "",
+      "stage": [
+        "",
+        ""
+      ],
+      "length": "",
+      "skip": "yes",
+      "resume": "after",
+      "bars": 40,
+      "bar": false,
+      "music_after": "keep",
+      "enter": "",
+      "once": true,
+      "when": {
+        "any": false,
+        "terms": []
+      },
+      "then": [
+        {
+          "kind": "win",
+          "text": "The lamp blazes out over the water. Far off, the ship turns away from the rocks."
+        }
+      ],
+      "tracks": [
+        {
+          "id": "view",
+          "kind": "view",
+          "keys": [
+            {
+              "at": 0,
+              "yaw": 0,
+              "pitch": 0,
+              "fov": 75
+            },
+            {
+              "at": 900,
+              "yaw": 0,
+              "pitch": 4,
+              "ease": "out"
+            },
+            {
+              "at": 3200,
+              "yaw": 90,
+              "pitch": 2,
+              "zoom": 1.875,
+              "ease": "in_out"
+            }
+          ]
+        },
+        {
+          "id": "flash",
+          "kind": "fade",
+          "color": "#fff6c8",
+          "keys": [
+            {
+              "at": 0,
+              "opacity": 0
+            },
+            {
+              "at": 250,
+              "opacity": 0.7,
+              "ease": "out"
+            },
+            {
+              "at": 1100,
+              "opacity": 0,
+              "ease": "in"
+            }
+          ]
+        },
+        {
+          "id": "lines",
+          "kind": "caption",
+          "who": "player",
+          "keys": [
+            {
+              "at": 3400,
+              "text": "Turn. Please, turn."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

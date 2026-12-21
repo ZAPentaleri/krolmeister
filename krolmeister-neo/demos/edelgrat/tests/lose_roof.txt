@@ -1,0 +1,50 @@
+# Part of the Krolmeister Project (2019-2026). MIT license.
+# The Sealed Floor: the roof's losing state (puzzle P4) and its retry point, roof node A. The test aids set the
+# night's state (Greta has knocked) and go to the terrace, instead of playing Acts 1 and 2.
+wait 300
+test set a2_night true
+test go terrace
+click place:outer
+skip
+expect scene roof
+expect said checkpoint: roof
+# Taking the cross at C: a fall.
+click puzzle:straight
+click puzzle:right
+click puzzle:left
+skip
+expect said lost: The trail went cold.
+click ending:try_again
+expect scene roof
+expect notarget puzzle:straight
+click place:cross
+expect target puzzle:straight
+# Moving at D while the gust blows: a fall.
+click puzzle:straight
+click puzzle:right
+click puzzle:straight
+skip
+wait 1500
+expect said The wind rises to a roar.
+skip
+click puzzle:straight
+skip
+expect target ending:try_again
+click ending:try_again
+expect scene roof
+# Played right after the retry: the hatch.
+click place:cross
+click puzzle:straight
+click puzzle:right
+click puzzle:straight
+skip
+wait 1500
+skip
+wait 4500
+skip
+click puzzle:straight
+click puzzle:left
+click puzzle:wheel
+skip
+expect flag a2_roof_done true
+expect scene f3_darkroom

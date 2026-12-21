@@ -1,0 +1,6 @@
+# Part of the Krolmeister Project (2019-2026).
+# The same link with a click reach of 300 points: the click far off the line cuts it (solved).
+wait 300
+click place:cut_wide
+click 380 120
+expect solved cut_wide

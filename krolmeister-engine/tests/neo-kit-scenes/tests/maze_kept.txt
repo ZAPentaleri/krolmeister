@@ -1,0 +1,25 @@
+# Part of the Krolmeister Project (2019-2026).
+# The hedge maze keeps its state while the player walks elsewhere: the fork is seen, the maze left by the Out place,
+# and on coming back, the scenes seen before still count toward the "explorer" answer (every scene of the three
+# visited) as the arch is reached.
+wait 300
+click difficulty:easy
+click place:hedge
+click place:m1_left
+expect scene m2
+click place:out
+expect scene gate
+click place:beach
+click place:on
+click place:back
+click place:on
+expect scene beach_b
+test go gate
+click place:hedge
+expect scene m1
+click place:m1_left
+click place:m2_on
+expect scene m3
+expect flag hedge_explored true
+click place:m3_arch
+expect solved hedge

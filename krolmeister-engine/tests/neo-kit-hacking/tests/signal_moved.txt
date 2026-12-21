@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# signal_align with two waves (a saw, and the maker's own points), the scope moved by the layout: the points' wave
+# set to frequency 2 by its arrows is not enough at Normal (tolerance 96); the saw's slider stepped up to 2.5 is
+# still short, and to 3 solves.
+wait 300
+click difficulty:normal
+click place:signal_moved
+wait 100
+click puzzle:ctl:2:up
+expect value ctl:2 value=2
+expect target puzzle:ctl:2:up
+click 200 406
+click 200 406
+click 200 406
+expect value ctl:1 value=2.5
+expect target puzzle:ctl:2:up
+click 200 406
+expect solved signal_moved

@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# signal_align, the match measured against a flat line: a low sine (height 1) wanted and the player's wave flat. Measured
+# by the range the flat line scores 65 (signal_range); measured by a flat line it scores 0, half the height scores
+# 50, and the full height solves.
+wait 300
+click difficulty:normal
+click place:signal_range
+wait 100
+expect value meter match=65
+test go room
+wait 100
+click place:signal_flat
+wait 100
+expect value meter match=0
+click puzzle:ctl:1:up
+expect value ctl:1 value=0.5
+expect value meter match=50
+click puzzle:ctl:1:up
+expect solved signal_flat

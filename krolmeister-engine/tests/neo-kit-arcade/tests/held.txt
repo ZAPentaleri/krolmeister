@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# Keys held: the right arrow held a second pushes the sled on all that time (well past its 200 ms a press), and it
+# goes on only its 200 ms once let go, then stops; D held two seconds steps the walker on
+# as pressed and then every 100 ms, 300 points on to the flag (a press alone is 20), and the puzzle is solved.
+wait 300
+click difficulty:easy
+click place:held
+expect value sled x=100
+keydown 39
+wait 1000
+keyup 39
+wait 400
+expect value sled x=466
+wait 400
+expect value sled x=466
+keydown 68
+wait 2000
+keyup 68
+expect solved held

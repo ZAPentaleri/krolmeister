@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# aim: a throw held for two seconds is at full power when let go.
+wait 300
+click place:aim
+hold puzzle:thrower 2000
+expect value thrower power=100
+expect var aims 1
+click puzzle:done
+expect solved aim

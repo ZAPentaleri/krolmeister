@@ -1,0 +1,53 @@
+# Part of the Krolmeister Project (2019-2026).
+# The herd moved: the pen laid out above, the dog walked by the arrow keys (each press a push), two of the three
+# enough. The dog drives the middle sheep straight up into the pen, goes round to below the left one and drives it
+# up too.
+wait 300
+click difficulty:easy
+click place:herd2
+key 38
+wait 400
+key 38
+wait 400
+key 38
+wait 400
+key 38
+wait 400
+key 38
+wait 400
+key 37
+wait 400
+key 37
+wait 400
+key 37
+wait 400
+key 37
+wait 400
+key 40
+wait 400
+key 40
+wait 400
+key 40
+wait 400
+key 40
+wait 400
+key 40
+wait 400
+key 39
+wait 400
+key 39
+wait 400
+key 38
+wait 400
+key 38
+wait 400
+key 38
+wait 400
+key 38
+wait 400
+key 38
+wait 400
+key 38
+wait 400
+wait 600
+expect solved herd2

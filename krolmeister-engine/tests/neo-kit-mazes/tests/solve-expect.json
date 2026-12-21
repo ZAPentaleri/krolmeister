@@ -1,0 +1,4 @@
+{ "goal": "puzzles",
+  "explore_states": 2000,
+  "unsolvable": {
+    "drive_wind": "the gust (300 points a second across the road) is stronger than the vehicle (200 at most): it is blown off the road, a sample made to be lost" } }

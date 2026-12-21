@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# charge: a press adds one; past one, a cell fires to the next its arrow points to (the last points back); on a second
+# board, a press charges the four around, and a cell past two fires to its own four.
+wait 300
+click place:charge
+click puzzle:cell:1:4
+expect value cell:1:4 count=1
+click puzzle:cell:1:1
+expect value cell:1:1 count=0
+expect value cell:1:2 count=0
+expect value cell:1:3 count=1
+expect value cell:1:4 count=0
+click puzzle:leave
+click place:charge2
+click puzzle:cell:2:2
+expect value cell:1:2 count=0
+expect value cell:2:1 count=1
+expect value cell:1:1 count=1
+expect value cell:1:3 count=1
+expect value cell:2:2 count=1
+expect value cell:3:2 count=1

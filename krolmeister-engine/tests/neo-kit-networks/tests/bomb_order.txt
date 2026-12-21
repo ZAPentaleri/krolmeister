@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path in runs: the run ending on 6 before the one ending on 3 is out of order: said, and begun again.
+wait 300
+click difficulty:easy
+click place:bomb
+click puzzle:node:4
+click puzzle:node:5
+expect value node:5 used=true
+click puzzle:node:6
+expect said Out of order.
+skip
+expect value node:4 used=nil
+expect value node:5 used=nil
+click puzzle:node:1
+click puzzle:node:2
+click puzzle:node:3
+click puzzle:node:4
+click puzzle:node:5
+click puzzle:node:6
+expect solved bomb

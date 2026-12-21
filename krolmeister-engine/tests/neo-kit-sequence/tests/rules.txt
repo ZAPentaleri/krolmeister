@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# Goals in place of one order: three slots, red first and no color twice; red, blue, green meets them.
+wait 300
+click difficulty:easy
+click place:rules
+click puzzle:button:r
+expect value slot:1 r
+click puzzle:button:b
+click puzzle:button:g
+wait 100
+expect solved rules

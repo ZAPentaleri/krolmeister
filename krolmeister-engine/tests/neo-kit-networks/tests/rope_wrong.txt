@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path by length: the rope 1-4-3 takes two steps too, but adds up to 7 (2 + 5): not solved.
+wait 300
+click difficulty:easy
+click place:rope
+click puzzle:node:1
+click puzzle:node:4
+click puzzle:node:3
+wait 300
+expect flag solved.rope nil

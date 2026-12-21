@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# The dodge game moved by its layout: the ship starts out of the rocks' lane, so it survives untouched.
+wait 300
+click difficulty:easy
+click place:dodge2
+expect value ship x=700
+wait 2500
+expect value stage:lives 3
+wait 800
+expect solved dodge2

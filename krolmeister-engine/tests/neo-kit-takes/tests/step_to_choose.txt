@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# step_to, choosing on a hex grid: with none chosen a click moves nothing; A chosen, a cell three steps away is
+# refused, one two away taken; B chosen and moved beside its place; Done: solved.
+wait 300
+click place:step_choose
+click puzzle:cell:2:2
+expect value piece:a pos=cell:1:1
+click puzzle:piece:a
+expect part piece:a selected
+click puzzle:cell:3:3
+expect value piece:a pos=cell:1:1
+click puzzle:cell:3:2
+expect value piece:a pos=cell:3:2
+click puzzle:piece:b
+click puzzle:cell:1:2
+expect value piece:b pos=cell:1:2
+click puzzle:done
+expect solved step_choose

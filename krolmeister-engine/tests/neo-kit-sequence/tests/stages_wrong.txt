@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# Stages in turn: a wrong step in stage 2 begins stage 2 again; the first stays done.
+wait 300
+click difficulty:easy
+click place:stages
+click puzzle:button:1
+click puzzle:button:2
+click puzzle:button:3
+click puzzle:button:4
+expect said isn't right
+skip
+expect value stage 2
+expect part lamp:1 lit
+click puzzle:button:3
+click puzzle:button:1
+wait 100
+expect solved stages

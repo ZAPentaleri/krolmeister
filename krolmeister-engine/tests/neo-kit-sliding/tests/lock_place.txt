@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (place), locking: A dragged onto its place locks; dragged again it stays; B dragged in: solved.
+wait 300
+click place:lock_place
+drag puzzle:piece:A 194 194
+expect value piece:A pos=cell:2:2
+expect value piece:A locked=true
+drag puzzle:piece:A 130 130
+expect value piece:A pos=cell:2:2
+drag puzzle:piece:B 130 194
+expect solved lock_place

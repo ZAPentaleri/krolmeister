@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (figure) on ice: the star's door is shut; sliding right over the fish symbol makes it a fish, the door opens
+# for fish of any color and the slide goes on through it to the end: solved.
+wait 300
+click place:doors_any
+expect value piece:me creature=star
+expect value door:1 pos=cell:1:4
+click puzzle:arrow:right
+expect solved doors_any

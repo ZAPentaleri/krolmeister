@@ -1,0 +1,570 @@
+# Part of the Krolmeister Project (2019-2026). MIT license.
+# The Sealed Floor: the shortest complete solution, played start to credits by krolneo:
+#   krolneo krolmeister-neo/demos/edelgrat --script krolmeister-neo/demos/edelgrat/tests/walkthrough.txt
+#           --fonts krolmeister-engine/core/third_party/fonts
+wait 300
+expect scene room14
+# Grandpa Edmund gives hints in steps.
+click button:hint
+expect said look out of the window
+skip
+
+# ── Prologue ──
+# 1. The window: the crash; Saturday morning.
+click place:window
+skip
+expect flag pro_crash true
+expect said A crash of metal
+
+# ── Act 1: Saturday ──
+# 2. Room 15: Greta, replies 1-4.
+click place:door
+expect scene hall1
+click place:room15
+skip
+expect talk
+click reply:1
+skip
+click reply:1
+skip
+click reply:1
+skip
+click reply:1
+skip
+click reply:2
+skip
+expect notalk
+expect flag a1_greta_case true
+expect flag a1_window_rule true
+expect flag a1_tube_rule true
+# 3. The lobby: Paula's announcement.
+click place:stair_down
+wait 300
+skip
+expect flag a1_announce true
+# 4. Paula: first lines, then replies 1-4.
+click place:paula
+skip
+click reply:1
+skip
+click reply:1
+skip
+click reply:1
+skip
+click reply:1
+skip
+click reply:2
+skip
+expect flag a1_paula_case true
+expect flag a1_notebook_open true
+# 5. The display case (leaving the lobby: Grandpa's first call), the four photos, the notebook.
+click place:case
+wait 300
+skip
+expect talk
+click reply:2
+skip
+expect flag a1_call1 true
+click item:camera
+click place:photo_a
+skip
+click item:camera
+click place:photo_b
+skip
+click item:camera
+click place:photo_c
+skip
+click item:camera
+click place:photo_d
+skip
+expect flag ph_old_north true
+click place:marks
+click doc:close
+click place:up_grat
+click doc:close
+expect flag doc_up_grat true
+click edge:back
+expect scene lobby
+# 6. The library: Dr. Vogt, reply 1; the card table compared with photo D.
+click place:library
+click place:anselm
+skip
+click reply:1
+skip
+click reply:2
+skip
+expect flag a1_anselm_case true
+click item:camera
+click place:card_table
+skip
+expect flag ph_cmp_smoking true
+# 7. The lobby from the stair foot.
+click place:back
+click item:camera
+click place:stair
+skip
+expect flag ph_cmp_lobby true
+# 8. The dining room windows.
+click place:dining
+click item:camera
+click place:windows
+skip
+expect flag ph_cmp_dining true
+click place:back
+# 9. The office: the will.
+click place:office
+click place:will
+click doc:close
+expect flag doc_will true
+expect flag a1_lock_ready true
+click place:back
+# 10. The bar: the trail map photographed.
+click place:bar
+click place:map
+expect scene trailmap
+click item:camera
+click place:map
+skip
+expect flag doc_trailmap true
+click edge:back
+click place:back
+# 11. The station: Jonas; the poker photographed.
+click place:terrace
+click place:station
+click place:jonas
+skip
+click reply:4
+skip
+expect flag a1_jonas_met true
+click place:gear
+click item:camera
+click place:poker
+skip
+expect flag a1_t1_done true
+click edge:back
+# 12. The terrace: the snow slide; the north face compared; the boot prints. Then evening.
+click place:back
+wait 300
+skip
+expect flag a1_snow_slide true
+click item:camera
+click place:north
+skip
+expect flag a1_p1_done true
+click place:outer
+skip
+expect flag a1_prints_seen true
+wait 300
+skip
+expect flag a1_evening true
+# 13. Dinner.
+click place:back
+click place:dining
+click place:table
+skip
+wait 300
+skip
+expect flag a1_dinner_done true
+click place:back
+# 14. Greta at the fire: the scratches; Grandpa's second call.
+click place:greta
+skip
+wait 300
+skip
+expect flag a1_scratches true
+expect flag a1_call2 true
+# 15. Up to the sealed door: midnight.
+click place:stair
+click place:staff
+click place:landing
+wait 300
+skip
+expect flag a1_midnight true
+# 16. The tiles: bar, ring, hook-right, double bar, dot, bar.
+click puzzle:tile:2
+click puzzle:tile:2
+click puzzle:tile:2
+click puzzle:tile:2
+click puzzle:tile:2
+click puzzle:tile:3
+click puzzle:tile:3
+click puzzle:tile:4
+click puzzle:tile:4
+click puzzle:tile:4
+click puzzle:tile:5
+click puzzle:tile:5
+click puzzle:tile:5
+click puzzle:tile:5
+click button:hint
+expect said as I marked it
+skip
+click puzzle:handle
+skip
+expect flag a2_door_open true
+
+# ── Act 2: Sunday's small hours ──
+# 17. The founder's hall: Paula reads the letter.
+wait 300
+skip
+expect scene f3_hall
+expect flag a2_letter_read true
+# 18. The study: the register, the letters, the 21 January card.
+click place:study
+click place:register
+expect reading doc_register 1
+click doc:spot:r2310
+click doc:spot:rdesk
+click doc:spot:r2320
+click doc:spot:r0600
+expect knows felix_desk
+expect knows dumbwaiter_top
+expect said learned: felix_desk (document:doc_register/1)
+click doc:close
+# The case board: a wrong link, then the two deductions the register's margins allow.
+click button:journal
+click journal:notebook
+click fact:felix_desk
+click fact:dumbwaiter_top
+click notebook:link
+expect said link: felix_desk+dumbwaiter_top -> wrong
+click notebook:clear
+click fact:felix_desk
+click fact:bell_2310
+click notebook:link
+expect deduced felix_cleared
+click fact:wexham_out
+click fact:dumbwaiter_top
+click notebook:link
+expect deduced dumbwaiter_route
+click journal:close
+skip
+click place:letters
+click doc:close
+click place:timeline
+click place:after
+click doc:close
+click edge:back
+# 19. The archive: hook-left, ring, bar, dot; its papers and the button; the letters again.
+click place:archive
+click puzzle:tile:1
+click puzzle:tile:2
+click puzzle:tile:2
+click puzzle:tile:2
+click puzzle:tile:2
+click puzzle:tile:2
+click puzzle:tile:4
+click puzzle:tile:4
+click puzzle:tile:4
+click puzzle:tile:4
+click puzzle:handle
+skip
+expect flag a2_archive_open true
+click place:photos
+click doc:close
+click place:adoption
+click doc:close
+click place:button
+skip
+expect item button_maren
+click place:letters
+skip
+click doc:close
+expect flag a2_letter6_missing true
+# 20. Dr. Vogt gives letter 6 back.
+click place:anselm
+skip
+click reply:1
+skip
+expect flag a2_letter6_back true
+click place:back
+# 21. The bedroom: the girl's photographs; the floor plan.
+click place:bedroom
+click place:girl
+skip
+click place:plan
+click doc:close
+click place:back
+# 22. The darkroom and the sitting room; back to the hall: Paula closes the floor; Greta knocks.
+click place:darkroom
+click place:plates
+skip
+click place:back
+click place:sitting
+click place:seat
+skip
+click place:back
+wait 300
+skip
+expect flag a2_closed true
+expect scene room14
+wait 300
+skip
+expect talk
+# 23. Greta: reply 2; down the service stair and out of the outer stair door.
+click reply:2
+skip
+expect flag a2_night true
+click place:door
+click place:staff
+click place:outer
+skip
+expect scene roof
+# 24. The roof: straight, right, the ladder, wait out the gust, straight, left, the wheel.
+click puzzle:straight
+click puzzle:right
+click puzzle:straight
+skip
+wait 1500
+skip
+wait 4500
+skip
+expect said The gust passes.
+click puzzle:straight
+click puzzle:left
+click puzzle:wheel
+skip
+expect flag a2_roof_done true
+expect scene f3_darkroom
+# 25. The sitting room (the earring); the timeline wall (the torn card).
+click place:back
+click place:sitting
+wait 300
+skip
+expect item pearl_earring
+click place:back
+click place:study
+click place:timeline
+skip
+expect flag a2_card_torn true
+click edge:back
+click place:back
+# 26. Out by the latch, to bed: Sunday morning; Grandpa's third call.
+click place:latch
+skip
+expect flag a2_night_done true
+expect scene room14
+wait 300
+skip
+expect flag a3_call3 true
+
+# ── Act 3: Sunday ──
+# 27. Paula: the earring, then who's paying.
+click place:door
+click place:stair_down
+click place:paula
+skip
+click reply:1
+skip
+click reply:1
+skip
+click reply:1
+skip
+expect flag a3_paula_trust true
+# 28. The station: Jonas; the blue segment.
+click place:terrace
+click place:station
+click place:jonas
+skip
+expect flag a3_jonas_asked true
+click place:shelf
+click place:seg_a
+skip
+click place:seg_b
+skip
+expect item spare_segment
+click edge:back
+click item:spare_segment
+click place:jonas
+skip
+expect flag a3_segment_given true
+# 29. The governor: back three clicks; the run lever. Noon; Grandpa's fourth call.
+click place:gear
+click place:governor
+click puzzle:back
+click puzzle:back
+click puzzle:back
+click puzzle:lever
+skip
+wait 300
+skip
+expect flag a3_car_fixed true
+expect flag a3_call4 true
+# 30. Paula: the re-enactment.
+click edge:back
+click place:back
+click place:back
+click place:paula
+skip
+click reply:1
+skip
+click reply:1
+skip
+expect flag a3_reenact_started true
+# 31. The lodge: a sack of salt.
+click place:lodge
+click place:salt
+skip
+expect item salt_sack
+click place:back
+# 32. Suite 21: the fireplace set photographed; the bell; the mirror; the salt in the cage; UP.
+click place:stair
+click place:stair_up
+click place:suite21
+expect scene suite21
+click item:camera
+click place:fireplace_set
+skip
+click place:bell
+skip
+click place:mirror
+skip
+click place:up
+skip
+click item:salt_sack
+click place:cage
+skip
+click place:up
+skip
+expect flag a3_dw_sent true
+# 33. The dial reads 3; the bell board's red arrow; Paula resets it.
+click place:back
+click place:staff
+click place:dial
+skip
+expect flag a3_dial_3 true
+click place:ground
+click place:bellboard
+skip
+expect flag a3_red_seen true
+click edge:back
+wait 300
+skip
+expect flag a3_board_reset true
+# 34. The timed walk: the card table, the lobby, the lodge, the stair, the top landing.
+click place:back
+click place:library
+click place:card_table
+skip
+click place:back
+click place:lodge
+click place:corridor
+click place:landing
+skip
+expect flag a3_timed true
+# 35. The sitting room: her 06:10 photo at the window seat.
+click place:door
+click place:sitting
+click item:camera
+click place:seat
+skip
+expect flag a3_seat_compared true
+# 36. The timeline wall: the four questions.
+click place:back
+click place:study
+click place:timeline
+click place:board
+click puzzle:q1:1
+skip
+click puzzle:q1:3
+skip
+click puzzle:q2:1
+skip
+click puzzle:q3:1
+skip
+click puzzle:q4:3
+skip
+expect flag a3_reenact_done true
+# 37. Greta: the key.
+click edge:back
+click place:back
+click place:latch
+click place:down
+click place:ground
+click place:back
+click place:greta
+skip
+expect item seat_key
+# 38. The window seat: Celeste.
+click place:stair
+click place:staff
+click place:landing
+click place:door
+click place:sitting
+click item:seat_key
+click place:seat
+skip
+click reply:1
+skip
+wait 300
+skip
+wait 300
+skip
+expect flag a3_papers_burned true
+# 39. The smoke: the sash handle, the window, the left tube twice.
+click place:window
+skip
+expect said It won't budge!
+click place:sash
+skip
+click place:window
+skip
+expect flag a3_window_open true
+click place:tube_left
+skip
+click place:tube_left
+skip
+expect flag a3_rescued true
+# 40. The darkroom: the plates on the light box.
+click place:back
+click place:darkroom
+click place:plates
+skip
+click place:lightbox
+skip
+click doc:close
+expect flag a3_plates_read true
+# 41. The bell board: red at 21 again. The dial: G.
+click place:back
+click place:latch
+click place:down
+click place:dial
+skip
+click place:ground
+click place:bellboard
+skip
+expect flag a3_red_flag_final true
+click edge:back
+# 42. The dining room hatch: the necklace.
+click place:back
+click place:dining
+click place:patch
+skip
+expect item necklace
+# 43. The station at seven: the car. The lobby: the evidence.
+click place:back
+click place:terrace
+click place:station
+wait 300
+skip
+expect flag a3_car_arrives true
+wait 300
+skip
+expect scene lobby
+click puzzle:ev:ph_poker
+skip
+click puzzle:ev:ph_poker_hook
+skip
+click puzzle:ev:necklace
+skip
+expect said That doesn't prove it.
+click puzzle:ev:pearl_earring
+skip
+click puzzle:ev:rec_fire
+skip
+click puzzle:ev:doc_plates
+skip
+# 44. The ending; the credits.
+expect flag end_done true
+expect said won: Felix Brandt is cleared
+expect said Case closed: Felix Brandt cleared
+shot edelgrat-end.png

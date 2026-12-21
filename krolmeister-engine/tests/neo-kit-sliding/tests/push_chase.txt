@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# push with a chaser: after the first move it steps closer; after the second it catches the figure.
+wait 300
+click place:push_chase
+click puzzle:arrow:left
+expect value chaser:1 pos=cell:2:4
+click puzzle:arrow:right
+wait 100
+expect lost push_chase

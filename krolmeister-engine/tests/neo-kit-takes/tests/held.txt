@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# held keys: Down held half a second steps the first block on as it is pressed and again every 200 ms (three steps
+# in all) and the second once; let go, neither moves on.
+wait 300
+click place:held
+keydown 40
+wait 450
+keyup 40
+expect value block:1 y=220
+expect value block:2 y=140
+wait 500
+expect value block:1 y=220
+key 40
+expect value block:1 y=260
+expect value block:2 y=180
+click puzzle:done
+expect solved held

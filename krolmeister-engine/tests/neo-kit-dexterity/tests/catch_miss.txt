@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# catch, changed: the water moved, the hook dropped to the bottom by the space key, an eel not yet come: the empty
+# drop is a miss, and with one life the puzzle is lost and begins again.
+wait 300
+click place:catch2
+wait 100
+move puzzle:water
+key 32
+expect value hook open=1
+wait 1000
+expect lost catch2
+expect value hook open=0

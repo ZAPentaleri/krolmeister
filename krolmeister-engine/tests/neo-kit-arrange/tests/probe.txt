@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# The kitchen's parts as it opens: the pieces in the tray with their values, the source, the trash and the bowl.
+wait 300
+click difficulty:easy
+click place:kitchen
+test kit parts
+expect value piece:1 kind=egg
+expect value piece:2 pos=tray
+expect target puzzle:sugar
+expect target puzzle:trash:1
+expect target puzzle:zone:bowl

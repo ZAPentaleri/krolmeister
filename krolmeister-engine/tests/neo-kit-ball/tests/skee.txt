@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# Skee-ball: the ball rolled up the lane with a charged press (aimed at the pointer) slows and drops into the ring
+# it stops over; two 20s make the 30 needed.
+wait 300
+click place:skee
+hold puzzle:ball:pad 300
+wait 4000
+expect value ball:score score=20
+expect value ball:score left=1
+expect value ball y=580
+hold puzzle:ball:pad 300
+wait 4000
+expect solved skee

@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# Mines placed by the kit's random numbers (the puzzle's seed): the first cell opened is never a mine.
+wait 300
+click difficulty:easy
+click place:mines_random
+click puzzle:cell:1:1
+expect value cell:1:1 open=1
+expect value cell:2:2 mine=1
+expect value cell:4:2 mine=1
+expect value cell:1:1 around=1

@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# A dice race on a ten-place track played by the opponent against itself: two pieces a side wait, enter
+# by the die, send each other back, meet a place that sends on, and bear off; blue brings both off first.
+wait 300
+click place:race
+wait 8100
+expect value side:blue off=2
+expect value side:red pieces=2
+expect value table:turn winner=blue

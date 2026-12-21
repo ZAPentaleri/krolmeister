@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# Stages in turn: 1 2 lights the first lamp and moves to stage 2; 3 1 solves it.
+wait 300
+click difficulty:easy
+click place:stages
+expect value stage 1
+click puzzle:button:1
+click puzzle:button:2
+wait 100
+expect part lamp:1 lit
+expect value stage 2
+click puzzle:button:3
+click puzzle:button:1
+wait 100
+expect solved stages

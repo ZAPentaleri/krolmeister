@@ -1,0 +1,6 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (pushed), pistons that push pieces sliding on: A goes to the far end of its row: solved.
+wait 300
+click place:pistons_slide
+click puzzle:piston:row:1:left
+expect solved pistons_slide

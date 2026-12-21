@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# Fox and geese with the player as the fox, played by krolneo: the fox is chosen (the places it may go lit), jumps
+# a goose, stays chosen for the chain, jumps a second goose in the same turn, and wins by two captures.
+wait 300
+click place:chain
+wait 100
+click puzzle:piece:1
+expect part piece:1 selected
+expect part cell:3:3 lit
+expect part cell:4:1 lit
+click puzzle:cell:3:3
+expect value side:fox captured=1
+expect value table:turn turn=fox
+expect part piece:1 selected
+expect part cell:1:1 lit
+click puzzle:cell:1:1
+expect value side:fox captured=2
+expect value table:turn winner=fox
+wait 800
+expect solved chain

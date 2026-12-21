@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# The tape changed: its screen moved and smaller, a plum look and a start at 8 seconds from the layout, buttons to
+# step back and on by half a second (the step-on button moved by the layout to the lower right and labeled), and a
+# winding button that winds at twice the speed only while it is held.
+wait 300
+click place:tape_moved
+expect value tape 8000
+expect notarget puzzle:tape:bar
+hold puzzle:tape:wind 1000
+expect value tape 10112
+expect value tape mode=pause
+click 1128 620
+click 1128 620
+click 1128 620
+click 1128 620
+expect value tape 12112
+click puzzle:tape:back
+expect value tape 11612
+click puzzle:try
+expect solved tape_moved

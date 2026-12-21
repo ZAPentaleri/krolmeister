@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# orders, changed: the ticket gives a clue, not the items; an orange in the blender becomes juice; served in time,
+# wins.
+wait 300
+click place:orders2
+expect value served 0
+click puzzle:bin:orange
+click puzzle:station:blender
+wait 1100
+expect value piece:1 kind=juice
+click puzzle:piece:1
+click puzzle:plate:1
+click puzzle:serve
+expect solved orders2

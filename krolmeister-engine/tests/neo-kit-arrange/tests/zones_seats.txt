@@ -1,0 +1,25 @@
+# Part of the Krolmeister Project (2019-2026).
+# Zones with a clue log, judged on Try: guests seated wrongly is a wrong try; Ann put back in the tray, Bob in the
+# middle and Ann at the left solve it.
+wait 300
+click difficulty:easy
+click place:seats
+expect part log normal
+click puzzle:bob
+click puzzle:zone:1
+click puzzle:ann
+click puzzle:zone:2
+click puzzle:cy
+click puzzle:zone:3
+click puzzle:try
+expect said Someone is unhappy.
+skip
+click puzzle:ann
+click puzzle:tray
+expect value ann pos=tray
+click puzzle:bob
+click puzzle:zone:2
+click puzzle:ann
+click puzzle:zone:1
+click puzzle:try
+expect solved seats

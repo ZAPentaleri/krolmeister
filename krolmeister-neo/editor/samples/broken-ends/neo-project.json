@@ -1,0 +1,72 @@
+{
+  "format": "krolmeister-neo-editor",
+  "version": 1,
+  "game": {
+    "id": "broken-ends",
+    "title": "Broken Ends (made broken)",
+    "version": "1.0.0",
+    "year": 2026,
+    "maker": "The Krolmeister Project",
+    "icon": "icon.png",
+    "screen": [640, 480],
+    "scene": [640, 400],
+    "start": { "scene": "hall" },
+    "seed": 11,
+    "player": { "name": "You", "color": "sky", "voice": { "on": true, "pitch": 240, "speed": 1.1, "timbre": "soft", "variation": 0.3, "volume": 90 } },
+    "on_start": [ { "kind": "task_add", "task": "study" } ]
+  },
+  "characters": [],
+  "items": [
+    { "id": "key", "name": "Iron key", "icon": "key", "look": "The study's key. The only one." }
+  ],
+  "flags": [
+    { "name": "study_open", "note": "The study door is unlocked." },
+    { "name": "key_burned", "note": "The key went into the fire: the study can no longer be opened (the dead end made on purpose)." }
+  ],
+  "journal": [],
+  "tasks": [
+    { "id": "study", "text": "Get into the study." }
+  ],
+  "handlers": [],
+  "scenes": [
+    {
+      "id": "hall", "title": "Hall", "color": "slate",
+      "description": "A cold hall. A locked study door, a hook by the stairs, a fire in the grate, and a cellar hatch.",
+      "places": [
+        { "id": "hook", "label": "Hook", "rect": [40, 120, 80, 80], "kind": "panel", "color": "brass",
+          "when": { "any": false, "terms": [ { "kind": "item", "item": "key", "is": false }, { "kind": "flag", "name": "key_burned", "is": false } ] },
+          "look": "A key hangs on the hook.", "click": [ { "kind": "give", "item": "key" } ] },
+        { "id": "study_door", "label": "Study door", "rect": [250, 70, 140, 250], "kind": "door",
+          "click": [ { "kind": "say", "who": "player", "text": "Locked." } ],
+          "uses": [ { "item": "key", "steps": [
+            { "kind": "flag", "name": "study_open", "value": true },
+            { "kind": "task_done", "task": "study" },
+            { "kind": "go", "scene": "study" } ] } ] },
+        { "id": "fire", "label": "Fire", "rect": [440, 220, 150, 110], "kind": "panel", "color": "orange",
+          "look": "A fire burns in the grate.",
+          "uses": [ { "item": "key", "steps": [
+            { "kind": "take", "item": "key" },
+            { "kind": "flag", "name": "key_burned", "value": true },
+            { "kind": "say", "who": "player", "text": "The key melts in the fire. That was the only one." } ] } ] },
+        { "id": "hatch", "label": "Cellar hatch", "rect": [140, 330, 120, 60], "kind": "panel", "color": "wood",
+          "click": [ { "kind": "lua", "code": "open_hatch()" } ] }
+      ]
+    },
+    {
+      "id": "study", "title": "Study", "color": "night",
+      "description": "The study at last. A letter waits on the desk.",
+      "places": [
+        { "id": "letter", "label": "Letter", "rect": [260, 180, 120, 80], "kind": "panel", "color": "paper",
+          "click": [ { "kind": "win", "text": "The letter explains everything." } ] }
+      ]
+    },
+    {
+      "id": "attic", "title": "Attic", "color": "wood",
+      "description": "No door leads here: a scene no route reaches.",
+      "places": []
+    }
+  ],
+  "conversations": [],
+  "puzzles": [],
+  "scripts": [ "scripts/game.lua" ]
+}

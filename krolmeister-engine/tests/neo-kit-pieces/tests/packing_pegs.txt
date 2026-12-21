@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing, a general change: a board with depths and a peg ("2o" over "1."), moved to 100, 40; shapes turned by a
+# click. The bar laid flat fills the peg's cell, so the peg is refused; stood up again, the bar and a block fill
+# the deep cell, and the peg goes on its peg.
+wait 300
+click difficulty:easy
+click place:pack_pegs
+click 45 215
+expect value shape:1 angle=90
+drag 45 215 125 65
+expect value shape:1 pos=cell:1:1
+drag 169 215 175 65
+expect value shape:3 pos=false
+click 125 65
+expect value shape:1 angle=180
+expect value shape:1 pos=cell:1:1
+drag 107 215 125 65
+expect value shape:2 pos=cell:1:1
+expect var solved_count nil
+drag 169 215 175 65
+wait 2000
+expect solved pack_pegs

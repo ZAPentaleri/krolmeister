@@ -1,0 +1,97 @@
+{
+  "format": "krolmeister-neo-editor",
+  "version": 1,
+  "game": {
+    "id": "case-file",
+    "title": "The Case File",
+    "version": "1.0.0",
+    "year": 2026,
+    "maker": "The Krolmeister Project",
+    "screen": [1280, 800],
+    "scene": [1280, 720],
+    "start": { "scene": "office", "facing": "" },
+    "seed": 11,
+    "hints": true,
+    "player": { "name": "You", "color": "sky", "voice": { "on": true, "pitch": 240, "speed": 1.1, "timbre": "soft", "variation": 0.3, "volume": 90 } },
+    "on_start": [ { "kind": "task_add", "task": "ledger" } ]
+  },
+  "characters": [
+    { "id": "clerk", "name": "Mr. Hale", "color": "gold", "shape": "person",
+      "voice": { "on": true, "pitch": 130, "speed": 0.95, "timbre": "reed", "variation": 0.25, "volume": 90,
+        "custom": { "harmonics": [1, 0, 0.3333333333333333, 0, 0.2, 0, 0.14285714285714285], "tone": 0.8, "breath": 0.12, "attack_ms": 10, "fade_ms": 40,
+          "vowel_ms": 80, "consonant_ms": 46, "consonant_level": 0.8, "burst_ms": 16, "burst_noise": 0.3, "burst_tone": 0.5 } } },
+    { "id": "owner", "name": "Mrs. Penn", "color": "rose", "shape": "person",
+      "voice": { "on": true, "pitch": 200, "speed": 1, "timbre": "bright", "variation": 0.3, "volume": 90 } }
+  ],
+  "items": [
+    { "id": "ledger", "name": "The ledger", "icon": "book", "look": "The shop's ledger, every page there." },
+    { "id": "memo", "name": "Memo", "icon": "note", "look": "A memo on the shop's paper.", "read": "memo" }
+  ],
+  "tasks": [ { "id": "ledger", "text": "Find out who took the shop's ledger." } ],
+  "knowledge": {
+    "notebook": true, "layout": "people", "title": "", "announce": true, "wrong": "No. Those two don't fit together.",
+    "categories": "", "documents_list": "journal",
+    "facts": [
+      { "id": "moved_noon", "text": "The note: the ledger was moved at noon.", "category": "clue", "about": "", "source": "", "note": "", "hidden": false },
+      { "id": "hale_lunch", "text": "Mr. Hale says he was at lunch at noon.", "category": "alibi", "about": "clerk", "source": "", "note": "", "hidden": false },
+      { "id": "hale_key", "text": "Only Mr. Hale has a key to the cabinet.", "category": "clue", "about": "clerk", "source": "", "note": "", "hidden": false },
+      { "id": "penn_audit", "text": "Mrs. Penn has an audit on Monday.", "category": "motive", "about": "owner", "source": "", "note": "", "hidden": false },
+      { "id": "ledger_cabinet", "text": "The ledger is in Mr. Hale's cabinet.", "category": "conclusion", "about": "", "source": "", "note": "", "hidden": false }
+    ],
+    "deductions": [
+      { "id": "cabinet", "from": ["moved_noon", "hale_key"], "text": "", "say": "Moved at noon, and only he has the key. It's in his cabinet.",
+        "learn": "ledger_cabinet", "partial": "", "wrong": "", "hint": "What was moved, and who holds the keys?", "auto": false,
+        "steps": [ { "kind": "task_done", "task": "ledger" } ] }
+    ],
+    "wrong_links": [ { "facts": ["hale_lunch", "penn_audit"], "say": "Her audit has nothing to do with his lunch." } ]
+  },
+  "documents": [
+    { "id": "memo", "title": "A memo", "kind": "note", "font": "", "paper": "cream", "text_color": "", "size": [850, 600],
+      "keep": true, "list": true, "remember_page": false, "on_open": [], "on_close": [],
+      "pages": [
+        { "picture": "", "heading": "To all staff", "text": "The ledger was moved to safekeeping at noon. Ask me if you need it.", "font": "", "text_size": "", "color": "", "paper": "", "read": "",
+          "spots": [ { "id": "noon", "label": "at noon", "rect": [40, 120, 770, 120], "learn": ["moved_noon"], "say": "Moved at noon. By whom?",
+                       "when": { "any": false, "terms": [] }, "steps": [] } ] },
+        { "picture": "", "heading": "", "text": "P.S. The cabinet key is not to leave the building.", "font": "", "text_size": "", "color": "", "paper": "", "read": "", "spots": [] }
+      ] }
+  ],
+  "conversations": [
+    { "id": "hale", "with": "clerk", "start": "hello", "picture": "", "on_end": [],
+      "nodes": [
+        { "id": "hello", "say": [ { "who": "clerk", "text": "Can I help?", "filter": "" } ], "steps": [], "go": "",
+          "replies": [
+            { "text": "Where were you at noon?", "once": true, "quiet": false, "when": { "any": false, "terms": [] },
+              "say": [ { "who": "clerk", "text": "At lunch. The whole hour.", "filter": "" } ], "steps": [ { "kind": "learn", "fact": "hale_lunch" } ], "go": "", "done": false },
+            { "text": "Who has the cabinet key?", "once": true, "quiet": false, "when": { "any": false, "terms": [] },
+              "say": [ { "who": "clerk", "text": "Only me. I keep it on my chain.", "filter": "" } ], "steps": [ { "kind": "learn", "fact": "hale_key" } ], "go": "", "done": false },
+            { "text": "Goodbye.", "once": false, "quiet": false, "when": { "any": false, "terms": [] }, "say": [], "steps": [], "go": "", "done": true }
+          ] }
+      ] },
+    { "id": "penn", "with": "owner", "start": "hello", "picture": "", "on_end": [],
+      "nodes": [
+        { "id": "hello", "say": [ { "who": "owner", "text": "The auditors come Monday. I need that ledger.", "filter": "" } ],
+          "steps": [ { "kind": "learn", "fact": "penn_audit" } ], "go": "", "replies": [] }
+      ] }
+  ],
+  "scenes": [
+    { "id": "office", "title": "The office", "color": "slate", "description": "The shop's back office. A memo is pinned by the door.", "picture": "",
+      "places": [
+        { "id": "memo", "label": "Memo", "rect": [80, 200, 180, 140], "kind": "note", "click": [ { "kind": "give", "item": "memo" }, { "kind": "read", "document": "memo", "page": "" } ] },
+        { "id": "hale", "label": "Mr. Hale", "rect": [420, 120, 160, 380], "kind": "person", "click": [ { "kind": "talk", "conversation": "hale" } ] },
+        { "id": "penn", "label": "Mrs. Penn", "rect": [700, 120, 160, 380], "kind": "person", "click": [ { "kind": "talk", "conversation": "penn" } ] },
+        { "id": "cabinet", "label": "Mr. Hale's cabinet", "rect": [960, 200, 200, 300], "kind": "cabinet",
+          "when": { "any": false, "terms": [ { "kind": "knows", "fact": "ledger_cabinet", "is": true } ] },
+          "click": [ { "kind": "give", "item": "ledger" }, { "kind": "say", "who": "player", "text": "The ledger. Every page." }, { "kind": "win", "text": "The ledger is found." } ] },
+        { "id": "cabinet_shut", "label": "A cabinet", "rect": [960, 200, 200, 300], "kind": "cabinet",
+          "when": { "any": false, "terms": [ { "kind": "knows", "fact": "ledger_cabinet", "is": false } ] },
+          "click": [ { "kind": "say", "who": "player", "text": "Someone's cabinet. No reason to look in it yet." } ] }
+      ] }
+  ],
+  "puzzles": [],
+  "flags": [],
+  "vars": [],
+  "journal": [],
+  "hints": [],
+  "handlers": [],
+  "scripts": []
+}

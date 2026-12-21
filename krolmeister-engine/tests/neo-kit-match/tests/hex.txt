@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# The same turn on a hex board: the six round the cell clicked turn, groups of three go, the rest falls.
+wait 300
+click place:hex
+click puzzle:cell:2:2
+expect value cell:3:3 kind=blue
+expect value cell:2:3 kind=blue
+expect value cell:1:1 kind=false

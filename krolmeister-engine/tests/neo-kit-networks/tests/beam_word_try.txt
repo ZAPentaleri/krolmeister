@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# beams with letters judged on Try: Try before the mirror is turned spells CA, a wrong try that loses it.
+wait 300
+click difficulty:easy
+click place:beam_word_try
+click puzzle:try
+skip
+wait 300
+expect lost beam_word_try
+expect flag beam_word_lost

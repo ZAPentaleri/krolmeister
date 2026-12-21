@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# layer_order: three panes (house, sky, hill from the bottom) brought to the front by clicks until sky, hill and
+# house lie in order; a right click sends one back. Each is clicked where only it lies: the sky at 260, 110, the
+# hill at 290, 330, the house at 450, 350.
+wait 300
+click difficulty:easy
+click place:layers
+expect value pane:house order=1
+expect value pane:hill order=3
+click 260 110
+expect value pane:sky order=3
+expect value pane:house order=1
+right 260 110
+expect value pane:sky order=1
+expect value pane:house order=2
+expect var solved_count nil
+click 450 350
+wait 2000
+expect solved layers

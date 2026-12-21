@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# Rows shifted round: a shift that matches nothing stays (a move); shifting back and on makes a line of three.
+wait 300
+click place:shift
+click puzzle:shift:left:1
+expect value cell:1:2 kind=green
+expect value moves made=1
+click puzzle:shift:right:1
+click puzzle:shift:right:1
+expect solved shift

@@ -1,0 +1,2 @@
+{ "goal": "puzzles",
+  "unsolvable": { "race_lose": "the trace starts on the player's node at once: a sample made to be lost" } }

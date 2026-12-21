@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# set_value changed: the cells of a grid named by the carriage's value, each cut one deeper, never past 2.
+wait 300
+click place:lathe_grid
+click puzzle:carriage
+click puzzle:cut
+click puzzle:cut
+click puzzle:cut
+expect value cell:1:2 2
+click puzzle:carriage
+click puzzle:carriage
+click puzzle:cut
+wait 100
+expect solved lathe_grid

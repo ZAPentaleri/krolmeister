@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# connect with a loose pipe dragged from the tray into the gap (the target moved down by the layout); every pipe carries.
+wait 300
+click difficulty:easy
+click place:pipes_tray
+wait 50
+expect value cell:1:1 powered=true
+expect value cell:1:3 powered=false
+drag puzzle:pipe:1 198 130
+wait 300
+expect solved pipes_tray

@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# Zones with a budget: the rope after the fancy tent (9 and 3) would go over 10, so it goes back to the tray, said;
+# the recipe is not met and the puzzle stays open.
+wait 300
+click difficulty:easy
+click place:shop
+click puzzle:fancy
+click puzzle:zone:cart
+expect value budget 9
+click puzzle:rope
+click puzzle:zone:cart
+expect said Too dear.
+skip
+expect value rope pos=tray
+expect value budget 9
+expect flag solved.shop nil

@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# walkers run = drop, the curl starting right and moved by the layout: one drop sends the marble right, flips
+# the curl left: solved.
+wait 300
+click difficulty:easy
+click place:curls_two
+click puzzle:cell:1:2
+wait 600
+expect solved curls_two

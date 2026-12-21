@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# A rope through every pulley once, 9 long along the links: 1 2 3 4 (3, 4 and 2) is the one route that long.
+wait 300
+click place:rope
+click puzzle:node:1
+click puzzle:node:2
+click puzzle:node:3
+click puzzle:node:4
+click puzzle:try
+expect solved rope

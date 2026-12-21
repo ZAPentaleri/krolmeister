@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# A clock set by its buttons, a quarter hour at a time: 12:00 is wrong; three hours on and three quarters make 3:45.
+wait 300
+click difficulty:easy
+click place:clock
+click puzzle:try
+expect said isn't right
+skip
+click puzzle:hour:1:up
+click puzzle:hour:1:up
+click puzzle:hour:1:up
+click puzzle:minute:1:up
+click puzzle:minute:1:up
+click puzzle:minute:1:up
+expect value clock:1 225
+click puzzle:try
+expect solved clock

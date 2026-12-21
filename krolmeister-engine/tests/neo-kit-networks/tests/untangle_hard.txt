@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# untangle by level: on hard a five-point star; points dragged round it into a ring.
+wait 300
+click difficulty:hard
+click place:untangle_hard
+wait 100
+expect target puzzle:dot:5
+drag puzzle:dot:2 480 230
+drag puzzle:dot:3 420 420
+drag puzzle:dot:4 180 420
+wait 300
+expect solved untangle_hard

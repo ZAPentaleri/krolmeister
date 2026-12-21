@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing: two L shapes dragged from the tray (from 20, 190) onto the two by three board (50-point cells from
+# 565, 60); one let go off the board goes back; both in place fill the board and solve it.
+wait 300
+click difficulty:easy
+click place:pack
+expect value shape:1 pos=false
+drag 45 215 590 85
+expect value shape:1 pos=cell:1:1
+drag 207 215 300 400
+expect value shape:2 pos=false
+expect var solved_count nil
+drag 207 215 690 85
+wait 2000
+expect solved pack

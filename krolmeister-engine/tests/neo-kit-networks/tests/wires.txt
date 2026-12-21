@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# connect by wires: plant to joint, joint to lamp.
+wait 300
+click difficulty:easy
+click place:wires
+click puzzle:node:1
+click puzzle:node:2
+expect target puzzle:node:3
+click puzzle:node:2
+click puzzle:node:3
+wait 300
+expect solved wires

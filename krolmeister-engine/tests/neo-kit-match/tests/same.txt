@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# Same game: a group clicked goes, the rest falls down and empty columns close up; the board cleared solves it.
+wait 300
+click place:same
+click puzzle:cell:2:1
+expect value cell:2:1 kind=red
+expect value cell:2:2 kind=red
+expect value cell:1:3 kind=false
+click puzzle:cell:2:2
+expect solved same

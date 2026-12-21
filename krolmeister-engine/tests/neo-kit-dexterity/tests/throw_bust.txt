@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# throw, changed: a throw at the post stops on it; a bull leaves 10; a second bull would go below zero: a bust puts
+# the round's 30 back and ends the round (three throws again).
+wait 300
+click place:throw2
+down 20 400
+wait 1000
+up
+wait 600
+expect value throws 2
+expect value stage:score 30
+down 640 300
+wait 1000
+up
+wait 600
+expect value stage:score 10
+down 640 300
+wait 1000
+up
+wait 600
+expect value stage:score 30
+expect value throws 3

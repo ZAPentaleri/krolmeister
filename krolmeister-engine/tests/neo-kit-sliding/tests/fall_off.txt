@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (place), a wrong piece falls off the board; a right one stays.
+wait 300
+click place:fall_off
+drag puzzle:piece:B 130 194
+expect value piece:B pos=nil
+drag puzzle:piece:A 130 194
+expect value piece:A pos=cell:2:1

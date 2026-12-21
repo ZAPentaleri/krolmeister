@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# neo.puzzle.detach gives a preset's make definition without opening it; a part with look_kind = "button_face" and
+# inert = true is drawn as a button and takes clicks, doing nothing; a plain part takes none.
+wait 300
+click place:faces
+expect var detached 1
+expect target puzzle:btn
+expect notarget puzzle:plain
+click puzzle:btn
+expect target puzzle:btn
+shot faces.png

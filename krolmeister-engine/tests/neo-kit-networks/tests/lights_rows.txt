@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# toggles by rows and columns on 2 by 2, cell 2:2 moved by the layout and red while off, to the board 11 / 10.
+wait 300
+click difficulty:easy
+click place:lights_rows
+expect part cell:2:2 normal
+click puzzle:cell:2:2
+expect value cell:1:2 1
+expect value cell:2:1 1
+expect value cell:1:1 0
+click puzzle:cell:2:2
+click puzzle:cell:1:1
+wait 300
+expect solved lights_rows

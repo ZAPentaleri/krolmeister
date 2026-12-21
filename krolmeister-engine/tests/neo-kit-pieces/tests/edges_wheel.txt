@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# edges, a general change: a wheel instead of a grid. Its inner pieces (N, E, S, W) turn as a whole by the buttons
+# until each meets the same mark on the outer ring (E, S, W, N): turned on once it is further off; turned back twice
+# it is solved. Then a ring of three pieces of two marks: the second, turned half way, turned back solves it.
+wait 300
+click difficulty:easy
+click place:wheel
+expect value piece:1 pos=inner:1
+click puzzle:wheel:cw
+expect value piece:1 pos=inner:2
+expect value piece:4 pos=inner:1
+expect var solved_count nil
+click puzzle:wheel:ccw
+click puzzle:wheel:ccw
+wait 2000
+expect solved wheel
+wait 300
+click place:ring
+expect value piece:2 angle=180
+expect value piece:2 pos=ring:2
+right puzzle:piece:2
+wait 2000
+expect solved ring

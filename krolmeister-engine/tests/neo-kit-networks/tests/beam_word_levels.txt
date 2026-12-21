@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# beams with letters by level: on hard the letters and word are others (WONT); the mirror at 3:1 turned sends the
+# beam up the left column and along the top.
+wait 300
+click difficulty:hard
+click place:beam_word_levels
+click puzzle:cell:3:1
+wait 300
+expect solved beam_word_levels

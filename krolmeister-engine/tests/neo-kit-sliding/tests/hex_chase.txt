@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# push on hexagons, on ice, with a chaser: the figure slides east up to the chaser, which catches it: lost.
+wait 300
+click place:hex_chase
+click puzzle:arrow:e
+wait 100
+expect lost hex_chase
+expect value piece:me pos=cell:1:1

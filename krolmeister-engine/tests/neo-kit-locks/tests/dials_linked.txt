@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# Linked dials in two rounds: the first dial turns the second the other way. B D answers the first round (its lamp
+# lit); the same again is wrong in the second round; C C answers it.
+wait 300
+click difficulty:easy
+click place:dials_linked
+click puzzle:up:1
+expect value dial:1 B
+expect value dial:2 D
+click puzzle:try
+expect value lock stage=2
+expect value stage:1 done=true
+click puzzle:try
+expect said isn't right
+skip
+click puzzle:up:1
+expect value dial:2 C
+click puzzle:try
+expect solved dials_linked

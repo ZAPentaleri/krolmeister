@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# flow over links shut by a cut link: the weight hangs from all three anchors; the string to anchor 3 cut, anchor 3
+# no longer holds it (anchors 2 and 4 still do); the string to anchor 4 cut too: it hangs from anchor 2 alone, solved.
+wait 300
+click place:strings
+wait 100
+expect value node:3 held=true
+click puzzle:link:1:3
+expect value link:1:3 open=false
+expect value node:3 held=false
+expect value node:4 held=true
+click puzzle:link:1:4
+wait 100
+expect solved strings

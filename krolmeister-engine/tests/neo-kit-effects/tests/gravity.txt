@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# gravity: after a press the values fall down their columns; "W" stays put and holds up what is above it. On a
+# second board, values fall to the left and the emptied cells refill with X.
+wait 300
+click place:gravity
+click puzzle:cell:3:3
+wait 50
+expect value cell:1:1 nil
+expect value cell:3:1 A
+expect value cell:1:2 B
+expect value cell:2:2 W
+expect value cell:1:3 nil
+expect value cell:2:3 C
+expect value cell:3:3 D
+click puzzle:leave
+click place:gravity2
+click puzzle:cell:1:1
+wait 50
+expect value cell:1:1 A
+expect value cell:1:2 X
+expect value cell:1:3 X
+expect value cell:2:1 B
+expect value cell:2:3 X

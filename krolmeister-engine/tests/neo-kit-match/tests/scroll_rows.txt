@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# Only the middle row scrolls, to the left on its own time and without wrapping: the yellow going off is gone and
+# a refill tile comes in at the right. Scrolls are not matched here, so the line of reds it makes in the first
+# column waits for the next swap.
+wait 300
+click place:scroll_rows
+expect value cell:2:1 kind=yellow
+wait 600
+expect value cell:2:1 kind=red
+expect value cell:2:3 kind=yellow
+expect value score value=0
+click puzzle:cell:3:2
+click puzzle:cell:3:3
+expect solved scroll_rows

@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# Clicks on the pictures away from a difference are misses; the second loses.
+wait 300
+click place:spot_lose
+click puzzle:left
+click puzzle:right
+wait 100
+expect lost spot_lose
+expect flag spot_lost true

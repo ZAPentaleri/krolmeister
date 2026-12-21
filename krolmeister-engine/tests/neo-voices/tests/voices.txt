@@ -1,0 +1,79 @@
+# Babble voices and custom timbres. The stock timbres (and a name that is none, heard as soft) through every filter,
+# at other pitches and speeds: each digest and length is the engine's babble as it was before custom timbres, to the
+# last sample. Then voices with a custom timbre: one spelling out a stock timbre over another preset sounds exactly
+# as that one (from neo.character and from the manifest, the player's too); a timbre of its own differs and sets
+# its letters' lengths; settings out of range are kept within it; lines are said in them.
+wait 300
+expect test babble soft 170 1 0.3 - Hello there. Is this the voice you wanted? is 100663902 2527
+expect test babble soft 170 1 0.3 intercom Hello there. Is this the voice you wanted? is 402504181 2527
+expect test babble soft 170 1 0.3 phone Hello there. Is this the voice you wanted? is 996796316 2527
+expect test babble soft 170 1 0.3 radio Hello there. Is this the voice you wanted? is 478892 2527
+expect test babble soft 170 1 0.3 muffled Hello there. Is this the voice you wanted? is 398946310 2527
+expect test babble soft 230 1.1 0.3 - Quick, the key! 1234 zebra xylophone; qats: pick it up. is 699380817 3068
+expect test babble soft 95 0.7 0.3 - Wait... who left the lamp on? Nobody? is 664381001 4037
+expect test babble soft 420 2.5 0.3 phone Quick, the key! 1234 zebra xylophone; qats: pick it up. is 459485024 1349
+expect test babble reed 170 1 0.3 - Hello there. Is this the voice you wanted? is 176426096 2527
+expect test babble reed 170 1 0.3 intercom Hello there. Is this the voice you wanted? is 514101849 2527
+expect test babble reed 170 1 0.3 phone Hello there. Is this the voice you wanted? is 766014659 2527
+expect test babble reed 170 1 0.3 radio Hello there. Is this the voice you wanted? is 65792368 2527
+expect test babble reed 170 1 0.3 muffled Hello there. Is this the voice you wanted? is 522480032 2527
+expect test babble reed 230 1.1 0.3 - Quick, the key! 1234 zebra xylophone; qats: pick it up. is 66657689 3068
+expect test babble reed 95 0.7 0.3 - Wait... who left the lamp on? Nobody? is 128664948 4037
+expect test babble reed 420 2.5 0.3 phone Quick, the key! 1234 zebra xylophone; qats: pick it up. is 352962172 1349
+expect test babble buzz 170 1 0.3 - Hello there. Is this the voice you wanted? is 738691246 2527
+expect test babble buzz 170 1 0.3 intercom Hello there. Is this the voice you wanted? is 396346099 2527
+expect test babble buzz 170 1 0.3 phone Hello there. Is this the voice you wanted? is 312471230 2527
+expect test babble buzz 170 1 0.3 radio Hello there. Is this the voice you wanted? is 459734671 2527
+expect test babble buzz 170 1 0.3 muffled Hello there. Is this the voice you wanted? is 292729466 2527
+expect test babble buzz 230 1.1 0.3 - Quick, the key! 1234 zebra xylophone; qats: pick it up. is 57746386 3068
+expect test babble buzz 95 0.7 0.3 - Wait... who left the lamp on? Nobody? is 874976531 4037
+expect test babble buzz 420 2.5 0.3 phone Quick, the key! 1234 zebra xylophone; qats: pick it up. is 97014405 1349
+expect test babble bright 170 1 0.3 - Hello there. Is this the voice you wanted? is 460033420 2527
+expect test babble bright 170 1 0.3 intercom Hello there. Is this the voice you wanted? is 403175806 2527
+expect test babble bright 170 1 0.3 phone Hello there. Is this the voice you wanted? is 475419074 2527
+expect test babble bright 170 1 0.3 radio Hello there. Is this the voice you wanted? is 87609975 2527
+expect test babble bright 170 1 0.3 muffled Hello there. Is this the voice you wanted? is 13516490 2527
+expect test babble bright 230 1.1 0.3 - Quick, the key! 1234 zebra xylophone; qats: pick it up. is 958379585 3068
+expect test babble bright 95 0.7 0.3 - Wait... who left the lamp on? Nobody? is 439051731 4037
+expect test babble bright 420 2.5 0.3 phone Quick, the key! 1234 zebra xylophone; qats: pick it up. is 887496964 1349
+expect test babble breathy 170 1 0.3 - Hello there. Is this the voice you wanted? is 910156693 2527
+expect test babble breathy 170 1 0.3 intercom Hello there. Is this the voice you wanted? is 220512726 2527
+expect test babble breathy 170 1 0.3 phone Hello there. Is this the voice you wanted? is 344357228 2527
+expect test babble breathy 170 1 0.3 radio Hello there. Is this the voice you wanted? is 182136708 2527
+expect test babble breathy 170 1 0.3 muffled Hello there. Is this the voice you wanted? is 635268184 2527
+expect test babble breathy 230 1.1 0.3 - Quick, the key! 1234 zebra xylophone; qats: pick it up. is 976015145 3068
+expect test babble breathy 95 0.7 0.3 - Wait... who left the lamp on? Nobody? is 383950862 4037
+expect test babble breathy 420 2.5 0.3 phone Quick, the key! 1234 zebra xylophone; qats: pick it up. is 491683962 1349
+expect test babble hollow 170 1 0.3 - Hello there. Is this the voice you wanted? is 190250665 2527
+expect test babble hollow 170 1 0.3 intercom Hello there. Is this the voice you wanted? is 475137350 2527
+expect test babble hollow 170 1 0.3 phone Hello there. Is this the voice you wanted? is 626913507 2527
+expect test babble hollow 170 1 0.3 radio Hello there. Is this the voice you wanted? is 151789323 2527
+expect test babble hollow 170 1 0.3 muffled Hello there. Is this the voice you wanted? is 62772446 2527
+expect test babble hollow 230 1.1 0.3 - Quick, the key! 1234 zebra xylophone; qats: pick it up. is 941662282 3068
+expect test babble hollow 95 0.7 0.3 - Wait... who left the lamp on? Nobody? is 727471952 4037
+expect test babble hollow 420 2.5 0.3 phone Quick, the key! 1234 zebra xylophone; qats: pick it up. is 787330532 1349
+expect test babble unknown 170 1 0.3 - Hello there. Is this the voice you wanted? is 100663902 2527
+expect test babble unknown 170 1 0.3 intercom Hello there. Is this the voice you wanted? is 402504181 2527
+expect test babble unknown 170 1 0.3 phone Hello there. Is this the voice you wanted? is 996796316 2527
+expect test babble unknown 170 1 0.3 radio Hello there. Is this the voice you wanted? is 478892 2527
+expect test babble unknown 170 1 0.3 muffled Hello there. Is this the voice you wanted? is 398946310 2527
+expect test babble unknown 230 1.1 0.3 - Quick, the key! 1234 zebra xylophone; qats: pick it up. is 699380817 3068
+expect test babble unknown 95 0.7 0.3 - Wait... who left the lamp on? Nobody? is 664381001 4037
+expect test babble unknown 420 2.5 0.3 phone Quick, the key! 1234 zebra xylophone; qats: pick it up. is 459485024 1349
+# A custom timbre spelling out reed (over soft) and breathy (over buzz, every setting given) is that timbre.
+expect test voice reedcopy - Hello there. Is this the voice you wanted? is 176426096 2527
+expect test voice breathcopy - Hello there. Is this the voice you wanted? is 910156693 2527
+# The manifest's custom timbre (hollow spelled out over soft), heard through the speaker's own filter.
+expect test voice clerk = Hello there. Is this the voice you wanted? is 626913507 2527
+expect test voice clerk - Hello there. Is this the voice you wanted? is 190250665 2527
+expect test voice porter - Hello there. Is this the voice you wanted? is 176426096 2527
+# The player's custom timbre (hollow over soft) at the player's pitch and speed.
+expect test voice player - Quick, the key! 1234 zebra xylophone; qats: pick it up. is 941662282 3068
+# A timbre of its own: long vowels set the line's length.
+expect test voice singer - Hello there. Is this the voice you wanted? is 693952390 3409
+expect test voice wild - Hello there. Is this the voice you wanted? is 763095432 8059
+# Lines said in custom voices.
+click place:bell
+expect said La la la, the bell rings.
+skip
+expect said Coming!

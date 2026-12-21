@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (tiles) with a cell moved by the layout: the tile slides into it all the same; solved.
+wait 300
+click place:tiles_moved
+click puzzle:piece:1
+expect value piece:1 pos=cell:1:1
+click puzzle:piece:2
+expect solved tiles_moved

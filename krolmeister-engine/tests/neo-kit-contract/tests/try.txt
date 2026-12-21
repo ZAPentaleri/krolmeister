@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# check = "try" adds a Try part, and try = false leaves it out.
+wait 300
+click place:try_on
+expect target puzzle:try
+click puzzle:sw
+click puzzle:try
+expect solved try_on
+click place:try_off
+expect target puzzle:sw
+expect notarget puzzle:try

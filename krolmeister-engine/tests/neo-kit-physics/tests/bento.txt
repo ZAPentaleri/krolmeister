@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# A bento box: the foods tumble into the tray (no clicks while they fall), then dragged into the box so that both
+# hints show (egg left of the rice, fish under the egg): solved.
+wait 300
+click place:bento
+wait 50
+expect notarget puzzle:piece:egg
+wait 4000
+expect target puzzle:piece:egg
+drag puzzle:piece:egg 590 110
+drag puzzle:piece:rice 694 110
+drag puzzle:piece:plum 694 214
+drag puzzle:piece:fish 590 214
+wait 200
+expect solved bento

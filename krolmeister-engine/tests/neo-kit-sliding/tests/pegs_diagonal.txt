@@ -1,0 +1,7 @@
+# Part of the Krolmeister Project (2019-2026).
+# pegs across corners: the corner peg jumps the middle one to the far corner, where the last must be.
+wait 300
+click place:pegs_diagonal
+click puzzle:peg:1
+click puzzle:cell:3:3
+expect solved pegs_diagonal

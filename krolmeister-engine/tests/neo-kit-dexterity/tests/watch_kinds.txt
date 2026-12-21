@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# watch, changed: the windows are the scene's own panes; figures of two kinds come, chosen by weight. The neighbor
+# clicked costs a life; the suspect clicked wins.
+wait 300
+click place:watch2
+wait 900
+expect value figure:1 kind=suspect
+expect value figure:2 kind=neighbor
+expect value figure:2 x=525
+click puzzle:figure:2
+expect value stage:lives 1
+expect value stage:score 0
+click puzzle:figure:1
+expect solved watch2

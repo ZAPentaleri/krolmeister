@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# A budget by another value (price), on one zone of two, allowed over: the fancy tent and the rope (12) stay in the
+# cart and the goal waits; a piece on the shelf is not counted; with the plain tent in place of the fancy one (8)
+# it is solved. The readout is moved by the layout and has its own label.
+wait 300
+click difficulty:easy
+click place:shop_allow
+click puzzle:fancy
+click puzzle:zone:cart
+click puzzle:rope
+click puzzle:zone:cart
+expect value budget 12
+expect value budget label=12/10:-2
+expect value rope pos=zone:cart
+expect flag solved.shop_allow nil
+click puzzle:plain
+click puzzle:zone:shelf
+expect value budget 12
+click puzzle:fancy
+click puzzle:tray
+click puzzle:plain
+click puzzle:zone:cart
+expect solved shop_allow

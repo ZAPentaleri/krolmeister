@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# A key that raises an event: space fires a shot from the ship (spawned on the event, costing a point), the shot
+# hits the target (5 points) and both are gone; the target cleared solves the puzzle with the score at 14 (kept in a variable).
+wait 300
+click difficulty:easy
+click place:shoot
+expect value stage:score 10
+key 32
+expect value stage:score 9
+wait 1000
+expect solved shoot
+expect var shot_score 14

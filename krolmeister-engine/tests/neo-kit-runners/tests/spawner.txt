@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# A spawner (runner `spawner`): three targets come in turn (the third over a part), each clicked as it shows and
+# counted on the score; once all three have come and gone the puzzle is solved.
+wait 300
+click place:whack
+wait 250
+expect target puzzle:mole:1
+expect value mole:1 kind=mole
+click puzzle:mole:1
+expect notarget puzzle:mole:1
+expect value score 1
+wait 600
+click puzzle:mole:2
+wait 600
+expect target puzzle:mole:3
+click puzzle:mole:3
+expect solved whack

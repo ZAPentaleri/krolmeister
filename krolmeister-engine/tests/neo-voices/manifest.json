@@ -1,0 +1,18 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "neo-voices-test",
+  "title": "Babble voices and custom timbres (NEO test)",
+  "version": "1.0.0",
+  "maker": "The Krolmeister Project",
+  "start": "hall",
+  "seed": 3,
+  "player": { "name": "Ada", "color": "sky",
+    "voice": { "pitch": 230, "speed": 1.1, "timbre": "soft", "custom": { "harmonics": [1, 0, 0.4], "tone": 0.8 } } },
+  "characters": {
+    "clerk": { "name": "The clerk", "color": "rose", "filter": "phone",
+      "voice": { "pitch": 170, "timbre": "soft", "custom": { "harmonics": [1, 0, 0.4], "tone": 0.8 } } },
+    "porter": { "name": "The porter", "color": "moss", "voice": { "pitch": 170, "timbre": "reed" } }
+  }
+}

@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# A wrong pad begins again from the first round; two wrong tries lose it (the puzzle left, a flag set).
+wait 300
+click difficulty:easy
+click place:simon_lose
+wait 900
+click puzzle:pad:green
+wait 1300
+click puzzle:pad:green
+click puzzle:pad:red
+expect said isn't right
+skip
+expect value round 1
+wait 900
+click puzzle:pad:red
+skip
+wait 100
+expect lost simon_lose
+expect flag simon_lost true

@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# Dials turned by their arrows to 4 2, each dial's symbol shown as its value, then tried: solved.
+wait 300
+click difficulty:easy
+click place:dials
+expect value dial:1 0
+click puzzle:up:1
+click puzzle:up:1
+click puzzle:up:1
+click puzzle:up:1
+click puzzle:up:2
+click puzzle:up:2
+wait 50
+expect value dial:1 4
+expect value dial:2 2
+click puzzle:try
+expect solved dials

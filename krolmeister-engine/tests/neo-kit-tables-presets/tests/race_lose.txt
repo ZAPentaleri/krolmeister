@@ -1,0 +1,54 @@
+# Part of the Krolmeister Project (2019-2026).
+# The battle race lost at the hard level (strength 3), the player making the first legal move each turn.
+# Made by playing: each move's clicks come from the Probe spot, which is clicked before every move.
+wait 300
+click difficulty:hard
+test kit seed 1
+test set play_first true
+click place:race_lose
+wait 200
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:mine:1
+click puzzle:track:5
+wait 150
+click puzzle:probe
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:mine:1
+click puzzle:track:3
+wait 150
+click puzzle:probe
+click puzzle:cards:rival1
+click puzzle:card:1
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:mine:1
+click puzzle:track:6
+wait 150
+click puzzle:probe
+click puzzle:cards:rival1
+wait 150
+click puzzle:probe
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:mine:1
+click puzzle:track:10
+wait 150
+click puzzle:probe
+click puzzle:card:13
+wait 150
+click puzzle:probe
+wait 1000
+expect lost race_lose

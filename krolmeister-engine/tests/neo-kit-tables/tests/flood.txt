@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# A color flood on a 5x5 board of letters played by the opponent against itself: each side takes a color
+# from its corner until red owns more than half the board.
+wait 300
+click place:flood
+wait 8100
+expect value side:red owned=15
+expect value side:blue owned=6
+expect value table:turn winner=red

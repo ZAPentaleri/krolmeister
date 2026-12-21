@@ -1,0 +1,47 @@
+# Part of the Krolmeister Project (2019-2026).
+# Go fish won against the opponent at strength 1 (the hunts played as the hunters).
+# Made by playing: each move's clicks come from the Probe spot, which is clicked before every move.
+wait 300
+click difficulty:easy
+test kit seed 1
+click place:fish
+wait 200
+click puzzle:probe
+click puzzle:card:17
+wait 150
+click puzzle:probe
+click puzzle:card:17
+wait 150
+click puzzle:probe
+click puzzle:card:17
+wait 150
+click puzzle:probe
+click puzzle:card:17
+wait 150
+click puzzle:probe
+click puzzle:card:16
+wait 150
+click puzzle:probe
+click puzzle:card:16
+wait 150
+click puzzle:probe
+click puzzle:card:16
+wait 150
+click puzzle:probe
+click puzzle:card:17
+wait 150
+click puzzle:probe
+click puzzle:card:17
+wait 150
+click puzzle:probe
+click puzzle:card:20
+wait 150
+click puzzle:probe
+click puzzle:card:17
+wait 150
+click puzzle:probe
+click puzzle:card:9
+wait 150
+click puzzle:probe
+wait 1000
+expect solved fish

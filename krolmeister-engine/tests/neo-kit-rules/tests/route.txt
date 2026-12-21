@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# A route drawn over a graph's nodes: every link once, from node 1, spelling CODEC by the nodes' letters.
+wait 300
+click place:route
+click puzzle:node:1
+click puzzle:node:2
+click puzzle:node:3
+expect target puzzle:node:4
+click puzzle:node:4
+click puzzle:node:1
+expect solved route

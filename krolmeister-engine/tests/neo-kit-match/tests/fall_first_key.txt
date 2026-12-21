@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# A key pressed on the very first frame of the puzzle is taken: space drops the first pair into the one-column
+# well at once.
+wait 300
+click place:fall_lose
+key 32
+expect value cell:3:1 kind=red
+expect value cell:2:1 kind=green

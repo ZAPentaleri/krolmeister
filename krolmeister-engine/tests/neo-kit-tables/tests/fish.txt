@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# Go fish with twenty cards played by the opponent against itself: asking, fishing and laying down books
+# of four until every card is laid down; red has the most books.
+wait 300
+click place:fish
+wait 8100
+expect value side:red books=4
+expect value side:blue books=1
+expect value deck count=0
+expect value table:turn winner=red

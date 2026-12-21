@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# stealth: down out of the corner, a wait until the watcher has turned back from the left end of its round, then
+# across its row behind its back and along the bottom to the exit.
+wait 300
+click place:stealth
+click puzzle:go:down
+wait 2600
+click puzzle:go:down
+click puzzle:go:down
+click puzzle:go:down
+click puzzle:go:right
+click puzzle:go:right
+click puzzle:go:right
+click puzzle:go:right
+wait 100
+expect solved stealth

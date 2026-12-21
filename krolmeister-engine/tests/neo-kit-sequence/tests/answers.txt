@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# Two orders at once, each lighting its lamp; both found solve the puzzle.
+wait 300
+click difficulty:easy
+click place:answers
+click puzzle:button:3
+click puzzle:button:1
+click puzzle:button:2
+wait 100
+expect part lamp:1 lit
+expect part lamp:2 normal
+expect flag answer.answers.low true
+click puzzle:button:3
+click puzzle:button:4
+wait 100
+expect solved answers

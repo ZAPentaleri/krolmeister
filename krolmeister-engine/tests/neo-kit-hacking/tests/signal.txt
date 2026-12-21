@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# signal_align: a sine of height 2 raised to 3 by its arrows (the match still short); its phase dial turned back once
+# by a right click (to 345), then on seven clicks of 15 degrees to 90: lined up, solved.
+wait 300
+click difficulty:normal
+click place:signal
+wait 100
+click puzzle:ctl:1:up
+click puzzle:ctl:1:up
+expect value ctl:1 value=3
+expect target puzzle:ctl:1:up
+right puzzle:ctl:2
+expect value ctl:2 value=345
+click puzzle:ctl:2
+click puzzle:ctl:2
+click puzzle:ctl:2
+click puzzle:ctl:2
+click puzzle:ctl:2
+click puzzle:ctl:2
+expect value ctl:2 value=75
+click puzzle:ctl:2
+expect solved signal

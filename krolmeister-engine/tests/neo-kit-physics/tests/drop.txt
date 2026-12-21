@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# A dragged body and a touch: the ball is held by the pointer, carried off its shelf and let go over the cup; its
+# touch on the cup (a sensor) solves the puzzle.
+wait 300
+click place:drop
+wait 300
+expect value ball x=300
+down puzzle:ball
+move 600 250
+wait 300
+move 900 300
+wait 1000
+expect value ball x=900
+expect value ball y=300
+up
+wait 1500
+expect solved drop

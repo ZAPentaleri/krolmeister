@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# A sequence not shown (red, blue). After a wrong press it begins again, the wrong press not counted as a first
+# step: red, red (wrong), blue (wrong again: red comes first); then red, blue solves it.
+wait 300
+click difficulty:easy
+click place:steps
+click puzzle:button:red
+click puzzle:button:red
+expect said Begin again.
+skip
+click puzzle:button:blue
+expect said Begin again.
+skip
+expect flag solved.steps nil
+click puzzle:button:red
+click puzzle:button:blue
+expect solved steps

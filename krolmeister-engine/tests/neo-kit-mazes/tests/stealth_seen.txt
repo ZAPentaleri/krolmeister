@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# stealth, lost: standing in the watcher's row as it comes along, the player is seen and starts again.
+wait 300
+click place:stealth_seen
+click puzzle:go:down
+click puzzle:go:down
+expect value player pos=cell:3:1
+wait 1500
+expect lost stealth_seen
+expect value player pos=cell:1:1

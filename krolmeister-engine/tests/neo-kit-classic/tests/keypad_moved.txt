@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# A key moved by the layout that stays down (sticky) with a pressed look: down, it types its symbol; up again, it
+# takes it back.
+wait 300
+click difficulty:easy
+click place:keypad
+click puzzle:key:2
+expect part key:2 pressed
+wait 50
+expect value display 2
+click puzzle:key:2
+click puzzle:key:1
+wait 50
+expect value display 1

@@ -1,0 +1,226 @@
+// Part of the Krolmeister Project (2019-2026).
+
+// Command-line check of the asset pipeline: opens a package and decodes its contents.
+//
+//   krolassets <package> [--all] [--sample N]
+//
+// Without --all it decodes a spread of N items of each kind (default 40).
+#include <algorithm>
+#include <sstream>
+#include <fstream>
+#include "input/touch.h"
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <map>
+#include <string>
+
+#include <optional>
+#include <random>
+#include <vector>
+
+#include "chunk/exelogic.h"
+#include "base/json.h"
+#include "media/media.h"
+#include "archive/package.h"
+
+#include "tool_common.h"
+
+using namespace krol;
+using krol::tools::extension;
+using krol::tools::startsWith;
+
+namespace {
+
+struct Tally {
+    int tried = 0;
+    int failed = 0;
+    std::string firstError;
+    void fail(const std::string& what) {
+        ++failed;
+        if (firstError.empty()) firstError = what;
+    }
+};
+
+void report(const char* label, const Tally& t, size_t total) {
+    std::printf("  %-28s %6d of %6zu decoded, %d failed%s%s\n", label, t.tried - t.failed, total, t.failed,
+                t.failed ? "  first: " : "", t.firstError.c_str());
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    if (argc < 2) {
+        std::fprintf(stderr, "usage: krolassets <package> [--all] [--sample N]\n");
+        return 2;
+    }
+    size_t sample = 40;
+    for (int i = 2; i < argc; ++i) {
+        if (!std::strcmp(argv[i], "--all")) sample = 0;
+        if (!std::strcmp(argv[i], "--sample") && i + 1 < argc) sample = size_t(std::atoi(argv[++i]));
+    }
+    int failures = 0;
+    try {
+        GamePackage package(openFile(argv[1]));
+        const GameInfo& info = package.info();
+        std::printf("%s (%d) [%s], %zu files, made by %s\n", info.title.c_str(), info.year, info.id.c_str(),
+                    package.zip().members().size(), info.createdBy.c_str());
+
+        // Archives: every entry is unpacked; images among them are decoded.
+        for (const std::string& path : package.list("ciftree")) {
+            const std::string ext = extension(path);
+            if (ext == "cif") {
+                Tally t;
+                ++t.tried;
+                try {
+                    CifFile f = loadCifFile(*package.open(path), path);
+                    if (f.entry.type == uint32_t(CifType::Image) && !f.data.empty()) decodeImage(f.entry, f.data);
+                } catch (const std::exception& ex) {
+                    t.fail(ex.what());
+                }
+                if (t.failed) {
+                    std::printf("%s: FAILED %s\n", path.c_str(), t.firstError.c_str());
+                    ++failures;
+                }
+                continue;
+            }
+            if (ext != "dat" && ext != "cal") continue;
+            std::shared_ptr<const CifTree> tree;
+            try {
+                tree = package.tree(path);
+            } catch (const std::exception& ex) {
+                std::printf("%s: FAILED %s\n", path.c_str(), ex.what());
+                ++failures;
+                continue;
+            }
+            std::map<std::string, size_t> kinds;
+            Tally images, others;
+            size_t imageTotal = 0, otherTotal = 0;
+            const auto& entries = tree->entries();
+            for (const CifEntry& e : entries) {
+                if (e.size == 0) continue;
+                const bool image = e.type == uint32_t(CifType::Image) || (tree->flat() && e.type == uint32_t(CifType::Overlay));
+                ++(image ? imageTotal : otherTotal);
+            }
+            const size_t imageStep = sample && imageTotal > sample ? imageTotal / sample : 1;
+            const size_t otherStep = sample && otherTotal > sample ? otherTotal / sample : 1;
+            size_t imageSeen = 0, otherSeen = 0;
+            for (const CifEntry& e : entries) {
+                if (e.size == 0) continue;
+                const bool image = e.type == uint32_t(CifType::Image) || (tree->flat() && e.type == uint32_t(CifType::Overlay));
+                size_t& seen = image ? imageSeen : otherSeen;
+                if (seen++ % (image ? imageStep : otherStep) != 0) continue;
+                Tally& t = image ? images : others;
+                ++t.tried;
+                try {
+                    const Bytes data = tree->load(e);
+                    if (image) {
+                        const Image img = decodeImage(e, data);
+                        if (img.width == 0 || img.height == 0) throw Error("empty image: " + e.name);
+                        ++kinds["image"];
+                    } else if (startsWith(data, "DATA", 4)) {
+                        ++kinds["chunk script"];
+                    } else if (startsWith(data, "\x1bLua", 4)) {
+                        ++kinds["Lua bytecode"];
+                    } else if (startsWith(data, "XSHEET", 6)) {
+                        ++kinds["xsheet"];
+                    } else {
+                        ++kinds["other"];
+                    }
+                } catch (const std::exception& ex) {
+                    t.fail(e.name + ": " + ex.what());
+                }
+            }
+            std::printf("%s: %s tree, %zu entries\n", path.c_str(), tree->flat() ? "flat" : "hashed", entries.size());
+            report("images", images, imageTotal);
+            report("scripts and other", others, otherTotal);
+            std::string seenKinds;
+            for (const auto& kv : kinds) seenKinds += " " + kv.first + "=" + std::to_string(kv.second);
+            std::printf("  kinds decoded:%s\n", seenKinds.c_str());
+            failures += images.failed + others.failed;
+        }
+
+        // Sound.
+        {
+            const std::vector<std::string> sounds = package.list("sound");
+            Tally t;
+            const size_t step = sample && sounds.size() > sample ? sounds.size() / sample : 1;
+            uint64_t frames = 0;
+            for (size_t i = 0; i < sounds.size(); i += step) {
+                if (extension(sounds[i]) != "his") continue;
+                ++t.tried;
+                try {
+                    const Sound s = decodeHis(package.open(sounds[i])->readAll());
+                    if (s.channels == 0 || s.sampleRate == 0) throw Error("sound has no format");
+                    frames += s.samples.size() / s.channels;
+                } catch (const std::exception& ex) {
+                    t.fail(sounds[i] + ": " + ex.what());
+                }
+            }
+            std::printf("sound:\n");
+            report("HIS files", t, sounds.size());
+            failures += t.failed;
+        }
+
+        // Video.
+        {
+            const std::vector<std::string> videos = package.list("video");
+            Tally avf;
+            size_t avfTotal = 0, bink = 0, other = 0;
+            for (const std::string& v : videos) {
+                const std::string ext = extension(v);
+                if (ext == "avf") ++avfTotal;
+                else if (ext == "bik" || ext == "bk2") ++bink;
+                else ++other;
+            }
+            const size_t step = sample && avfTotal > sample ? avfTotal / sample : 1;
+            size_t seen = 0;
+            for (const std::string& v : videos) {
+                if (extension(v) != "avf" || seen++ % step != 0) continue;
+                ++avf.tried;
+                try {
+                    AvfVideo video(package.open(v));
+                    for (uint32_t n = 0; n < video.frameCount(); ++n) video.frame(n);
+                } catch (const std::exception& ex) {
+                    avf.fail(v + ": " + ex.what());
+                }
+            }
+            // Bink: decode every frame of a spread of files.
+            Tally binkTally;
+            const size_t binkStep = sample && bink > sample ? bink / sample : 1;
+            size_t binkSeen = 0;
+            unsigned long long binkFrames = 0;
+            for (const std::string& v : videos) {
+                const std::string ext = extension(v);
+                if ((ext != "bik" && ext != "bk2") || binkSeen++ % binkStep != 0) continue;
+                ++binkTally.tried;
+#ifdef KROL_BINK2_TRACE
+                std::fprintf(stderr, "film %s\n", v.c_str());
+#endif
+                try {
+                    std::unique_ptr<Video> video = openVideo(package.open(v));
+                    const uint32_t count = video->frameCount();
+                    for (uint32_t n = 0; n < count; ++n) {
+                        const Image img = video->frame(n);
+                        if (img.width != video->width() || img.rgba.empty()) throw Error("bad frame");
+                    }
+                    binkFrames += count;
+                } catch (const std::exception& ex) {
+                    binkTally.fail(v + ": " + ex.what());
+                }
+            }
+            std::printf("video:\n");
+            report("AVF files (all frames)", avf, avfTotal);
+            report("Bink files (all frames)", binkTally, bink);
+            std::printf("  %-28s %6llu\n", "Bink frames decoded", binkFrames);
+            failures += binkTally.failed;
+            if (other) std::printf("  %-28s %6zu present\n", "other files", other);
+            failures += avf.failed;
+        }
+    } catch (const std::exception& ex) {
+        std::printf("FAILED: %s\n", ex.what());
+        return 1;
+    }
+    std::printf("%s\n", failures ? "RESULT: failures found" : "RESULT: ok");
+    return failures ? 1 : 0;
+}

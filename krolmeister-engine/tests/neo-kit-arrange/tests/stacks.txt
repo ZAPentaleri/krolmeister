@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# Stacks: three discs moved to the third stack, smaller on larger; a larger disc on a smaller is refused.
+wait 300
+click difficulty:easy
+click place:hanoi
+click puzzle:disc:1
+click puzzle:stack:3
+click puzzle:disc:2
+click puzzle:stack:3
+expect value disc:2 pos=hand
+click puzzle:stack:2
+click puzzle:disc:1
+click puzzle:stack:2
+click puzzle:disc:3
+click puzzle:stack:3
+click puzzle:disc:1
+click puzzle:stack:1
+click puzzle:disc:2
+click puzzle:stack:3
+click puzzle:disc:1
+click puzzle:stack:3
+expect solved hanoi

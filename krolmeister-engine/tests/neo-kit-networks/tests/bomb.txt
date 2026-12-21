@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path in runs: small, medium, large along the links, the large button 3 ending the first run and 6 the
+# second; a press on a large button out of turn, or one already used, is ignored.
+wait 300
+click difficulty:easy
+click place:bomb
+click puzzle:node:1
+click puzzle:node:3
+expect value node:3 used=nil
+click puzzle:node:2
+click puzzle:node:3
+expect value node:3 used=true
+click puzzle:node:1
+expect value node:4 used=nil
+click puzzle:node:4
+click puzzle:node:5
+click puzzle:node:6
+expect solved bomb

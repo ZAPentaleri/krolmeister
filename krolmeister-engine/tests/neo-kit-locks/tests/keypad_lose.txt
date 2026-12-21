@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# A keypad lost after three wrong tries: the outcome sets a flag and leaves it.
+wait 300
+click difficulty:easy
+click place:keypad
+type 9
+click puzzle:enter
+skip
+type 98
+click puzzle:enter
+skip
+type 987
+click puzzle:enter
+skip
+wait 100
+expect lost keypad
+expect flag alarm true
+expect notarget puzzle:key:1

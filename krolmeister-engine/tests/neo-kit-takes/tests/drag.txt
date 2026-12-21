@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# drag: piece 1 (its home moved by the layout) stays where let go, and is dragged again from there; piece 2 snaps
+# to a 50-point grid; piece 3 goes home.
+wait 300
+click place:drag
+drag puzzle:piece:1 300 120
+expect value piece:1 x=280
+drag 300 120 400 120
+expect value piece:1 x=380
+drag puzzle:piece:2 330 270
+expect value piece:2 x=300
+expect value piece:2 y=250
+drag puzzle:piece:3 300 300
+expect value piece:3 x=nil
+expect var moves 4
+click puzzle:done
+expect solved drag

@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# The yard, seen: the walker waits in the open in the middle; the guard comes and sees it, and it is sent back to the
+# yard's gate with a wrong try.
+wait 300
+click difficulty:easy
+click place:yard
+click place:y1_on
+wait 2500
+expect said The guard spots you!
+expect var yard_caught 1
+expect scene yard1

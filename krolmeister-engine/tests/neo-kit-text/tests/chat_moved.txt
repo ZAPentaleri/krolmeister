@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# chat with its transcript and entry moved by the layout, begun at the node "ask", keywords found anywhere in the
+# text ("keys" holds "key", "cellars" holds "cellar"): the node reached solves.
+wait 300
+click difficulty:normal
+click place:chat_moved
+expect target puzzle:entry
+expect value transcript node=ask
+type cellars and keys
+key 13
+expect solved chat_moved

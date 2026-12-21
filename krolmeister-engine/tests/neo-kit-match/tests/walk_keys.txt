@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# The figure walked by the arrow keys alone (no walk buttons), a step of its own, the view moved by the layout:
+# a dig on an empty hole uses a dig; the detector reads full over the coin, and the space key digs it up.
+wait 300
+click place:walk_keys
+wait 50
+expect value detector near=70
+key 40
+key 32
+expect value tally dug=1
+expect value tally found=0
+key 40
+key 40
+wait 50
+expect value figure y=90
+expect value detector near=100
+key 32
+expect solved walk_keys

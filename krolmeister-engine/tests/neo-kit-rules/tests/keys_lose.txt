@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# Three wrong keys lose the puzzle (lose by errors); the outcome leaves it.
+wait 300
+click place:keys
+click puzzle:key:3
+skip
+click puzzle:key:3
+skip
+click puzzle:key:3
+skip
+wait 100
+expect lost keys
+expect notarget puzzle:key:1

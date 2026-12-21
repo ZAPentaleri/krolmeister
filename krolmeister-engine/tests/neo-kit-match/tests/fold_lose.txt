@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# Two tiles that differ meet in a fold: it is not made (block), the miss is an error, and one error loses.
+wait 300
+click place:fold_lose
+click puzzle:fold:left
+wait 100
+expect lost fold_lose
+expect flag fold_lost true

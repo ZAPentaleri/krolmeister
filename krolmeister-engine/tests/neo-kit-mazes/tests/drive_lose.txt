@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# drive, lost: a chaser on its recorded path catches the standing vehicle; a gust blows another off the road.
+wait 300
+click place:drive_chase
+wait 1500
+expect lost drive_chase
+click puzzle:leave
+wait 300
+click place:drive_wind
+wait 800
+expect lost drive_wind

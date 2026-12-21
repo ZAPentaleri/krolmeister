@@ -1,0 +1,25 @@
+# Part of the Krolmeister Project (2019-2026).
+# Capture by color with its options, layout or level changed (see main.lua), won at strength 1.
+# Made by playing: each move's clicks come from the Probe spot, which is clicked before every move.
+wait 300
+click difficulty:easy
+click place:color_moved
+wait 200
+click puzzle:probe
+click puzzle:color:blue
+wait 150
+click puzzle:probe
+click puzzle:color:yellow
+wait 150
+click puzzle:probe
+click puzzle:color:green
+wait 150
+click puzzle:probe
+click puzzle:color:red
+wait 150
+click puzzle:probe
+click puzzle:color:green
+wait 150
+click puzzle:probe
+wait 1000
+expect solved color_moved

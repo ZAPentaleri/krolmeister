@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# A keypad: 1 2 3 9 is wrong (said, and the entry cleared); 1 2 3 4 typed on the keyboard and Enter solves it.
+wait 300
+click difficulty:easy
+click place:keypad
+click puzzle:key:1
+click puzzle:key:2
+click puzzle:key:3
+click puzzle:key:9
+expect value lock text=1239
+click puzzle:enter
+expect said isn't right
+skip
+expect value lock text=
+click puzzle:key:5
+click puzzle:clear
+expect value lock text=
+type 1234
+expect value lock text=1234
+key 13
+expect solved keypad

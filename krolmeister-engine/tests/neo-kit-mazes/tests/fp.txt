@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# fp_maze: forward, left, forward, right, forward: out of the hedge maze.
+wait 300
+click place:fp
+click puzzle:fp:forward
+expect value walker pos=cell:2:1
+click puzzle:fp:left
+expect value walker facing=E
+click puzzle:fp:forward
+click puzzle:fp:right
+click puzzle:fp:forward
+wait 100
+expect solved fp

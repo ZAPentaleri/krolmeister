@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# A printing press: plates pressed in order, each laid on the print; the score counts right steps.
+wait 300
+click difficulty:easy
+click place:press
+click puzzle:button:red
+click puzzle:button:blue
+shot press.png
+expect value score 2
+click puzzle:button:black
+wait 100
+expect solved press

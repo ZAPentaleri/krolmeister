@@ -1,0 +1,59 @@
+# Part of the Krolmeister Project (2019-2026).
+# Grids, played by krolneo: a square grid with a wall and a hole (neighbors, ways, steps, a wrong try, a piece moved
+# and the puzzle solved), the same with a cell moved by the layout, a hex grid, a ring grid and a free grid.
+wait 300
+click place:square
+expect target puzzle:cell:2:1
+expect notarget puzzle:cell:2:2
+expect value cell:2:3 row=2
+expect value cell:2:3 col=3
+expect value piece:1 pos=cell:1:1
+expect value piece:2 kind=blue
+click puzzle:probe
+expect var n4 cell:2:1
+expect var n8 cell:1:1,cell:3:1,cell:1:2,cell:3:2
+expect var path cell:1:1,cell:2:1,cell:3:1,cell:3:2,cell:3:3,cell:2:3,cell:1:3
+expect var free none
+expect var walled nil
+expect var two cell:3:3
+click puzzle:try
+expect var tries 1
+click puzzle:piece:1
+expect var why held
+click puzzle:piece:2
+expect var why full
+click puzzle:cell:1:3
+expect var why ok
+expect value piece:1 pos=cell:1:3
+click puzzle:try
+expect solved square
+wait 300
+click place:moved
+click puzzle:probe
+expect var at cell:1:3
+click puzzle:piece:1
+click 630 330
+expect value piece:1 pos=cell:1:3
+click puzzle:leave
+wait 300
+click place:hex
+click puzzle:probe
+expect var n6 cell:2:3,cell:2:1,cell:1:3,cell:1:2,cell:3:3,cell:3:2
+expect var se cell:2:1
+expect var at cell:2:2
+expect target puzzle:cell:2:2
+click puzzle:leave
+wait 300
+click place:ring
+click puzzle:probe
+expect var disc cell:2:1,cell:2:2,cell:2:3,cell:2:4
+expect var n cell:1:1,cell:2:2,cell:2:4
+expect var ccw cell:2:4
+expect var out cell:2:1
+expect target puzzle:cell:2:3
+click puzzle:leave
+wait 300
+click place:free
+click puzzle:probe
+expect var n1 cell:2
+expect var n3 empty

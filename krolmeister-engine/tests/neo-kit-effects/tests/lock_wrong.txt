@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# set_value add_change with split, a wrong way round: Up from the middle turns the right ring, Down back to the
+# middle turns it back (the middle is the right ring's), so nothing is solved; the bar stops at 6.
+wait 300
+click place:lock
+click puzzle:up
+expect value ring:right 1
+click puzzle:down
+expect value ring:right 0
+expect value ring:left 0
+click puzzle:up
+click puzzle:up
+click puzzle:up
+click puzzle:up
+expect value bar 6
+expect value ring:right 3
+expect flag solved.lock nil

@@ -1,0 +1,38 @@
+# Part of the Krolmeister Project (2019-2026).
+# trace: the three strokes of the character traced in order on the sheet (at 200, 150): the bar, the stroke down,
+# the curve at the foot, a little off each line but within the tolerance. A click on the sheet is no stroke.
+wait 300
+click place:three
+expect value sheet stroke=1
+click 300 300
+expect value sheet strokes=0
+expect var traces nil
+down 240 190
+move 300 193
+move 360 188
+move 420 192
+move 480 190
+move 520 191
+up
+expect value sheet strokes=1
+expect value sheet stroke=2
+expect var last_ok yes
+down 380 192
+move 382 240
+move 379 290
+move 381 340
+move 380 390
+up
+expect value sheet strokes=2
+down 260 390
+move 290 368
+move 320 352
+move 350 336
+move 380 331
+move 410 338
+move 440 352
+move 470 370
+move 500 389
+up
+expect var traces 3
+expect solved three

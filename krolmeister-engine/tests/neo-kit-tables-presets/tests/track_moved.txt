@@ -1,0 +1,53 @@
+# Part of the Krolmeister Project (2019-2026).
+# The track race with its options, layout or level changed (see main.lua), won at strength 1.
+# Made by playing: each move's clicks come from the Probe spot, which is clicked before every move.
+wait 300
+click difficulty:easy
+test kit seed 1
+click place:track_moved
+wait 200
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:side:player
+click puzzle:track:1
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:piece:34
+click puzzle:track:4
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:side:player
+click puzzle:track:1
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:piece:34
+click puzzle:track:3
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:piece:34
+click puzzle:track:9
+wait 150
+click puzzle:probe
+click puzzle:roll
+wait 150
+click puzzle:probe
+click puzzle:piece:34
+click puzzle:side:player
+wait 150
+click puzzle:probe
+wait 1000
+expect solved track_moved

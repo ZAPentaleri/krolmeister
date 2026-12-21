@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# A 2 by 2 grid made by a structure: numbers that differ in each row and column and add to 3 a row; a progress count.
+wait 300
+click place:latin
+wait 100
+expect value progress count=0
+click puzzle:cell:1:2
+click puzzle:cell:2:2
+wait 100
+expect value progress count=1
+expect value progress total=2
+click puzzle:cell:2:1
+click puzzle:cell:2:2
+expect target puzzle:cell:2:2
+click puzzle:cell:2:2
+expect solved latin

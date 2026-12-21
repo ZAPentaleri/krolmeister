@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# A physics stack changed: two pieces of other sizes and a smaller box, given one at a time under the pointer; the
+# first turned by the up key, the second by the Turn button; each dropped by a click on the table.
+wait 300
+click place:stack_drop
+move 640 300
+wait 100
+expect value piece:1 y=160
+key 38
+wait 100
+expect value piece:1 angle=90
+click puzzle:stack:pad
+wait 1500
+expect value piece:1 y=570
+click puzzle:stack:turn
+move 640 300
+wait 100
+expect value piece:2 angle=90
+click puzzle:stack:pad
+wait 1500
+expect value piece:2 y=491
+wait 1500
+expect solved stack_drop

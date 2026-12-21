@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# A level filled by holding: half a second is too little (a wrong try); a second and a half in all fills it.
+wait 300
+click difficulty:easy
+click place:fill
+hold puzzle:bar:cell 500
+click puzzle:try
+expect said isn't right
+skip
+hold puzzle:bar:cell 1000
+click puzzle:try
+expect solved fill

@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# Digging where the figure stands with nothing there is a miss, and one miss loses.
+wait 300
+click place:walk_lose
+click puzzle:walk:act
+wait 100
+expect lost walk_lose
+expect flag walk_lost true

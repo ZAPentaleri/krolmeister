@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# Hangman in two rounds over four letters, typed or clicked, a key moved by the layout; the letters O then N
+# chosen give an outcome of their own (a flag); a hyphen is shown at once.
+wait 300
+click difficulty:easy
+click place:hangman_rounds
+type o
+expect value slot:1 O
+click puzzle:letter:N
+expect flag on_first
+expect value misses count=1
+type x
+expect value word done=1
+expect value slot:3 -
+expect target puzzle:letter:N
+type n
+type o
+type g
+wait 100
+expect solved hangman_rounds

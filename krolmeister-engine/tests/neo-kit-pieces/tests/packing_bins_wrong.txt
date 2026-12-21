@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# bins of a set count, judged on Try: the one bar is taken and its bin is empty, so a drag there hands out nothing;
+# a dot let go off the board goes back into its bin; Try with a row empty is wrong; three dots fill it.
+wait 300
+click difficulty:easy
+click place:pack_bins_try
+drag 55 255 125 85
+expect value bin:bar left=0
+drag 55 255 125 135
+expect value bin:bar left=0
+drag 237 255 600 450
+expect value bin:dot left=3
+click puzzle:try
+expect var wrong 1
+skip
+drag 237 255 125 135
+expect value bin:dot left=2
+drag 237 255 175 135
+drag 237 255 225 135
+expect value bin:dot left=0
+click puzzle:try
+wait 2000
+expect solved pack_bins_try

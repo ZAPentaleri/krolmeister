@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# A level that is the sum of switches: four, one and three make eight (closeness 90); the one switched off again
+# makes seven and solves it.
+wait 300
+click difficulty:easy
+click place:switches
+click puzzle:switch:a
+click puzzle:switch:c
+click puzzle:switch:d
+expect value bar:v 8
+expect value closeness 90
+click puzzle:switch:c
+wait 100
+expect solved switches

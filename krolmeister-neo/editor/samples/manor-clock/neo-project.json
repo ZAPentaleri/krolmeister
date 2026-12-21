@@ -1,0 +1,844 @@
+{
+  "format": "krolmeister-neo-editor",
+  "version": 1,
+  "game": {
+    "id": "manor-clock",
+    "title": "The Manor Clock",
+    "version": "1.0.0",
+    "year": "",
+    "maker": "",
+    "icon": "",
+    "screen": [
+      1280,
+      800
+    ],
+    "scene": [
+      1280,
+      720
+    ],
+    "start": {
+      "scene": "hall",
+      "facing": ""
+    },
+    "seed": 7,
+    "player": {
+      "name": "You",
+      "color": "sky",
+      "voice": {
+        "on": true,
+        "pitch": 240,
+        "speed": 1.1,
+        "timbre": "soft",
+        "variation": 0.3,
+        "volume": 90
+      },
+      "lids": {
+        "name": "l2"
+      }
+    },
+    "clock": {
+      "on": true,
+      "start_day": 1,
+      "start": "08:00",
+      "minutes_per_second": 0,
+      "hours": 24,
+      "periods": [
+        [
+          "night",
+          "00:00"
+        ],
+        [
+          "morning",
+          "06:00"
+        ],
+        [
+          "afternoon",
+          "12:00"
+        ],
+        [
+          "evening",
+          "18:00"
+        ],
+        [
+          "night",
+          "22:00"
+        ]
+      ],
+      "day_names": [
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+      ]
+    },
+    "take_sound": "",
+    "hints": false,
+    "hint_voice": "",
+    "hint_cost_ms": 0,
+    "babble": true,
+    "captions_wait_for_click": false,
+    "graybox": false,
+    "checkpoint_at_start": true,
+    "extra": "",
+    "on_start": [],
+    "levels": "",
+    "level_default": "",
+    "level_menu": "show",
+    "access": {
+      "no_timers": false,
+      "countdown_number": false,
+      "easier_puzzles": false,
+      "caption_hold": true,
+      "caption_speed": true
+    },
+    "access_own": "",
+    "sprites": [],
+    "lids": {
+      "title": "l1"
+    },
+    "model_triangles": "",
+    "theme": {
+      "scheme": "dark",
+      "colors": {},
+      "sizes": {},
+      "font": "",
+      "font_bold": ""
+    }
+  },
+  "scenes": [
+    {
+      "id": "hall",
+      "title": "The hall",
+      "picture": "",
+      "description": "The manor's hall. A tall clock ticks by the stairs; a bed stands in an alcove. Doors lead to the kitchen and the garden.",
+      "color": "slate",
+      "places": [
+        {
+          "id": "to_kitchen",
+          "label": "Kitchen",
+          "rect": [
+            40,
+            200,
+            140,
+            300
+          ],
+          "poly": null,
+          "kind": "door",
+          "color": "",
+          "draw": false,
+          "picture": "",
+          "pointer": "",
+          "sound": "",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "look": "",
+          "click": [
+            {
+              "kind": "go",
+              "scene": "kitchen"
+            }
+          ],
+          "uses": [],
+          "layer": "",
+          "frame": "",
+          "warp": null,
+          "lids": {
+            "label": "l7"
+          }
+        },
+        {
+          "id": "to_garden",
+          "label": "Garden",
+          "rect": [
+            1100,
+            200,
+            140,
+            300
+          ],
+          "poly": null,
+          "kind": "door",
+          "color": "",
+          "draw": false,
+          "picture": "",
+          "pointer": "",
+          "sound": "",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "look": "",
+          "click": [
+            {
+              "kind": "go",
+              "scene": "garden"
+            }
+          ],
+          "uses": [],
+          "layer": "",
+          "frame": "",
+          "warp": null,
+          "lids": {
+            "label": "l8"
+          }
+        },
+        {
+          "id": "clock",
+          "label": "Tall clock",
+          "rect": [
+            600,
+            150,
+            90,
+            240
+          ],
+          "poly": null,
+          "kind": "clock",
+          "color": "",
+          "draw": false,
+          "picture": "",
+          "pointer": "",
+          "sound": "",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "look": "",
+          "click": [
+            {
+              "kind": "say",
+              "text": "I'll wait for nine.",
+              "lids": {
+                "text": "l10"
+              }
+            },
+            {
+              "kind": "wait",
+              "until": "09:00"
+            }
+          ],
+          "uses": [],
+          "layer": "",
+          "frame": "",
+          "warp": null,
+          "lids": {
+            "label": "l9"
+          }
+        },
+        {
+          "id": "bed",
+          "label": "Bed",
+          "rect": [
+            260,
+            420,
+            280,
+            150
+          ],
+          "poly": null,
+          "kind": "bed",
+          "color": "",
+          "draw": false,
+          "picture": "",
+          "pointer": "",
+          "sound": "",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "look": "",
+          "click": [],
+          "uses": [],
+          "layer": "",
+          "frame": "",
+          "warp": null,
+          "sleep": true,
+          "lids": {
+            "label": "l11"
+          }
+        },
+        {
+          "id": "cook_hall",
+          "label": "The cook",
+          "rect": [
+            800,
+            260,
+            90,
+            220
+          ],
+          "poly": null,
+          "kind": "person",
+          "color": "",
+          "draw": false,
+          "picture": "",
+          "pointer": "",
+          "sound": "",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "look": "She lays the table.",
+          "click": [],
+          "uses": [],
+          "layer": "",
+          "frame": "",
+          "warp": null,
+          "who": "cook",
+          "lids": {
+            "label": "l12",
+            "look": "l13"
+          }
+        }
+      ],
+      "facings": [],
+      "start_facing": "",
+      "back": "",
+      "turn": true,
+      "music": "",
+      "on_enter": [],
+      "on_leave": [],
+      "note": "",
+      "map": null,
+      "layers": [],
+      "lids": {
+        "title": "l5",
+        "description": "l6"
+      },
+      "panorama": null,
+      "model": null
+    },
+    {
+      "id": "kitchen",
+      "title": "The kitchen",
+      "picture": "",
+      "description": "A warm kitchen with a big black stove.",
+      "color": "sand",
+      "places": [
+        {
+          "id": "cook_stove",
+          "label": "The cook",
+          "rect": [
+            520,
+            240,
+            100,
+            240
+          ],
+          "poly": null,
+          "kind": "person",
+          "color": "",
+          "draw": false,
+          "picture": "",
+          "pointer": "",
+          "sound": "",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "look": "",
+          "click": [
+            {
+              "kind": "talk",
+              "conversation": "cook_kitchen"
+            }
+          ],
+          "uses": [],
+          "layer": "",
+          "frame": "",
+          "warp": null,
+          "who": "cook",
+          "lids": {
+            "label": "l16"
+          }
+        }
+      ],
+      "facings": [],
+      "start_facing": "",
+      "back": "hall",
+      "turn": true,
+      "music": "",
+      "on_enter": [],
+      "on_leave": [],
+      "note": "",
+      "map": null,
+      "layers": [],
+      "lids": {
+        "title": "l14",
+        "description": "l15"
+      },
+      "panorama": null,
+      "model": null
+    },
+    {
+      "id": "garden",
+      "title": "The garden",
+      "picture": "",
+      "description": "Herb beds under the kitchen window, and a shed at the end of the path.",
+      "color": "moss",
+      "places": [
+        {
+          "id": "cook_herbs",
+          "label": "The cook",
+          "rect": [
+            320,
+            260,
+            90,
+            220
+          ],
+          "poly": null,
+          "kind": "person",
+          "color": "",
+          "draw": false,
+          "picture": "",
+          "pointer": "",
+          "sound": "",
+          "when": {
+            "any": false,
+            "terms": []
+          },
+          "look": "",
+          "click": [
+            {
+              "kind": "say",
+              "who": "cook",
+              "text": "Thyme for the soup. There. You found me: here's the pantry key.",
+              "lids": {
+                "text": "l20"
+              }
+            },
+            {
+              "kind": "give",
+              "item": "pantry_key"
+            },
+            {
+              "kind": "win",
+              "text": "You found the cook among the herbs at nine, and the pantry is yours.",
+              "lids": {
+                "text": "l21"
+              }
+            }
+          ],
+          "uses": [],
+          "layer": "",
+          "frame": "",
+          "warp": null,
+          "who": "cook",
+          "lids": {
+            "label": "l19"
+          }
+        }
+      ],
+      "facings": [],
+      "start_facing": "",
+      "back": "hall",
+      "turn": true,
+      "music": "",
+      "on_enter": [],
+      "on_leave": [],
+      "note": "",
+      "map": null,
+      "layers": [],
+      "lids": {
+        "title": "l17",
+        "description": "l18"
+      },
+      "panorama": null,
+      "model": null
+    }
+  ],
+  "items": [
+    {
+      "id": "pantry_key",
+      "name": "Pantry key",
+      "picture": "",
+      "icon": "key",
+      "color": "",
+      "look": "",
+      "combine": [],
+      "lids": {
+        "name": "l22"
+      },
+      "inspect": null
+    }
+  ],
+  "characters": [
+    {
+      "id": "cook",
+      "name": "The cook",
+      "color": "rose",
+      "filter": "",
+      "shape": "person",
+      "picture": "",
+      "voice": {
+        "on": true,
+        "pitch": 200,
+        "speed": 1,
+        "timbre": "soft",
+        "variation": 0.3,
+        "volume": 90
+      },
+      "lids": {
+        "name": "l23"
+      }
+    }
+  ],
+  "conversations": [
+    {
+      "id": "cook_kitchen",
+      "with": "cook",
+      "start": "hello",
+      "picture": "",
+      "on_end": [
+        {
+          "kind": "journal",
+          "entry": "herbs"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "hello",
+          "say": [
+            {
+              "who": "cook",
+              "text": "Busy! Find me in the garden at nine, when I pick the herbs.",
+              "lids": {
+                "text": "l24"
+              }
+            }
+          ],
+          "steps": [],
+          "go": "",
+          "replies": []
+        }
+      ]
+    }
+  ],
+  "puzzles": [],
+  "flags": [
+    {
+      "name": "opening_seen",
+      "initial": false,
+      "note": "set by the opening cutscene"
+    }
+  ],
+  "vars": [],
+  "journal": [
+    {
+      "id": "herbs",
+      "text": "The cook picks herbs in the garden from nine to ten.",
+      "lids": {
+        "text": "l25"
+      }
+    }
+  ],
+  "tasks": [],
+  "hints": [],
+  "handlers": [],
+  "scripts": [],
+  "knowledge": {
+    "notebook": false,
+    "layout": "people",
+    "title": "",
+    "announce": true,
+    "wrong": "",
+    "categories": "",
+    "documents_list": "journal",
+    "facts": [],
+    "deductions": [],
+    "wrong_links": []
+  },
+  "documents": [],
+  "languages": {
+    "list": [
+      {
+        "id": "en",
+        "name": "",
+        "font": "",
+        "font_bold": "",
+        "voices": ""
+      }
+    ],
+    "ask": true,
+    "default": "",
+    "next_line": 26,
+    "recordings": {
+      "on": false,
+      "folder": "voices",
+      "fallback": "babble",
+      "duck": true,
+      "duck_to": 40,
+      "duck_ms": 250,
+      "duck_under": "recordings"
+    }
+  },
+  "cutscenes": [
+    {
+      "id": "opening",
+      "title": "Morning at the manor",
+      "note": "",
+      "under": "scene",
+      "color": "black",
+      "backdrop": "",
+      "stage": [
+        "",
+        ""
+      ],
+      "length": "",
+      "skip": "yes",
+      "resume": "after",
+      "bars": 60,
+      "bar": false,
+      "music_after": "keep",
+      "enter": "hall",
+      "once": true,
+      "when": {
+        "any": false,
+        "terms": []
+      },
+      "then": [],
+      "tracks": [
+        {
+          "id": "camera",
+          "kind": "camera",
+          "keys": [
+            {
+              "at": 0,
+              "zoom": 1
+            },
+            {
+              "at": 1800,
+              "x": 640,
+              "y": 270,
+              "zoom": 1.5,
+              "ease": "smooth"
+            },
+            {
+              "at": 4200,
+              "x": 640,
+              "y": 360,
+              "zoom": 1,
+              "ease": "in_out"
+            }
+          ]
+        },
+        {
+          "id": "fade",
+          "kind": "fade",
+          "color": "black",
+          "keys": [
+            {
+              "at": 0,
+              "opacity": 1
+            },
+            {
+              "at": 900,
+              "opacity": 0,
+              "ease": "out"
+            }
+          ]
+        },
+        {
+          "id": "title",
+          "kind": "text",
+          "text": "The Manor Clock",
+          "size": 44,
+          "color": "white",
+          "align": 0,
+          "x": 340,
+          "y": 110,
+          "w": 600,
+          "h": 80,
+          "keys": [
+            {
+              "at": 300,
+              "opacity": 0
+            },
+            {
+              "at": 900,
+              "opacity": 1
+            },
+            {
+              "at": 2600,
+              "opacity": 1
+            },
+            {
+              "at": 3200,
+              "opacity": 0
+            }
+          ]
+        },
+        {
+          "id": "swallow",
+          "kind": "shape",
+          "shape": "item",
+          "color": "night",
+          "label": "",
+          "x": -80,
+          "y": 300,
+          "w": 50,
+          "h": 24,
+          "keys": [
+            {
+              "at": 600,
+              "x": -80,
+              "y": 300
+            },
+            {
+              "at": 3400,
+              "x": 1340,
+              "y": 180,
+              "path": [
+                400,
+                120,
+                900,
+                320
+              ],
+              "ease": "in_out"
+            }
+          ]
+        },
+        {
+          "id": "lines",
+          "kind": "caption",
+          "who": "narrator",
+          "keys": [
+            {
+              "at": 1200,
+              "text": "Monday, eight o'clock. Somewhere in the house, the cook is already at work."
+            },
+            {
+              "at": 5600,
+              "who": "player",
+              "text": "If I want the pantry key, I need to know where she'll be."
+            }
+          ]
+        },
+        {
+          "id": "flags",
+          "kind": "flags",
+          "keys": [
+            {
+              "at": 4000,
+              "set": [
+                {
+                  "name": "opening_seen",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "kind": "wait",
+          "keys": [
+            {
+              "at": 9000,
+              "text": "Click to begin."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schedules": [
+    {
+      "who": "cook",
+      "note": "",
+      "away": null,
+      "slots": [
+        {
+          "days": "1, 2, 3",
+          "from": "09:00",
+          "to": "10:00",
+          "period": "",
+          "every": "",
+          "lasts": "",
+          "offset": "",
+          "scene": "garden",
+          "facing": "",
+          "spot": "cook_herbs",
+          "pose": "",
+          "frame": "",
+          "talk": "",
+          "look": "",
+          "doing": "picking herbs",
+          "when": {
+            "any": false,
+            "terms": []
+          }
+        },
+        {
+          "days": "",
+          "from": "06:00",
+          "to": "14:00",
+          "period": "",
+          "every": "",
+          "lasts": "",
+          "offset": "",
+          "scene": "kitchen",
+          "facing": "",
+          "spot": "cook_stove",
+          "pose": "",
+          "frame": "",
+          "talk": "",
+          "look": "",
+          "doing": "cooking",
+          "when": {
+            "any": false,
+            "terms": []
+          }
+        },
+        {
+          "days": "",
+          "from": "",
+          "to": "",
+          "period": "evening",
+          "every": "",
+          "lasts": "",
+          "offset": "",
+          "scene": "hall",
+          "facing": "",
+          "spot": "cook_hall",
+          "pose": "",
+          "frame": "",
+          "talk": "",
+          "look": "",
+          "doing": "laying the table",
+          "when": {
+            "any": false,
+            "terms": []
+          }
+        }
+      ]
+    }
+  ],
+  "waiting": {
+    "on": true,
+    "menu": true,
+    "scenes": "",
+    "not_when": "",
+    "refuse": "Not now.",
+    "say": "",
+    "countdown": false,
+    "choices": [
+      {
+        "label": "Until someone comes or goes",
+        "minutes": "",
+        "until": "next"
+      },
+      {
+        "label": "Until the morning",
+        "minutes": "",
+        "until": "morning"
+      }
+    ],
+    "sleep": {
+      "on": true,
+      "scenes": "hall",
+      "from": "20:00",
+      "to": "06:00",
+      "wake": "07:00",
+      "too_early": "It's far too early to sleep.",
+      "say": "",
+      "on_wake": []
+    }
+  }
+}

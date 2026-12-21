@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# scored talk in place: the replies wait for the lines; two replies worth a point each reach the pass mark of 2 at
+# the conversation's end, and it is solved.
+wait 300
+click difficulty:normal
+click place:talk
+expect said asking about the fire
+skip
+expect target puzzle:reply:2
+click puzzle:reply:1
+expect notarget puzzle:reply:1
+skip
+skip
+expect value score 1
+click puzzle:reply:1
+skip
+skip
+expect solved talk

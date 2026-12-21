@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# A wrong try during play: said wrong, and the demonstration (started on `wrong`) plays again once the caption is
+# gone; then the right order solves it.
+wait 300
+click place:show
+wait 1400
+click puzzle:pad:green
+click puzzle:pad:blue
+expect said That isn't right.
+skip
+wait 50
+expect part pad:green lit
+expect notarget puzzle:pad:blue
+wait 1300
+click puzzle:pad:green
+click puzzle:pad:red
+click puzzle:pad:blue
+expect solved show

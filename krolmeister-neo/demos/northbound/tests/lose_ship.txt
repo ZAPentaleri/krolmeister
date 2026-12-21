@@ -1,0 +1,120 @@
+# Part of the Krolmeister Project (2019-2026).
+# The Northbound Mail, a losing state and its retry point, played by krolneo (krolmeister-engine/core/tools/krolneo.cpp):
+#   krolneo krolmeister-neo/demos/northbound --script krolmeister-neo/demos/northbound/tests/lose_ship.txt --fonts krolmeister-engine/core/third_party/fonts
+# L1, missed the ship: ashore at Silvik when she sails. Trying again starts the afternoon over, at arrival.
+# The opening follows tests/walkthrough.txt.
+wait 300
+# (The level is chosen as a new game begins.)
+click difficulty:navigator
+expect difficulty navigator
+expect scene s_gangway
+shot nb-gangway.png
+# -- Day 1 --
+click place:board
+expect said I should film the handover first.
+wait 200
+skip
+click place:parcel
+wait 200
+skip
+expect flag ph_handover true
+click place:board
+wait 200
+skip
+expect scene s_lounge
+expect facing forward
+click place:edmund
+expect talk
+wait 200
+skip
+click reply:2
+wait 200
+skip
+click reply:3
+wait 200
+skip
+expect notalk
+expect flag f_d1_met_edmund true
+click place:lidal
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect flag k_lidal_details true
+click reply:3
+wait 200
+skip
+expect flag f_d1_met_lidal true
+expect said arriving at Silvik
+wait 200
+skip
+# -- L1: stay ashore past sailing --
+click place:stairs
+click place:forward
+click place:gangway
+wait 200
+skip
+click reply:1
+expect scene p1_square
+wait 5000
+click place:netloft
+expect scene p1_netloft
+test advance 140
+wait 1500
+wait 200
+skip
+
+expect said lost: The Aurora's wake fades
+click ending:try_again
+wait 300
+expect scene s_lounge
+expect flag ph_knotboard nil
+expect flag f_d1_met_lidal true
+test var phase
+# -- and with the Relaxed option on, the ship waits --
+click button:menu
+click menu:options
+click option:no_timers
+expect said option: no_timers = true
+expect option no_timers true
+click menu:back
+click menu:resume
+click place:stairs
+click place:forward
+click place:gangway
+wait 200
+skip
+click reply:1
+expect scene p1_square
+test advance 140
+wait 1500
+wait 200
+skip
+# (the next minute ashore, when the ship holds)
+wait 2600
+skip
+expect said the Aurora is waiting for you
+expect scene p1_square
+click place:netloft
+click place:knotboard
+click place:photo
+wait 200
+skip
+click edge:back
+click place:door
+click place:gangway
+wait 200
+skip
+click reply:1
+wait 200
+skip
+expect scene s_cabin
+click button:menu
+click menu:options
+click option:no_timers
+expect said option: no_timers = false
+expect option no_timers false
+click menu:back
+click menu:resume
+state

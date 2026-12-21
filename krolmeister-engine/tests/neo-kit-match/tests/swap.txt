@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# Swap to match three on a given board: a swap that matches nothing goes back; a swap that makes a line clears it,
+# the tiles above fall, the refill list fills the top; a second swap makes a line of four and reaches the target score.
+wait 300
+click place:swap
+expect value cell:1:1 kind=red
+click puzzle:cell:1:4
+click puzzle:cell:2:4
+expect value cell:1:4 kind=blue
+expect value moves made=0
+click puzzle:cell:1:3
+expect part cell:1:3 selected
+click puzzle:cell:2:3
+wait 100
+expect value cell:1:1 kind=yellow
+expect value cell:1:2 kind=green
+expect value cell:2:3 kind=green
+expect value score value=30
+expect value moves made=1
+click puzzle:cell:2:2
+click puzzle:cell:1:2
+expect solved swap

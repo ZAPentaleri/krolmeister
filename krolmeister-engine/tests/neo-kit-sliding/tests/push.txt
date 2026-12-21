@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# push: a click beside the figure moves it; two presses right push the box onto its goal; solved.
+wait 300
+click place:push
+click puzzle:cell:2:3
+expect value piece:me pos=cell:2:3
+click puzzle:arrow:right
+expect value box:1 pos=cell:2:5
+expect flag solved.push nil
+click puzzle:arrow:up
+expect value piece:me pos=cell:2:4
+click puzzle:arrow:right
+expect solved push

@@ -1,0 +1,62 @@
+# Part of the Krolmeister Project (2019-2026).
+# A herd of three into a pen: the dog follows the pointer, and each sheep flees it while it is near. The dog walks
+# each sheep's row from the left to the right, driving it into the pen; with all three in, the puzzle is solved.
+wait 300
+click difficulty:easy
+click place:herd
+move 100 220
+wait 300
+move 200 220
+wait 500
+move 300 220
+wait 500
+move 400 220
+wait 500
+move 500 220
+wait 500
+move 600 220
+wait 500
+move 700 220
+wait 500
+move 800 220
+wait 500
+move 900 220
+wait 500
+move 100 380
+wait 300
+move 200 380
+wait 500
+move 300 380
+wait 500
+move 400 380
+wait 500
+move 500 380
+wait 500
+move 600 380
+wait 500
+move 700 380
+wait 500
+move 800 380
+wait 500
+move 900 380
+wait 500
+move 100 540
+wait 300
+move 200 540
+wait 500
+move 300 540
+wait 500
+move 400 540
+wait 500
+move 500 540
+wait 500
+move 600 540
+wait 500
+move 700 540
+wait 500
+move 800 540
+wait 500
+move 900 540
+wait 500
+wait 500
+expect solved herd

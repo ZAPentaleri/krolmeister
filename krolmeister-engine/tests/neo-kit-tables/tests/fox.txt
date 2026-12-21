@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# Fox and geese played by the opponent against itself: the fox steps and jumps, the geese step down and
+# sideways; after 60 moves the game ends, two geese taken, a draw.
+wait 300
+click place:fox
+wait 8100
+expect value side:fox captured=2
+expect value side:geese pieces=3
+expect value table:turn winner=draw

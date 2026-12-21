@@ -1,0 +1,11 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "neo-kit-contract-test",
+  "title": "Puzzle kit contract (NEO test)",
+  "version": "1.0.0",
+  "start": "room",
+  "seed": 7,
+  "arcade": true
+}

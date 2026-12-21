@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# Air hockey, the lose outcome as a table: the player stands back, the opponent scores; the match lost is a wrong
+# try, and with one try the puzzle is lost: its outcome says its line, sets its flag and begins again.
+wait 300
+click place:hockey_lose2
+wait 300
+move 820 600
+wait 1000
+expect said That isn't right.
+skip
+wait 300
+expect said Beaten at the table.
+expect flag hockey_beaten true

@@ -1,0 +1,12 @@
+// Part of the Krolmeister Project (2019-2026).
+// Made by the build from the parts in src/neo/runtime/: NEO's runtime, as text inside the program, written as
+// src/lua/prelude.cpp.in writes the prelude.
+namespace krol::neo {
+extern const char kNeoRuntime[];
+const char kNeoRuntime[] = {@KROL_NEO_RUNTIME_BYTES@ 0};
+#ifdef KROL_TEST_TOOLS
+// The parts' file names in the order they are joined, "|" between them.
+extern const char kNeoRuntimeParts[];
+const char kNeoRuntimeParts[] = "@KROL_NEO_PART_NAMES@";
+#endif
+}  // namespace krol::neo

@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# The yard: the guard walks between the back door and the middle (two seconds each); hidden behind the crates as he
+# comes, the walker slips past to the back door while he stands in the middle.
+wait 300
+click difficulty:easy
+click place:yard
+click place:y1_on
+expect scene yard2
+click place:crate
+wait 2500
+expect var yard_caught nil
+expect scene yard2
+click place:y2_on
+expect scene yard3
+expect solved yard

@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# Number link: a brush chosen (a key, or an end clicked), cells painted, each pair of ends joined by one line, every
+# cell filled.
+wait 300
+click difficulty:easy
+click place:flow
+click puzzle:brush:A
+click puzzle:cell:1:2
+click puzzle:cell:2:2
+expect value cell:2:2 A
+click puzzle:cell:2:2
+expect value cell:2:2 nil
+click puzzle:cell:2:1
+click puzzle:cell:2:2
+click puzzle:brush:B
+click puzzle:cell:3:2
+wait 100
+expect solved flow

@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# push on hexagons, on ice, to an exit: east to the end of the row, then southeast onto the exit: solved.
+wait 300
+click place:hex_ice
+click puzzle:arrow:e
+expect value piece:me pos=cell:1:5
+click puzzle:arrow:se
+expect solved hex_ice

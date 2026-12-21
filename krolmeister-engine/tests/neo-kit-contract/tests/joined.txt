@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# A preset (arcade_menu, which takes no goals or takes of its own) with the maker's own takes and goals beside it:
+# both are joined in, so the switch toggles and solves it.
+wait 300
+click place:joined
+expect part sw normal
+click puzzle:sw
+expect solved joined

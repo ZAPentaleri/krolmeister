@@ -1,0 +1,30 @@
+# Part of the Krolmeister Project (2019-2026).
+# A physics stack: three pieces hang where they wait until each is dragged (held to the pointer) into the box and
+# let go; one is turned with a right click first. All three at rest inside the box for 2 s solve it.
+wait 300
+click place:stack
+expect value piece:1 y=140
+right puzzle:piece:3
+expect value piece:3 angle=90
+down puzzle:piece:1
+move 520 300
+move 590 500
+wait 800
+up
+wait 1000
+expect value piece:1 y=570
+down puzzle:piece:2
+move 700 300
+move 740 460
+wait 800
+up
+wait 1000
+down puzzle:piece:3
+move 600 300
+move 590 400
+wait 800
+up
+wait 1000
+expect value piece:1 resting=true
+wait 2500
+expect solved stack

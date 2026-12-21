@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# What is found is kept: lava made, the puzzle left and opened again, lava still on the shelf; then on to sand.
+wait 300
+click place:elements
+wait 100
+click puzzle:found:earth
+click puzzle:found:fire
+expect target puzzle:found:lava
+click puzzle:leave
+wait 100
+expect notarget puzzle:found:lava
+click place:elements
+wait 100
+expect target puzzle:found:lava
+click puzzle:found:water
+click puzzle:found:lava
+click puzzle:found:air
+click puzzle:found:stone
+expect solved elements

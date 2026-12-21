@@ -1,0 +1,22 @@
+# Part of the Krolmeister Project (2019-2026).
+# Simon on the hard level: four steps (red, yellow, green, red), the red pad moved by the layout.
+wait 300
+click difficulty:hard
+click place:simon
+wait 900
+expect value round order=red,yellow,green,red
+click puzzle:pad:red
+wait 1300
+click puzzle:pad:red
+click puzzle:pad:yellow
+wait 1700
+click puzzle:pad:red
+click puzzle:pad:yellow
+click puzzle:pad:green
+wait 2100
+click puzzle:pad:red
+click puzzle:pad:yellow
+click puzzle:pad:green
+click puzzle:pad:red
+wait 100
+expect solved simon

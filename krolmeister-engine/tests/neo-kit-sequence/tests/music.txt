@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# A playback of the steps as set: two notes set, played back in turn (no presses while it plays), the third set.
+wait 300
+click difficulty:easy
+click place:music
+click puzzle:button:c
+click puzzle:button:e
+expect value playback played=button:c,button:e
+click puzzle:playback
+wait 100
+expect part button:c lit
+expect notarget puzzle:button:g
+wait 500
+expect part button:e lit
+wait 600
+click puzzle:button:g
+wait 100
+expect solved music

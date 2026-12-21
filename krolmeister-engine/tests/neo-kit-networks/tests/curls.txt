@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# walkers run = drop: the marble dropped in at the top is sent left by the curl, which flips to point right
+# (the goal), then falls off the bottom; the player cannot turn the curl.
+wait 300
+click difficulty:easy
+click place:curls
+expect notarget puzzle:cell:2:2
+expect value cell:2:2 dir=left
+click puzzle:cell:1:2
+wait 600
+expect solved curls

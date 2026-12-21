@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# Magnets: a click turns a domino through + and -, - and +, and blank; counts of + a row and a column, and no two
+# like poles side by side.
+wait 300
+click difficulty:easy
+click place:magnets
+click puzzle:cell:1:1
+expect value cell:2:1 -
+click puzzle:cell:2:2
+wait 100
+expect solved magnets

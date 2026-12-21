@@ -1,0 +1,1474 @@
+// Part of the Krolmeister Project (2019-2026).
+// The features of the games the Christensen engine runs (see lua_features.h), one row per feature:
+//     FEATURE(name)
+// one row per layout selector that is a number for each game (0 when the game has none):
+//     LAYOUT(name)
+// one row per layout selector that names a form, one of its type's values (none when the game has none):
+//     FORM(name, Type)
+// and one row per form type, listing its values' names (the engine's enum class Type, none first):
+//     FORM_TYPE(Type, value, value, ...)
+// A package lists the features its game has and its layouts (the manifest's "features" and "layouts", written by the
+// packager): a number for a LAYOUT, the value's name for a FORM; a feature it does not list is off, a layout it does
+// not list is 0 (a form none). Forms are asked by name, never by their order.
+// The prelude asks for a feature as krol.feature.name and for a layout as krol.layout.name (a form's value as its
+// name, "none" when the game has none).
+// Kept in the order the features were named.
+// A picture the game's data lacks is drawn as nothing, silently.
+FEATURE(missingPictureSilent)
+// A captured picture is named by the milliseconds the computer has run and "_SSPIC".
+FEATURE(captureNamedByClock)
+// A sprite moved by other than whole points, scaled or turned is drawn with linear filtering.
+FEATURE(spritesFilteredLinear)
+// A game with a BOOT script starts with the first Dossier game's list of start-up scripts.
+FEATURE(startListFontAfterBoot)
+// The start-up scripts are the manager framework's (brain, fonts, managers, system streams).
+FEATURE(startListFramework)
+// The short list of start-up scripts: flags, items, pointer shapes, boot script and typefaces.
+FEATURE(startListShort)
+// The start-up list's script names are the package's own ("startup-scripts").
+FEATURE(startNamesFromPackage)
+// The frame shown is kept, for a frame the game does not draw.
+FEATURE(shownFrameHeld)
+// The modern view is offered.
+FEATURE(modernViewOffered)
+// The chance generator is seeded with the seconds now, as math.randomseed does with the time.
+FEATURE(chanceSeededFromClock)
+// At start the chance generator is seeded with the seconds now and four draws passed over; the twister too.
+FEATURE(chanceSeededFromClockSkipping)
+// The developer harness's switch is read (a stub: logged only).
+FEATURE(developerHarnessSwitch)
+// The screen is 1024 by 768 (else 800 by 600).
+FEATURE(screenWide)
+// Pictures are loaded with no key color.
+FEATURE(picturesUnkeyed)
+// The typefaces are drawn as D3DX fonts (see Typefaces::d3dxFonts).
+FEATURE(fontsD3dx)
+// The game's own Bink 2 library, which handles motion at the picture's edges otherwise.
+FEATURE(bink2EdgeMotionOwn)
+// A film's sound plays at Bink's volume law.
+FEATURE(filmSoundBinkLaw)
+// The manager framework's Lua (lua/framework) runs after the prelude, given the streams, scenes and records and told
+// of records made, saves and loads.
+FEATURE(managerFramework)
+// A sound's gain law (none: the mixer's default).
+FORM(soundGainLaw, SoundGainLaw)
+// The engine has no global Font or Text stand-in: both read as nil.
+FEATURE(noFontTextGlobals)
+// The engine has no global Panel, Font or Text stand-in: all three read as nil (WindowInit stays).
+FEATURE(noPanelFontTextGlobals)
+// A Movie plays its own sound track at its volume, scaled by the effects loudness.
+FEATURE(filmSoundTrack)
+// A player made without switchToScene or switchAwayScene is an error in the game's own words.
+FEATURE(playerNeedsScenes)
+// Points and rectangles hold whole numbers: numbers given are rounded to the nearest, halves to the even one.
+FEATURE(wholeNumberValues)
+// A point and a rectangle are made from numbers only, each read by the Lua library's number check.
+FEATURE(pointFromNumbersOnly)
+// A point's len, read as a field, is its length in single precision.
+FEATURE(pointLenField)
+// A point or a rectangle made from the wrong count of values is the game's error naming the count.
+FEATURE(valueMakerCountError)
+// A point's and a vector's parts are single-precision numbers.
+FEATURE(singlePrecisionParts)
+// A point has neither a product nor a negation.
+FEATURE(pointNoProductNegation)
+// A point divides by a number or by a point, part by part in single precision; anything else is Lua's argument error.
+FEATURE(pointDivision)
+// A rectangle's size field gives its width and height as a point.
+FEATURE(rectSizeField)
+// Rect:LTWH given two values checks them as points, and any other count as four numbers, with Lua's argument errors.
+FEATURE(rectLTWHArgsChecked)
+// Rect:LTWH given just two points takes them as the place and the size; Rect:LTRB as the two corners.
+FEATURE(rectLTWHFromPoints)
+// Rect:LTWH from two points adds place and size in single precision before making the sums whole.
+FEATURE(rectLTWHSingleSums)
+// A rectangle has Align, moving it so that a named side or middle meets the same of another.
+FEATURE(rectAlign)
+// A rectangle has CenteredOn, moving its middle (cut toward zero) to a point.
+FEATURE(rectCenteredOn)
+// A rectangle's Transform carries only its left-top and right-bottom corners, each cut toward zero.
+FEATURE(rectTransformTwoCorners)
+// A rectangle's Transform carries all four corners in single precision and gives the box around them, cut toward zero.
+FEATURE(rectTransformBoxCut)
+// A rectangle has none of the corner moves nor CenterSet.
+FEATURE(rectNoCornerMoves)
+// A rectangle has no Expand.
+FEATURE(rectNoExpand)
+// A rectangle has Print, answering its sides and size as text in the game's own pattern.
+FEATURE(rectPrint)
+// A vector's r, g, b and a name x, y, z and w; its length leaves z out when it was made of two parts.
+FEATURE(vectorColorNamesCountedLength)
+// A vector keeps the count of parts it was made with.
+FEATURE(vectorPartCount)
+// A vector's Transform takes only "coord" or "normal" and answers a vector of three parts, its fourth part 0.
+FEATURE(vectorTransformWayChecked)
+// A vector's Norm and Normalize work each step in single precision, and give (0, 0, 0) under a tiny length.
+FEATURE(vectorNormSingleSteps)
+// A vector's Norm and Normalize are one function, over x, y and z with w 0.
+FEATURE(vectorNormOneFunction)
+// A vector has no Reflect.
+FEATURE(vectorNoReflect)
+// A vector's dot product sums all four parts.
+FEATURE(vectorDotFourParts)
+// A vector's dot product counts w when the first vector was made of four parts.
+FEATURE(vectorDotByCount)
+// An answer of two vectors has the larger count of parts, those one lacks being 0.
+FEATURE(vectorCountLarger)
+// An answer of two vectors has the first one's count, and two of different counts are the game's error.
+FEATURE(vectorCountChecked)
+// A vector's negation goes by its count of parts.
+FEATURE(vectorNegateByCount)
+// A vector has no equality of its own: two are equal only when they are the same one.
+FEATURE(vectorNoEq)
+// A number divided by a vector is an error in the game's own words, and a vector divided by anything neither a number
+// nor a vector the Lua library's "number expected" error.
+FEATURE(vectorDivideGameErrors)
+// A vector divided by a number or a vector works in single precision, and a number divided by a vector is an error.
+FEATURE(vectorDivideSingles)
+// Both sides of a vector's + and - must be the game's vector, else Lua's own argument error naming the type.
+FEATURE(vectorOperandTypeError)
+// Both sides of a vector's + and - must be vectors, else the game's own words with the place and type name.
+FEATURE(vectorOperandWords)
+// A vector times a vector is part by part, a vector.
+FEATURE(vectorTimesVectorParts)
+// A vector times a vector is part by part with the counts checked; times anything else the library's number error.
+FEATURE(vectorTimesVectorChecked)
+// A vector times a vector is part by part of the larger count; times anything else gives nothing.
+FEATURE(vectorTimesVectorLarger)
+// A vector has Cross (two vectors of three parts) and Lerp.
+FEATURE(vectorCrossLerp)
+// Asking a color for its number is an error.
+FEATURE(colorNoNumber)
+// A color's number is one 32-bit word, opacity highest, read as a signed whole number.
+FEATURE(colorNumberWord)
+// Color:New given one value alone: a number is the whole 32-bit color word, opacity highest; a color is copied.
+FEATURE(colorFromOneValue)
+// The scene's records are told a click as the button's going down and up made it, however quick.
+FEATURE(sceneClickFromButtonEdges)
+// The pointer's point in the scene's figures is cut toward zero.
+FEATURE(scenePointCutWhole)
+// The scene is drawn at the viewport's corner, the boot's window enlarged to the 800 by 600 screen, and the viewport is
+// read from zero.
+FEATURE(sceneViewScaledToScreen)
+// The viewport also answers transform (the window-to-screen scaling) and location (the boot's location so scaled).
+FEATURE(viewportTransformLocation)
+// A perspective keeps a whole left-handed four by four matrix, read by its rows.
+FEATURE(perspectiveWholeMatrix)
+// A turn's axis is named "x", "y" or "z", any other an error; a turn about x or y squeezes the flat picture.
+FEATURE(rotateNamedAxis)
+// A matrix's row may be written as a vector of four, with the game's own argument errors.
+FEATURE(matrixRowWritable)
+// A vector and a matrix have TransformCoord and TransformNormal, and a vector has no Transform.
+FEATURE(transformCoordNormal)
+// Matrix is the scale-turn-move kind: seven singles, its own makers, product, equality, inverse and field errors.
+FEATURE(matrixScaleTurnMove)
+// The game has quaternions: the global Quaternion helper, its values, and Matrix:RotateQuaternion.
+FEATURE(quaternions)
+// A path's point keeps its third number, curved as the other two.
+FEATURE(pathKeepsDepth)
+// A path's position answers three numbers where its points have them, with its own rules past either end.
+FEATURE(pathPositionWithDepth)
+// A path made from an empty table is made empty, to be given waypoints after.
+FEATURE(pathMadeEmpty)
+// The channel name ALLEXCEPTTHEME is a group of channels (-2).
+FEATURE(channelAllExceptTheme)
+// The sound channels are a fixed list of names numbered in order from 0, with channel groups as ranges of it.
+FEATURE(channelsByNameList)
+// The form of the fixed list of channel names (none: no global channels and four phone channels, 0 to 29).
+FORM(channelList, ChannelList)
+// A channel's loudness kind by its number: 0 to 3 music, 28 to 31 voices, any other effects.
+FEATURE(channelKindsWithMedley)
+// A sound record's loudness kind is taken from its group rather than its channelType.
+FEATURE(soundKindByGroup)
+// The channels are numbered by the fixed list with GLOBAL1-5, and their loudness kind follows the number.
+FEATURE(channelListWithGlobals)
+// The channels are numbered by the fixed list with MUSIC1-3 and the ALL groups.
+FEATURE(channelListWithGroups)
+// A channel name not in the fixed list is numbered past 100.
+FEATURE(channelUnlistedPast100)
+// A pointer shape's Regular is its plain form, and a lit form's Hot is itself.
+FEATURE(cursorRegularHot)
+// An inventory item marked isViewable opens its popUpScene in a stream of its own instead of being taken in hand.
+FEATURE(itemViewablePopUp)
+// The item in hand is an ordinary item taken out of the inventory's list while it is held.
+FEATURE(handIsItem)
+// The inventory's messages (show, hide, toggleHidden, setText, setValue) are taken by the engine's inventory taker.
+FEATURE(inventoryMessageBranches)
+// The Cursor answers leftDouble and rightDouble, true while the pointer hub tells a double click.
+FEATURE(cursorDoubleFields)
+// Setting any field of the Cursor is Lua's own error for indexing such a value.
+FEATURE(cursorNoSetter)
+// Cursor.currentInv may be set only to nil, which puts the item in hand back.
+FEATURE(cursorCurrentInvNilOnly)
+// A record's depth is kept between -1 and 8.9, so Z.max and Z.min are those.
+FEATURE(depthRangeNarrow)
+// Z names only its own few depths; any other name asked of it is an error.
+FEATURE(depthNamesStrict)
+// Z names the middle alone (with Closer and Farther).
+FEATURE(depthMiddleOnly)
+// There is no global Z.
+FEATURE(noDepthGlobal)
+// VarTable's and the bindings' variable names are taken in capitals.
+FEATURE(varNamesUpper)
+// VarTable is the game's own record: every write is made a whole number, kept apart and sent to the bound controls.
+FEATURE(varStoreWhole)
+// VarTable's variables are bound to controls, which its setter sends values to.
+FEATURE(varBindsOnly)
+// A flag never declared is not made, only noted; a number or a text never declared may be an error.
+FEATURE(undeclaredNamesNoted)
+// VarTable's setter takes the value as a number, kept as given, and sends it to the controls bound to it.
+FEATURE(varSetterSends)
+// VarTable's numbers are found by their exact names, a missing one reading 0.
+FEATURE(varNamesExact)
+// The flags' names are found whatever their capitals.
+FEATURE(flagNamesUpper)
+// The declared names of the flags, numbers and texts are found whatever their capitals.
+FEATURE(declaredNamesCaseless)
+// A number or a text never declared is an error, read or written.
+FEATURE(undeclaredVarError)
+// string.comparenocase's third argument must be a yes or no, and ordered it answers the difference of the first unequal
+// letters.
+FEATURE(compareNoCaseByLetters)
+// Log has WriteAll and Clear.
+FEATURE(logWriteAllClear)
+// Log has WriteNaked, which takes one string strictly.
+FEATURE(logWriteNaked)
+// A channel's loudness set before anything is begun on it is kept.
+FEATURE(volumeKeptUnplayed)
+// Stopping a name that is neither a channel nor a group stops nothing.
+FEATURE(unknownChannelIgnored)
+// A channel group is taken as each channel of its range by the stop, volume and playing calls.
+FEATURE(channelGroupRanges)
+// Sound has IsPlaying.
+FEATURE(soundIsPlaying)
+// Asking IsPlaying of a channel group is the game's error.
+FEATURE(isPlayingGroupError)
+// A channel name that is neither a channel nor a group is the game's error.
+FEATURE(noChannelError)
+// Asking the loudness of a channel group is the game's error.
+FEATURE(volumeGroupError)
+// Sound has no GetVolume.
+FEATURE(noGetVolume)
+// A font marked scale takes its written height times the player's text size.
+FEATURE(fontScaleBySize)
+// The text size is kept as a single-precision number.
+FEATURE(textSizeSingle)
+// A record's stages write their product to its localTransform and an alpha stage's value to its localAlpha.
+FEATURE(stageFieldsWritten)
+// A stage name pushed twice, and a blend of a name not pushed, are errors.
+FEATURE(stageNamesChecked)
+// A record has a fourth kind of stage, the alpha stage (PushAlpha).
+FEATURE(stageAlpha)
+// A stage's blend lasts a thousandth of a second at the least and does nothing at once.
+FEATURE(stageBlendMinLength)
+// A transformer's blend lasts a thousandth of a second at the least and does nothing at once; one of no length arrives
+// at the next frame's step.
+FEATURE(blendMinLength)
+// IsBlending needs the name of a step.
+FEATURE(blendTestNeedsName)
+// A record has no SetVisible.
+FEATURE(noSetVisible)
+// Restart makes the record active first, then resets it.
+FEATURE(restartActiveFirst)
+// A sound record picks its sound as it is made (and again as it is restarted).
+FEATURE(soundPicksAtMaking)
+// A record has no ResetInactive.
+FEATURE(noResetInactive)
+// Cleaning a record drops every field but its kind's own names, functions and data alike.
+FEATURE(cleanDropsScriptFields)
+// A stream is looked up by its name without case.
+FEATURE(streamNamesNoCase)
+// Scene.RenderAttachment is each running scene's own, gone with the scene.
+FEATURE(sceneOwnRenderAttachment)
+// Scene.ReceiveMessage is each running scene's own, and a running scene takes the messages sent to its name.
+FEATURE(sceneOwnReceiveMessage)
+// Log:AddManager keeps managers with their scene, filled into the makers' cheat dialog's Managers tab.
+FEATURE(sceneManagers)
+// The awards are the awards screen's own tests, watched every frame until each first holds.
+FEATURE(awardsFromScreenTests)
+// A script is included at most once in a scene, its name never forgotten while the scene lasts.
+FEATURE(includeOncePerScene)
+// Scene:ARs must be given its way, forward or backward, and walks the live list counted from zero.
+FEATURE(recordsWalkNeedsWay)
+// A stream keeps one waiting change of scene; a change asked for while one waits is dropped.
+FEATURE(changeWaitingKept)
+// A change of scene to "s32767", no scene, is dropped.
+FEATURE(changeToNoSceneDropped)
+// UI:DestroyObject unmakes the first made thing of the name in the panels' order, case aside, one a call.
+FEATURE(destroyFirstByName)
+// A change of scene naming a stream that is not running is the game's fatal error.
+FEATURE(changeForStoppedStreamFatal)
+// Scene:BeginStream takes its arguments one by one (name, scene, number, how, captureInput, restartParent).
+FEATURE(beginStreamPlainArgs)
+// A stream begun with restartParent has the scene of the stream that began it made afresh when it ends.
+FEATURE(restartParentAfresh)
+// Beginning a stream already running with a change waiting keeps that change; the new one is dropped.
+FEATURE(beginKeepsWaitingChange)
+// Streams lie in layers: one taking the input is above the highest layer held as it is begun, the pointer going no
+// lower.
+FEATURE(streamInputLayers)
+// A stream with no scene yet makes and starts its first scene at once, inside Scene:BeginStream.
+FEATURE(streamFirstSceneAtOnce)
+// Beginning a stream whose name is already running does nothing.
+FEATURE(beginRunningStreamIgnored)
+// The streams are worked in the order they were begun, the interface's own stream last.
+FEATURE(streamsWorkedByBegun)
+// The streams are worked in the order they were begun, the interface's own stream first.
+FEATURE(streamsWorkedUIFirst)
+// The streams are worked by their nodes: the viewport's first, then the interface's, each in the order made.
+FEATURE(streamsWorkedByNode)
+// Every scripted stream is saved; only the interface's own UIStream is not.
+FEATURE(onlyUIStreamUnsaved)
+// A loaded game goes on from its saved streams, each begun again at its scene.
+FEATURE(loadResumesStreams)
+// A load or a new game empties the list of streams first and begins the main stream anew at its saved place.
+FEATURE(loadEmptiesStreamList)
+// The interface's own stream is held apart from the list: a saved one is not begun again on a load.
+FEATURE(uiStreamHeldApart)
+// Save:Data keeps a copy of a table, so a later change to the script's table changes nothing kept.
+FEATURE(saveDataCopied)
+// Save:Screenshot requires a rectangle, anything else the Lua library's argument error.
+FEATURE(screenshotNeedsRect)
+// There is no Save:GetScreenshotNames.
+FEATURE(screenshotNamesAbsent)
+// A Ref is a set of non-overlapping layers with a mode and a border color, with Remove, IsAt and IsOpaqueAt.
+FEATURE(refLayersBordered)
+// A Ref is one picture and a mode, Ref:New(name, mode), with At, IsAt, IsOpaqueAt, IsInArea and IsOpaqueInArea.
+FEATURE(refPictureAndMode)
+// A path's points can be taken out, Path:RemovePoint(n).
+FEATURE(pathRemovePoint)
+// Game:ShowLink(name) opens the link the text table holds under the name.
+FEATURE(gameShowLink)
+// Ref:Difference needs every field, matches the solution's colors exactly and compares the blue of the papers.
+FEATURE(refDifferenceStrict)
+// Reset: an overlay, a transformer, a particle or a summary record cannot be reset; a text puts back its rectangle and
+// offsets.
+FEATURE(resetRefusesTransformer)
+// Reset: a summary, an overlay or a conversation cannot be reset; a text puts back its rectangle and offsets.
+FEATURE(resetRefusesConvo)
+// Reset: a summary, an overlay, a conversation or a particle record cannot be reset; a text puts back its rectangle and
+// offsets.
+FEATURE(resetRefusesConvoAndParticle)
+// Reset: a summary, a flashlight, a conversation or an overlay cannot be reset; a text puts back its rectangle and
+// offsets.
+FEATURE(resetRefusesFlashlight)
+// A reset record takes back every field it was made with.
+FEATURE(resetRestoresMaking)
+// A movie reset is at its first frame again, unless a script then names another.
+FEATURE(movieResetToFirstFrame)
+// A sound record has an endTime: 0 as made and reset, the scene's time plus its sound's length as it starts.
+FEATURE(soundEndTime)
+// Only an Override is told OnReset.
+FEATURE(onResetOverrideOnly)
+// A timer counts its plays from one, its t by its present play, and is worked by the play rules of timerWork.
+FEATURE(timerPlayRules)
+// A transformer's transform is worked out from its steps whenever read, never kept on the record.
+FEATURE(transformerMatrixLive)
+// A transformer's blendedTransform is its steps each at the value its blend will end at.
+FEATURE(blendedTransformAtBlendEnd)
+// A summary's frame answers the facing its stream's node is shown at.
+FEATURE(summaryFrameIsFacing)
+// The engine sets a record's started field itself (as it begins, and as it hears a pointer move).
+FEATURE(startedFieldSet)
+// A strip of frames not yet begun and given no first frame is at frame 1.
+FEATURE(stripFrameDefaultOne)
+// Only movies and strips of frames have Pause and Play.
+FEATURE(pauseOnlyFilms)
+// A transformer's step being blended cannot be set by its name, an error.
+FEATURE(blendingStepLocked)
+// Setting a summary's frame turns its node to that facing, if the film has that frame.
+FEATURE(summaryFrameSettable)
+// A plain yes or no given as "active" is the record's answer at once.
+FEATURE(activeBooleanAtOnce)
+// A particle record's timestep is 1/30 as it is made, when not given.
+FEATURE(particleTimestepPreset)
+// A particle record's stages come as a list in its making.
+FEATURE(particleStagesList)
+// A sound made without a channel is the Lua library's argument error as it is made.
+FEATURE(soundNeedsChannel)
+// Every stream's records lie in one list by their own depth, with no share for the stream.
+FEATURE(streamsShareOneDepth)
+// A stream begun with captureInput lies 10 above the nearest such stream before it; plain streams share the scene side.
+FEATURE(captureStreamBands)
+// A record's own depth is held between -1 and 8.9.
+FEATURE(ownDepthClamped)
+// A stream taking the input keeps the pointer from the streams below it.
+FEATURE(inputCapture)
+// A text record with useBackground whose words are not laid left and top on one unwrapped line is refused as made.
+FEATURE(textBackgroundAlignChecked)
+// There is a Process record, starting an outside program.
+FEATURE(processRecord)
+// A clock whose time run is still 0 is moved by a fixed 0.016 s on its first step.
+FEATURE(clockFirstStepFixed)
+// A movie's first and last frames are fitted to the film (-2 the last, below 0 the first, held within).
+FEATURE(movieSpanFitted)
+// A film's own size is kept, taken in place of an empty onScreen.
+FEATURE(filmOwnSize)
+// A movie that cannot be opened is done and tells its OnDone, once.
+FEATURE(missingMovieTellsDone)
+// A frame a script writes to a movie is gone to, and the movie goes on or is held there.
+FEATURE(movieFrameWritable)
+// A movie at its end, not held on its last frame, tells its OnDone, once.
+FEATURE(movieTellsDone)
+// A talking sheet's video names are 64 bytes long.
+FEATURE(xsheetLongNames)
+// A talking sheet has no two bytes before its rectangles.
+FEATURE(xsheetNoGap)
+// A talking sheet's written frame is held within the sheet, and the end is marked only past the last frame.
+FEATURE(sheetFrameHeldToEnd)
+// Any record's stages step in the transformer's work, while it is not paused.
+FEATURE(stagesStepAnyRecord)
+// A blend's share of time goes through the record's "<step>AffectLerp", else is eased by sin(t pi / 2).
+FEATURE(blendLerpScript)
+// A blend arrives when its time reaches its length (rather than when its share reaches 1).
+FEATURE(blendEndsByTime)
+// A transformer given a depth carries what is attached to it to that depth, added to their own.
+FEATURE(transformerCarriesDepth)
+// A transform a script gave a carried record since it was last carried is its own, under the carrier's.
+FEATURE(carriedKeepsOwnTransform)
+// A physics record makes and destroys mouse joints.
+FEATURE(physicsJoints)
+// A sound record captions its sound in the caption box, numbered, and clears it as it ends.
+FEATURE(soundCaptions)
+// Autotext:ShowCC and RemoveCC put a script's caption in the caption box.
+FEATURE(scriptCaptions)
+// A sound's volume and pitch draws are on rand() over 32767.
+FEATURE(soundDrawsOnRand)
+// A sound's channelType names its channel's loudness kind as it starts; with none, the channel's number does.
+FEATURE(soundChannelTypeKind)
+// A sound record whose channel is not among the game's channels plays nothing.
+FEATURE(unlistedChannelRefused)
+// A sound's name goes through the medley lookup before it is played and captioned.
+FEATURE(soundMedley)
+// The sound "silence", in any capitals, stops whatever its channel plays, and the record ends.
+FEATURE(soundSilenceStops)
+// A sound's volume at play is cut toward zero to whole hundredths.
+FEATURE(soundVolumeHundredths)
+// A strip's frames are counted from one.
+FEATURE(stripFramesFromOne)
+// A strip of frames is stepped by its node's own step (stripStep).
+FEATURE(stripNodeStep)
+// A strip of frames plays its count of plays from first to last frame (stepAnimOverlay).
+FEATURE(stripPlaysCounted)
+// A place's picture test takes a point outside the picture at its nearest edge pixel.
+FEATURE(placeEdgePixel)
+// A place's click is tested through the transform of the stream it lies in as well as its own.
+FEATURE(placeThroughStreamTransform)
+// An inactive place keeps the mouseOver its last move left it.
+FEATURE(mouseOverKeptInactive)
+// A place with mouseMode "OnDownAndUp" is a push button.
+FEATURE(pushButtonPlaces)
+// A place asks for its change of scene first and calls its OnDone after.
+FEATURE(placeOnDoneAfterChange)
+// A place may name the stream whose scene it changes.
+FEATURE(placeNamesStream)
+// A place whose scene is empty asks for no change of scene when done.
+FEATURE(placeEmptySceneNoChange)
+// A place naming a stream gives that stream the place's frame too.
+FEATURE(placeStreamTakesFrame)
+// No pointer move is told while the scene side is paused.
+FEATURE(pausedSceneHearsNoMove)
+// A pointer move is cut toward zero, told nothing while the scene side is paused, nor behind a capturing stream.
+FEATURE(pointerMoveCaptured)
+// A record its scene has not yet added is not walked for a pointer move.
+FEATURE(recordsAddedAtUpdate)
+// Records of equal depth are told a pointer move in the order they were made, across every stream.
+FEATURE(moveOrderByMaking)
+// A record hears a pointer move by the point alone, and only while not done.
+FEATURE(moveSeesPointOnly)
+// Only an Override is told OnMouseMove.
+FEATURE(onMouseMoveOverrideOnly)
+// A text revealed step by step stops when it was made to show whole, and each step takes any whole marks <...> with the
+// next character.
+FEATURE(revealStepsOverMarks)
+// A field a script sets on a panel is checked: a text name, the maker a function, any other the interface's error.
+FEATURE(panelFieldErrors)
+// A script may set a panel's depth `z`, a number.
+FEATURE(panelDepthField)
+// The panels a stream's scene made are taken away, with their names, as the stream leaves that scene or ends.
+FEATURE(panelsLeaveWithScene)
+// There is no global Panel.
+FEATURE(noPanelGlobal)
+// A panel's background is added first and once; any other thing needs a named background before it.
+FEATURE(panelBackgroundFirst)
+// A second background is refused even on a panel holding nothing else.
+FEATURE(panelOneBackground)
+// A checkbox starts checked only when its description's `initiallyChecked` is true; it reads no `initialValue`.
+FEATURE(checkBoxReadsInitiallyChecked)
+// A read-out of a value is written afresh, in the interface's own form, whenever its value or its words before or after
+// are set.
+FEATURE(readOutWritten)
+// Every thing is told "load" once, as it is made, and not again as its panel shows.
+FEATURE(thingsLoadedAtMaking)
+// A panel made by a scene's stream is drawn and clicked through the scene's view.
+FEATURE(scenePanelsInSceneView)
+// The panels of every stream but UIStream and those begun with `isUI` are the scene's, not only the main stream's.
+FEATURE(streamPanelsInSceneView)
+// A volume's sample plays on the interface's own channel, and not at all while that channel is busy.
+FEATURE(sampleOnInterfaceChannels)
+// The players' rows are the saved games, newest first, the one loaded last (or the newest, with nobody playing)
+// standing chosen.
+FEATURE(loaderRowsSavedGames)
+// The loader is the load dialog: a name set and then "setValue" marks a load carried out at the next update.
+FEATURE(loadDialogLoader)
+// The loader's "show" only fills the rows, whatever its number.
+FEATURE(loaderShowOnlyFillsRows)
+// A load from the loader goes through the load step: the arcade's game, or a saved game, or a new game saved at once.
+FEATURE(loadsByLoadStep)
+// The loader's "collapse" removes the player named, and then nobody is playing.
+FEATURE(removalLeavesNobodyPlaying)
+// The saver is the save dialog.
+FEATURE(saveDialogSaver)
+// The interface knows no beginFlash, endFlash or cycleFocus.
+FEATURE(noFlashOrFocusVerbs)
+// The interface knows no setLocation.
+FEATURE(noSetLocationVerb)
+// A message's victim is matched with a scene's or a record's messaging name as written, capitals and all.
+FEATURE(takerNamesExactCase)
+// A verb the interface does not know is an error, in the game's words.
+FEATURE(unknownVerbIsError)
+// A taker of a message is given the message table (victim, sender, cause) and its sender one yes or no.
+FEATURE(messageTableToTakers)
+// A script's send from the interface's side with no control's event being handled is a script error.
+FEATURE(interfaceSendNeedsControl)
+// The settings answer "getValue" by sending "setValue" back to the asking control.
+FEATURE(settingsAnswerBySetValue)
+// The loader's name is a name in the game's text table unless the last value says no; a name the table lacks is an
+// error.
+FEATURE(loaderNameIsTextName)
+// "Engine_Font" keeps the text size the options choose.
+FEATURE(textSizeSetting)
+// "Engine_ClosedCaption" keeps the captions setting and shows or hides the caption box.
+FEATURE(captionSetting)
+// "Engine_Matte" keeps the matte's color.
+FEATURE(matteSetting)
+// Hiding the game's window asks first before leaving the game.
+FEATURE(quitAsksFirst)
+// Hiding the game's window shows the save question when a scene has begun since the last save, then leaves.
+FEATURE(quitOffersSave)
+// The game window's "disable" pauses the whole scene side and "enable" lets it go on.
+FEATURE(gameWindowPausesScene)
+// The game window's "disable" and "enable" hold and release the scene side's pointer and clock.
+FEATURE(gameWindowHoldsPointerAndClock)
+// The game window's "disable" pauses the root handler, holding the scene side, and "enable" lets it go.
+FEATURE(gameWindowPausesRoot)
+// The exit, save and overwrite questions are the engine's own.
+FEATURE(engineQuestions)
+// The task list's "hide" takes the task line's caption away if it is still the one shown.
+FEATURE(taskHideDropsCaption)
+// The task list's boxes and the journal's entries are made one by one as written, each under its own name, and made
+// again when a player is made current.
+FEATURE(notesMadeAsWritten)
+// A task box shows the task's own tick, ticked by the player and refused when its flag is not set.
+FEATURE(taskListOwnTicks)
+// A running scene takes messages sent to its name.
+FEATURE(scenesTakeMessages)
+// A value or a text asked of a thing, or of nothing, is answered no.
+FEATURE(askOfThingAnswersNo)
+// A control takes "toggleDisabled".
+FEATURE(toggleDisabledTaken)
+// A panel's picture message names its pointer shape.
+FEATURE(panelImageNamesPointer)
+// A panel takes "cycleFocus".
+FEATURE(cycleFocusTaken)
+// Text boxes are the interface's edit box.
+FEATURE(interfaceEditBox)
+// A setting given to a slider, checkbox or button of a set changes the control and tells its script nothing.
+FEATURE(settingSetSilently)
+// A scrolling panel's place is in pixels made a whole step of scrollPixels, with no bound, and told to its bar.
+FEATURE(scrollInPixelSteps)
+// A button flashes between its normal and mouse-over looks.
+FEATURE(buttonsFlash)
+// A scrolling panel lays its things out again as one is shown or hidden.
+FEATURE(scrollPanelRelaysOnShow)
+// A panel shown focuses its default control.
+FEATURE(panelShowFocusesDefault)
+// Any thing shown and usable can take the focus as a panel's default, plain texts too.
+FEATURE(focusAnyUsableThing)
+// A control hidden or made unusable while focused lets the focus go.
+FEATURE(focusLeavesUnusable)
+// A control's takers tell no script; only a panel tells its own, and every message taken answers yes.
+FEATURE(controlTakersTellNoScript)
+// A scrolling panel lays out its things that have a place and show.
+FEATURE(laysPlacedThings)
+// A scrolling panel lays out every thing that shows.
+FEATURE(laysEveryShownThing)
+// A laid-out thing's words wrap only when its font asks.
+FEATURE(layWrapsOnlyAsked)
+// A scrolling panel lays its things by its first order from the border's corner, those asked ahead first.
+FEATURE(scrollLaysByOrder)
+// A laid-out strip lays only the two orders across, and tests for a new row at a row's first thing too.
+FEATURE(flowLaysAcrossOnly)
+// A panel's maker set afterward takes the place of the one given.
+FEATURE(panelMakerSetAfterWins)
+// A thing made with the call's last yes, its panel's script answering yes, is put first in the panel's laying out.
+FEATURE(madeThingLaidAhead)
+// The journal's headings and entries are made as they are written, the headings in the order first written.
+FEATURE(journalMadeAsWritten)
+// A journal entry is made asking no, so laid out after those before it.
+FEATURE(journalEntriesLaidAfter)
+// A task line's sound with no caption text still takes channel 29 as its own.
+FEATURE(taskSoundOwnsChannelUncaptioned)
+// A task line's caption is owned by the script, not by channel 29.
+FEATURE(taskCaptionIsScripts)
+// A load's or switch's remaking of the item buttons walks the items in the byte order of their names.
+FEATURE(itemsRemadeByNameOrder)
+// The player leaving has the stream of the item looked at ended and that item given back.
+FEATURE(switchEndsViewedItem)
+// The item in hand stays the leaving player's, and the player coming has theirs put in hand again.
+FEATURE(handKeptAcrossSwitch)
+// A switch's item buttons are made again inside the interface's making again.
+FEATURE(itemsRemadeInInterface)
+// A switch hides and enables the phone dialog when the phone's stream is on.
+FEATURE(switchHidesPhone)
+// A switch makes the interface again before anything else of the player coming.
+FEATURE(switchRemakesInterfaceFirst)
+// A switch runs the typefaces' script only within the interface's making again.
+FEATURE(switchSkipsTypefaces)
+// A switch makes the interface again after the player's boot script and text table.
+FEATURE(switchRemakesInterfaceAfterBoot)
+// A switch makes the task boxes again.
+FEATURE(switchRemakesTaskBoxes)
+// Player:Switch carries out the switch and gives nothing back.
+FEATURE(switchAnswersNothing)
+// Each player carries their own items across a switch.
+FEATURE(itemsGoWithPlayer)
+// A switch runs the player's text table and the typefaces' script again.
+FEATURE(switchRunsTextTableAndTypefaces)
+// A switch leaves the task boxes as they are.
+FEATURE(switchLeavesTaskBoxes)
+// Player.time read gives a new table of whole numbers; writing to it moves nothing.
+FEATURE(timeReadAsNewTable)
+// Player.time written needs days, hours and minutes, or it is an error.
+FEATURE(timeWriteNeedsAllFields)
+// An ordinary item in hand is out of the inventory panel though the player still has it.
+FEATURE(handKeptOutOfInventory)
+// The item buttons are asked of the panel whose background is "InvDialog".
+FEATURE(itemsToInvDialogPanel)
+// An item's button is asked with an empty third string and a yes or no that may put it first in the laying out.
+FEATURE(itemButtonAskedAhead)
+// An item's button is always asked to be put first.
+FEATURE(itemButtonAlwaysAhead)
+// An item's button is never asked to be put first.
+FEATURE(itemButtonNeverAhead)
+// An item taken out of the inventory leaves the hand too.
+FEATURE(handLeavesWithItem)
+// Player:SendCellPhoneText sends a text message to the phone manager.
+FEATURE(cellPhoneTexts)
+// A list box with no picture for the chosen row takes the font's height for a row's.
+FEATURE(rowHeightFromFont)
+// A list box's rows lie inside its `border`.
+FEATURE(listRowsInsideBorder)
+// A list box takes a key only when it has rows and the key chooses another row; Page Up and Page Down move a whole
+// page.
+FEATURE(listKeysTakenOnlyOnChange)
+// A list box's bar arrows and track act as the button goes down, an arrow held stepping again.
+FEATURE(listBarActsOnPress)
+// A press on a list box's row chooses it.
+FEATURE(listPressChooses)
+// A press on a row chooses and tells it only when it is another row, and nothing is held.
+FEATURE(listPressChoosesOnlyAnother)
+// A list box's picture, chosen row and words fade toward their colors while shown.
+FEATURE(listFades)
+// A game the scripts save under a name of their own is named by a text of the game's table, and is loaded back only
+// through the loader (no Load:Game).
+FEATURE(saveGameByTextName)
+// The scripts' save-name methods take a last yes or no, no keeping the name as given.
+FEATURE(saveNameKeepFlag)
+// A saved game is found whatever its name's capitals, and saved over under the spelling it already has.
+FEATURE(savedNamesNoCase)
+// A stream's depth is -1 for a plain one and 10k - 1 for the k-th begun with captureInput.
+FEATURE(streamDepthByCapture)
+// Streams:GetTransform always answers the identity.
+FEATURE(streamTransformIdentity)
+// Streams.environment is the place the main stream's current scene's summary names.
+FEATURE(streamsPlaceFromSummary)
+// Game has no clock format or load name of its own and answers its play time as a table.
+FEATURE(gamePlayTimeTable)
+// Game holds a clock format (12 unless the settings file asks for 24).
+FEATURE(gameHourFormat)
+// Game shows the scripts no clock format and no fast conversations.
+FEATURE(gameNoClockOrFastTalk)
+// Game shows the scripts no cheat mode.
+FEATURE(gameNoCheatMode)
+// Game.environment is the place the main stream's current scene's summary names.
+FEATURE(gamePlaceFromSummary)
+// Game.environment is one place for the whole game, set as a scene of the main stream is loaded.
+FEATURE(gamePlaceWholeGame)
+// Game has only difficulty, time and cheatMode; any other name read or set is an error.
+FEATURE(gameStrictFields)
+// The key table names "backtick".
+FEATURE(keyBacktick)
+// The key table names F1 to F12.
+FEATURE(keyFunctionKeys)
+// The key table has no backspace, page keys or number pad.
+FEATURE(keyShortTable)
+// Scene:Attach hands a record to the calling stream's scene.
+FEATURE(sceneAttach)
+// Scene-graph nodes: Scene:GraphNode, TransferChild, and records carried by a node.
+FEATURE(sceneGraphNodes)
+// AR:Achievement records set achievements on their first active frame.
+FEATURE(achievementRecords)
+// An achievement record with clear true takes the achievement back.
+FEATURE(achievementClear)
+// The cheat dialog's own saved game is listed among the players.
+FEATURE(cheatSaveListed)
+// The players are listed newest saved first, at most ten, each save noting its order.
+FEATURE(playersNewestFirst)
+// A save asks the records of every stream to put by what they keep.
+FEATURE(saveAsksEveryStream)
+// A record's OnSave is told the saved game's name.
+FEATURE(onSaveToldName)
+// A save keeps every running stream of the game's list, in the order of its numbers, the interface stream apart.
+FEATURE(saveEveryListedStream)
+// A save keeps which parts of the interface show and can be used.
+FEATURE(saveKeepsInterface)
+// A panel whose save is false is left out of the saved interface and its load.
+FEATURE(panelSaveSwitch)
+// A save hides an open save screen and folds its list first.
+FEATURE(saveFoldsSaveDialog)
+// The saved interface keeps only whether each thing shows.
+FEATURE(saveInterfaceShownOnly)
+// A save keeps the running streams, each with its scene, and a load resumes them.
+FEATURE(saveRunningStreams)
+// Streams begun with isUI are not saved, and the save says so.
+FEATURE(saveSkipsUIStreams)
+// The screenshots the game keeps are saved beside the game and put back on a load.
+FEATURE(savedScreenshots)
+// A load or a new game leaves the scene side paused as it was.
+FEATURE(loadKeepsPause)
+// A load ends the leaving game's streams first, while its flags and kept things are in place.
+FEATURE(loadEndsStreamsFirst)
+// The streams a load ends are each told OnSave first.
+FEATURE(loadTellsOnSave)
+// A load clears every kept thing, the mini-games' marks too.
+FEATURE(loadClearsEveryKept)
+// Variables are named in capitals: a load sets them through the table, and the variables' listener notes and makes
+// undeclared ones.
+FEATURE(varNamesCaseless)
+// A load sends every bound variable again.
+FEATURE(loadResendsVars)
+// A load shows or hides each saved thing of the interface as an action.
+FEATURE(loadRestoresInterface)
+// A load enables or disables each saved thing of the interface as an action.
+FEATURE(loadRestoresEnabled)
+// A save or a load clears the mark that the game has changed, and a leaving that waits on a save is done after it.
+FEATURE(changedMarkClearedBySave)
+// The asking before a game is left waits on the boot's savePromptFlag and may always ask (alwaysPromptOnExit).
+FEATURE(askingByPromptFlag)
+// Each save is noted with its date and a picture of the scene for the load dialog.
+FEATURE(savesDatedWithPicture)
+// The save dialog asks nothing before saving over a game, carries on with nothing after, and has no enable or disable.
+FEATURE(saveDialogBare)
+// A new game makes the boot's defaultSaveName the name the save dialog offers.
+FEATURE(newGameOffersSaveName)
+// Save:SetAutosaveName, CheckSaveName and DeleteGame.
+FEATURE(saveNameMethods)
+// Save:CheckSaveExists, RenameGame and CanSave.
+FEATURE(saveRenameMethods)
+// The game saves itself unless its settings file says otherwise.
+FEATURE(autoSaveOnAtStart)
+// Game.loadName names the game being loaded while it loads.
+FEATURE(gameLoadName)
+// A new game sets the difficulty back to junior and the cheat mode off.
+FEATURE(newGameResetsDifficulty)
+// A new game resets the settings, hand and clock and begins the managers' stream and the main stream afresh.
+FEATURE(newGameRestartsManagers)
+// A text box's words lie at the top unless its font names vertAlign.
+FEATURE(editBoxWordsTop)
+// An interface thing's words with no horzAlign are centered across their place, a text box's excepted.
+FEATURE(wordsCenteredAcross)
+// A text's marks are known by their first letter, some letters failing the whole text, and laid as runs of faces,
+// alignment and underlining.
+FEATURE(marksByFirstLetter)
+// A <b> mark makes what follows bold in the same face.
+FEATURE(boldMarkKeepsFace)
+// Laid words stop at a word passing the edge with no break letter before it.
+FEATURE(wrapStopsAtLongWord)
+// A word passing the edge goes back to just after the last break letter met and lays that text again on a new line.
+FEATURE(wrapGoesBack)
+// The going back stops the laying when no break letter has been met yet.
+FEATURE(wrapStopsBeforeFirstBreak)
+// A text's colors fade by 1 - r^(30 x the frame's seconds).
+FEATURE(textFadeByRate)
+// The fade's rate is 0.75, and 0.25 while pressed.
+FEATURE(textFadePressedRate)
+// Words with several color runs are laid in line.
+FEATURE(colorRunsInline)
+// Words naming faces, alignment or underlining are laid in line.
+FEATURE(styledRunsInline)
+// A press on a slider keeps the grip, the handle's place against the pointer's.
+FEATURE(sliderKeepsGrip)
+// The wheel moves a slider up as it turns away from the player.
+FEATURE(sliderWheelUpAway)
+// A slider's keys are Home, End and the arrows only, and the key always goes on.
+FEATURE(sliderKeysPassOn)
+// A scroll bar keeps a place of its own, its end and page from its panel, its arrows repeating while held.
+FEATURE(scrollBarOwnPlace)
+// A scroll bar shows while nothing scrolls, with no handle.
+FEATURE(scrollBarShownIdle)
+// A scroll bar's handle length and top are rounded to the nearest, the length at most the track's.
+FEATURE(scrollHandleRounded)
+// A press in a scroll bar's track or on its handle puts the handle's middle under the pointer, with no page step.
+FEATURE(scrollTrackTakesHandle)
+// A clicked button is told its number in its panel.
+FEATURE(buttonNumberByPlace)
+// A button let go lets the focus go.
+FEATURE(buttonReleasesFocus)
+// A panel that takes the keyboard (enableKeyboard) keeps the focus when its button is let go.
+FEATURE(keyboardPanelKeepsFocus)
+// A checkbox's events carry the control's name.
+FEATURE(checkboxTellsName)
+// A panel's control under the pointer is the first made that is a control proper, and the panel keeps the click by its
+// rectangle.
+FEATURE(pointerFirstMadeControl)
+// The control under the pointer is the first made, and with none the panel's things still keep the click.
+FEATURE(pointerFirstMadeThingsKeep)
+// A press is tested for the window's double click, for the list boxes.
+FEATURE(listDoubleClick)
+// A control held by the pointer takes its input from the scene.
+FEATURE(heldControlTakesInput)
+// A press focuses the control under it, and a press no control takes lets the panel's focus go.
+FEATURE(pressFocusesControl)
+// A press focuses the control under it, and the focus stays till another takes it.
+FEATURE(focusHeldTillTaken)
+// A press on a text box puts its mark at the letter clicked.
+FEATURE(editBoxPressPlacesMark)
+// A checkbox or radio button turns over only when let go over it after a press that began on it.
+FEATURE(boxTurnsOnRelease)
+// The wheel goes to the panels from the front, the pointer in their rectangle, scroll bars and list boxes taking it.
+FEATURE(wheelToFrontPanel)
+// The wheel goes to each panel in turn, its focused control, the control under the pointer, then its scrolling.
+FEATURE(wheelToEveryPanel)
+// Moving the focus goes round the things of the focused panel only.
+FEATURE(focusCyclesInPanel)
+// Typing goes only to the focused text box.
+FEATURE(typingToFocusedOnly)
+// The platform's closing of the window leaves the game at once.
+FEATURE(closeLeavesAtOnce)
+// The cheat dialog's stream details give the stream's own frame and the scene the beginning stream was running.
+FEATURE(streamDetailsOwnFrame)
+// The cheat dialog's stream details give the scene the beginning stream was running when the stream was made.
+FEATURE(streamDetailsCreatorScene)
+// A scene set in the cheat dialog is entered at the stream's own frame.
+FEATURE(cheatSceneKeepsFrame)
+// Engine_Index binds controls to variables and sets them.
+FEATURE(varListenerBinds)
+// A control bound to a variable again is bound again.
+FEATURE(varBindRepeats)
+// The figures are in the typeface the boot's diagFontNum numbers.
+FEATURE(figuresFaceFromBoot)
+// The figures are in the text color the boot's diagFontColor numbers.
+FEATURE(figuresColorFromBoot)
+// The figures' scene line gives the facing after the scene's name.
+FEATURE(figuresSceneFacing)
+// The figures are four lines of their own: the program's version and the scene, clock and rate, both pointers, the
+// day's clock and the Fast Convo mark.
+FEATURE(figuresVersionLines)
+// The figures' first line names the person being played in place of the version.
+FEATURE(figuresPlayerName)
+// The figures' Fast Convo mark follows the game's Fast Convo switch.
+FEATURE(figuresFastFromSwitch)
+// The figures' Fast Convo mark follows the cheat key's forced switch.
+FEATURE(figuresFastFromForced)
+// The figures' pointer in the view is less the viewport location's left and top.
+FEATURE(figuresViewportShift)
+// M and S need only the figures, whether or not the dialog is up.
+FEATURE(cheatFigureKeysAlways)
+// C, D, F, V, W and the console key need a game loaded.
+FEATURE(cheatKeysNeedGame)
+// There is no W or console key.
+FEATURE(cheatNoWatchOrConsole)
+// C, D, F and V need a game loaded or begun.
+FEATURE(cheatKeysNeedLoaded)
+// C, D, F and V also need the scene side not paused.
+FEATURE(cheatKeysNeedRootRunning)
+// F flips Fast Convo, with a game being played.
+FEATURE(cheatKeyFlipsFastConvo)
+// A place's music list is found by its name in capitals, whatever capitals the scene gives it.
+FEATURE(medleyNamesNoCase)
+// A change of place chooses the place's music from the boot script's place table.
+FEATURE(placeChoosesMusic)
+// A change of place ends the place left's "<place>_Enter_Stream" and begins its leave and the new place's enter
+// streams.
+FEATURE(placeEnterLeaveStreams)
+// The main stream's change of scene clears the caption showing.
+FEATURE(sceneChangeClearsCaption)
+// The place's stream is named by the game's text, the place compared without case and kept in its first spelling.
+FEATURE(placeStreamByText)
+// A main-stream scene in an unlike place begins the place's script in "EnvStream", or ends that stream.
+FEATURE(placeScriptInEnvStream)
+// An edit box's words lie within its place less its spacing on every side.
+FEATURE(editBoxSpacing)
+// An edit box's chosen part and typing mark fill its text place's height, in the script's colors or fixed black and
+// white, the mark two pixels wide.
+FEATURE(editBoxFixedLook)
+// Shift+Insert's paste and Ctrl+Insert's copy tell the script of the change.
+FEATURE(insertPasteTells)
+// Ctrl+A chooses an edit box's whole text when nothing is chosen.
+FEATURE(ctrlAChoosesAll)
+// A key down goes to the focused control twice, and Tab moves the focus within the focus's panel.
+FEATURE(focusKeysTwice)
+// A key goes first to the focused control, which may take it.
+FEATURE(focusedControlTakesKeys)
+// On a panel that takes the keyboard, Tab and the arrows move the focus.
+FEATURE(tabArrowsCycleFocus)
+// Check boxes, sliders and scroll bars fade between their states each frame.
+FEATURE(controlsFade)
+// A control hidden by its script fades out toward clear before it is gone.
+FEATURE(hiddenControlsFadeOut)
+// A button's pictures fade between its states each frame.
+FEATURE(buttonsFade)
+// A flashing button goes between its mouse-over and normal looks, a count used at each return to normal.
+FEATURE(buttonFlashByLooks)
+// A button fades at r 0.25 while pressed and 0.75 otherwise.
+FEATURE(buttonFadeQuicker)
+// A panel shows its control's tooltip after a rest under the pointer.
+FEATURE(panelTooltips)
+// The tooltip's control is looked at only as the pointer moves, its rest timed by the clock, placed 20 right and 18
+// above.
+FEATURE(tooltipOnPointerMoves)
+// The flag that puts tooltips out is "PreventTooltips" (else "PreventTooltips_FL").
+FEATURE(tooltipFlagPlainName)
+// A panel draws its focused control last, of whatever kind.
+FEATURE(focusedDrawnLast)
+// A scrolling panel clips nothing: a thing is drawn only while it meets the window, its pictures only when wholly
+// within.
+FEATURE(scrollPanelDrawsWhole)
+// Every panel draws each thing through its own rectangle, nothing clipped.
+FEATURE(panelThingsOwnRect)
+// A scroll bar is drawn as the list box's bar is.
+FEATURE(scrollBarAsListBar)
+// A scroll bar's parts all take the whole bar's state, and with nothing to scroll it is not drawn disabled.
+FEATURE(scrollBarWholeState)
+// A check box's mark lies a quarter of its font's height below the place's top, the room halved toward zero.
+FEATURE(checkMarkByFontHeight)
+// A scrolling panel's background is a control like the others, moved by the scroll.
+FEATURE(scrollPanelBgControl)
+// A read-out shows the text its value was written into.
+FEATURE(readOutShowsWritten)
+// A color mark in the words wins over the control's own color.
+FEATURE(colorMarkWins)
+// A check box's words begin a mark's width and a quarter after the place's left.
+FEATURE(checkWordsAfterMark)
+// A control's words are drawn with their marks laid out (markedTextDraw).
+FEATURE(markedTextDrawing)
+// The particle system has five stages more: Rotate, RadialPosition, RadialVelocity, RadialForce and ScaleFade.
+FEATURE(radialSpeckStages)
+// A speck stage given init acts on every slot as it is added.
+FEATURE(stageInitOnAdd)
+// A stage's init given as the text "true" counts as set.
+FEATURE(stageInitText)
+// The specks draw on the twister the sound records' variances draw on.
+FEATURE(specksShareTwister)
+// Specks are drawn through the perspective and the screen's matrix made from the viewport's size.
+FEATURE(specksThroughPerspective)
+// Specks live in a ring of slots, a Force adds to their acceleration, and the init-less stages act as each is made.
+FEATURE(speckRingWithForces)
+// Specks live in a ring of slots, and the making stages act only as each speck is made, the others stepped as game 32's
+// are.
+FEATURE(speckStagesAtMaking)
+// A Color stage scales the base color by a chance between its min and max.
+FEATURE(speckColorByChance)
+// A Color stage sets the speck's alpha to the base's.
+FEATURE(speckAlphaSet)
+// A PositionPerspective depth is the square root form between the near and far shares.
+FEATURE(speckDepthSquareRoot)
+// A speck's share of its life is read one step behind.
+FEATURE(speckLifeStepBehind)
+// The PlaneCollision stage acts.
+FEATURE(speckPlaneCollision)
+// A Fade stage sets the alpha from its in, start and duration, not scaled by the speck's own.
+FEATURE(speckFadeUnscaled)
+// A speck's quad is turned by its angle with y downward.
+FEATURE(speckAngleYDown)
+// A speck is turned by its angle with y upward.
+FEATURE(speckAngleYUp)
+// The specks' start runs them on by their fastForward time.
+FEATURE(specksRunOnAtStart)
+// A film's place is empty only when both its width and its height are 0 (else when either is not above 0).
+FEATURE(filmEmptyBothZero)
+// Only a movie's source part is drawn, into its onScreen.
+FEATURE(movieSourcePart)
+// A sheet's -1 column plays its film by itself from the line's sound.
+FEATURE(sheetFilmRunsFree)
+// A sheet's -1 column shows the sheet's own frame number.
+FEATURE(sheetFilmShowsFrame)
+// A sheet's videos are drawn through the record's transform and color.
+FEATURE(sheetThroughTransform)
+// The phone shows something new while its scripts' list of new messages ("PHONE_Messages") holds any.
+FEATURE(phoneNewsFromMessages)
+// A panel above covers the pointer where it takes the pointer or captures clicks on its background.
+FEATURE(upperPanelCapturesClicks)
+// A record's reset leaves it held or going on as it was.
+FEATURE(resetKeepsPaused)
+// A panel takes the pointer only inside its own rectangle: there its control under the pointer, else the panel itself
+// unless made with captureClicks false.
+FEATURE(panelWindowsTakePointer)
+// The boot begins the game as a new game does, the main stream after the player's own.
+FEATURE(bootBeginsNewGame)
+// At the typefaces' script, the boot's text files, the starting player's part, the typefaces and the interface are
+// begun in fresh states.
+FEATURE(interfaceStartsAtFontScript)
+// The typefaces' script is run in the starting player's part, not in the start-up order.
+FEATURE(fontScriptInPlayerPart)
+// The managers' script begins the boot's text files, the starting player's part and the interface.
+FEATURE(managersScriptStartsGame)
+// The player's boot and its text (PUI_DEFAULT_BOOT, UI_TEXT) each run in a state of their own.
+FEATURE(playerBootOwnState)
+// Each start-up script runs in a state of its own, closed after it.
+FEATURE(startupScriptsOwnState)
+// The starting player's interface scripts are kept for a new game's player switch.
+FEATURE(interfaceScriptsKept)
+// A Ref is named by the game's own type name.
+FEATURE(refTypeName)
+// A NavLogic record's type is named "hotspot".
+FEATURE(navLogicNamedHotspot)
+// The one matrix kind is the scale-rotate-translate one, and no vector type is named.
+FEATURE(matrixNamedSrt)
+// A chunk compiled by loadstring sees the globals of the script compiling it.
+FEATURE(loadstringCallerGlobals)
+// table.sort gives a new list of the table's values, sorted stably with the scripts' comparison.
+FEATURE(tableSortNewList)
+// The scripts make conversations with AR.VideoConvo and AR.SoundConvo, which the engine plays with its reply controls.
+FEATURE(convoMakers)
+// The " Fast Convo" switch: while on, a click cuts a conversation's line or reply short.
+FEATURE(fastConvoSwitch)
+// A talking sheet's line is named by the sheet's name upper-cased with "_XS" made "_SFX"; the sheet is opened by the
+// name made back.
+FEATURE(convoLinesNamedSfx)
+// A summary's background is always opened as a film, never looked for as a picture.
+FEATURE(summaryBackgroundFilm)
+// A summary given `facade` true takes a picture of the last frame's scene in its start and draws that in place of its
+// background.
+FEATURE(summaryFacade)
+// A summary's background film is shown at the frame its stream is turned to (the node's facing).
+FEATURE(summaryFrameByFacing)
+// A text whose words name an entry the text table lacks shows the game's missing-text form with the name filled in.
+FEATURE(missingTextForm)
+// A text record standing still is tested for its end as a moving one is.
+FEATURE(textStandingTested)
+// A text given `useBackground` true is drawn on a filled box with a line round it.
+FEATURE(textBackBox)
+// Words in several marks or styles are laid in line, each run in its mark's color.
+FEATURE(textRunsInline)
+// Scripts may draw an overlay record's picture at once with Draw:OVL.
+FEATURE(drawOverlayCall)
+// Scripts may draw a circle with Draw:Circle.
+FEATURE(drawCircle)
+// Scripts may draw a line with Draw:Line.
+FEATURE(drawLine)
+// A triangle drawn by Draw:Tri may be given colors for its second and third corners, blended across it.
+FEATURE(triangleCornerColors)
+// Every record's `Render` method draws it at once.
+FEATURE(renderMethodDraws)
+// A scene's teardown asks each record of the stream to save its state (OnSave with no name) before it dies.
+FEATURE(teardownSavesRecords)
+// A record the scripts owned and no longer hold is told OnDie as it is let go.
+FEATURE(ownedRecordsToldOnDie)
+// A stream being ended by a load or new game runs no OnSceneEnd for the scene it leaves.
+FEATURE(sceneEndSkippedWhileLoading)
+// A scene begun marks the game changed, unless a load is under way.
+FEATURE(sceneBegunMarksChanged)
+// Any stream's change of scene, not only the main stream's, marks the game as played.
+FEATURE(anySceneChangeMarksPlayed)
+// A scene's scripts have no loadstring.
+FEATURE(scenesLackLoadstring)
+// Each scene's scripts have a Message table of their own, naming the scene as the sender.
+FEATURE(sceneOwnMessage)
+// A stream's records are added to the lists, and numbered in the order made, as the stream's work begins.
+FEATURE(recordsAddedAtStreamWork)
+// A stream's records are kept in order of depth, nearest last, those of one depth in the order made.
+FEATURE(streamRecordsByDepth)
+// A held stream's records still do their work.
+FEATURE(heldStreamRecordsWork)
+// A record made during the frame is worked in that frame, after the others.
+FEATURE(recordsMadeInFrameWorked)
+// A done record is passed over entirely in the stream's work.
+FEATURE(doneRecordsPassedOver)
+// A done record is not active, and neither its test nor its activation scripts are asked.
+FEATURE(doneRecordsInactive)
+// A done record's test and activation scripts are not asked; its active mark stays as it last was.
+FEATURE(doneRecordsUnasked)
+// A done hotspot, sound, film, strip, timer, Override or Process's test is not asked: it stays as its Done left it
+// (not enabled, not visible, paused) and is told neither OnActivation nor OnDeactivation until a reset.
+FEATURE(doneKindsUntested)
+// Only an Override is told OnActivation and OnDeactivation.
+FEATURE(activationToldOverrideOnly)
+// A record's `started` field is set on each active frame and as an input event is handed to it.
+FEATURE(recordsMarkStarted)
+// A movie or strip held by its Pause takes no pointer until it is let go on.
+FEATURE(pausedMovieTakesNoPointer)
+// Only an Override's pointer scripts are asked in the records' work.
+FEATURE(pointerScriptsOverrideOnly)
+// Only a record with a place of its own asks for the pointer slider.
+FEATURE(slideOnlyForPlaced)
+// A pointer move is told to the records (OnMouseMove) in their own work.
+FEATURE(mouseMoveToldInWork)
+// The right button's going down and up are told to Overrides, by the button's state against the last frame's.
+FEATURE(rightButtonToldOverrides)
+// The right button's going down and up are told to every record that hears the pointer, by the button's state against
+// the last frame's.
+FEATURE(rightButtonToldRecords)
+// The left button's letting go is told by the button's state, not by the click.
+FEATURE(leftUpByButtonState)
+// A click script that answers yes has taken the click from the records worked after it.
+FEATURE(clickTakenByYes)
+// A click is offered to the records in a pass of its own before their work, front to back by depth.
+FEATURE(clickPassBeforeWork)
+// The pointer step (clicks, right clicks, presses) is walked after the records' work, and what shows is drawn after it.
+FEATURE(pointerStepAfterWork)
+// A record's kind start and RunOnce are run in the records' work on its first active frame.
+FEATURE(runOnceInRecordWork)
+// Every kind with a start of its own runs it before RunOnce.
+FEATURE(kindStartBeforeRunOnce)
+// An achievement record runs its start before RunOnce.
+FEATURE(achievementStartBeforeRunOnce)
+// Only an Override's Run is run each frame.
+FEATURE(runToldOverrideOnly)
+// The interface's panels answer the pointer's shape before the scene.
+FEATURE(panelAnswersShape)
+// A panel made with setCursor false answers the pointer's shape only over a control.
+FEATURE(panelSetCursorTest)
+// The streams lie in layers; only the highest layer taking the input hears it.
+FEATURE(streamLayers)
+// While the scene side is paused no record of it answers the pointer's shape.
+FEATURE(pausedSideGivesNoShape)
+// A record answers the pointer's shape while active and not done, its pause not tested.
+FEATURE(pointerShapeIgnoresPause)
+// Of records equally near, the pointer's shape is asked of the last made, whichever stream it is of.
+FEATURE(shapeTiesByMadeOrder)
+// A capturing stream lies at its depth in the whole, just behind its own records.
+FEATURE(captureAtStreamDepth)
+// The pointer's shape is chosen by the handlers and the scene's records each frame.
+FEATURE(pointerShapeByHandlers)
+// Over a shown panel the pointer is the panel's own named shape.
+FEATURE(panelNamedShape)
+// While the root handler is paused the scene's pointer shape is left as it was.
+FEATURE(rootPauseKeepsShape)
+// The scenes' Scene.RenderAttachment is called as the pointer is drawn.
+FEATURE(renderAttachment)
+// The handlers are asked for the pointer's shape every frame, whether or not the engine draws the pointer.
+FEATURE(pointerShapeAskedEveryFrame)
+// A key going down is given as its number whenever the game's Key table holds that number.
+FEATURE(keyTableNamesKeys)
+// Only an Override's key scripts are told.
+FEATURE(keyScriptsOverrideOnly)
+// Keys are told as OnKeyDown, OnKey with its repeats and OnKeyUp through the keys pass of the interface and cheat keys.
+FEATURE(keyRepeatPath)
+// Of records equally deep, keys are told to the last made first.
+FEATURE(keysTieByMadeOrder)
+// A key the interface took reaches no record.
+FEATURE(interfaceTakesKeys)
+// While the root handler is paused a key going down reaches no record.
+FEATURE(rootPauseBlocksKeyDown)
+// The run's time counts each frame's step before the records' work.
+FEATURE(runClockSeconds)
+// The scene is told a click as the button's going down and up made it, however quick.
+FEATURE(clickByButtonEvents)
+// While the scene side is held the pointer step is passed over entirely.
+FEATURE(scenePauseSkipsPointerStep)
+// While the pointer is on a panel the scene's point stands where it was and the pointer is not in the scene's view.
+FEATURE(panelHoldsScenePointer)
+// While the root handler is paused the scene's pointer step is passed over.
+FEATURE(rootPauseHoldsPointer)
+// Of places equally near, a click goes to the last to join its layer, whichever stream it is of.
+FEATURE(clickTiesByMadeOrder)
+// The scene point is cut toward zero before it is tested against the viewport.
+FEATURE(scenePointCutTowardZero)
+// Coming onto a panel tells the records a move.
+FEATURE(panelEntryToldAsMove)
+// The pointer's moves are told in a pass of their own.
+FEATURE(pointerMovePass)
+// The pointer's move pass runs every frame, each record acting only on a change.
+FEATURE(pointerMovePassEveryFrame)
+// Captions turned off in the settings are hidden as the game starts.
+FEATURE(captionsHiddenAtStart)
+// The captions' setting is checked each frame.
+FEATURE(captionCheckEachFrame)
+// The game clock's minute goes on by one at each step of playerTimeScale seconds of play.
+FEATURE(gameClockSteps)
+// The game clock runs only while a player is playing.
+FEATURE(clockNeedsPlayer)
+// The game clock's next step is set afresh on going on after a pause.
+FEATURE(clockStepRestartsAfterPause)
+// With no playerTimeScale given, the clock's step is one second (else five).
+FEATURE(clockStepOneSecond)
+// The play time counts each frame's milliseconds, held while the cheat dialog is open.
+FEATURE(playTimeCountsFrames)
+// Keys go through the game's own two key handlers before the cheat keys.
+FEATURE(keysByOwnHandlers)
+// After the cheat keys, keys are told to the records unless the cheat dialog is up or the scene side paused.
+FEATURE(keysToRecordsAfterCheat)
+// The tasks are ticked each frame.
+FEATURE(tasksTicked)
+// A node always turns both ways and about, its summary giving no `wrap`, `enableRotate` or `enableUturn`.
+FEATURE(nodeTurnsAlways)
+// A node (a background film whose frames are its facings) turns by the pointer in its margins and the arrow keys.
+FEATURE(nodeTurning)
+// A stream begun during the frame's walk of the streams is updated in the same frame.
+FEATURE(streamsBegunInWalkWorked)
+// A stream held by one that captures the input runs on, told of no click.
+FEATURE(heldStreamRunsOn)
+// While the scene side is paused its records still hear the buttons' letting go.
+FEATURE(pausedSideHearsLetGo)
+// The records the scripts own and no longer hold are let go after the stream's work.
+FEATURE(ownedRecordsCollected)
+// The whole scene side is drawn as one list by depth once every stream has run.
+FEATURE(sceneDrawnAsOneList)
+// A stream's summary lies at the bottom of its own layer.
+FEATURE(summaryAtLayerBottom)
+// A stream's change of scene is not put over one another stream asked for it first.
+FEATURE(pendingSceneKept)
+// A stream given a transform has its records drawn through it.
+FEATURE(streamTransforms)
+// The left button's letting go is not told while the scene side is held.
+FEATURE(leftUpHeldByScenePause)
+// The left button's letting go is held back only when a panel's control took the click or its letting go.
+FEATURE(leftUpHeldByPanelTake)
+// The wheel is told to the active Overrides as OnMouseScroll.
+FEATURE(wheelToldToRecords)
+// The streams' changes of scene are made in the order the streams are updated.
+FEATURE(sceneChangesInWorkOrder)
+// As a stream changes scene, the streams its scenes began to end with the scene are ended (not the streams tied to the
+// main stream's scene).
+FEATURE(streamsEndWithBeginner)
+// A stream ending ends the streams it began that are not to be ended by hand, and theirs in turn.
+FEATURE(streamEndsCascade)
+// The game's OnStreamEnd script is run as a stream ends.
+FEATURE(streamEndScript)
+// A stream's scene to be made afresh is waiting as a change at its frame, not entered at once.
+FEATURE(afreshSceneWaits)
+// A rectangular place takes a click below the scene's view unless the interface lies over it.
+FEATURE(clickBelowViewKept)
+// A place is given only as far as the scene's view reaches.
+FEATURE(placeCutToView)
+// Log has Format and Stack, which write a formatted line (and the call stack) to the log.
+FEATURE(logFormatAndStack)
+// A record carries a queue of transform and alpha stages (Push..., Blend, sinLerp), worked each frame.
+FEATURE(recordStages)
+// The message hub takes one node of its own before the root's alias.
+FEATURE(hubNodeBeforeRoot)
+// The message hub takes one more node of its own after its five start-up nodes.
+FEATURE(hubNodeAfterOwn)
+// A sound record's channel or group, pick, volume, pitch and duration are set as it is made.
+FEATURE(soundMadeWithPick)
+// A film has a frame rate of its own (framerate), read, set and stepped by it.
+FEATURE(filmFrameRate)
+// A film takes Play, Pause, Show and Hide messages by their exact names only.
+FEATURE(filmExactMessages)
+// Scene:Lock and Scene:Unlock disable and enable the viewport's layer of streams.
+FEATURE(viewportLock)
+// A record has Detach, putting it back under its scene (a slave's read of it is an error).
+FEATURE(recordDetach)
+// Message, one sender with a unique alias of its own, sends from any state.
+FEATURE(messageSender)
+// Scene:GetStreamInVP answers whether a stream is in the viewport.
+FEATURE(streamInViewport)
+// The brain: flags made from Brain_SC (BrainInit, Brain), kept in the save.
+FEATURE(brainFlags)
+// BrainInit:Create makes each listed entry in order, the first of a name kept, each entry's fields checked.
+FEATURE(brainCreateFirstKept)
+// The brain's FilteredNames come in the order of its hash table.
+FEATURE(brainNamesHashOrder)
+// OverrideFromCheat of an unknown or uncached name does nothing.
+FEATURE(brainCheatOverrideQuiet)
+// Update of an unknown name does nothing.
+FEATURE(brainUpdateUnknownQuiet)
+// The brain answers four methods only, IsAutoUpdated among them.
+FEATURE(brainFewMethods)
+// A key read from Brain is first an element's name, then a method; anything else is an error.
+FEATURE(brainNamesAsKeys)
+// Achievements: InitIDs, Unlock, GetIDs and ClearAll, kept in the attic.
+FEATURE(achievements)
+// The animator has a polar track.
+FEATURE(animatorPolarTrack)
+// An animator stage's end calls the record's own Stage<n>Done; a stage has no OnDone.
+FEATURE(animatorStageDoneByName)
+// A slider's knob moves in steps of knobStep, which cannot be set.
+FEATURE(sliderKnobStep)
+// A hotspot has a tile grid and cursorTile, the tile under the pointer.
+FEATURE(hotspotCursorTile)
+// A button's isLeft tells which pointer button went down.
+FEATURE(buttonIsLeft)
+// A radio button's groupName can be set.
+FEATURE(radioGroupNameSettable)
+// An overlay has Copy, DeleteCopy and GetCopies, and none of its methods can be set.
+FEATURE(overlayCopies)
+// Of an overlay's fields only Draw cannot be set.
+FEATURE(overlayOnlyDrawFixed)
+// An overlay's Draw and DefaultRects cannot be set.
+FEATURE(overlayDrawAndDefaultRectsFixed)
+// A hotspot has AddKey and RemoveKey, keys that press it.
+FEATURE(hotspotKeys)
+// A record has an animator.
+FEATURE(recordAnimator)
+// A sound record's volume or pitch set is the value it plays at at once.
+FEATURE(soundSetLive)
+// A sound record's group set is kept and read at its sound's next start.
+FEATURE(soundGroupKept)
+// A making table may not name the stage methods (Blend, Push..., RemoveAllStages) nor blendedTransform.
+FEATURE(refusesStageNames)
+// A making table may not name blendedTransform nor animator.
+FEATURE(refusesBlendedTransform)
+// A sound record has PlayInstance, a sound of its own played apart from the record.
+FEATURE(soundPlayInstance)
+// A film's making table may give its frame.
+FEATURE(filmFrameInMaking)
+// A particle record has the radial adders and AddScaleFade; an animated overlay's making table may give its fps.
+FEATURE(particleRadialSet)
+// A process record's making table may not name done, Reset, ResetInactive or Restart.
+FEATURE(processRefusedNames)
+// AR:IntGrid makes an integer grid record.
+FEATURE(intGrid)
+// table.keysort sorts keys of mixed parts, for List_SC's Sort.
+FEATURE(tableKeysort)
+// AR:OverlayCombiner makes an overlay combiner record.
+FEATURE(overlayCombiner)
+// The pointer is carried into a record by its scale-turn-move inverse.
+FEATURE(pointerSrtCarry)
+// A hotspot may let a held press slide off it (allowSlide, slideDistance).
+FEATURE(hotspotSlide)
+// A hotspot's Restart keeps its test.
+FEATURE(restartKeepsTest)
+// An edit box takes the key focus and key downs while hidden.
+FEATURE(editBoxKeysWhileHidden)
+// A character reaches the edit box with the key focus by the focus alone.
+FEATURE(editBoxCharsByFocusAlone)
+// A button counts its hotspot held down by its keys as over and held.
+FEATURE(buttonHeldByKeys)
+// A film's frames are stepped by the film library's own clock.
+FEATURE(filmBinkClock)
+// A film frame found far late starts the film's clock again.
+FEATURE(filmClockRestartsLate)
+// A sound group is found by the music, effects or voice name only.
+FEATURE(soundGroupsNamedOnly)
+// A sound group's volume is kept as set, not in whole hundredths.
+FEATURE(soundGroupVolumeExact)
+// Sound has PauseAbandoned and UnpauseAbandoned for sounds whose record has gone.
+FEATURE(soundAbandonedPause)
+// PauseAbandoned stops an abandoned sound paused already.
+FEATURE(soundAbandonedStopsPaused)
+// UnpauseAbandoned resumes nothing.
+FEATURE(soundAbandonedNoUnpause)
+// The inventory's Add may put an item at the front.
+FEATURE(inventoryAddFront)
+// The inventory has a face place (onFace) beside the hand.
+FEATURE(inventoryFace)
+// The inventory has IsViewable.
+FEATURE(inventoryViewable)
+// An item is worn only at its own equip point, and a forced item stays worn.
+FEATURE(inventoryEquipPoints)
+// Forced items are worn each frame by their conditions.
+FEATURE(inventoryForcedItems)
+// Game's settable names are fastConvo and cheatMode.
+FEATURE(gameFastConvoNoDiags)
+// Game's settable names are fastConvo, cheatMode and diags.
+FEATURE(gameFastConvoAndDiags)
+// Game keeps the seconds played (time, accurateTime; saved, reset by a new game), with debugMode and ToClipboard.
+FEATURE(gameClock)
+// The cheat menu's script names are filtered (closestFilteredMatch, GetScriptNameRange).
+FEATURE(scriptNameFilter)
+// Game.isSidecar answers no.
+FEATURE(gameIsSidecar)
+// Game.exeName answers the program file's name.
+FEATURE(gameExeName)
+// The cheat menu's script names come from the archive's names.
+FEATURE(scriptNamesFromArchive)
+// Each stream has isGCThrottled.
+FEATURE(streamGcThrottle)
+// A point has Rounded and Floored.
+FEATURE(pointRounded)
+// A point has Normalized and Dot.
+FEATURE(pointNormalized)
+// A point has Norm, single-precision Normalized, TransformCoord and TransformNormal.
+FEATURE(pointSrtMath)
+// Game:ShowLink opens the reference itself when a third value is true.
+FEATURE(showLinkDirect)
+// Each frame keeps whether the window was just activated.
+FEATURE(windowJustActivated)
+// The cheat keys are told as games 21 to 25, 01R and the second Dossier game tell them (see KrolBoot.cheatKeysFirst).
+FEATURE(cheatKeysOnPausedScene)
+// A key going down reaches the cheat keys while the cheat dialog's text box takes it.
+FEATURE(cheatKeysPassDialog)
+// The playing character's switch is the one of games 19 and 20 (see KrolBoot.switchRemakes).
+FEATURE(playerSwitchRemakes)
+// A rectangle carried by a matrix gives its box's corners as vectors of three parts (see Rect:Transform).
+FEATURE(rectTransformVectors)
+// A strip plays from its first frame to its last over last - first steps (see KrolBoot.stripStepFirstToLast).
+FEATURE(stripStepsFirstToLast)
+// A strip's firstFrame reads 1 and its lastFrame its count of pictures where none is given, or -1 and -2 are.
+FEATURE(stripSpanAnswered)
+// A timer given a frame count again keeps its play count unless given one; a time sets it to one play.
+FEATURE(timerRestartKeepsPlays)
+// A timer given a frame count again starts from frame 0 unless given a first frame.
+FEATURE(timerRestartFromZero)
+// table.remove takes any position of a table not empty: the value there is given, the values from there up to its
+// length moved down one, and the last made nil; an empty table gives nothing (see lTableRemoveAnywhere).
+FEATURE(tableRemoveAnywhere)
+// A number key is placed in a table's hash part by the bits of the number one more, 0 too, so next and pairs go
+// over such keys in that order (see ltable_numbers.c).
+FEATURE(numberKeysHashShifted)
+// A whole-number argument of the Lua library's functions is the number rounded to the nearest, halves to the even
+// one, past the 32-bit range the least 32-bit number (else cut toward 0; see lWholeArgsRounded).
+FEATURE(wholeArgsRounded)
+// An animator stage's scale track starts at (0, 0), which Get gives and a blend starts from, while the stage is drawn
+// at scale 1 until the track is first given a value.
+FEATURE(scaleTrackUnsetReadsZero)
+// VarTable's and StrTable's names are matched without regard to capitals (a name read or set is taken in capitals).
+FEATURE(varTableCaseless)
+// Autotext:SafeGet(name) gives a text by name, or for a name the table lacks the line that says it is missing.
+FEATURE(autotextSafeGet)
+// Scene:GetStreamScene gives the stream's scene name in capitals (as the scene was looked up).
+FEATURE(streamSceneUpper)
+// A sound record's `sounds` reads back its names in capitals.
+FEATURE(soundNamesUpper)
+// A record's rectangle read from a script is a new rectangle each time (a change to it leaves the record's alone).
+FEATURE(recordRectsCopied)
+// A sound record whose sound does not play (a silence name, a missing or empty one) still holds its channel, and its
+// update ends it as any sound whose channel is not playing it: done, then its OnDone.
+FEATURE(soundUnplayedEndsByUpdate)
+// A sound record whose sound does not play (a silence name, a missing one) holds no channel: it is not done and its
+// update never ends it.
+FEATURE(soundUnplayedRunsOn)
+// A sound record whose sound does not play (a silence name, a missing or empty one) holds its channel and, unless it
+// loops, ends in the frame it starts: done, then its OnDone. A looping one ends when another sound takes its channel
+// or it is stopped.
+FEATURE(soundUnplayedEndsAtStart)
+// A timer of no time is not done as it is made, reset or restarted; its first frame's work finds its time up, after
+// its Run, and it is done then, its OnDone told.
+FEATURE(timerNoTimeDoneByWork)
+// A stream entering a scene has every record updated again at once; a change it is asked for then is made at once.
+FEATURE(housekeepingChanges)
+// A change of scene asked for while a stream's scene script has its first run is refused with a log line: the
+// stream is still changing to that scene, or, for its first scene, still being begun.
+FEATURE(changeRefusedWhileScriptRuns)
+// The inventory with item scenes has Clear: the hand emptied, then the list.
+FEATURE(inventoryClear)
+// A script's vector made of two or three numbers has w 1; its length and length squared go over all four parts, each
+// a single.
+FEATURE(vectorMadeWOne)
+// A rectangle has Clamp: a point brought inside it, each part cut to a whole number, an answer as a vector.
+FEATURE(rectClampVector)
+// A film or a strip held on its last frame tells its OnPause, as a record becoming paused does.
+FEATURE(holdTellsOnPause)
+// A physics polygon's corners are given as `verticies`.
+FEATURE(shapeCornersVerticies)
+// Cursor:MoveTo(point) moves the pointer to a point of the scene, where it is read until the hand moves it.
+FEATURE(cursorMoveTo)
+// A stream ended before its turn in the frame's walk of the streams is taken away unworked and undrawn.
+FEATURE(endedStreamPassedOver)
+// Load:Data hands back a copy of a kept table, so a change to it changes nothing kept.
+FEATURE(loadDataCopied)
+// Scene:Include puts the script into the scene of the script that asks for it.
+FEATURE(includeIntoCallersScene)
+// A right click is offered as a left click is in its own pass (clickPassBeforeWork), to the scripts' OnRightClick.
+FEATURE(rightClickPass)
+
+// The form types: each value a form a game's program, or one part of it, follows.
+// A sound's gain law: DirectSound's attenuation of the record's volume times its group's; that product; that product
+// squared.
+FORM_TYPE(SoundGainLaw, directSound, linear, squared)
+// The fixed list of channel names: a medley after the theme and nine effects (0 to 31); three global channels (0 to
+// 29).
+FORM_TYPE(ChannelList, medley, globalChannels)

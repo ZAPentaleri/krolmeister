@@ -1,0 +1,24 @@
+# Part of the Krolmeister Project (2019-2026).
+# paint judged on Try, with a stamp and a mix: Try on a bare board is wrong; the cross stamp paints five cells at a
+# click, but the yellow corner painted at the start is still wrong; blue over yellow mixes green, and Try solves it.
+wait 300
+click difficulty:easy
+click place:paint_stamp
+expect value cell:3:3 paint=yellow
+click puzzle:try
+expect var wrong 1
+skip
+click puzzle:brush:cross
+click puzzle:cell:2:2
+expect value cell:1:2 paint=cross
+expect value cell:3:2 paint=cross
+expect value cell:1:1 paint=nil
+click puzzle:try
+expect var wrong 2
+skip
+click puzzle:brush:blue
+click puzzle:cell:3:3
+expect value cell:3:3 paint=green
+click puzzle:try
+wait 2000
+expect solved paint_stamp

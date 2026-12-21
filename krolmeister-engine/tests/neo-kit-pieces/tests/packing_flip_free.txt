@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# flipping, a general change: a free parallelogram laid over its mirror image covers it badly; the Flip button flips
+# the shape picked last, and the outline covered solves it.
+wait 300
+click difficulty:easy
+click place:pack_flip_free
+drag 95 245 375 85
+expect value shape:1 pos=board
+expect var solved_count nil
+click puzzle:flip
+wait 2000
+expect solved pack_flip_free

@@ -1,0 +1,215 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "northbound-mail",
+  "title": "The Northbound Mail",
+  "version": "1.0.0",
+  "year": 2026,
+  "maker": "The Krolmeister Project",
+  "screen": [1280, 800],
+  "scene": [1280, 720],
+  "start": "s_gangway",
+  "main": "main.lua",
+  "icon": "icon.png",
+  "seed": 1901,
+  "player": { "name": "Margo", "color": "sky", "voice": { "pitch": 230, "speed": 1.0, "timbre": "soft", "variation": 0.3 } },
+  "clock": {
+    "start_day": 1,
+    "start": "07:30",
+    "minutes_per_second": 0,
+    "hours": 24,
+    "periods": [["night", "00:00"], ["morning", "07:00"], ["afternoon", "12:00"], ["evening", "17:00"], ["night", "22:00"]],
+    "day_names": ["Mon 17 Aug", "Tue 18 Aug", "Wed 19 Aug", "Thu 20 Aug", "Fri 21 Aug"]
+  },
+  "hints": true,
+  "hint_voice": "edmund_phone",
+  "difficulty": {
+    "levels": [
+      { "id": "deckhand", "name": "Deckhand", "about": "Slower afternoons ashore, an earlier creak before the watchman, Eskil's help sooner, and the chart marks crossings as you turn." },
+      { "id": "navigator", "name": "Navigator", "about": "The voyage as it was planned." }
+    ],
+    "default": "navigator",
+    "menu": "lower"
+  },
+  "accessibility": [
+    { "id": "no_timers", "name": "Relaxed: the ship waits for me" },
+    "caption_speed"
+  ],
+  "schedules": {
+    "strand": {
+      "slots": [
+        { "from": "22:30", "to": "22:00", "every": 30, "lasts": 4, "scene": "s_corridor_fore", "doing": "walking his round at the bell: the forward corridor" },
+        { "from": "22:30", "to": "22:00", "every": 30, "lasts": 4, "offset": 4, "scene": "s_corridor_aft", "doing": "walking his round: the aft corridor" },
+        { "from": "22:30", "to": "22:00", "every": 30, "lasts": 4, "offset": 8, "scene": "s_corridor_fore", "doing": "walking his round: the forward corridor again" },
+        { "scene": "s_lower", "doing": "on his stool at the foot of the mail deck stairs" }
+      ]
+    },
+    "vestby": {
+      "slots": [
+        { "when": "nb.vestby_mailroom", "from": "22:34", "to": "23:04", "scene": "s_mailroom", "doing": "searching the mail room by flashlight" },
+        { "when": "nb.vestby_rounds", "from": "00:30", "every": 60, "lasts": 20, "scene": "s_radio", "doing": "at the radio, every odd bell" },
+        { "when": "nb.vestby_rounds", "from": "00:50", "every": 60, "lasts": 1, "scene": "s_corridor_fore", "doing": "walking back from the radio room" },
+        { "scene": "s_vestby_cabin", "doing": "in cabin 235" }
+      ]
+    },
+    "lidal": {
+      "slots": [
+        { "days": 1, "from": "19:00", "to": "20:30", "scene": "s_saloon", "doing": "at the captain's table" },
+        { "days": 1, "from": "20:30", "to": "21:30", "scene": "s_lower", "doing": "away \"for his pills\": on the mail deck stairs with a parcel" },
+        { "days": 1, "from": "21:30", "to": "22:00", "scene": "s_saloon", "doing": "back at the table" }
+      ]
+    },
+    "lunds": {
+      "slots": [
+        { "days": 3, "from": "00:00", "to": "13:30", "scene": "p3_quay", "spot": "lunds", "not_flag": "f_lunds_gone", "doing": "on their suitcases, waiting for the bus" }
+      ]
+    },
+    "edmund": {
+      "slots": [
+        { "days": 4, "from": "13:00", "to": "15:00", "scene": "p4_station", "spot": "edmund", "doing": "reading the telegraphists' photographs" }
+      ]
+    }
+  },
+  "take_sound": "sounds/take.wav",
+  "credits": {
+    "speed": 50,
+    "sections": [
+      {
+        "title": "The Northbound Mail",
+        "lines": [
+          "A Margo Ashby mystery",
+          {
+            "role": "Story and puzzles",
+            "names": [
+              "The Krolmeister Project"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cast",
+        "lines": [
+          {
+            "role": "Margo Ashby",
+            "names": [
+              "the player"
+            ]
+          },
+          {
+            "role": "Grandpa Edmund",
+            "names": [
+              "on the phone"
+            ]
+          },
+          {
+            "role": "Captain Lidal",
+            "names": [
+              "the master"
+            ]
+          },
+          {
+            "role": "Tove",
+            "names": [
+              "the purser"
+            ]
+          },
+          {
+            "role": "Maren",
+            "names": [
+              "a passenger"
+            ]
+          },
+          {
+            "role": "Mr. Vestby",
+            "names": [
+              "a passenger"
+            ]
+          },
+          {
+            "role": "Eskil",
+            "names": [
+              "the deckhand"
+            ]
+          },
+          {
+            "role": "Runa",
+            "names": [
+              "the singer"
+            ]
+          },
+          {
+            "role": "Dagny",
+            "names": [
+              "a passenger"
+            ]
+          },
+          {
+            "role": "Felix",
+            "names": [
+              "a passenger"
+            ]
+          },
+          {
+            "role": "Dr. Fenstad",
+            "names": [
+              "the historian"
+            ]
+          },
+          {
+            "role": "Mr. Strand",
+            "names": [
+              "the postmaster"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Made in code",
+        "kind": "art",
+        "lines": [
+          {
+            "role": "Pictures",
+            "names": [
+              "drawn by make_art.py"
+            ]
+          },
+          {
+            "role": "Sounds",
+            "names": [
+              "made by make_sounds.py"
+            ]
+          },
+          {
+            "role": "Voices",
+            "names": [
+              "babble, from each line's own words"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Type",
+        "kind": "art",
+        "lines": [
+          {
+            "role": "Arimo",
+            "names": [
+              "The Arimo Project Authors"
+            ],
+            "note": "SIL Open Font License 1.1"
+          }
+        ]
+      },
+      {
+        "title": "Thanks",
+        "kind": "thanks",
+        "lines": [
+          "Played by Krolmeister's NEO engine",
+          "A demo of the Krolmeister Project"
+        ]
+      }
+    ],
+    "closing": "Thank you for playing."
+  }
+}

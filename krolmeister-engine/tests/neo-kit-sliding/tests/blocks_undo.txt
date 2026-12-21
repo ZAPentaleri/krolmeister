@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (blocks) with Undo: B clicked down, then taken back by Undo (A is blocked again); down once more, A gets out.
+wait 300
+click place:blocks_undo
+click puzzle:block:B
+expect value block:B y=167
+click puzzle:undo
+expect value block:B y=103
+click puzzle:block:A
+expect var solved.blocks_undo nil
+click puzzle:block:B
+click puzzle:block:A
+expect solved blocks_undo

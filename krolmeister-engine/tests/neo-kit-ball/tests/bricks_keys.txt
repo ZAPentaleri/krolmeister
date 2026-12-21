@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# Bricks changed: the paddle moved by the arrow keys from a place of its own and served by the space bar; no rows of
+# bricks, one brick of two hits instead.
+wait 300
+click place:bricks_keys
+expect value paddle x=520
+key 39
+key 39
+key 39
+key 39
+wait 100
+expect value paddle x=640
+key 32
+wait 1500
+expect value brick:1 hits=1
+wait 4000
+expect solved bricks_keys

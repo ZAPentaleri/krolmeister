@@ -1,0 +1,50 @@
+# Part of the Krolmeister Project (2019-2026).
+# Selectors: rows and columns (from ids and from a token's place), kinds, groups (one given by the layout), the eight
+# neighbors, both of two selectors, all but one, values, and a token found by its place before and after it moves.
+# Played by krolneo.
+wait 300
+click place:panel
+click puzzle:b:row2
+expect value cell:2:1 1
+expect value cell:2:3 1
+expect value cell:1:2 0
+click puzzle:b:col3
+expect value cell:1:3 1
+expect value cell:2:3 2
+expect value cell:3:3 1
+click puzzle:b:gems
+expect value cell:1:2 1
+expect value cell:2:3 0
+click puzzle:b:corner
+expect value cell:1:1 2
+expect value cell:1:3 2
+expect value cell:3:1 1
+expect value cell:3:3 2
+expect value cell:2:2 1
+click puzzle:b:n8
+expect value cell:1:1 0
+expect value cell:1:2 2
+expect value cell:2:1 2
+expect value cell:2:2 1
+expect value cell:3:3 0
+click puzzle:b:and
+expect value cell:1:2 0
+expect value cell:2:3 1
+click puzzle:b:not
+expect value cell:1:1 1
+expect value cell:1:2 0
+expect value cell:2:1 0
+expect value cell:2:2 2
+expect value cell:2:3 1
+expect value cell:3:2 2
+click puzzle:b:val2
+expect value cell:2:2 0
+expect value cell:3:2 0
+expect value cell:1:1 1
+# the token lies on cell 3:1 (column 1), then is moved to cell 1:3
+click puzzle:b:tokcol
+expect value token:1 0
+click puzzle:b:move
+expect value token:1 pos=cell:1:3
+click puzzle:b:tokcol
+expect value token:1 1

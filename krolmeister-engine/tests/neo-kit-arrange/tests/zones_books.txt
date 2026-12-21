@@ -1,0 +1,24 @@
+# Part of the Krolmeister Project (2019-2026).
+# Zones in order by a hidden weight, the books starting on a shelf: put heaviest first it is not solved; lightest
+# to heaviest solves it.
+wait 300
+click difficulty:easy
+click place:books
+expect value b1 pos=shelf:1
+expect value b1 weight=3
+click puzzle:b1
+click puzzle:zone:1
+click puzzle:b3
+click puzzle:zone:2
+click puzzle:b2
+click puzzle:zone:3
+click puzzle:b1
+click puzzle:shelf:1
+click puzzle:b2
+click puzzle:shelf:2
+click puzzle:b2
+click puzzle:zone:1
+expect value b2 pos=zone:1
+click puzzle:b1
+click puzzle:zone:3
+expect solved books

@@ -1,0 +1,68 @@
+// Part of the Krolmeister Project (2019-2026).
+// The Windows client's dialogs: plain Windows dialogs in the system's own look. (The typefaces the Lua-engine
+// games need are put into the program by fonts.rc, made by the build.)
+#include <windows.h>
+#include "resource.h"
+
+1 RT_MANIFEST "krolwin.manifest"
+
+IDD_START DIALOGEX 0, 0, 330, 300
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | DS_SHELLFONT
+CAPTION "Krolmeister"
+FONT 9, "Segoe UI", 400, 0, 1
+BEGIN
+    LTEXT           "Games:", -1, 7, 7, 200, 9
+    LISTBOX         IDC_GAMES, 7, 18, 226, 98, LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP | WS_BORDER
+    PUSHBUTTON      "&Open game package...", IDC_OPEN, 239, 18, 84, 14
+    PUSHBUTTON      "&Remove from list", IDC_REMOVE, 239, 36, 84, 14
+    PUSHBUTTON      "&Settings...", IDC_SETTINGS, 239, 102, 84, 14
+    GROUPBOX        "Saved games of the chosen game", -1, 7, 122, 316, 44
+    LTEXT           "", IDC_SAVEPLACE, 14, 134, 302, 9, SS_PATHELLIPSIS
+    PUSHBUTTON      "&Beside the package", IDC_SAVEBESIDE, 14, 146, 80, 14
+    PUSHBUTTON      "&Elsewhere...", IDC_SAVEELSEWHERE, 98, 146, 80, 14
+    PUSHBUTTON      "Clear sa&ved state...", IDC_CLEARSTATE, 226, 146, 90, 14
+    GROUPBOX        "Settings of the chosen game", -1, 7, 170, 316, 104
+    LTEXT           "Bonus Edition &Content:", -1, 14, 184, 110, 9
+    COMBOBOX        IDC_BONUSGAME, 128, 182, 140, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Award pictures:", -1, 14, 202, 110, 9
+    COMBOBOX        IDC_AWARDPICTURES, 128, 200, 140, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Smooth te&xt:", -1, 14, 220, 110, 9
+    COMBOBOX        IDC_SMOOTHTEXTGAME, 128, 218, 140, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Volume &drift:", IDC_SETUPDRIFTLABEL, 14, 238, 110, 9
+    COMBOBOX        IDC_SETUPDRIFT, 128, 236, 140, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "A&udio quality:", IDC_AUDIOQUALITYLABEL, 14, 256, 110, 9
+    COMBOBOX        IDC_AUDIOQUALITY, 128, 254, 140, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "&Play", IDOK, 213, 279, 52, 14
+    PUSHBUTTON      "Close", IDCANCEL, 271, 279, 52, 14
+    LTEXT           "", IDC_VERSION, 7, 283, 200, 9
+END
+
+IDD_SETTINGS DIALOGEX 0, 0, 260, 325
+STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | DS_SHELLFONT
+CAPTION "Settings"
+FONT 9, "Segoe UI", 400, 0, 1
+BEGIN
+    GROUPBOX        "Window", -1, 7, 7, 246, 62
+    AUTOCHECKBOX    "&Full screen (Alt+Enter changes it while playing)", IDC_FULLSCREEN, 14, 19, 232, 10
+    LTEXT           "Window &size:", -1, 14, 35, 50, 9
+    COMBOBOX        IDC_WINDOWSIZE, 66, 33, 120, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    AUTOCHECKBOX    "S&mooth the picture when it is enlarged", IDC_SMOOTH, 14, 52, 232, 10
+    GROUPBOX        "Sound", -1, 7, 74, 246, 26
+    AUTOCHECKBOX    "&Sound on", IDC_SOUND, 14, 85, 232, 10
+    GROUPBOX        "Pointer", -1, 7, 105, 246, 40
+    AUTORADIOBUTTON "The &game's own pointer", IDC_PTRGAME, 14, 116, 232, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "The s&ystem's pointer", IDC_PTRSYSTEM, 14, 129, 232, 10
+    GROUPBOX        "Saved games, unless chosen otherwise for a game", -1, 7, 150, 246, 58
+    AUTORADIOBUTTON "Beside the game's &package", IDC_DEFBESIDE, 14, 161, 232, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "In this f&older:", IDC_DEFFOLDER, 14, 174, 232, 10
+    EDITTEXT        IDC_FOLDERPATH, 24, 187, 168, 13, ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON      "&Browse...", IDC_BROWSE, 196, 186, 50, 14
+    GROUPBOX        "Bonus Edition Content", -1, 7, 213, 246, 26
+    AUTOCHECKBOX    "Bonus Edition &Content in all games (unless set for a game)", IDC_BONUSALL, 14, 224, 232, 10
+    GROUPBOX        "Text", -1, 7, 244, 246, 26
+    AUTOCHECKBOX    "Smooth te&xt in all games (unless set for a game)", IDC_SMOOTHTEXTALL, 14, 255, 232, 10
+    GROUPBOX        "When Krolmeister is in the background", -1, 7, 275, 246, 28
+    COMBOBOX        IDC_BACKGROUND, 14, 286, 232, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "OK", IDOK, 147, 306, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 203, 306, 50, 14
+END

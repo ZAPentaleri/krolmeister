@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# walkers by the shortest way: two walkers cross the board to opposite corners, waiting for each other.
+wait 300
+click difficulty:easy
+click place:walk_short
+click puzzle:go
+wait 800
+expect solved walk_short

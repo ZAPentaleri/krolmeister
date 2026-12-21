@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# the deduction board: the cook joined to the knife is a wrong accusation; that link taken off again (a second click
+# pair), the maid joined to the rope (moved by the layout), and Accuse solves.
+wait 300
+click difficulty:normal
+click place:board
+expect target puzzle:try
+click puzzle:card:cook
+click puzzle:card:knife
+expect value card:cook joined=card:knife
+click puzzle:try
+wait 100
+expect said isn't right
+skip
+click puzzle:card:cook
+click puzzle:card:knife
+click puzzle:card:maid
+click puzzle:card:rope
+click puzzle:try
+expect solved board

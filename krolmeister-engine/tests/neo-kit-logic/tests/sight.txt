@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# Lines of sight: a camera sees along its row; one blocker placed hides the target.
+wait 300
+click difficulty:easy
+click place:sight
+expect notarget puzzle:cell:1:1
+click puzzle:cell:1:2
+wait 100
+expect solved sight

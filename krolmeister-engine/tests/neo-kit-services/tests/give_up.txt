@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# Giving up a second chance: the `lose` outcome of the rules runs (a flag, and the chest left).
+wait 300
+click difficulty:easy
+click place:chest
+click puzzle:boom
+wait 100
+click puzzle:second_chance:no
+wait 100
+expect flag chest_lost true
+expect flag lost.chest true
+expect notarget puzzle:gold

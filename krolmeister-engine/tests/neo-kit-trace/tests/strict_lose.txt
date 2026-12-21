@@ -1,0 +1,32 @@
+# Part of the Krolmeister Project (2019-2026).
+# trace, wrong strokes: the stroke down drawn first (out of order) is wiped and counts as wrong; the bar is then
+# traced; the curve drawn backwards (from its end) is wrong again, and the second wrong stroke loses the puzzle,
+# which begins again with nothing drawn.
+wait 300
+click place:strict
+down 380 192
+move 380 260
+move 380 330
+move 380 390
+up
+expect var last_ok no
+expect value sheet misses=1
+expect value sheet strokes=0
+wait 4000
+down 240 190
+move 330 190
+move 430 190
+move 520 190
+up
+expect value sheet strokes=1
+expect value sheet stroke=2
+down 500 389
+move 440 352
+move 380 331
+move 320 352
+move 260 390
+up
+expect var last_ok no
+expect lost strict
+expect value sheet strokes=0
+expect value sheet misses=0

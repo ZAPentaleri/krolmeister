@@ -1,0 +1,19 @@
+# Part of the Krolmeister Project (2019-2026).
+# terminal, lost after two wrong passwords: the outcome leaves it and sets a flag; lost.term_lose is set.
+wait 300
+click difficulty:normal
+click place:term_lose
+wait 100
+type cat /vault/plan.txt
+key 13
+expect value screen read:/vault/plan.txt=nil
+type tower
+key 13
+type cat /vault/plan.txt
+key 13
+type beacon
+key 13
+wait 100
+expect lost term_lose
+expect flag locked_out true
+expect notarget puzzle:screen

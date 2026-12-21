@@ -1,0 +1,43 @@
+# Part of the Krolmeister Project (2019-2026). MIT license.
+# The player's option "No countdowns" (no_timers): turned on in the menu before the room starts, the room's
+# countdown neither runs nor shows and the mantel clock is dark; turned off again, the countdown shows and runs.
+# Long waits run faster with bigger frames:
+#   krolneo krolmeister-neo/demos/larkmoor --script krolmeister-neo/demos/larkmoor/tests/access_no_timers.txt
+#           --fonts krolmeister-engine/core/third_party/fonts --frame 100
+wait 300
+skip
+skip
+click button:menu
+click menu:options
+click option:no_timers
+expect said option: no_timers = true
+expect option no_timers true
+click menu:back
+click menu:resume
+click place:toby
+skip
+skip
+click reply:1
+skip
+skip
+skip
+click place:study_door
+skip
+skip
+expect flag room_started true
+expect countdown hidden
+wait 2400000
+expect notarget ending:try_again
+click place:mantel_clock
+skip
+expect said The clock's display is dark. No hurry, then.
+click button:menu
+click menu:options
+click option:no_timers
+expect option no_timers false
+click menu:back
+click menu:resume
+expect countdown shown
+click place:mantel_clock
+skip
+expect said left.

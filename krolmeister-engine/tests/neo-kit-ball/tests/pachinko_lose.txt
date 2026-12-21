@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# Pachinko lost: one ball and a score out of reach; the round lost is a wrong try, and one wrong try loses it.
+wait 300
+click place:pachinko_lose
+hold puzzle:ball:pad 400
+wait 5000
+expect said That isn't right.
+skip
+wait 300
+expect lost pachinko_lose

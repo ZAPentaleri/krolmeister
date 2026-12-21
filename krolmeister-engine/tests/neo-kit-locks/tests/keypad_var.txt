@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# A computed answer: the sum of two game variables (40 and 2), written with three digits. 041 is wrong; 042 opens it.
+wait 300
+click difficulty:easy
+click place:keypad_var
+type 0411
+expect value lock text=041
+click puzzle:enter
+expect said isn't right
+skip
+type 042
+click puzzle:enter
+expect solved keypad_var

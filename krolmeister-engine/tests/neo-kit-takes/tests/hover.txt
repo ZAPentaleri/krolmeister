@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# hover: the pointer at the detector's middle (near 100, lit), 50 points off (near 50), then far away.
+wait 300
+click place:hover
+move 400 250
+expect value detector near=100
+expect value detector inside=true
+expect part detector lit
+move 450 250
+expect value detector near=50
+move 760 480
+expect value detector inside=false
+expect var hovers 2
+click puzzle:done
+expect solved hover

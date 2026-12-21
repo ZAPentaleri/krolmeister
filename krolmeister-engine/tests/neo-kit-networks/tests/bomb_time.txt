@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# graph_path in runs against the clock: a run out of order costs 10 s of the 8 s allowed: lost at once.
+wait 300
+click difficulty:easy
+click place:bomb_time
+click puzzle:node:4
+click puzzle:node:5
+click puzzle:node:6
+wait 300
+expect lost bomb_time
+expect flag bomb_blown true

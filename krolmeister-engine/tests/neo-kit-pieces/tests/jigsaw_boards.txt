@@ -1,0 +1,25 @@
+# Part of the Krolmeister Project (2019-2026).
+# jigsaw over two boards on pages, picked and put by clicks: a coin piece is refused by the map; carried to the coin
+# page (its free places hold round pieces), it goes in; both boards filled solve it.
+wait 300
+click difficulty:easy
+click place:jig_boards
+click puzzle:piece:map:2
+click puzzle:map:1:2
+expect value piece:map:2 pos=map:1:2
+click puzzle:piece:coin:1
+click puzzle:map:1:1
+expect value piece:coin:1 pos=hand
+click puzzle:tab:coin
+expect notarget puzzle:map:1:1
+click puzzle:coin:a
+expect value piece:coin:1 pos=coin:a
+click puzzle:tab:map
+click puzzle:piece:map:1
+click puzzle:map:1:1
+expect var solved_count nil
+click puzzle:tab:coin
+click puzzle:piece:coin:2
+click puzzle:coin:b
+wait 2000
+expect solved jig_boards

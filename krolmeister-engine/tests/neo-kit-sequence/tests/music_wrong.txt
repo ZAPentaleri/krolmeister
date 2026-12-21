@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# A playback after a wrong step: the try's right steps so far are played back.
+wait 300
+click difficulty:easy
+click place:music
+click puzzle:button:c
+click puzzle:button:g
+expect said isn't right
+skip
+expect value playback played=button:c
+click puzzle:playback
+wait 100
+expect part button:c lit

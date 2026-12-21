@@ -1,0 +1,45 @@
+# Part of the Krolmeister Project (2019-2026). MIT license.
+# The Sealed Floor: the smoke's countdown is not shown, until the player's option "Countdown shown as a number" is
+# turned on in the menu; then it shows as minutes and seconds. The test aids set the re-enactment done and give the
+# key, instead of playing Acts 1 to 3. The option is turned off again at the end.
+wait 300
+test set a3_reenact_done true
+test give seat_key
+test go f3_sitting
+click item:seat_key
+click place:seat
+skip
+click reply:2
+skip
+wait 300
+skip
+wait 300
+skip
+expect flag a3_papers_burned true
+expect countdown hidden
+click button:menu
+click menu:options
+click option:countdown_number
+expect said option: countdown_number = true
+expect option countdown_number true
+click menu:back
+click menu:resume
+expect countdown shown
+shot eg-countdown-number.png
+# Air, then the lodge tube: the smoke and its countdown are over.
+click place:sash
+skip
+click place:window
+skip
+expect countdown none
+click place:tube_left
+skip
+click place:tube_left
+skip
+expect flag a3_rescued true
+click button:menu
+click menu:options
+click option:countdown_number
+expect option countdown_number false
+click menu:back
+click menu:resume

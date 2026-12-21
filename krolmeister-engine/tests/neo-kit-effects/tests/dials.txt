@@ -1,0 +1,26 @@
+# Part of the Krolmeister Project (2019-2026).
+# step_targets: a dial steps itself on and its linked partner back (four faces, wrapping); on a second board, a dial
+# steps both partners on by two along a list of faces of the effect's own and stops at the last.
+wait 300
+click place:dials
+click puzzle:dial:1
+expect value dial:1 1
+expect value dial:2 3
+expect value dial:3 0
+click puzzle:dial:2
+expect value dial:2 0
+expect value dial:3 3
+click puzzle:dial:3
+expect value dial:3 0
+expect value dial:1 1
+click puzzle:leave
+click place:dials2
+click puzzle:dial:1
+expect value dial:1 1
+expect value dial:2 2
+expect value dial:3 2
+click puzzle:dial:1
+expect value dial:2 4
+click puzzle:dial:1
+expect value dial:2 4
+expect value dial:3 4

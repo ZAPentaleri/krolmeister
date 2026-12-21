@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# gears drawn round with teeth in a sketch; solved as gears.txt.
+wait 300
+click difficulty:easy
+click place:gears
+wait 50
+shot gears-round.png
+drag puzzle:gear:2 240 230
+wait 300
+expect solved gears

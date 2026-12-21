@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# fp_maze, wrong: going on past the turning and up the far corridor leads out, back at the gate.
+wait 300
+click place:fp_out
+click puzzle:fp:forward
+click puzzle:fp:left
+click puzzle:fp:forward
+click puzzle:fp:forward
+click puzzle:fp:left
+click puzzle:fp:forward
+expect said Back at the gate.
+expect value walker pos=cell:1:1
+expect value walker facing=S

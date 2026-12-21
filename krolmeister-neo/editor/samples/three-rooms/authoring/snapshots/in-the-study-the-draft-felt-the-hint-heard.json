@@ -1,0 +1,26 @@
+{
+ "name": "in the study, the draft felt, the hint heard",
+ "made": "2026-11-27T12:00:00Z",
+ "mark": "05f9327d",
+ "about": {
+  "clock": "Day 1, 10:15 AM",
+  "items": [
+   "key"
+  ],
+  "playtime": 3828,
+  "scene": "study",
+  "title": "Study"
+ },
+ "values": {
+  "scene": "study",
+  "flags": {
+   "heard_code_hint": true,
+   "study_open": true
+  },
+  "vars": {},
+  "items": [
+   "key"
+  ]
+ },
+ "state": "{\n  [\"alarms\"] = {},\n  [\"checkpoint_name\"] = \"jump\",\n  [\"clock\"] = {\n    [\"day\"] = 1,\n    [\"minute\"] = 615\n  },\n  [\"flags\"] = {\n    [\"heard_code_hint\"] = true,\n    [\"study_open\"] = true\n  },\n  [\"got\"] = {\n    [\"key\"] = true\n  },\n  [\"hint_steps\"] = {},\n  [\"hints_used\"] = 0,\n  [\"items\"] = {\n    [1] = \"key\"\n  },\n  [\"journal\"] = {},\n  [\"keep\"] = {},\n  [\"layers\"] = {},\n  [\"playtime\"] = 3828,\n  [\"said\"] = {},\n  [\"scene\"] = \"study\",\n  [\"stack\"] = {},\n  [\"tasks\"] = {\n    [1] = {\n      [\"done\"] = true,\n      [\"id\"] = \"study\",\n      [\"text\"] = \"Get into the study.\"\n    },\n    [2] = {\n      [\"done\"] = false,\n      [\"id\"] = \"safe\",\n      [\"text\"] = \"Open the safe in the study.\"\n    }\n  },\n  [\"timers\"] = {},\n  [\"vars\"] = {},\n  [\"version\"] = \"1.0.0\",\n  [\"visited\"] = {\n    [\"drawer\"] = 1,\n    [\"hall\"] = 1,\n    [\"study\"] = 1\n  }\n}"
+}

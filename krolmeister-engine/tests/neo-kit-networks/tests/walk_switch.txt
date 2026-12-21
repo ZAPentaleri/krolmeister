@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# walkers walking from the start: the switch at the corner, clicked to point down, sends the walker down the arrow
+# to the target round the hole.
+wait 300
+click difficulty:easy
+click place:walk_switch
+click puzzle:cell:1:3
+expect value cell:1:3 dir=down
+wait 1000
+expect solved walk_switch

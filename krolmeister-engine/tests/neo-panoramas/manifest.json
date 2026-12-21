@@ -1,0 +1,14 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "neo-panoramas-test",
+  "title": "Panoramas and models (NEO test)",
+  "version": "1.0.0",
+  "maker": "The Krolmeister Project",
+  "screen": [1280, 800],
+  "scene": [1280, 720],
+  "start": "gallery",
+  "seed": 7,
+  "player": { "name": "Ada", "color": "sky" }
+}

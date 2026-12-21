@@ -1,0 +1,9 @@
+{ "goal": "puzzles",
+  "unsolvable": {
+    "strong": "three in a row against the opponent at its strongest (no chance, searching three plies): played six plies deep over five games, every game was drawn or lost, a draw beginning the game again; a sample of the strongest opponent (lost.txt)",
+    "race": "the opponent plays both sides of the dice race; the player has no side and only a Probe spot",
+    "fox": "the opponent plays both fox and geese; the player has no side and only a Probe spot",
+    "trap": "the opponent plays both fox and geese (the fox trapped); the player has no side and only a Probe spot",
+    "flood": "the opponent plays every side of the color flood; the player has no side and only a Probe spot",
+    "fish": "the opponent plays every hand of go fish; the player has no side and only a Probe spot",
+    "scopa": "the opponent plays every hand of capture by sum; the player has no side and only a Probe spot" } }

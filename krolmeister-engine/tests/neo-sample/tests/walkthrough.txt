@@ -1,0 +1,80 @@
+# Part of the Krolmeister Project (2019-2026).
+# The sample game played through by krolneo (tools/krolneo.cpp):
+#   krolneo tests/neo-sample --script tests/neo-sample/tests/walkthrough.txt --fonts core/third_party/fonts
+wait 500
+expect scene hall
+expect facing north
+click place:study_door
+expect said Locked.
+skip
+# Mr. Pell, then the desk's drawer
+click place:pell
+expect talk
+skip
+click reply:1
+skip
+expect notarget reply:2
+click reply:1
+skip
+expect notalk
+click place:desk
+expect scene drawer
+click place:key
+expect item key
+skip
+click edge:back
+expect scene hall
+# the key on the study door
+click item:key
+click place:study_door
+expect flag study_open true
+skip
+expect scene study
+wait 3500
+expect said A cold draft
+skip
+# the safe: seen, then the code asked of Mr. Pell and read over the front doors
+click place:safe
+click puzzle:leave
+click edge:back
+expect scene hall
+click place:pell
+skip
+click reply:1
+skip
+expect flag heard_code_hint true
+click reply:1
+skip
+click edge:right
+expect facing south
+click place:intercom
+expect said Deliveries
+skip
+right place:front_door
+expect said 1947
+skip
+test save 1
+click edge:left
+click place:study_door
+skip
+expect scene study
+click place:safe
+click puzzle:up:1
+click puzzle:down:2
+click puzzle:up:3
+click puzzle:up:3
+click puzzle:up:3
+click puzzle:up:3
+click puzzle:down:4
+click puzzle:down:4
+click puzzle:down:4
+click puzzle:try
+expect said won:
+expect flag solved.safe true
+shot sample-end.png
+# a saved game read back
+test load 1
+expect scene hall
+expect facing south
+expect item key
+state

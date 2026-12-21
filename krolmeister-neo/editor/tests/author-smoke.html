@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Part of the Krolmeister Project (2019-2026). The editor's page with the inspector's self-test run over it
+     (tests/author-smoke.js): the page and its scripts are read from ../index.html as they are, and a stand-in player
+     in a frame answers the authoring link. Opened headless:
+     chrome --headless=new --allow-file-access-from-files --virtual-time-budget=20000 --dump-dom tests/author-smoke.html
+     The page ends with AUTHOR SMOKE PASS or AUTHOR SMOKE FAIL. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEO editor inspector smoke test</title>
+<link rel="stylesheet" href="../editor.css">
+<link rel="stylesheet" href="../authoring.css">
+</head>
+<body>
+<pre id="smoke">AUTHOR SMOKE NOT RUN</pre>
+<script>
+(function () {
+    "use strict";
+    // (The editor's own page: its body and its scripts, in order, then the test.)
+    const x = new XMLHttpRequest();
+    x.open("GET", "../index.html", false);
+    x.send();
+    const doc = new DOMParser().parseFromString(x.responseText, "text/html");
+    const scripts = [...doc.querySelectorAll("script[src]")].map((s) => "../" + s.getAttribute("src"));
+    for (const s of doc.querySelectorAll("script")) s.remove();
+    const holder = document.createElement("div");
+    holder.innerHTML = doc.body.innerHTML;
+    document.body.prepend(...holder.childNodes);
+    const next = () => {
+        const src = scripts.shift() || "author-smoke.js";
+        const el = document.createElement("script");
+        el.src = src;
+        el.onload = () => { if (src !== "author-smoke.js") next(); };
+        el.onerror = () => { document.getElementById("smoke").textContent = "AUTHOR SMOKE FAIL: " + src + " did not load"; };
+        document.body.append(el);
+    };
+    next();
+})();
+</script>
+</body>
+</html>

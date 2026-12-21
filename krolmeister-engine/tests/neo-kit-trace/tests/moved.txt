@@ -1,0 +1,36 @@
+# Part of the Krolmeister Project (2019-2026).
+# trace, changed: the sheet moved by the layout to 500, 300, the strokes in any order and either way, the last a row
+# of three marks passed through by a stroke of any shape. The marks are drawn through backwards first, then the bar
+# from right to left, then the stroke down; a stroke near nothing is wiped and counted as wrong.
+wait 300
+click place:moved
+down 760 400
+move 800 410
+move 840 420
+up
+expect var last_ok no
+expect value sheet misses=1
+wait 4000
+down 800 540
+move 760 520
+move 720 490
+move 680 470
+move 640 490
+move 600 520
+move 560 540
+up
+expect var last_ok yes
+expect value sheet strokes=1
+down 820 340
+move 720 340
+move 620 340
+move 540 340
+up
+expect value sheet strokes=2
+down 680 340
+move 680 420
+move 680 480
+move 680 540
+up
+expect var traces 4
+expect solved moved

@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# Lamps judged by their states on a Try part: a wrong try first, then the right lamps down and solved.
+wait 300
+click place:lamps
+expect target puzzle:try
+click puzzle:lamp:1
+expect part lamp:1 pressed
+click puzzle:try
+expect said isn't right
+skip
+expect part lamp:1 pressed
+click puzzle:lamp:3
+click puzzle:try
+expect solved lamps

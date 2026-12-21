@@ -1,0 +1,15 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (blocks), carried posts: A cannot be lifted; B is lifted, turned and set down on row 2; A slides out.
+wait 300
+click place:carry
+click puzzle:block:A
+expect value block:A x=nil
+click puzzle:block:B
+expect part block:B selected
+click puzzle:block:B
+expect value block:B turned=true
+click puzzle:cell:2:1
+expect value block:B x=103
+expect value block:B y=167
+drag puzzle:block:A 258 130
+expect solved carry

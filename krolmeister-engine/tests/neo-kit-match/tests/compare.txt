@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# A comparison file: the files paged through beside the sample; a wrong one chosen is a wrong try, the right one
+# solves it.
+wait 300
+click place:compare
+expect value file shown=Ames
+click puzzle:choose
+skip
+click puzzle:next
+click puzzle:prev
+click puzzle:prev
+expect value file shown=Cole
+click puzzle:choose
+expect solved compare

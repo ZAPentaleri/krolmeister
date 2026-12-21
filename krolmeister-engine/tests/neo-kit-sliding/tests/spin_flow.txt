@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (pushed), pieces spun: two straight pipes turned a quarter join the source to the target: solved.
+wait 300
+click place:spin_flow
+click puzzle:piece:p1
+expect value piece:p1 angle=90
+expect flag solved.spin_flow nil
+click puzzle:piece:p2
+wait 100
+expect solved spin_flow

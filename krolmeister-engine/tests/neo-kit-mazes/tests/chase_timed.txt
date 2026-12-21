@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# maze_chase, changed: the maze drawn in text rows, the pursuer chasing in time; a click on the place beside the
+# player and the moved right arrow take it out first.
+wait 300
+click place:chase_timed
+click puzzle:cell:3:2
+expect value player pos=cell:3:2
+click puzzle:go:right
+wait 100
+expect solved chase_timed

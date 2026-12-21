@@ -1,0 +1,7 @@
+// Part of the Krolmeister Project (2019-2026).
+// Made by the build from the parts in src/lua/prelude/: the engine's own Lua, as text inside the program. (Written as numbers, one
+// per byte and a zero at the end, and not as one long string: some compilers take no string as long as it.)
+namespace krol::lua {
+extern const char kPrelude[];
+const char kPrelude[] = {@KROL_PRELUDE_BYTES@ 0};
+}  // namespace krol::lua

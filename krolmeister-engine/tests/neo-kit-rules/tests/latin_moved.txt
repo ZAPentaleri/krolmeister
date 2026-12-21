@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# The same grid with a cell moved by the layout: the rules read the cells by id, not by place.
+wait 300
+click place:latin_moved
+click puzzle:cell:1:2
+click 545 345
+click puzzle:cell:2:1
+click 545 345
+expect target puzzle:cell:1:1
+click 545 345
+expect solved latin_moved

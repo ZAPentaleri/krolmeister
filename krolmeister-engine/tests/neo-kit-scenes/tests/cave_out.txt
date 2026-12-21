@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# The cave, wrong: the tunnel south from the mouth leads out (2:1 is among `outs`): back at the start, facing as it
+# began, with the out text said. A wall stands between 2:1 and 2:2, so there is no Forward there.
+wait 300
+click difficulty:easy
+click place:cave
+click edge:right
+expect facing S
+click place:fwd
+expect said The tunnel turns and brings you back to the cave mouth.
+skip
+expect scene cave:1:1
+expect facing E
+click place:fwd
+click edge:right
+expect facing S
+click place:fwd
+expect solved cave

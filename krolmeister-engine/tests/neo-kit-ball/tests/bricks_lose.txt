@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# Bricks lost: one life; the paddle taken away, the ball falls past it and the round is lost; one try loses it.
+wait 300
+click place:bricks_lose
+click puzzle:ball:pad
+wait 300
+move 400 300
+wait 3000
+expect said That isn't right.
+skip
+wait 300
+expect lost bricks_lose

@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# Steps within ranges of time: 1, then 2 no sooner than a second later, then 3 within one and a half seconds.
+wait 300
+click difficulty:easy
+click place:ranged
+click puzzle:button:1
+wait 1200
+click puzzle:button:2
+click puzzle:button:3
+wait 100
+expect solved ranged

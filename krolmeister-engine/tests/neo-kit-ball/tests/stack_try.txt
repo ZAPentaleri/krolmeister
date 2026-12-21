@@ -1,0 +1,9 @@
+# Part of the Krolmeister Project (2019-2026).
+# A physics stack judged by Try: tried before anything is in the box, it is wrong, and one wrong try loses it.
+wait 300
+click place:stack_try
+click puzzle:try
+expect said That isn't right.
+skip
+wait 300
+expect lost stack_try

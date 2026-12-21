@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# Rotors with a reflector: each rotor turned (a right click turns it back) until the text reads HELLO.
+wait 300
+click difficulty:easy
+click place:rotors
+click puzzle:rotor:1
+click puzzle:rotor:2
+click puzzle:rotor:2
+click puzzle:rotor:3
+right puzzle:rotor:3
+expect value rotor:3 A
+click puzzle:rotor:3
+click puzzle:rotor:3
+click puzzle:rotor:3
+wait 100
+expect solved rotors

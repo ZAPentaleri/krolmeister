@@ -1,0 +1,26 @@
+# Part of the Krolmeister Project (2019-2026).
+# A rhythm of eight beats (pads 1 2 3 4 4 3 2 1, a beat a second after a second's count-in), each pad pressed
+# on its beat (two by the keys A and S); all eight hit solve it.
+wait 300
+click difficulty:easy
+click place:rhythm
+wait 850
+click puzzle:pad:1
+expect value score 1
+wait 830
+key 83
+expect value score 2
+wait 830
+click puzzle:pad:3
+wait 830
+click puzzle:pad:4
+wait 830
+click puzzle:pad:4
+wait 830
+click puzzle:pad:3
+wait 830
+click puzzle:pad:2
+wait 830
+key 65
+wait 400
+expect solved rhythm

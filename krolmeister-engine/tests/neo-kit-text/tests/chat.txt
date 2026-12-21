@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+# chat answered by keywords: "Hi!" fits nothing (a miss); "This is Nancy." fits the start node's reply and goes on;
+# "the key" alone fits the second reply (staying put); "key to the cellar?" fits both keywords and reaches the node
+# that solves.
+wait 300
+click difficulty:normal
+click place:chat
+expect value transcript node=start
+type Hi!
+key 13
+expect value transcript node=start
+type This is Nancy.
+key 13
+expect value transcript node=ask
+type the key
+key 13
+expect value transcript node=ask
+type Key to the CELLAR?
+key 13
+expect solved chat

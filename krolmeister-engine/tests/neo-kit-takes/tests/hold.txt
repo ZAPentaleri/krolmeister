@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# hold: gauge 1 fills to its most (50) and keeps it; gauge 2 fills to 100 and drains to nothing once let go.
+wait 300
+click place:hold
+hold puzzle:gauge:1 1000
+expect value gauge:1 50
+hold puzzle:gauge:2 1000
+expect var holds 2
+wait 1500
+expect value gauge:2 0
+click puzzle:done
+expect solved hold

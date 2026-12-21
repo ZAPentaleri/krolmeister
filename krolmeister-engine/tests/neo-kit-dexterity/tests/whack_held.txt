@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# whack, changed: holes given as points (the first moved by the layout), a target caught only when held half a
+# second (a click does nothing), two caught win.
+wait 300
+click place:whack2
+wait 300
+expect value target:1 x=715
+click puzzle:target:1
+expect target puzzle:target:1
+expect value stage:score 0
+hold puzzle:target:1 700
+expect notarget puzzle:target:1
+expect value stage:score 1
+wait 400
+hold puzzle:target:2 700
+expect solved whack2

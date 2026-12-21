@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# Listed objects found and struck from the list; a collectible scores its bonus; all found solves it.
+wait 300
+click place:hidden
+click puzzle:object:key
+expect part name:1 correct
+click puzzle:object:coin
+expect value score value=150
+click puzzle:object:cup
+expect solved hidden

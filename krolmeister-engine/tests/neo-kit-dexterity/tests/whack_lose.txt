@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# whack: targets left alone go when their time is up, each a life; with two lives, the second loses, and the puzzle
+# begins again.
+wait 300
+click place:whack
+wait 400
+expect target puzzle:target:1
+wait 1500
+expect value stage:lives 1
+wait 2000
+expect lost whack
+expect value stage:lives 2

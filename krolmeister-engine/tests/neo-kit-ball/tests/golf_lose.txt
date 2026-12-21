@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# Mini golf lost: one stroke allowed, too weak to reach the hole; a wrong try, and one loses it.
+wait 300
+click place:golf_lose
+down 640 520
+move 640 540
+up
+wait 3000
+expect said That isn't right.
+skip
+wait 300
+expect lost golf_lose

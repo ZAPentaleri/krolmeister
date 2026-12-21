@@ -1,0 +1,6 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (figure): the floor arrow turns the figure down as it passes, and the stop pad holds it: solved.
+wait 300
+click place:figure_turn
+click puzzle:arrow:right
+expect solved figure_turn

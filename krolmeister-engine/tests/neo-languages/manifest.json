@@ -1,0 +1,22 @@
+{
+  "format": "krolmeister-neo",
+  "api": 1,
+  "engine": "neo",
+  "id": "neo-languages-test",
+  "title": "Languages and voices (NEO test)",
+  "version": "1.0.0",
+  "maker": "The Krolmeister Project",
+  "start": "hall",
+  "seed": 5,
+  "player": { "name": "Ada", "color": "sky" },
+  "characters": {
+    "guide": { "name": "Guide", "color": "gold", "voice": { "pitch": 180 } },
+    "radio": { "name": "Radio", "color": "teal", "filter": "radio" }
+  },
+  "languages": {
+    "list": ["en", { "id": "de", "name": "Deutsch" }, { "id": "el" }, { "id": "zz", "name": "Test glyphs", "file": "languages/zz.json" }],
+    "default": "en"
+  },
+  "recordings": { "folder": "voices", "fallback": "babble", "duck": { "to": 40, "ms": 200 } },
+  "accessibility": ["caption_hold"]
+}

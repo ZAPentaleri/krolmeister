@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# The spawner changed by its options and the layout: other places, sizes, timing, a look for every target by its
+# family (mole:*); both are caught in time.
+wait 300
+click place:whack2
+wait 150
+expect target puzzle:mole:1
+click puzzle:mole:1
+wait 300
+click puzzle:mole:2
+expect solved whack2

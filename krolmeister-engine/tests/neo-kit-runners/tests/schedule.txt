@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# A schedule (runner `schedule`): sand counted into the glass every half second four times, the bell lit at 1 s
+# and put out at 2.2 s, and the puzzle solved as the schedule ends.
+wait 300
+click place:schedule
+wait 600
+expect value glass 1
+expect part bell normal
+wait 500
+expect value glass 2
+expect part bell lit
+wait 1200
+expect var rung 1
+expect solved schedule

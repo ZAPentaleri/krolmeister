@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# Digging where the trap lies loses; the losing outcome leaves the puzzle.
+wait 300
+click place:search_dig
+click puzzle:zone:trap
+wait 100
+expect lost search_dig
+expect flag out_of_digs true

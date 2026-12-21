@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# toggles by charge: cells hold 1 1 1 0 with arrows right; a press on the first fires the chain to the last.
+wait 300
+click difficulty:easy
+click place:charge
+click puzzle:cell:1:1
+wait 300
+expect solved charge

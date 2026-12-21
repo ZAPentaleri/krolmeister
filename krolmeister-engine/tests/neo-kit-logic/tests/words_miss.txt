@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# A word search where a choice that is no word is a wrong try; two of them lose (left, a flag).
+wait 300
+click difficulty:easy
+click place:words_miss
+click puzzle:cell:1:1
+click puzzle:cell:2:2
+expect said isn't right
+skip
+click puzzle:cell:1:1
+click puzzle:cell:2:2
+skip
+expect lost words_miss
+expect flag words_lost

@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# The dodge game on the hard level (a board by level): one life, faster rocks; a single hit loses it.
+wait 300
+click difficulty:hard
+click place:dodge
+expect value stage:lives 1
+wait 1400
+expect lost dodge

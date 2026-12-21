@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# memory_dump (a board from seed 5): PILLARS is wrong (one letter in place; a try spent), the first bracket pair
+# removes a dud, a used pair does nothing more, then LANTERN is the password.
+wait 300
+click difficulty:normal
+click place:dump
+wait 100
+expect value dump left=4
+click puzzle:word:2
+expect value word:2 guessed=1
+expect value dump left=3
+click puzzle:bracket:1
+expect value bracket:1 used=1
+click puzzle:bracket:1
+expect value dump left=3
+click puzzle:word:1
+expect solved dump

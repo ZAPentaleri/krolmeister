@@ -1,0 +1,109 @@
+# Part of the Krolmeister Project (2019-2026).
+# The Lighthouse, as the editor compiles it, played to its win by krolneo (a test build): the keeper's room is a
+# cube turned between its facings; the storeroom a sketch room; the music box is looked at closely and turned over
+# to find its keyhole, and the key it lets out; the lens is turned until its arrow faces the player; the lantern
+# gallery is a sphere that turns on its own to the sea as it is entered, and lighting the lamp plays a cutscene that
+# turns its view out to sea.
+#   node tests/space.js KROLNEO FONTS OUT      (writes OUT/lighthouse and plays this)
+wait 500
+expect scene keeper_room
+expect facing north
+expect answer pano = 0 0 80
+skip
+shot lighthouse-north.png
+click place:hatch
+wait 300
+expect scene storeroom
+shot lighthouse-storeroom.png
+click edge:right
+wait 400
+click edge:right
+wait 400
+click edge:right
+wait 400
+click edge:right
+wait 400
+click place:ladder
+wait 300
+expect scene keeper_room
+click edge:right
+wait 500
+expect facing east
+click place:music_box
+wait 200
+expect item music_box
+skip
+expect scene inspect:music_box
+shot lighthouse-box.png
+expect notarget region:keyhole
+key 38
+key 38
+key 38
+key 38
+key 38
+key 38
+key 38
+wait 100
+click region:keyhole
+expect flag key_out true
+skip
+shot lighthouse-key.png
+click region:key
+expect item brass_key
+skip
+click edge:back
+wait 300
+expect scene keeper_room
+expect facing east
+click edge:right
+wait 500
+click edge:right
+wait 500
+expect facing west
+click item:brass_key
+click place:cabinet_locked
+expect flag cabinet_open true
+skip
+click place:cabinet
+wait 200
+shot lighthouse-lens.png
+drag 640 330 460 330
+wait 300
+expect solved lens
+expect flag lens_set true
+skip
+click edge:left
+wait 500
+expect facing south
+click place:door
+wait 1800
+expect scene lantern
+expect answer pano = 90 0 75
+shot lighthouse-lantern.png
+click place:telescope
+expect flag saw_ship true
+skip
+key 37
+wait 200
+key 37
+wait 200
+key 37
+wait 200
+key 37
+wait 200
+key 37
+wait 200
+key 37
+wait 200
+expect answer pano = 0 0 75
+shot lighthouse-lamp.png
+click place:lamp
+wait 300
+expect flag lamp_lit true
+# The beam swings out to sea (the cutscene "beam": its view track turns the lantern's panorama to the ship and nears
+# it); the view is left at its last key, and the win follows.
+expect said cutscene: beam
+skip
+expect said cutscene ended: beam
+expect answer pano = 90 2 40
+expect said won:

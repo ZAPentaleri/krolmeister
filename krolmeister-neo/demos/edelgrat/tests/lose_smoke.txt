@@ -1,0 +1,51 @@
+# Part of the Krolmeister Project (2019-2026). MIT license.
+# The Sealed Floor: the smoke's losing state (puzzle P7) and its retry point, the sitting room with the key before
+# the seat is opened. The test aids set the re-enactment done and give the key, instead of playing Acts 1 to 3.
+wait 300
+test set a3_reenact_done true
+test give seat_key
+test go f3_sitting
+expect said checkpoint: seat
+click item:seat_key
+click place:seat
+skip
+click reply:2
+skip
+wait 300
+skip
+wait 300
+skip
+expect flag a3_papers_burned true
+# Ninety seconds of play with the window shut.
+wait 60000
+expect notarget ending:try_again
+wait 31000
+expect said lost: She got away with it.
+click ending:try_again
+expect scene f3_sitting
+expect item seat_key
+expect flag a3_papers_burned nil
+# Played right after the retry: air, then the lodge tube.
+click item:seat_key
+click place:seat
+skip
+click reply:1
+skip
+wait 300
+skip
+wait 300
+skip
+click place:sash
+skip
+click place:window
+skip
+click place:tube_middle
+skip
+click place:tube_middle
+skip
+expect said Nobody. Wrong tube.
+click place:tube_left
+skip
+click place:tube_left
+skip
+expect flag a3_rescued true

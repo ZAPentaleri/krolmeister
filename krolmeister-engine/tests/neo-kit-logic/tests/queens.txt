@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# Four queens: one a row and a column, none reaching another as a queen moves.
+wait 300
+click difficulty:easy
+click place:queens
+click puzzle:cell:1:1
+click puzzle:cell:2:3
+wait 100
+expect value cell:1:1 1
+click puzzle:cell:1:1
+click puzzle:cell:2:3
+click puzzle:cell:1:2
+click puzzle:cell:2:4
+click puzzle:cell:3:1
+click puzzle:cell:4:3
+wait 100
+expect solved queens

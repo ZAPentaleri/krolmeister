@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# typing_test: balloons rise from the bottom carrying A; each A typed pops the oldest; three popped win.
+wait 300
+click place:typing
+wait 300
+expect value carrier:1 label=A
+type A
+expect value stage:score 1
+wait 400
+type a
+wait 400
+type A
+expect solved typing

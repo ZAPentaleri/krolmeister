@@ -1,0 +1,10 @@
+# Part of the Krolmeister Project (2019-2026).
+# The same safe on the hard level, whose answer is right to 7: 8 does not open it, 7 does.
+wait 300
+click difficulty:hard
+click place:safe_moved
+click 550 250
+click 550 250
+expect target puzzle:dial
+click 550 250
+expect solved safe_moved

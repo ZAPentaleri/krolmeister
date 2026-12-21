@@ -1,0 +1,16 @@
+# Part of the Krolmeister Project (2019-2026).
+# slide (blocks), carried without turning: a second click sets B down; set down where it does not fit, it stays;
+# set down in column 3 it fits, and A slides out to the exit given.
+wait 300
+click place:carry_noturn
+click puzzle:block:B
+click puzzle:block:B
+click puzzle:cell:2:3
+expect value block:B x=nil
+click puzzle:block:B
+click puzzle:cell:3:1
+expect value block:B x=nil
+click puzzle:cell:2:3
+expect value block:B x=231
+drag puzzle:block:A 258 130
+expect solved carry_noturn

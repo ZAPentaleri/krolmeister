@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# edges: four pieces dragged from the tray onto a two by two board (90-point cells, 4 apart, from 550, 50) and
+# turned by clicks. With one turned a quarter, every piece placed is not enough; turned round to its first angle,
+# every touching edge matches and it is solved.
+wait 300
+click difficulty:easy
+click place:edge
+expect value piece:1 edges=-,a,b,-
+drag puzzle:piece:4 689 189
+expect value piece:4 pos=cell:2:2
+click puzzle:piece:4
+expect value piece:4 angle=90
+drag puzzle:piece:1 595 95
+drag puzzle:piece:2 689 95
+drag puzzle:piece:3 595 189
+expect var solved_count nil
+click puzzle:piece:4
+click puzzle:piece:4
+click puzzle:piece:4
+wait 2000
+expect solved edge

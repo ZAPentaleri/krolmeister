@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# beam on hexagons: east from the source along the top row; the end mirror "/" sends it north-west, off the board;
+# pressed to "|" it sends it back west; pressed to "\" it sends it south-west, down the slant to the target. A second
+# board turns the beam by a mirror of the maker's own ("Z": east on to south-east), from a source that says right.
+wait 300
+click place:hexbeam
+wait 50
+expect value cell:1:2 beam=white
+expect value cell:1:4 beam=white
+expect value cell:2:3 beam=false
+expect value cell:3:3 hit=false
+click puzzle:cell:1:4
+click puzzle:cell:1:4
+wait 300
+expect solved hexbeam
+click place:hexbeam2
+wait 300
+expect solved hexbeam2

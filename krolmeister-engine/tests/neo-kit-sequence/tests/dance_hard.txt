@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# The hard level allows no miss: a step back onto a cell danced on is refused, and the routine fails.
+wait 300
+click difficulty:hard
+click place:dance
+wait 850
+click puzzle:pad:up
+wait 830
+click puzzle:pad:down
+expect value dancer pos=cell:1:2
+wait 5000
+expect said Too many beats missed.
+skip
+expect value dancer pos=cell:2:2

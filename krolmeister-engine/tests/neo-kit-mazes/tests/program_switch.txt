@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# program_path, changed: another board (a switch opens a barricade), only four forwards to be had, the way
+# previewed, Run moved by the layout.
+wait 300
+click place:program_switch
+click puzzle:cmd:forward
+click puzzle:cmd:forward
+click puzzle:cmd:forward
+click puzzle:cmd:forward
+click puzzle:cmd:forward
+expect value prog:4 forward
+expect value prog:5 false
+expect value cmd:forward count=0
+click puzzle:run
+wait 1300
+expect value cell:1:4 open=1
+wait 800
+expect solved program_switch

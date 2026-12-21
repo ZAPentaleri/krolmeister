@@ -1,0 +1,3 @@
+{ "goal": "puzzles",
+  "unsolvable": {
+    "cows_lose": "the monsters need only two cows (hunters_win 2) and the cows must pen both within 40 moves or lose (a draw lost): played up to six plies deeper than the opponent over eight games, never won; a sample made to be lost" } }

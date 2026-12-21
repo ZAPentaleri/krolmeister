@@ -1,0 +1,8 @@
+# Part of the Krolmeister Project (2019-2026).
+# Same game left with no group to clear: lost, and its outcome leaves it.
+wait 300
+click place:same_stuck
+click puzzle:cell:2:1
+wait 100
+expect lost same_stuck
+expect flag stuck true

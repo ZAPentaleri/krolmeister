@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# The floor as a path: the first stone from the near row, each next beside the last (others stay up); a stone
+# moved by the layout.
+wait 300
+click difficulty:easy
+click place:path
+click puzzle:cell:1:1
+click puzzle:cell:3:1
+expect part cell:1:1 normal
+click puzzle:cell:3:3
+expect part cell:3:1 pressed
+click puzzle:cell:2:1
+expect part cell:3:3 normal
+click puzzle:cell:2:2
+click puzzle:cell:1:2
+wait 100
+expect solved path

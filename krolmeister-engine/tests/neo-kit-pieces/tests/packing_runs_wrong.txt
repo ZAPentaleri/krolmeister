@@ -1,0 +1,21 @@
+# Part of the Krolmeister Project (2019-2026).
+# packing with runs judged on Try: the bars laid the other way up fill the board, but the rows add up to 7 and 3,
+# so Try is a wrong try; swapped back, Try solves it.
+wait 300
+click difficulty:easy
+click place:pack_runs_try
+drag 45 215 125 135
+drag 157 215 125 85
+expect value shape:1 pos=cell:2:1
+click puzzle:try
+expect var wrong 1
+skip
+drag 125 135 400 450
+drag 125 85 400 450
+expect value shape:1 pos=false
+expect value shape:2 pos=false
+drag 45 215 125 85
+drag 157 215 125 135
+click puzzle:try
+wait 2000
+expect solved pack_runs_try

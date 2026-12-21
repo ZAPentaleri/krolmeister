@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- Part of the Krolmeister Project (2019-2026). The editor's page with a quick self-test run over it (tests/smoke.js):
+     every page opened, places drawn, Lua typed, a step undone, the package written and read back. Opened headless:
+     chrome --headless=new --allow-file-access-from-files --virtual-time-budget=8000 --dump-dom tests/smoke.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEO editor smoke test</title>
+<link rel="stylesheet" href="../editor.css">
+<link rel="stylesheet" href="../timeline.css">
+<link rel="stylesheet" href="../lines.css">
+<link rel="stylesheet" href="../voice.css">
+</head>
+<body>
+<header class="bar">
+    <span id="projectName"></span><span id="dirtyMark" hidden></span>
+    <nav class="actions">
+        <button id="btnNew"></button><button id="btnOpen"></button><button id="btnImport"></button><button id="btnSave"></button>
+        <button id="btnExport"></button><button id="btnUndo"></button><button id="btnRedo"></button><button id="btnCheck"></button>
+        <button id="btnPackage"></button><button id="btnGraybox"></button><button id="btnSketch"></button><button id="btnPlay"></button>
+    </nav>
+    <input id="zipInput" type="file" hidden><input id="assetInput" type="file" hidden>
+</header>
+<div class="main" style="height: 700px"><aside id="tree" class="tree"></aside><section id="work" class="work"></section></div>
+<footer id="problems" class="problems"><button id="problemsToggle"><span id="problemsSummary"></span></button><ul id="problemsList" hidden></ul></footer>
+<div id="toast" hidden></div>
+<datalist id="dl-scenes"></datalist><datalist id="dl-items"></datalist><datalist id="dl-characters"></datalist>
+<datalist id="dl-speakers"></datalist><datalist id="dl-conversations"></datalist><datalist id="dl-puzzles"></datalist>
+<datalist id="dl-flags"></datalist><datalist id="dl-vars"></datalist><datalist id="dl-journal"></datalist>
+<datalist id="dl-tasks"></datalist><datalist id="dl-handlers"></datalist><datalist id="dl-pictures"></datalist>
+<datalist id="dl-sounds"></datalist>
+<pre id="smoke">SMOKE NOT RUN</pre>
+<script src="../js/theme.js"></script>
+<script src="../js/lua.js"></script>
+<script src="../js/zip.js"></script>
+<script src="../js/kit.js"></script>
+<script src="../js/kit-schema.js"></script>
+<script src="../js/kitpanel.js"></script>
+<script src="../js/kitbase.js"></script>
+<script src="../js/kit-docs.js"></script>
+<script src="../js/kit-types.js"></script>
+<script src="../js/format.js"></script>
+<script src="../js/voice.js"></script>
+<script src="../js/export.js"></script>
+<script src="../js/release.js"></script>
+<script src="../js/knowledge.js"></script>
+<script src="../js/cutscenes.js"></script>
+<script src="../js/schedules.js"></script>
+<script src="../js/space.js"></script>
+<script src="../js/interface-texts.js"></script>
+<script src="../js/lines.js"></script>
+<script src="../js/look.js"></script>
+<script src="../js/project.js"></script>
+<script src="../js/forms.js"></script>
+<script src="../js/code-editor.js"></script>
+<script src="../js/draw.js"></script>
+<script src="../js/layers.js"></script>
+<script src="../js/scene-editor.js"></script>
+<script src="../js/panorama-editor.js"></script>
+<script src="../js/puzzle-layout.js"></script>
+<script src="../js/map.js"></script>
+<script src="../js/progress.js"></script>
+<script src="../js/clue-board.js"></script>
+<script src="../js/convo-editor.js"></script>
+<script src="../js/panels.js"></script>
+<script src="../js/model-page.js"></script>
+<script src="../js/release-pages.js"></script>
+<script src="../js/export-page.js"></script>
+<script src="../js/knowledge-pages.js"></script>
+<script src="../js/cutscene-editor.js"></script>
+<script src="../js/schedules-page.js"></script>
+<script src="../js/script-page.js"></script>
+<script src="../js/look-page.js"></script>
+<script src="../js/kit-browser.js"></script>
+<script src="../js/play.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/rename.js"></script>
+<script src="../js/outside-edits.js"></script>
+<script src="smoke.js"></script>
+</body>
+</html>

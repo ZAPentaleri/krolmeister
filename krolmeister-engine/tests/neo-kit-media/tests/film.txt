@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# A film of four pictures (a second each, drawn as sketches where the pictures are missing), judged as its cue at
+# 2.5 seconds passes: then it shows its third picture, and the puzzle is solved.
+wait 300
+click place:film
+expect value film frame=1
+click puzzle:film:play
+wait 1500
+expect value film frame=2
+wait 1500
+expect solved film

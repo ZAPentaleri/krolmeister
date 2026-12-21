@@ -1,0 +1,13 @@
+# Part of the Krolmeister Project (2019-2026).
+# Four dots in a ring whose lines cross (no_crossing): a drag that leaves two crossing does not solve it; one that
+# leaves none does.
+wait 300
+click place:untangle
+wait 100
+expect target puzzle:dot:3
+drag puzzle:dot:3 250 120
+wait 100
+expect target puzzle:dot:3
+drag puzzle:dot:3 420 420
+wait 100
+expect solved untangle

@@ -1,0 +1,29 @@
+# Part of the Krolmeister Project (2019-2026).
+# The same generated nonogram placed further right with cell 5:6 moved apart by the layout: solved by play.
+wait 300
+click place:nonogram_moved
+expect var pattern x..x.x/xxx.../xxx.xx/.xxx../x.xxxx/..xx..
+click puzzle:cell:1:1
+click puzzle:cell:1:4
+click puzzle:cell:1:6
+click puzzle:cell:2:1
+click puzzle:cell:2:2
+click puzzle:cell:2:3
+click puzzle:cell:3:1
+click puzzle:cell:3:2
+click puzzle:cell:3:3
+click puzzle:cell:3:5
+click puzzle:cell:3:6
+click puzzle:cell:4:2
+click puzzle:cell:4:3
+click puzzle:cell:4:4
+click puzzle:cell:5:1
+click puzzle:cell:5:3
+click puzzle:cell:5:4
+click puzzle:cell:5:5
+click puzzle:cell:5:6
+click puzzle:cell:6:3
+click puzzle:cell:6:4
+expect part cell:5:6 lit
+click puzzle:try
+expect solved nonogram_moved

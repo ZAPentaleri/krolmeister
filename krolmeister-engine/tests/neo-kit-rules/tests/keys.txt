@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# Keys pressed in a strict order: a wrong key begins again (said wrong), then the right order solves it.
+wait 300
+click place:keys
+click puzzle:key:2
+click puzzle:key:1
+expect said isn't right
+skip
+click puzzle:key:2
+click puzzle:key:4
+click puzzle:key:1
+expect solved keys

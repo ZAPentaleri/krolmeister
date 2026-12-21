@@ -1,0 +1,17 @@
+# Part of the Krolmeister Project (2019-2026).
+# key: Left steps the dial back (round to 3), Right on and Left back again; Space presses the lamp; Down slides the
+# block twice.
+wait 300
+click place:key
+key 37
+expect value dial 3
+key 39
+key 37
+expect value dial 3
+key 32
+expect part lamp pressed
+key 40
+key 40
+expect value block y=230
+click puzzle:done
+expect solved key

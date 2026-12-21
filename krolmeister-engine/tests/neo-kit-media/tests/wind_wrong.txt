@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# A wrong moment: the tape paused near 6 seconds and tried is wrong; wound back a little, then on to the moment, it
+# solves.
+wait 300
+click place:tape
+click puzzle:tape:wind
+wait 1500
+click puzzle:tape:pause
+expect value tape 6732
+click puzzle:try
+expect said isn't right
+skip
+click puzzle:tape:rewind
+wait 500
+click puzzle:tape:pause
+click puzzle:tape:play
+wait 1000
+click puzzle:tape:wind
+wait 1400
+click puzzle:tape:pause
+expect value tape 11484
+click puzzle:try
+expect solved tape

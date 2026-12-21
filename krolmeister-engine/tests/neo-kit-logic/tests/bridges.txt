@@ -1,0 +1,14 @@
+# Part of the Krolmeister Project (2019-2026).
+# Bridges: each island holds as many bridges as its number, all islands joined; a bridge clicked counts up (0, 1, 2).
+wait 300
+click difficulty:easy
+click place:bridges
+click puzzle:bridge:1:1:1:3
+click puzzle:bridge:1:1:1:3
+expect value bridge:1:1:1:3 2
+click puzzle:bridge:1:1:1:3
+expect value bridge:1:1:1:3 0
+click puzzle:bridge:1:1:1:3
+click puzzle:bridge:1:3:3:3
+wait 100
+expect solved bridges

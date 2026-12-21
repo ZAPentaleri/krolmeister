@@ -1,0 +1,11 @@
+# Part of the Krolmeister Project (2019-2026).
+# Lost when its time runs out: the outcome leaves the puzzle and sets a flag.
+wait 300
+click place:timed
+click puzzle:dial:1
+wait 600
+expect target puzzle:dial:1
+wait 600
+expect lost timed
+expect flag too_slow true
+expect notarget puzzle:dial:1

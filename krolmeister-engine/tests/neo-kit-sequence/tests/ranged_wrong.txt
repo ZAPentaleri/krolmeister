@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# Steps within ranges of time: 2 pressed too soon after 1 is a wrong step, and the order begins again; 3 too late
+# after 2 is wrong too.
+wait 300
+click difficulty:easy
+click place:ranged
+click puzzle:button:1
+click puzzle:button:2
+expect said isn't right
+skip
+click puzzle:button:1
+wait 1200
+click puzzle:button:2
+wait 2000
+click puzzle:button:3
+expect said isn't right
+skip
+expect flag solved.ranged nil

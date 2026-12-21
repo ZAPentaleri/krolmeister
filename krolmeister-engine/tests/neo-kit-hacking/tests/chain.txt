@@ -1,0 +1,30 @@
+# Part of the Krolmeister Project (2019-2026).
+# One chain: the terminal's command "crack" opens a memory dump (after its reply); the password found there, the
+# terminal comes back where it was; the password unlocks a file whose reading solves the terminal and starts a trace
+# race, which is then won.
+wait 300
+click difficulty:normal
+click place:chain
+wait 100
+type crack
+key 13
+wait 600
+expect target puzzle:word:1
+click puzzle:word:2
+expect value dump left=3
+click puzzle:word:1
+expect solved chain_dump
+wait 300
+expect target puzzle:screen
+type cat secure/route.txt
+key 13
+type lantern
+key 13
+expect solved chain_term
+wait 600
+expect target puzzle:node:2
+click puzzle:node:2
+click puzzle:node:4
+click puzzle:node:6
+click puzzle:node:7
+expect solved chain_race

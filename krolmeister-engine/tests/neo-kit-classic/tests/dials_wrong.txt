@@ -1,0 +1,23 @@
+# Part of the Krolmeister Project (2019-2026).
+# A wrong try is said and leaves the dials open; two sevens are a second answer (judged on the dials' values): its
+# words and flags, the puzzle still open.
+wait 300
+click difficulty:easy
+click place:dials
+click puzzle:try
+expect said Not yet.
+skip
+expect target puzzle:try
+click puzzle:down:1
+click puzzle:down:1
+click puzzle:down:1
+click puzzle:down:2
+click puzzle:down:2
+click puzzle:down:2
+wait 100
+expect said Two sevens.
+skip
+expect flag sevens true
+expect flag answer.dials.sevens true
+expect target puzzle:try
+expect flag solved.dials nil

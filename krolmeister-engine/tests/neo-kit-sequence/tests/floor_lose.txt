@@ -1,0 +1,12 @@
+# Part of the Krolmeister Project (2019-2026).
+# Two wrong stones lose the floor: the puzzle is left and the flag fell set.
+wait 300
+click difficulty:easy
+click place:floor_lose
+click puzzle:cell:1:1
+skip
+click puzzle:cell:1:2
+skip
+wait 100
+expect lost floor_lose
+expect flag fell true

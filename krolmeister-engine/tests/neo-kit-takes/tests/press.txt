@@ -1,0 +1,18 @@
+# Part of the Krolmeister Project (2019-2026).
+# press: a short press and a long one mark the bell ".-" (a long_press raised); the sticky lamp goes down and up.
+wait 300
+click place:press
+click puzzle:bell
+expect value bell marks=.
+hold puzzle:bell 700
+expect value bell marks=.-
+expect var long_presss 1
+expect var presss 2
+click puzzle:lamp
+expect part lamp pressed
+click puzzle:lamp
+move 760 480
+expect part lamp normal
+expect var releases 1
+click puzzle:done
+expect solved press
