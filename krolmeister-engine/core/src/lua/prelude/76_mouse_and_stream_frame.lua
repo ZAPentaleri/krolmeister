@@ -73,6 +73,14 @@ local function workStream(st, dt, clicked, pressed, shown)
     -- first, then by making; a record is numbered again here as its stream's work begins. Until then it is in no list:
     -- neither drawn nor walked.)
     if krol.feature.recordsAddedAtStreamWork then KrolBoot.markRecordsAdded(list) end
+    -- (Game 19: the records made since the stream's last work join its scene's list, which Scene:ARs walks, before
+    -- any record works, paused or held stream or not.)
+    if krol.feature.recordsWalkJoined then
+        for i = 1, #list do
+            local r = krol.backing(list[i])
+            if r then r.krolJoined = true end
+        end
+    end
     -- (The first Dossier game: a stream's records are kept in order of depth, nearest last, those of one depth in the
     -- order made; the sort keeps that order.)
     if krol.feature.streamRecordsByDepth then

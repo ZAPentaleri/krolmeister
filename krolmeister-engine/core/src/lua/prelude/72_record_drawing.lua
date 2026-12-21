@@ -45,6 +45,14 @@ function draw.Movie(r)
     local filmSized = r.movieId and r.krolFilmWidth and (not isValue(givenRect) or (krol.feature.filmEmptyBothZero and givenRect.right == givenRect.left and givenRect.bottom == givenRect.top)
         or (not krol.feature.filmEmptyBothZero and (givenRect.right <= givenRect.left or givenRect.bottom <= givenRect.top)))
     if filmSized then
+        -- (Games 30 to 32: a Bink 2 film's own place, kept at the end of its file, in place of the screen's top left; its
+        -- source is that place's size from the frame's top left.)
+        local p = r.krolFilmPlace
+        if p then
+            return draw.Movie(setmetatable({ onScreen = Rect:New(p[1], p[2], p[3], p[4]), source = Rect:New(0, 0, p[3] - p[1], p[4] - p[2]),
+                                             krolSourcePart = true },
+                                           { __index = r }))
+        end
         return draw.Movie(setmetatable({ onScreen = Rect:New(0, 0, r.krolFilmWidth, r.krolFilmHeight), source = Rect:New(0, 0, r.krolFilmWidth, r.krolFilmHeight) }, { __index = r }))
     end
     if not (r.movieId and r.frame and r.onScreen) then return end
@@ -63,11 +71,12 @@ function draw.Movie(r)
     if getmetatable(m) ~= Matrix then m = Matrix.identity end
     local c = r.modColor
     if not isValue(c) then c = nil end
-    -- (Games 22 to 25 and 01R: only the movie's `source` part is drawn, into `onScreen`. Game 23 keeps four small views
+    -- (Games 22 to 25 and 01R, and games 30 to 32's film at its own place: only the movie's `source` part is drawn, into
+    -- `onScreen`. Game 23 keeps four small views
     -- of Miwako at the desk in one movie and shows, at each turn of the lobby, the one that fits it, which drawing the
     -- whole movie would not.)
     local s = r.source
-    if krol.feature.movieSourcePart and isValue(s) and s.right > s.left and s.bottom > s.top then
+    if (krol.feature.movieSourcePart or r.krolSourcePart) and isValue(s) and s.right > s.left and s.bottom > s.top then
         krol.movie_draw_part(r.movieId, r.frame, s.left, s.top, s.right, s.bottom, o.left, o.top, o.right, o.bottom, m.a, m.b, m.c, m.d, m.tx, m.ty,
                              c and c.a or 255, c and c.r or 255, c and c.g or 255, c and c.b or 255)
         return

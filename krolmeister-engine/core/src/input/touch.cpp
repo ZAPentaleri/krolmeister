@@ -44,6 +44,18 @@ bool TouchPointer::toGame(float sx, float sy, float& gx, float& gy) const {
     return false;
 }
 
+void TouchPointer::padToPoint(float x, float y) {
+    // The absolute pad stands for the whole picture, or, while the pointer is held to a part of it, for that part.
+    const float sx = (x - pad_.left) / pad_.width(), sy = (y - pad_.top) / pad_.height();
+    if (holdClamp_) {
+        x_ = hold_.left + sx * (hold_.right - hold_.left);
+        y_ = hold_.top + sy * (hold_.bottom - hold_.top);
+    } else {
+        x_ = gameBounds_.left + sx * gameBounds_.width();
+        y_ = gameBounds_.top + sy * gameBounds_.height();
+    }
+}
+
 void TouchPointer::clampToGame() {
     if (gameBounds_.empty()) return;
     x_ = clampTo(x_, gameBounds_.left, gameBounds_.right - 1);
@@ -130,8 +142,7 @@ void TouchPointer::touch(int id, TouchAction action, float x, float y, uint32_t 
                 f.role = Role::Pad;
                 padFinger_ = id;
                 if (settings_.mode == PadMode::Absolute && !gameBounds_.empty()) {
-                    x_ = gameBounds_.left + (x - pad_.left) / pad_.width() * gameBounds_.width();
-                    y_ = gameBounds_.top + (y - pad_.top) / pad_.height() * gameBounds_.height();
+                    padToPoint(x, y);
                     clampToGame();
                     padTrail_.clear();
                     padTrail_.push_back({timeMs, x_, y_});
@@ -210,8 +221,7 @@ void TouchPointer::touch(int id, TouchAction action, float x, float y, uint32_t 
                 x_ += dx * scale * settings_.trackpadSpeed;
                 y_ += dy * scale * settings_.trackpadSpeed;
             } else if (settings_.mode == PadMode::Absolute && !gameBounds_.empty()) {
-                x_ = gameBounds_.left + (x - pad_.left) / pad_.width() * gameBounds_.width();
-                y_ = gameBounds_.top + (y - pad_.top) / pad_.height() * gameBounds_.height();
+                padToPoint(x, y);
             } else if (settings_.mode == PadMode::Stick) {
                 const float reach = std::min(pad_.width(), pad_.height()) / 2;
                 float sx = (x - (pad_.left + pad_.right) / 2) / reach, sy = (y - (pad_.top + pad_.bottom) / 2) / reach;

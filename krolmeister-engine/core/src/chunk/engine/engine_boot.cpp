@@ -1271,12 +1271,33 @@ void Engine::loadFrameAndObjectPictures(const std::vector<Chunk>& chunks, const 
         }
         resources_.applyPalette(boot_.commonPalette, 0, 32);
     }
-    // (Game V01; games 1 and 2: the play's frame is FR0's picture, drawn whole, its
-    // "FRAME" draw entry the full screen's rectangle of the MENU chunk.)
+    // (Game V01; games 1 to 9: the play's frame is FR0's picture, drawn whole, its
+    // "FRAME" draw entry the full screen's rectangle of the MENU chunk; its name in the records' unit.)
     if (has(Feature::bootSummaryWithPalette) || has(Feature::framePictureChunk)) {
         if (const Chunk* frame = findChunk(chunks, "FR0"); frame && frame->data.size() >= 10) {
             In f(frame->data);
-            boot_.frameImage = f.name(10);
+            f.units = recordUnits_;
+            boot_.frameImage = f.name();
+        }
+    }
+    // (Games 8 and 9: the MARK chunk's five rectangles, edges in, are the list entry marks' sources in the objects'
+    // picture.)
+    boot_.entryMarks.clear();
+    if (has(Feature::listEntryMarks)) {
+        if (const Chunk* marks = findChunk(chunks, "MARK")) {
+            In m(marks->data);
+            for (size_t k = 0; k < 5 && m.remaining() >= 16; ++k) boot_.entryMarks.push_back(m.rect());
+        }
+    }
+    // (Games 3 to 9: the frame's text window holds the words: the summary's text box rectangle, the one just before
+    // the inventory box's.)
+    if (has(Feature::captionsInFrameWindow)) {
+        const size_t boxAt = size_t(layout(Layout::inventoryBoxAt));
+        if (boxAt >= 16 && summary && summary->data.size() >= boxAt) {
+            In s(summary->data);
+            s.seek(boxAt - 16);
+            const Rect window = s.rect();
+            if (!window.empty()) boot_.captionArea = window;
         }
     }
     readInventoryPopup(findChunk(chunks, "UIIV"));

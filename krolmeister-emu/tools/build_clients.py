@@ -99,15 +99,25 @@ def clear_read_only(folder):
     Google Drive mirror, which is kept on purpose as the project's backup) marks folders read-only, and Gradle
     cannot replace a read-only folder."""
     import stat
+
+    def writable(path):
+        try:
+            st = os.stat(path)
+            # (On Windows a folder's read-only flag is a file attribute that its mode does not show.)
+            attributes = getattr(st, "st_file_attributes", 0)
+            if attributes & stat.FILE_ATTRIBUTE_READONLY:
+                import ctypes
+                ctypes.windll.kernel32.SetFileAttributesW(path, attributes & ~stat.FILE_ATTRIBUTE_READONLY)
+            elif not st.st_mode & stat.S_IWRITE:
+                os.chmod(path, st.st_mode | stat.S_IWRITE)
+        except OSError:
+            pass
+
+    if os.path.isdir(folder):
+        writable(folder)
     for here, dirs, files in os.walk(folder):
         for name in dirs + files:
-            path = os.path.join(here, name)
-            try:
-                mode = os.stat(path).st_mode
-                if not mode & stat.S_IWRITE:
-                    os.chmod(path, mode | stat.S_IWRITE)
-            except OSError:
-                pass
+            writable(os.path.join(here, name))
 
 
 def build_android(version, scratch=None, debug=False, neo=False, release=True):
@@ -115,7 +125,11 @@ def build_android(version, scratch=None, debug=False, neo=False, release=True):
     `neo`, the NEO flavor's into builds/android-neo; without `release`, the debug APK alone."""
     folder = os.path.join(TOP, "platforms", "android")
     client = "android-neo" if neo else "android"
-    clear_read_only(os.path.join(workspace.BUILD_DIRS, client))
+    # (The Android project's own folder and every Android build folder: Gradle replaces folders in all of them.)
+    clear_read_only(folder)
+    for name in os.listdir(workspace.BUILD_DIRS) if os.path.isdir(workspace.BUILD_DIRS) else []:
+        if name.startswith("android"):
+            clear_read_only(os.path.join(workspace.BUILD_DIRS, name))
     # (Kotlin's own folder, outside the repository: given as a full path, since the Kotlin compiler reads a relative
     # one from its own working folder; Kotlin does not make the folder itself.)
     kotlin_dir = os.path.join(workspace.BUILD_DIRS, client, "kotlin")

@@ -501,6 +501,22 @@ bool Engine::writeFramePlainText(const std::string& text, int32_t fontAsked) {
     int32_t x = t.left, y = t.penTop, lineWidth = 0;
     const int32_t rightLimit = t.page.right - t.rightRoom, bottomLimit = t.page.bottom - t.bottomRoom;
     const int32_t room = rightLimit - t.left + 1;
+    // (Games 3 to 9: the words are wrapped at the page's room, never refused; each line a step of the letter's height
+    // and a quarter on, from the pen's first row; then the window may scroll over the rows written, as a
+    // conversation's.)
+    if (has(Feature::captionsInFrameWindow)) {
+        const int32_t h = fonts_.letterHeight(font);
+        for (const std::string& line : fonts_.wrap(font, text, room)) {
+            if (y >= bottomLimit) break;
+            fonts_.draw(r.page, font, t.left, y, line, r.page.bounds(), true, color == 1);
+            y += h + h / 4;
+        }
+        const int32_t windowRows = t.window.bottom - t.window.top + 1;
+        r.range = t.page.top + t.window.bottom < y ? (y - t.page.top + 1) - windowRows : 1;
+        if (r.range <= 0) r.range = 1;
+        r.written = true;
+        return true;
+    }
     bool newline = false, ended = false, inTag = false, tagStarted = false, marksCleared = false, toRight = false;
     char tagLetter = 0;
     std::string argument, words;

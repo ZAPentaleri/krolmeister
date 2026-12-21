@@ -149,6 +149,9 @@ class ControlsView(context: Context, private val prefs: Prefs) : View(context) {
     /** In the modern view this layer places no controls of its own (the keyboard apart): it only carries touches to the
      *  core. */
     var bare = false
+    /** Whether the control that changes the view is shown: only where the game has the modern view and the player
+     *  has turned it on. */
+    var viewOffered = false
     /** Whether a real mouse was the last thing used. */
     val mouseActive get() = mouseInUse
     var paused = false
@@ -291,7 +294,7 @@ class ControlsView(context: Context, private val prefs: Prefs) : View(context) {
         if (padSide) {
             add(PAUSE, outer, m, outer + small, m + small)
             add(SETTINGS, inner, m, inner + small, m + small)
-            add(VIEW, inner, m + small + m / 2, inner + small, m + 2 * small + m / 2)  // under the settings control
+            if (viewOffered) add(VIEW, inner, m + small + m / 2, inner + small, m + 2 * small + m / 2)  // under the settings control
             if (pad) {
                 add(PAD, x, bottom - s, x + s, bottom)
                 val rowBottom = bottom - s - m / 2

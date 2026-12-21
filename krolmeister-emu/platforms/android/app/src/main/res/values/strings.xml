@@ -119,6 +119,8 @@
     <string name="settings_shortcuts">Keyboard shortcuts (modern view)</string>
     <string name="shortcuts_list">Esc or M: menu. I: inventory. N: notebook. P: phone. V: change between the classic and modern views. 1 to 9: pick that reply. S: make things shimmer once. Left and right arrows: turn the view, where it turns. The shortcuts are off while the game is taking typed text.</string>
     <string name="usual_values">Back to the usual values</string>
+    <string name="set_modern_on">Modern view (experimental)</string>
+    <string name="note_modern_on">Off: every game is played in the classic view. On: the modern view can be chosen below, in the library and while playing. The modern view is experimental.</string>
     <string name="set_view">View</string>
     <string name="view_modern">Modern (experimental)</string>
     <string name="view_classic">Classic</string>
@@ -153,7 +155,7 @@
     <string name="bonus_as_all">As for all games</string>
     <string name="settings_text">Text</string>
     <string name="set_smooth_text">Smooth text, all games</string>
-    <string name="note_smooth_text">Letters drawn with soft edges at every size. Off, each game draws its text as the original did. Takes effect when a game is begun.</string>
+    <string name="note_smooth_text">Letters drawn with soft edges at every size. Off, each game draws its text as the original did. Takes effect at once.</string>
     <string name="set_smooth_text_game">Smooth text, this game</string>
     <string name="settings_this_game">This game</string>
     <string name="set_award_pictures">Award pictures</string>

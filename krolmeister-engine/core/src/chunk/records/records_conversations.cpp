@@ -412,6 +412,9 @@ public:
                         // (Games 16 to 18, a type-57 line: over only once its films and rows are, see lineOver; games
                         // 17 and 18 end a line by the same test as game 16.)
                         if (e.has(Feature::replyWaitsForLine) && type == 57 && !lineOver()) break;
+                        // (Games 13 to 15, a type-57 line: over only once its sheet's last picture is shown; after
+                        // its sound the picture goes on by one each pass, see drawCels and drawFilmSheet.)
+                        if (e.has(Feature::celLineEndsAtLastFrame) && type == 57 && !celsAtLast()) break;
                         state = State::Trigger;
                         break;
                     }
@@ -722,7 +725,8 @@ private:
         if (holdPose_) spokenMs_ = UINT32_MAX;
         else if (spoken >= 0) spokenMs_ = uint32_t(spoken);
         else if (phase_ != Phase::Speaking) spokenMs_ = UINT32_MAX;
-        const size_t at = std::min<size_t>(spokenMs_ / frameMs_, last);
+        size_t at = std::min<size_t>(spokenMs_ / frameMs_, last);
+        if (stepsAfterSound(e, spoken)) at = std::min<size_t>(size_t(celFrame_) + 1, last);
         if (int64_t(at) != celFrame_) {
             celFrame_ = int64_t(at);
             // The body is drawn before the head.
@@ -835,7 +839,8 @@ private:
         // time, from row 0, held at the line's end row (-1: the sheet's last); the first row only sizes the game's
         // store of frames read ahead.)
         const size_t stop = rowEnd_ < 0 ? size_t(lastFrame_) : std::min<size_t>(size_t(rowEnd_), lastFrame_);
-        const size_t at = std::min<size_t>(spokenMs_ / frameMs_, stop);
+        size_t at = std::min<size_t>(spokenMs_ / frameMs_, stop);
+        if (stepsAfterSound(e, spoken)) at = std::min<size_t>(size_t(celFrame_) + 1, stop);
         if (int64_t(at) != celFrame_ && !bodyCels_.empty() && at < bodyCels_.size()) {
             celFrame_ = int64_t(at);
             try {
@@ -941,6 +946,23 @@ private:
             if (column == -1 && !film.done) return false;
         }
         return true;
+    }
+    // (Games 13 to 15: with the line's channel quiet, the picture goes on by one each pass from the one shown.)
+    bool stepsAfterSound(const Engine& e, int64_t spoken) const {
+        return e.has(Feature::celLineEndsAtLastFrame) && spoken < 0 && !holdPose_ && phase_ == Phase::Speaking && celFrame_ >= 0;
+    }
+    // (Games 13 to 15: the picture shown is the sheet's last, or the line's end row's; a line with no pictures is
+    // over at once.)
+    bool celsAtLast() const {
+        if (filmSheet_) {
+            if (!sheetFilms_.empty()) return true;
+            const size_t stop = rowEnd_ < 0 ? size_t(lastFrame_) : std::min<size_t>(size_t(rowEnd_), lastFrame_);
+            const size_t count = !bodyCels_.empty() ? bodyCels_.size() : bodyFrames_.size();
+            if (count == 0) return true;
+            return celFrame_ == int64_t(std::min(stop, count - 1));
+        }
+        if (frames_.empty()) return true;
+        return celFrame_ == int64_t(std::min<size_t>(lastFrame_, frames_.size() - 1));
     }
     bool filmSheet_ = false;
     std::string bodyFilm_, headFilm_, bodyVideoName_;
@@ -1240,8 +1262,8 @@ public:
                 e.setChoices(std::move(lines));
                 // (Game V01: the text box on the frame is written from the whole caption field
                 // and the replies shown with their sounds' names; see Engine::writeFrameTextBox.
-                // Games 1 and 2 the same.)
-                if ((palettedFilm_ || twoMeansSet_) && e.frameTextBoxRead()) {
+                // Games 1 to 9 the same.)
+                if ((palettedFilm_ || twoMeansSet_ || e.has(Feature::captionsInFrameWindow)) && e.frameTextBoxRead()) {
                     std::vector<std::pair<std::string, std::string>> box;
                     for (const Reply& r : shown_) box.emplace_back(r.text, r.sound);
                     e.writeFrameTextBox(text_, box);

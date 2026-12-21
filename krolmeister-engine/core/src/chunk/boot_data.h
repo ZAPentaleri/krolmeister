@@ -172,6 +172,7 @@ struct BootData {
     };
     TextBox conversationBox, captionBox;
     Rect frameDest;                   // where the bar's picture goes, when the boot data says (empty: see render)
+    std::vector<Rect> entryMarks;     // (games 8 and 9) the list entry marks' sources in the objects' picture (MARK)
     // (Games 10 to 15) the text box description's pens: for the conversation's layout
     // the top at its 32nd byte, the room kept at the bottom at its 34th, the left at its 36th and the room kept at the
     // right at its 38th; for a caption's layout the top at its 72nd byte and the left at its 76th.

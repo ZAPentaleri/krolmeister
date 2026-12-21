@@ -404,6 +404,9 @@ FEATURE(clockFirstStepFixed)
 FEATURE(movieSpanFitted)
 // A film's own size is kept, taken in place of an empty onScreen.
 FEATURE(filmOwnSize)
+// A Bink 2 film given no onScreen (or an empty one) is shown at the place its file keeps at its end, its source that
+// place's size from the frame's top left.
+FEATURE(filmPlaceAtEnd)
 // A movie that cannot be opened is done and tells its OnDone, once.
 FEATURE(missingMovieTellsDone)
 // A frame a script writes to a movie is gone to, and the movie goes on or is held there.
@@ -1078,6 +1081,9 @@ FEATURE(scenesLackLoadstring)
 FEATURE(sceneOwnMessage)
 // A stream's records are added to the lists, and numbered in the order made, as the stream's work begins.
 FEATURE(recordsAddedAtStreamWork)
+// Scene:ARs walks only the records its scene has taken in: a record made joins its scene's list as that stream's
+// next work begins, so one made while the scene is being made, or during a frame, is walked from the next work on.
+FEATURE(recordsWalkJoined)
 // A stream's records are kept in order of depth, nearest last, those of one depth in the order made.
 FEATURE(streamRecordsByDepth)
 // A held stream's records still do their work.
@@ -1299,6 +1305,9 @@ FEATURE(overlayCopies)
 FEATURE(overlayOnlyDrawFixed)
 // An overlay's Draw and DefaultRects cannot be set.
 FEATURE(overlayDrawAndDefaultRectsFixed)
+// An overlay made without a source or an onScreen takes, for each one missing, its picture's own (as DefaultRects
+// gives them).
+FEATURE(overlayRectsFromPicture)
 // A hotspot has AddKey and RemoveKey, keys that press it.
 FEATURE(hotspotKeys)
 // A record has an animator.

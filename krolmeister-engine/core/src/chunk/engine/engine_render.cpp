@@ -123,7 +123,11 @@ void Engine::renderText() {
         renderFrameTextBox();  // (game V01, games 1 and 2: the text box on the frame, see "The text box on the frame")
         // (Games 1 and 2: their other records' words are written on the same box (writeFramePlainText); only words
         // of Krolmeister's own, which the originals do not have, keep the plain box.)
-        if (has(Feature::captionOnlyInFrameTextBox) || textKind_ == TextKind::Conversation || caption_.empty()) return;
+        // (Games 3 to 9: every text of theirs is on the box, see showText.)
+        if (has(Feature::captionOnlyInFrameTextBox) || has(Feature::captionsInFrameWindow) || textKind_ == TextKind::Conversation ||
+            caption_.empty()) {
+            return;
+        }
     }
     if (fonts_.count() == 0) return;
     // (A conversation keeps its pop-up from its first line to its end, also between lines, when no words are up:
@@ -204,8 +208,12 @@ void Engine::renderText() {
         textBoxUp_ = true;
         return;
     }
-    const int32_t left = boot_.viewport.left + 8;
-    const int32_t width = boot_.viewport.width() - 16;
+    // (Games 3 to 9: the words go in the frame's text window, as wide as the window; the others under the view, as
+    // wide as the view.)
+    const bool inWindow = has(Feature::captionsInFrameWindow);
+    const Rect across = inWindow ? boot_.captionArea : boot_.viewport;
+    const int32_t left = across.left + 8;
+    const int32_t width = across.width() - 16;
     const int32_t lineHeight = fonts_.lineHeight(font);
     const std::vector<std::string> captionLines = fonts_.wrap(font, caption_, width);
     std::vector<std::vector<std::string>> choiceLines;
@@ -218,7 +226,7 @@ void Engine::renderText() {
     const int32_t height = int32_t(total) * lineHeight + gap + 6;
     const int32_t stripTop = boot_.captionArea.top, bottom = boot_.captionArea.bottom;
     const int32_t top = std::min(stripTop, bottom - height);
-    const Rect panel{boot_.viewport.left, top, boot_.viewport.right, bottom};
+    const Rect panel{across.left, top, across.right, bottom};
     if (top < stripTop) darken(screen_, {panel.left, top, panel.right, stripTop}, 215);
     int32_t y = top + 3;
     for (const std::string& line : captionLines) {
@@ -626,6 +634,48 @@ int32_t Engine::autotextTextHeight(const std::string& name) {
     return at == autotextLastLine_.end() ? -1 : at->second;
 }
 
+// (Games 8 and 9: a mark in a list page's words is a tag whose first letter is 1 to 5, the rest passed over (so <10> is
+// mark 1's), standing for the MARK chunk's picture of that number. The writer draws it where it stands and moves on by
+// the mark's right less its left, edges in, and 3; at a line's end it goes back to the left edge. So a mark's run of
+// words, up to the next mark, is wrapped with its first line short by that room and the rest the whole width. A run
+// that ends with a break goes on with the next run on the next line. A mark's top is 3 above its line's.)
+std::vector<Engine::MarkedLine> Engine::markedLines(size_t f, const std::string& words, int32_t width) const {
+    std::vector<MarkedLine> out;
+    if (boot_.entryMarks.empty() || !pointerPicture_) return out;
+    const auto markAt = [&](size_t i, size_t& end) -> int {
+        if (words[i] != '<' || i + 1 >= words.size() || words[i + 1] < '1' || words[i + 1] > '5') return -1;
+        const size_t close = words.find('>', i + 1);
+        const int mark = words[i + 1] - '1';
+        if (close == std::string::npos || size_t(mark) >= boot_.entryMarks.size()) return -1;
+        end = close + 1;
+        return mark;
+    };
+    std::vector<std::pair<size_t, int>> runs{{0, -1}};  // (where each run's words begin, and its mark)
+    std::vector<std::string> texts{std::string()};
+    for (size_t c = 0; c < words.size(); ++c) {
+        size_t end = 0;
+        const int mark = markAt(c, end);
+        if (mark < 0) {
+            texts.back() += words[c];
+            continue;
+        }
+        runs.emplace_back(c, mark);
+        texts.emplace_back();
+        c = end - 1;
+    }
+    if (runs.size() == 1) return out;
+    for (size_t r = 0; r < runs.size(); ++r) {
+        const std::string& text = texts[r];
+        if (r == 0 && text.empty()) continue;
+        const int mark = runs[r].second;
+        // (The pen moves on by the mark's right less its left, edges in, and 3.)
+        const int32_t room = mark >= 0 ? boot_.entryMarks[size_t(mark)].width() - 1 + 3 : 0;
+        std::vector<std::string> lines = fonts_.wrap(f, text, width, room);
+        for (size_t i = 0; i < lines.size(); ++i) out.push_back({lines[i], i == 0 ? mark : -1, runs[r].first});
+    }
+    return out;
+}
+
 // (Game 9: as the writer sets a list page down it notes, for each entry, the x and line where the entry begins (the top
 // taken as 0 on the first line), the furthest x reached while writing it and the line where it stands as the entry
 // ends; a list page's peephole makes its entries' places of these. Here the page is laid out as autotextPicture lays
@@ -640,9 +690,37 @@ std::vector<Rect> Engine::autotextEntryRects(int index, const std::vector<std::s
     head >> width >> height >> fill >> font >> x >> y;
     const size_t f = std::min<size_t>(size_t(std::max(font, 0)), fonts_.count() - 1);
     const int32_t o = fonts_.width(f, "o");
-    const int32_t left = x + o, wrapWidth = std::max(width - left, 16);
     std::string all;
     for (const std::string& t : texts) all += t;
+    const int32_t left = x + o, wrapWidth = std::max(width - left, 16);
+    // (Games 8 and 9: a page with entry marks is laid out as autotextPicture writes it: each entry from the line
+    // where its run of lines begins to the line before the next run, as wide as its lines and its mark.)
+    const std::vector<MarkedLine> marked = markedLines(f, all, wrapWidth);
+    if (!marked.empty()) {
+        std::vector<int32_t> tops(marked.size() + 1, y + 2 * o);
+        for (size_t i = 0; i < marked.size(); ++i) {
+            tops[i + 1] = tops[i] + (i + 1 < marked.size() ? fonts_.stepBefore(f, marked[i + 1].words) : fonts_.lineHeight(f, marked[i].words));
+        }
+        std::vector<size_t> runEnd(marked.size(), all.size());
+        for (size_t k = marked.size(); k-- > 1;) {
+            runEnd[k - 1] = marked[k].from != marked[k - 1].from ? marked[k].from : runEnd[k];
+        }
+        size_t start = 0;
+        for (size_t i = 0; i < texts.size(); ++i) {
+            const size_t end = start + texts[i].size();
+            size_t first = marked.size(), last = 0;
+            int32_t furthest = 0;
+            for (size_t k = 0; k < marked.size(); ++k) {
+                if (marked[k].from >= end || runEnd[k] <= start) continue;
+                first = std::min(first, k);
+                last = std::max(last, k);
+                furthest = std::max(furthest, left + fonts_.width(f, marked[k].words));  // (a mark's room is in its line)
+            }
+            if (first < marked.size()) out[i] = Rect{left, first == 0 ? 0 : tops[first], furthest, tops[last + 1]};
+            start = end;
+        }
+        return out;
+    }
     const std::vector<std::string> lines = fonts_.wrap(f, all, wrapWidth);
     const auto lineTop = [&](size_t k) {
         int32_t at = y + 2 * o;
@@ -740,6 +818,23 @@ std::shared_ptr<const Surface> Engine::autotextPicture(const std::string& name) 
     const size_t f = std::min<size_t>(size_t(std::max(font, 0)), fonts_.count() - 1);
     // (At the record's x and y moved in by the width of the font's letter "o" across and twice that down.)
     const int32_t o = fonts_.width(f, "o");
+    // (Games 8 and 9: a list page with entry marks, see markedLines: each mark drawn at its line's head, three pixels
+    // above the line's top, the line's words three pixels past it.)
+    const std::vector<MarkedLine> marked = inlinePicture ? std::vector<MarkedLine>{} : markedLines(f, words, std::max(width - (x + o), 16));
+    if (!marked.empty()) {
+        Surface out(width, height, fill == 2 ? 0u : 0xFF000000u);
+        int32_t at = y + 2 * o;
+        for (size_t i = 0; i < marked.size(); ++i) {
+            // (A marked line's words carry the shift past the mark.)
+            const int32_t markTop = at - 3;
+            if (marked[i].mark >= 0) blit(out, x + o, markTop, *pointerPicture_, boot_.entryMarks[size_t(marked[i].mark)], out.bounds());
+            fonts_.draw(out, f, x + o, at, marked[i].words, out.bounds());
+            lastLine = at;
+            at += i + 1 < marked.size() ? fonts_.stepBefore(f, marked[i + 1].words) : fonts_.lineHeight(f, marked[i].words);
+        }
+        made = {kept, std::make_shared<const Surface>(std::move(out))};
+        return made.second;
+    }
     if (!inlinePicture) {
         Surface out(width, height, fill == 2 ? 0u : 0xFF000000u);
         int32_t used = 0;

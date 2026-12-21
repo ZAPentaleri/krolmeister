@@ -1270,6 +1270,15 @@ public:
     // index as the writer sets them down: from the x and line where the entry begins (its top 0 on the first line), to
     // the furthest x its lines reach and the line where the writer stands as it ends. See TextScroll.
     std::vector<Rect> autotextEntryRects(int index, const std::vector<std::string>& texts);
+    // (Games 8 and 9) A list page's lines as its writer sets them down with entry marks: each line's words, the mark
+    // drawn at its head (-1 none) and where in the words the run of lines it belongs to begins. Empty when the words
+    // hold no mark the game has.
+    struct MarkedLine {
+        std::string words;
+        int mark = -1;
+        size_t from = 0;
+    };
+    std::vector<MarkedLine> markedLines(size_t font, const std::string& words, int32_t width) const;
     // A form of the original's (as its own formatting writes it) filled in: each number place ("%d", or with a width,
     // "%02d") takes the next number, each "%s" the next text, "%%" is a percent sign; anything else stays as it is.
     static std::string fillForm(const std::string& form, std::initializer_list<uint32_t> numbers,

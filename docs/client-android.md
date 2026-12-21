@@ -7,7 +7,7 @@ flavor: it plays the packages made from the original games and NEO games
 
 ## Installing
 
-Download `Krolmeister-0.35.2-android.apk` from this repository's Releases page on GitHub (built from source, it is in
+Download `Krolmeister-0.35.4-android.apk` from this repository's Releases page on GitHub (built from source, it is in
 `builds/android/`; see [Building](#building)) and install it (allow installing from that source when Android asks). It
 is the signed release build, for 64-bit ARM devices. A `Krolmeister-X.Y.Z-android-debug.apk` beside it, when there is
 one, is a build for tests only (see [Building](#building)); it cannot be installed over the release, nor the release
@@ -28,6 +28,9 @@ A package the engine cannot play can still be opened to browse its **Archives**,
 picture to view it, a sound to play it, a video to watch it.
 
 ## The two views
+
+The modern view is off until **Modern view (experimental)** is turned on in the settings. Until then every game is
+played in the classic view, and neither the library's view switch nor the control that changes the view is shown.
 
 - **Classic view** (the default): the game as it was, with its own interface and menus, and the app's controls
   around or over it.
@@ -87,7 +90,7 @@ The games expect a mouse and, in places, a keyboard. The app turns touch into th
 
 The steering pad sits in one bottom corner and the two mouse buttons in the other. Three small buttons above the pad
 switch how it steers: a **trackpad** (the pointer moves as far as the finger does), an **absolute pad** (the pad
-stands for the whole picture), or a **thumbstick** (push further to move faster). While a puzzle follows the
+stands for the whole picture, or, while the game holds the pointer to a part of it, for that part), or a **thumbstick** (push further to move faster). While a puzzle follows the
 pointer across a width of its own, a **pointer slider** shows above the pad for it.
 
 The app's other buttons are pause, settings, swap sides, keyboard, and the arrow keys. The keyboard and arrows show
@@ -106,7 +109,7 @@ the library, both views' on two tabs.
 
 | Section | What it holds |
 |---|---|
-| View | Classic or modern |
+| View | Whether the modern view can be chosen (off at first), and, once it can, classic or modern |
 | Sound and captions (modern view) | Voice, music and effects levels and captions, for all games or for one game on its own |
 | The view, Captions, Marks over what can be touched, Keyboard shortcuts (modern view) | How the modern view lays out the picture, draws captions and marks things |
 | Pointer | How long the game's pointer stays after it is used |

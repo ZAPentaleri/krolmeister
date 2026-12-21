@@ -770,6 +770,46 @@ JNIEXPORT void JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_gameShowPoint
 #endif
 }
 
+// The running game's "Smooth text" (DD-033), changed while it plays: letters drawn from then on take it.
+JNIEXPORT void JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_gameSmoothText(JNIEnv*, jobject, jlong handle, jboolean on) {
+    auto* game = reinterpret_cast<GameHandle*>(handle);
+    if (!game) return;
+    if (game->watch) return;
+    std::lock_guard<std::mutex> lock(game->lock);
+#if KROL_NEO
+    if (game->neo) {
+        game->neo->setSmoothText(on == JNI_TRUE);
+        return;
+    }
+#endif
+#if KROL_EMULATION
+    if (game->lua) {
+        game->lua->setSmoothText(on == JNI_TRUE);
+        return;
+    }
+    if (game->engine) game->engine->setSmoothText(on == JNI_TRUE);
+#endif
+}
+
+// The running game's own award pictures setting (game/awards.h), changed while it plays: 0 off, 1 JPEG, 2 PNG, 3 PNG
+// made larger. Awards won from then on take it.
+JNIEXPORT void JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_gameAwardPictures(JNIEnv*, jobject, jlong handle, jint kind) {
+#if KROL_EMULATION
+    auto* game = reinterpret_cast<GameHandle*>(handle);
+    if (!game) return;
+    if (game->watch) return;
+    std::lock_guard<std::mutex> lock(game->lock);
+    const AwardPictures pictures = AwardPictures(std::clamp(int(kind), 0, 3));
+    if (game->lua) {
+        game->lua->awards().setPictures(pictures);
+        return;
+    }
+    if (game->engine) game->engine->awards().setPictures(pictures);
+#else
+    (void)handle, (void)kind;
+#endif
+}
+
 // Whether the package says this game ever uses a control ("arrows", "keyboard").
 JNIEXPORT jboolean JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_gameUses(JNIEnv* env, jobject, jlong handle, jstring control) {
     auto* game = reinterpret_cast<GameHandle*>(handle);

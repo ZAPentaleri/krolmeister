@@ -156,6 +156,12 @@ object NativeEngine {
     /** Whether the game's own pointer is drawn into the picture. */
     external fun gameShowPointer(handle: Long, shown: Boolean)
 
+    /** The running game's "Smooth text" (see [Prefs.SMOOTH_TEXT], DD-033), changed while it plays. */
+    external fun gameSmoothText(handle: Long, on: Boolean)
+
+    /** The running game's own award pictures setting (see [Prefs.AWARD_PICTURES]), changed while it plays. */
+    external fun gameAwardPictures(handle: Long, kind: Int)
+
     /** The pointer slider's news: how far across the picture the pointer goes, 0 to 1. */
     external fun gameSlide(handle: Long, share: Float)
 

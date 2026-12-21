@@ -419,6 +419,22 @@ bool Resources::hasVideo(const std::string& name) const {
     return videos_.count(lowerAscii(name)) != 0;
 }
 
+bool Resources::filmPlace(const std::string& name, Rect& place) const {
+    auto it = videos_.find(lowerAscii(name));
+    if (it == videos_.end()) return false;
+    const std::string& path = it->second;
+    if (path.size() < 4 || lowerAscii(path.substr(path.size() - 4)) != ".bk2") return false;
+    ReaderPtr file = package_->open(path);
+    if (!file || file->size() < 16) return false;
+    uint8_t tail[16];
+    file->readAt(file->size() - 16, tail, sizeof tail);
+    const auto at = [&](int i) {
+        return int32_t(uint32_t(tail[i]) | uint32_t(tail[i + 1]) << 8 | uint32_t(tail[i + 2]) << 16 | uint32_t(tail[i + 3]) << 24);
+    };
+    place = Rect{at(0), at(4), at(8), at(12)};
+    return true;
+}
+
 std::unique_ptr<Video> Resources::video(const std::string& name) const {
 #ifdef KROL_TEST_TOOLS
     testhooks::asked("film", name);

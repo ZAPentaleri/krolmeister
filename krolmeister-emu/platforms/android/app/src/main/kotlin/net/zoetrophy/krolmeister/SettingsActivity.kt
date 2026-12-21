@@ -112,8 +112,8 @@ class SettingsActivity : Activity() {
         // Which view's settings are shown. From a game: those of the view it is being played in, and no others.
         // From the library: either view's, on two tabs.
         // (The NEO flavor has the classic view alone.)
-        val showing = if (!BuildConfig.KROL_EMULATION) Prefs.FOR_CLASSIC else if (game != null) (if (intent.getBooleanExtra(IS_MODERN, prefs.modernView)) Prefs.FOR_MODERN else Prefs.FOR_CLASSIC) else intent.getIntExtra(TAB, if (prefs.modernView) Prefs.FOR_MODERN else Prefs.FOR_CLASSIC)
-        if (game == null && BuildConfig.KROL_EMULATION) {
+        val showing = if (!prefs.modernAllowed) Prefs.FOR_CLASSIC else if (game != null) (if (intent.getBooleanExtra(IS_MODERN, prefs.modernView)) Prefs.FOR_MODERN else Prefs.FOR_CLASSIC) else intent.getIntExtra(TAB, if (prefs.modernView) Prefs.FOR_MODERN else Prefs.FOR_CLASSIC)
+        if (game == null && prefs.modernAllowed) {
             val tabs = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 setPadding(0, (12 * dp).toInt(), 0, 0)
@@ -215,6 +215,8 @@ class SettingsActivity : Activity() {
                 if (perGame && game == null) continue
                 // (The sound library's settings show only for the games that have one, games 1, 2 and V01.)
                 if (option in Prefs.SOUND_LIBRARY && !intent.getBooleanExtra(SOUND_LIBRARY, false)) continue
+                // (Which view to play in shows only once the modern view has been turned on.)
+                if (option === Prefs.VIEW && !prefs.modernAllowed) continue
                 val read = { if (perGame) prefs.getPerGame(option, game!!) else prefs.get(option, scope) }
                 val write = { value: Int -> if (perGame) prefs.setPerGame(option, game!!, value) else prefs.set(option, scope, value) }
                 val row = LinearLayout(this).apply {
@@ -248,6 +250,8 @@ class SettingsActivity : Activity() {
                                 write(option.values[position])
                                 // (From a game, changing the view changes which settings there are to show.)
                                 if (option === Prefs.VIEW && game != null) recreate()
+                                // (Turning the modern view on or off changes which settings and tabs there are.)
+                                if (option === Prefs.MODERN_ON) recreate()
                             }
                             sample?.invalidate()
                         }

@@ -1127,6 +1127,9 @@ void Engine::restore(const Bytes& saved) {
     // interface reset, every panel gone, and the look's files read anew, so none stands outside them.)
     if (has(Feature::panelsKeptAsRead) && !panelsAsRead_.empty()) {
         panels_.putBack(panelsAsRead_);
+        // (No journal or task list entry stands then either: the journal and task list scenes' streams, made anew
+        // below, add them again.)
+        clearLists();
         std::vector<ndui::Panel>& now = panels_.all();
         if (savedPanels.size() == now.size()) {
             std::vector<std::pair<std::string, uint32_t>> actions;

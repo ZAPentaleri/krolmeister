@@ -22,6 +22,12 @@ end
 -- draw.Movie.)
 function KrolBoot.filmSize(r)
     if not krol.feature.filmOwnSize then r.krolFilmWidth, r.krolFilmHeight = nil, nil end
+    -- (Games 30 to 32: a Bink 2 film keeps its place on the screen at the end of its file; see draw.Movie.)
+    r.krolFilmPlace = nil
+    if krol.feature.filmPlaceAtEnd and r.movieId and type(r.movie) == "string" then
+        local left, top, right, bottom = krol.film_place(r.movie)
+        if left then r.krolFilmPlace = { left, top, right, bottom } end
+    end
 end
 
 -- `KrolBoot.closeFilm(r)`: the film a movie record has open (from an earlier start) closed, its sound track with it.

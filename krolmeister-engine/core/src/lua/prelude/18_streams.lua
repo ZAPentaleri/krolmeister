@@ -20,7 +20,16 @@ function Scene:ARs(way)
         end
     end
     local list = {}
-    for i = 1, #records do list[i] = records[i] end
+    -- (Game 19: a record is walked only once its scene has taken it in, as its stream's next work begins; see
+    -- `workStream`. A map made while its scene is being made moves none of the records made with it.)
+    if krol.feature.recordsWalkJoined then
+        for i = 1, #records do
+            local r = krol.backing(records[i])
+            if r == nil or r.krolJoined then list[#list + 1] = records[i] end
+        end
+    else
+        for i = 1, #records do list[i] = records[i] end
+    end
     local i, step, stop = 0, 1, #list + 1
     if way == "backward" or way == "reverse" then i, step, stop = #list + 1, -1, 0 end
     return function()

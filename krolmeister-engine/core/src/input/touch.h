@@ -112,6 +112,7 @@ private:
     };
 
     bool toGame(float sx, float sy, float& gx, float& gy) const;
+    void padToPoint(float x, float y);  // the absolute pad: the pointer put at the point the finger stands for
     void clampToGame();
     void arrive(float gx, float gy);
     void click(uint32_t button);

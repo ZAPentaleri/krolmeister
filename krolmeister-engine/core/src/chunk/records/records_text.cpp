@@ -336,7 +336,12 @@ public:
                     const size_t at = listOrder_ == 0 ? entries.size() - 1 - i : i;
                     const auto& entry = entries[at];
                     std::string one;
-                    if (listMarks_ == 1 && entry.second != 0) one += open + std::to_string(entry.second) + close;
+                    // (Games 8 and 9: the mark goes in as a mark tag, which the page's writer draws as its picture.)
+                    if (listMarks_ == 1 && entry.second != 0 && e.has(Feature::listEntryMarks)) {
+                        one += "<" + std::to_string(entry.second) + ">";
+                    } else if (listMarks_ == 1 && entry.second != 0) {
+                        one += open + std::to_string(entry.second) + close;
+                    }
                     one += e.text(entry.first);
                     text_ += one;
                     pageTexts_.push_back(one);

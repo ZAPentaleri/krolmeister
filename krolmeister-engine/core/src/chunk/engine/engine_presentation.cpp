@@ -1001,6 +1001,9 @@ void Engine::showText(TextKind kind, const std::string& text, bool lasting, bool
     // Long lines stay up longer.
     captionMs_ = kCaptionMs + uint32_t(text.size()) * 50;
     if (!caption_.empty()) log("caption: " + text);
+    // (Games 3 to 9: words other than a conversation's are written on the text box on the frame by its other records'
+    // writer, and stay there until other words or a scene load replace them.)
+    if (has(Feature::captionsInFrameWindow) && kind != TextKind::Conversation && !caption_.empty()) writeFramePlainText(caption_);
 }
 
 void Engine::setChoices(std::vector<std::string> choices) {

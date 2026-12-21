@@ -20,12 +20,13 @@ end
 -- ── an overlay's default rectangles (games 30 to 32) ───────────────────────────────────────────────────────────
 -- `ovl:DefaultRects()`: the overlay's source and onScreen set to what it shows gives them: a picture's source the whole
 -- picture, its onScreen the place a flat overlay entry keeps with it, else the whole picture at the origin; a film's
--- (a name ending _BG, _ANIM or _CNV) both its whole frame at the origin. Nothing to show: both empty at the origin.
+-- (a name ending _BG, _ANIM or _CNV) both its whole frame at the origin, or for a Bink 2 film its own place kept at the
+-- end of its file, its source that place's size (`KrolBoot.defaultRects`). Nothing to show: both empty at the origin.
 if krol.feature.overlayCopies or krol.feature.overlayDrawAndDefaultRectsFixed then
     function Methods:DefaultRects()
         local r = krol.backing(self)
         local v = {}
-        if type(r.ovl) == "string" and r.ovl ~= "" then v = {krol.image_default_rects(r.ovl)} end
+        if type(r.ovl) == "string" and r.ovl ~= "" then v = KrolBoot.defaultRects(r.ovl) end
         r.source = Rect:New(v[1] or 0, v[2] or 0, v[3] or 0, v[4] or 0)
         r.onScreen = Rect:New(v[5] or 0, v[6] or 0, v[7] or 0, v[8] or 0)
     end

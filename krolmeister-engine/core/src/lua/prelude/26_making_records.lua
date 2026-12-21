@@ -4,6 +4,16 @@
 -- do with it. (As the original does: a record starts active, and each frame its "active" function is
 -- asked if it has one. What clears a room's tutorial's screen-wide place is that a place is done
 -- once it is clicked: one left over takes a single click and is gone.)
+-- An overlay's default rectangles for what it shows (left, top, right, bottom of its source, then of its onScreen): see
+-- krol.image_default_rects; games 30 to 32's Bink 2 film, its own place kept at the end of its file and its source that
+-- place's size from the frame's top left.
+function KrolBoot.defaultRects(name)
+    if krol.feature.filmPlaceAtEnd then
+        local left, top, right, bottom = krol.film_place(name)
+        if left then return { 0, 0, right - left, bottom - top, left, top, right, bottom } end
+    end
+    return { krol.image_default_rects(name) }
+end
 local function record(kind, config)
     -- (`krolActive`, the record's last answer to its test, is this project's own field and named so that no script's
     -- field takes its place: game 21's starburst puzzle keeps a table of its own as `isActive` on its record, which
@@ -48,6 +58,14 @@ local function record(kind, config)
         local v = r.channel
         error(string.format("bad argument #%d to '%s' (%s expected, got %s)", -2, kind,
                             KrolBoot.typeName("sound_channel", "SoundChannel"), isValue(v) and "userdata" or type(v)), 3)
+    end
+    -- (Games 31 and 32: an overlay made without a source or an onScreen takes its picture's own for each one missing:
+    -- a picture's whole source and the place its entry keeps, a film's whole frame at the origin; see DefaultRects.)
+    if kind == "Overlay" and krol.feature.overlayRectsFromPicture and type(r.ovl) == "string" and r.ovl ~= ""
+       and (r.source == nil or r.onScreen == nil) then
+        local v = KrolBoot.defaultRects(r.ovl)
+        if r.source == nil then r.source = Rect:New(v[1] or 0, v[2] or 0, v[3] or 0, v[4] or 0) end
+        if r.onScreen == nil then r.onScreen = Rect:New(v[5] or 0, v[6] or 0, v[7] or 0, v[8] or 0) end
     end
     KrolBoot.madeCount = (KrolBoot.madeCount or 0) + 1
     r.madeOrder = KrolBoot.madeCount  -- (the order records were made in, across every stream)

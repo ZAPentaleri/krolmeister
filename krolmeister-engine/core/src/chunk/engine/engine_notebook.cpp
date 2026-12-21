@@ -247,6 +247,10 @@ void Engine::rebuildList(bool journal) {
         runLists();  // (kept, not made afresh: see runLists)
         return;
     }
+    // (Games 17 and 18 name no file to make the lists from: their entries are made by the records of the character's
+    // own journal and task list scenes as the game goes on, and showing a list leaves them as they are.)
+    const std::string& file = journal ? boot_.journalPrep : boot_.tasklistPrep;
+    if (file.empty()) return;
     const size_t which = journal ? 0 : 1;
     for (const std::string& name : madeEntries_[which]) panels_.destroy(name);
     madeEntries_[which].clear();
@@ -256,8 +260,6 @@ void Engine::rebuildList(bool journal) {
     } else {
         taskFlags_.clear();
     }
-    const std::string& file = journal ? boot_.journalPrep : boot_.tasklistPrep;
-    if (file.empty()) return;
     Bytes data = resources_.dataFrom(panelArchive_, file);
     if (data.empty() && resources_.has(file)) data = resources_.data(file);
     if (data.empty()) {
@@ -331,9 +333,11 @@ void Engine::playPicked(const BootData::PickedSound& sound) {
 }
 
 void Engine::buildLists(uint16_t scene) {
-    // (Game 15: the lists are the character's own and kept; the making only adds to them.)
+    // (Game 15: the lists are the character's own and kept; the making only adds to them. A game whose notebook names
+    // no scenes to make them from (game 10) keeps the entries its scenes' records added as it was played:
+    // opening the notebook leaves them as they are.)
     if (has(Feature::notebookPerCharacter)) restoreTasks();
-    else lists_.clear();
+    else if (scene != kNoScene) lists_.clear();
     listsReady_ = false;
     prepping_ = true;
     for (int hops = 0; hops < 16 && scene != kNoScene && !listsReady_; ++hops) {

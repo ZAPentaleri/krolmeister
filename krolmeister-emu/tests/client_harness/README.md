@@ -5,7 +5,7 @@ a check in a client takes minutes. Python's standard library only.
 
 ```sh
 cd krolmeister-emu/tests
-python -m client_harness CLIENT SCRIPT [--build 0.35.2] [--package nd18] [--run NAME]
+python -m client_harness CLIENT SCRIPT [--build 0.35.4] [--package nd18] [--run NAME]
 python -m client_harness android prepare [--build ...] --package nd18 --package nd32
 python -m client_harness android stop
 ```

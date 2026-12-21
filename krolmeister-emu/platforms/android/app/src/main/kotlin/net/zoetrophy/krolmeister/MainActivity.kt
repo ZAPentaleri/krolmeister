@@ -151,6 +151,7 @@ class MainActivity : Activity() {
         reload()
         // (The view may have been changed in the settings or in a game.)
         viewSwitch?.isChecked = Prefs(this).modernView
+        viewSwitch?.visibility = if (Prefs(this).modernAllowed) android.view.View.VISIBLE else android.view.View.GONE
     }
 
     private fun prefs() = getSharedPreferences("library", MODE_PRIVATE)

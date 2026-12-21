@@ -8,6 +8,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
+#include <iterator>
 #include <sstream>
 #include <string>
 
@@ -19,6 +20,7 @@
 //   pad L T R B | left L T R B | right L T R B    the steering pad and the two mouse-button areas
 //   mode trackpad|absolute|stick
 //   speed TRACKPAD STICK     trackpad speed and stick top speed
+//   hold L T R B | hold off  the pointer held to a part of the picture (game pixels, edges included), or let go
 //   down ID X Y T | move ID X Y T | up ID X Y T | cancel ID X Y T    a finger, in screen pixels, at time T (ms)
 //   tick T                   a frame at time T
 //   expect X Y BUTTONS       the pointer (game pixels) and buttons now; * for "any"
@@ -61,6 +63,15 @@ int runTouchScript(const char* path) {
             settings.mode = name == "absolute" ? krol::input::PadMode::Absolute
                           : name == "stick" ? krol::input::PadMode::Stick : krol::input::PadMode::Trackpad;
             pointer.setSettings(settings);
+        } else if (command == "hold") {
+            std::string first;
+            in >> first;
+            if (first == "off") {
+                pointer.setHold(false, {}, false);
+            } else {
+                std::istringstream rest(first + " " + std::string(std::istreambuf_iterator<char>(in), {}));
+                pointer.setHold(true, box(rest), true);
+            }
         } else if (command == "speed") {
             in >> settings.trackpadSpeed >> settings.stickTopSpeed;
             pointer.setSettings(settings);

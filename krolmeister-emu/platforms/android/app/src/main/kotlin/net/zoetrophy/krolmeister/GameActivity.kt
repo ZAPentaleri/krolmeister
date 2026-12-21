@@ -741,6 +741,12 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
         val trackpad = prefs.trackpadSpeed
         val stick = prefs.stickSpeed
         toGame { NativeEngine.gameTouchSettings(it, mode, trackpad, stick) }
+        // (The game's "Smooth text", DD-033: changed in the settings while the game plays, it takes effect at once.)
+        val smooth = prefs.smoothText(intent.data.toString())
+        toGame { NativeEngine.gameSmoothText(it, smooth) }
+        // (The game's own award pictures setting: changed in the settings while the game plays, it takes effect at once.)
+        val awardPictures = prefs.awardPictures(intent.data.toString())
+        toGame { NativeEngine.gameAwardPictures(it, awardPictures) }
     }
 
     /**
@@ -946,7 +952,8 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
             }
             NativeEngine.gameFonts(handle, assets)
             // A game without the modern view (a Dossier game) is shown in the classic one whatever the setting.
-            modernOffered = BuildConfig.KROL_EMULATION && NativeEngine.gameUses(handle, "modern")
+            modernOffered = prefs.modernAllowed && NativeEngine.gameUses(handle, "modern")
+            controls.viewOffered = modernOffered
             soundLibrary = NativeEngine.gameUses(handle, "soundlibrary")
             if (isModern && !modernOffered) switchInPlace()
             rootView.requestLayout()

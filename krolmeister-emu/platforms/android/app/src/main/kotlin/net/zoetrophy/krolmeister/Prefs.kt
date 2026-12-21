@@ -40,7 +40,10 @@ class Prefs(context: Context) {
     }
 
     /** The modern view, or the classic one (the default, DD-016). */
-    val modernView get() = get(VIEW) == 0
+    val modernView get() = modernAllowed && get(VIEW) == 0
+
+    /** Whether the modern view may be chosen at all: off until the player turns it on in the settings. */
+    val modernAllowed get() = BuildConfig.KROL_EMULATION && get(MODERN_ON) == 1
 
     // ── settings of the games themselves, shared by every game unless a game is given its own ──
 
@@ -211,6 +214,7 @@ class Prefs(context: Context) {
         // they take the place of each game's own set-up page. See GAME_OPTIONS, below the captions.)
 
         // The view, and the modern view's own controls (DD-003).
+        val MODERN_ON = Option("modern_on", R.string.set_modern_on, 0, intArrayOf(0, 1), R.string.note_modern_on, onOff)
         val VIEW = Option("view", R.string.set_view, 1, intArrayOf(1, 0), R.string.note_view, oneOf(R.string.view_modern, R.string.view_classic))
         val MODERN_WHERE = Option("modern_where", R.string.set_modern_where, 0, intArrayOf(0, 1, 2), R.string.note_modern_where,
             oneOf(R.string.where_automatic, R.string.where_beside, R.string.where_top))
@@ -347,7 +351,7 @@ class Prefs(context: Context) {
         /** Every setting, in the order the settings screen lists them, under its heading. A heading with no settings
          *  has a note of its own. */
         val options: List<Pair<Int, List<Option>>> = listOf(
-            R.string.settings_which_view to listOf(VIEW),
+            R.string.settings_which_view to listOf(MODERN_ON, VIEW),
             R.string.settings_game to GAME_OPTIONS,
             R.string.settings_view to listOf(MODERN_WHERE, MODERN_SIZE, MODERN_LEAST, MODERN_MOST, MODERN_SECONDS, MARGIN_TEXTURE, REPLY_HEIGHT,
                 MODERN_PAD, MODERN_POINTER, LESS_MOVEMENT),

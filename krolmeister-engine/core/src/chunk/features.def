@@ -783,6 +783,8 @@ FEATURE(replyStopsLineChannel)
 FEATURE(replyOnlySetsFlag)
 // A picked reply waits for the line's rows to end.
 FEATURE(replyWaitsForLine)
+// A type-57 line with no replies ends at its sheet's last picture; after its sound the picture goes on by one a pass.
+FEATURE(celLineEndsAtLastFrame)
 // With the line cut, the reply's sound is stopped once found playing.
 FEATURE(cutStopsReply)
 // The record's end turns main rendering off.
@@ -1196,6 +1198,10 @@ FEATURE(textBoxLitFontWords)
 FEATURE(phoneWithoutFontText)
 // The play's frame is FR0's picture, drawn whole.
 FEATURE(framePictureChunk)
+// Words are written in the frame's text window, the summary's text box rectangle, not in a strip under the view.
+FEATURE(captionsInFrameWindow)
+// A list page's entry mark (<1> to <5>) is drawn as the MARK chunk's picture of that number.
+FEATURE(listEntryMarks)
 // A pop-up's text rectangle is given within its place.
 FEATURE(popupTextInPlace)
 // With the pop-up's in-scene word set, the inventory's area and slots are the view's, moved by its corner.
