@@ -321,7 +321,7 @@ void Engine::choosePointerKind() {
             }
             // (Games 10 and 11: the pop-up's close button and tabs light the pointer
             // when their pointer word is set.)
-            if (has(Feature::inventoryPopup) && boot_.inventoryControls.read) {
+            if (boot_.inventoryControls.read) {
                 const BootData::InventoryControls& c = boot_.inventoryControls;
                 if (c.closeRead && c.close.pointerLook) pointerOver_ = pointerOver_ || c.close.area.contains(pointerX_, pointerY_);
                 for (const BootData::PopupButton& b : c.tabs) pointerOver_ = pointerOver_ || (b.pointerLook && b.area.contains(pointerX_, pointerY_));

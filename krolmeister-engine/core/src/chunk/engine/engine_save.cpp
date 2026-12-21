@@ -27,8 +27,8 @@ constexpr char kSaveMagic[8] = {'K', 'R', 'O', 'L', 'S', 'A', 'V', 'E'};
 // timers' further times; 11 where the car is on the driving map; 17 the random states, the panels' display
 // state, and each active record's mid-play puzzle state; 19 game 18's scene streams; 23 game 15's item remark
 // overrides' sound descriptions; 26 game 1's film window's entry top; 27 game V01's palette indexes; 29 game 15's
-// characters' looks
-constexpr uint32_t kSaveVersion = 29;
+// characters' looks; 30 the notebook's lists
+constexpr uint32_t kSaveVersion = 30;
 
 void put32(Bytes& out, uint32_t v) {
     for (int i = 0; i < 4; ++i) out.push_back(uint8_t(v >> (8 * i)));
@@ -439,6 +439,17 @@ Bytes Engine::save() const {
     // with the rest of its game block.)
     put32(out, uint32_t(chosenLooks_.size()));
     for (const std::string& look : chosenLooks_) putString(look);
+    // (Version 30: the notebook's lists as they stand, each entry's key, mark and flag; see listsInSave.)
+    put32(out, uint32_t(lists_.size()));
+    for (const auto& [list, entries] : lists_) {
+        put32(out, list);
+        put32(out, uint32_t(entries.size()));
+        for (const ListEntry& e : entries) {
+            putString(e.key);
+            put32(out, e.mark);
+            put32(out, uint32_t(int32_t(e.flag)));
+        }
+    }
     return out;
 }
 
@@ -1115,6 +1126,22 @@ void Engine::restore(const Bytes& saved) {
             chosenLooks_.resize(boot_.players.size());
         }
     }
+    // (Version 30: the notebook's lists. Games 8 and 10 (listsInSave) take them back; an older save leaves them empty,
+    // as nothing else in these games makes them again.)
+    std::map<uint16_t, std::vector<ListEntry>> savedLists;
+    if (version >= 30) {
+        for (size_t lists = count(64); lists > 0; --lists) {
+            std::vector<ListEntry>& entries = savedLists[uint16_t(in.u32())];
+            entries.resize(count(1 << 14));
+            for (ListEntry& e : entries) {
+                const size_t length = count(1 << 10);
+                for (size_t ch = 0; ch < length; ++ch) e.key.push_back(char(in.u8()));
+                e.mark = uint16_t(in.u32());
+                e.flag = int16_t(in.s32());
+            }
+        }
+    }
+    if (has(Feature::listsInSave)) lists_ = std::move(savedLists);
     if (version >= 4) phone_.setContacts(std::move(contacts));
     else phone_.resetContacts();  // an older save: the numbers the game starts with
     // (Games 17 and 18, with their interface libraries: the saved game's interface part holds, for

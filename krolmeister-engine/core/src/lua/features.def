@@ -403,6 +403,11 @@ FEATURE(clockFirstStepFixed)
 // A movie's first and last frames are fitted to the film (-2 the last, below 0 the first, held within).
 FEATURE(movieSpanFitted)
 // A film's own size is kept, taken in place of an empty onScreen.
+// With no volume kept, each kind of sound starts at the loudness the installed settings file gives (50 when it gives
+// none), and the options' sliders show it.
+FEATURE(volumesFromSettingsFile)
+// A text is drawn moved by its transform's translation, so one hanging on a transformer follows it.
+FEATURE(textFollowsTransform)
 FEATURE(filmOwnSize)
 // A Bink 2 film given no onScreen (or an empty one) is shown at the place its file keeps at its end, its source that
 // place's size from the frame's top left.

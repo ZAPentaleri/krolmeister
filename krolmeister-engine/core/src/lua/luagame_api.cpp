@@ -525,6 +525,19 @@ int lFilmPlace(lua_State* L) {
     }
 }
 
+// krol.installed_setting(key) -> the whole number the installed game's settings file gives for the key (see
+// Resources::installedSetting); nothing if it has none.
+int lInstalledSetting(lua_State* L) {
+    try {
+        int value = 0;
+        if (!self(L).resources().installedSetting(luaL_checkstring(L, 1), value)) return 0;
+        lua_pushinteger(L, value);
+        return 1;
+    } catch (const std::exception&) {
+        return 0;
+    }
+}
+
 // krol.image_default_rects(name) -> source and onScreen (left, top, right, bottom each), as an overlay's DefaultRects
 // takes them from what it shows: a name ending "_BG", "_ANIM" or "_CNV" (any capitals) is a film, both rectangles its
 // whole frame at the origin; else a picture, its source the whole picture and its onScreen the place a flat overlay
@@ -1408,7 +1421,7 @@ LuaGame::LuaGame(std::shared_ptr<GamePackage> package) : package_(std::move(pack
                                   {"movie_track", lMovieTrack}, {"hold_frame", lHoldFrame},
                                   {"movies_close", lMoviesClose}, {"sound_play", lSoundPlay}, {"sound_playing", lSoundPlaying}, {"sound_pitch", lSoundPitch},
                                   {"sound_stop", lSoundStop}, {"sound_length", lSoundLength}, {"sound_pause", lSoundPause}, {"sound_paused", lSoundPaused},{"pointer", lPointer}, {"object", lObject}, {"value_meta", lValueMeta}, {"record_meta", lRecordMeta}, {"backing", lBacking}, {"single", lSingle},
-                                  {"image_draw", lImageDraw}, {"image_draw_moved", lImageDrawMoved}, {"sound_volume", lSoundVolume}, {"text_draw", lTextDraw}, {"text_measure", lTextMeasure}, {"clip", lClip}, {"typed", lTyped}, {"keys", lKeys}, {"wheel", lWheel}, {"wheel_messages", lWheelMessages}, {"wheel_lines", lWheelLines}, {"double_click", lDoubleClick},{"clipboard", lClipboard}, {"clipboard_copy", lClipboardCopy}, {"program_text", lProgramText}, {"fill_value_form", lFillValueForm},{"pointer_shown", lPointerShown}, {"bonus_edition", lBonusEdition}, {"award", lAward}, {"award_withdraw", lAwardWithdraw},{"hole", lHole}, {"hole_placed", lHolePlaced},{"sound_kind", lSoundKind}, {"kind_volume", lKindVolume}, {"save_write", lSaveWrite}, {"save_read", lSaveRead}, {"has", lHas}, {"archive_names", lArchiveNames}, {"fill", lFill},{"sound_stop_all", lSoundStopAll}, {"quit", lQuit}, {"end_program", lEndProgram}, {"rand", lRand}, {"uniform", lUniform},{"image_pixel", lImagePixel}, {"image_size", lImageSize}, {"image_default_rects", lImageDefaultRects}, {"film_place", lFilmPlace}, {"data", lData}, {"capture", lCapture}, {"movie_draw_part", lMovieDrawPart}, {"scene_begin", lSceneBegin}, {"scene_end", lSceneEnd}, {"capture_drop", lCaptureDrop}, {"capture_last_scene", lCaptureLastScene},{"capture_bytes", lCaptureBytes}, {"capture_put", lCapturePut}, {"triangle_scaled", lTriangleScaled}, {"image_combine", lImageCombine}, {"program_file", lProgramFile},{"local_time", lLocalTime}, {"window_mode", lWindowMode}, {"window_mode_choose", lWindowModeChoose}, {"pointer_left", lPointerLeft}, {"window_active", lWindowActive}, {"open_link", lOpenLink}, {"debug_output", lDebugOutput}, {"shows_boxes", lShowsBoxes}, {"show_box", lShowBox}, {nullptr, nullptr}};
+                                  {"image_draw", lImageDraw}, {"image_draw_moved", lImageDrawMoved}, {"sound_volume", lSoundVolume}, {"text_draw", lTextDraw}, {"text_measure", lTextMeasure}, {"clip", lClip}, {"typed", lTyped}, {"keys", lKeys}, {"wheel", lWheel}, {"wheel_messages", lWheelMessages}, {"wheel_lines", lWheelLines}, {"double_click", lDoubleClick},{"clipboard", lClipboard}, {"clipboard_copy", lClipboardCopy}, {"program_text", lProgramText}, {"fill_value_form", lFillValueForm},{"pointer_shown", lPointerShown}, {"bonus_edition", lBonusEdition}, {"award", lAward}, {"award_withdraw", lAwardWithdraw},{"hole", lHole}, {"hole_placed", lHolePlaced},{"sound_kind", lSoundKind}, {"kind_volume", lKindVolume}, {"save_write", lSaveWrite}, {"save_read", lSaveRead}, {"has", lHas}, {"archive_names", lArchiveNames}, {"fill", lFill},{"sound_stop_all", lSoundStopAll}, {"quit", lQuit}, {"end_program", lEndProgram}, {"rand", lRand}, {"uniform", lUniform},{"image_pixel", lImagePixel}, {"image_size", lImageSize}, {"image_default_rects", lImageDefaultRects}, {"film_place", lFilmPlace}, {"installed_setting", lInstalledSetting}, {"data", lData}, {"capture", lCapture}, {"movie_draw_part", lMovieDrawPart}, {"scene_begin", lSceneBegin}, {"scene_end", lSceneEnd}, {"capture_drop", lCaptureDrop}, {"capture_last_scene", lCaptureLastScene},{"capture_bytes", lCaptureBytes}, {"capture_put", lCapturePut}, {"triangle_scaled", lTriangleScaled}, {"image_combine", lImageCombine}, {"program_file", lProgramFile},{"local_time", lLocalTime}, {"window_mode", lWindowMode}, {"window_mode_choose", lWindowModeChoose}, {"pointer_left", lPointerLeft}, {"window_active", lWindowActive}, {"open_link", lOpenLink}, {"debug_output", lDebugOutput}, {"shows_boxes", lShowsBoxes}, {"show_box", lShowBox}, {nullptr, nullptr}};
     lua_newtable(L_);
     for (const luaL_Reg* f = functions; f->name; ++f) {
         lua_pushlightuserdata(L_, this);

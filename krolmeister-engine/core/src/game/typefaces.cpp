@@ -220,6 +220,9 @@ double Typefaces::draw(Surface* screen, const Rect& clip, const std::string& tex
     // d3dxFonts takes the height cut to a whole number; without it, hard edges from 14 points up, gray below.
     const bool gray = smooth_ || (d3dx_ ? grayEdged(kind, int(height)) : height < 14);
     const bool keep = d3dx_ && !gray;
+    // (The mark a point's coverage must reach to be drawn when edges are hard: 150, or 64 for the Courier stand-in,
+    // whose strokes are thinner than Courier New's hinted one-point strokes and would otherwise break into dots.)
+    const uint32_t mark = kind.find("courier") != std::string::npos ? 64u : 150u;
     double y = alignY < 0 ? in.top : alignY > 0 ? in.bottom - total : in.top + (in.height() - total) / 2;
     std::vector<uint8_t> glyph;
     for (const Line& line : lines) {
@@ -250,10 +253,10 @@ double Typefaces::draw(Surface* screen, const Rect& clip, const std::string& tex
                                 bool marked = false;
                                 for (; end < along && glyph[at(l, end)] != 0; ++end) {
                                     sum += glyph[at(l, end)];
-                                    marked = marked || glyph[at(l, end)] >= 150;
+                                    marked = marked || glyph[at(l, end)] >= mark;
                                     if (glyph[at(l, end)] > glyph[at(l, best)]) best = end;
                                 }
-                                if (end - k <= 2 && !marked && sum >= 150) kept[at(l, best)] = 1;
+                                if (end - k <= 2 && !marked && sum >= int(mark)) kept[at(l, best)] = 1;
                                 k = end;
                             }
                         }
@@ -271,9 +274,9 @@ double Typefaces::draw(Surface* screen, const Rect& clip, const std::string& tex
                     uint32_t* row = &screen->pixels[size_t(sy) * screen->width];
                     for (int gx = 0; gx < w; ++gx) {
                         const int32_t sx = left + gx;
-                        // (Hard edges: each point wholly on or off, at the mark 150.)
+                        // (Hard edges: each point wholly on or off, at the mark.)
                         const uint32_t cover = glyph[size_t(gy) * w + gx];
-                        const uint32_t a = (gray ? cover : cover >= 150 ? 255u : 0u) * color[0] / 255;
+                        const uint32_t a = (gray ? cover : cover >= mark ? 255u : 0u) * color[0] / 255;
                         if (a == 0 || sx < clip.left || sx >= clip.right) continue;
                         const uint32_t q = row[sx];
                         row[sx] = rgb((color[1] * a + (q & 0xFF) * (255 - a)) / 255, (color[2] * a + ((q >> 8) & 0xFF) * (255 - a)) / 255,

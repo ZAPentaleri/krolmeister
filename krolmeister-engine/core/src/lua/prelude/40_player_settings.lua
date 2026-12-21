@@ -31,6 +31,16 @@ local function volume(name, verb, a, b)
     end
     return true
 end
+-- Each kind of sound with no volume kept: the loudness the installed settings file gives for it, 50 when it gives none.
+function KrolBoot.installedVolumes()
+    local keys = { [0] = "VoiceMasterVolume", [1] = "MusicMasterVolume", [2] = "SpecialEffectsMasterVolume" }
+    for kind = 0, 2 do
+        if volumes[kind] == nil then
+            volumes[kind] = math.max(krol.installed_setting(keys[kind]) or 50, 0)
+            krol.kind_volume(kind, volumes[kind])
+        end
+    end
+end
 -- (The settings kept for all players: the three volumes, then the text size as a hundredth.)
 function KrolBoot.writeSettings()
     krol.save_write("settings", "return {" .. (volumes[0] or "nil") .. "," .. (volumes[1] or "nil") .. "," .. (volumes[2] or "nil") .. ","

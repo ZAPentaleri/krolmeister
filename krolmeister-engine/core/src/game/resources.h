@@ -84,6 +84,9 @@ public:
     // The place on the screen a Bink 2 film (a ".bk2" file) keeps in its last sixteen bytes: left, top, right and
     // bottom, each four bytes, low byte first. False for a film of another form or none of that name.
     bool filmPlace(const std::string& name, Rect& place) const;
+    // A whole number the installed game's own settings file (an .ini file at the top of the installation) gives for
+    // a key, as "Key=Value" on a line. False if no such file has the key.
+    bool installedSetting(const std::string& key, int& value) const;
     // Whether the game has a sound of that name (without decoding it).
     bool hasSound(const std::string& name) const {
 #ifdef KROL_TEST_TOOLS

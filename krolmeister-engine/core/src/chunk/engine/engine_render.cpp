@@ -79,7 +79,7 @@ void Engine::renderInterface() {
     } else {
         darken(screen_, boot_.inventoryArea, 200);
     }
-    if (has(Feature::inventoryPopup) && boot_.inventoryControls.read) renderInventoryControls();
+    if (boot_.inventoryControls.read) renderInventoryControls();
     const std::vector<int16_t> shown = inventoryShown();
     for (size_t n = 0; n < shown.size() && n < boot_.inventorySlots.size(); ++n) {
         drawIcon(shown[n], boot_.inventorySlots[n], n < inventoryLit_.size() && inventoryLit_[n]);

@@ -1613,12 +1613,13 @@ void Engine::readInventoryPopup(const Chunk* popup) {
     if (has(Feature::inventoryAddLastByte) && popup->data.size() > 1280) boot_.inventoryAddLast = popup->data[1280] != 0;
 }
 
-// (Games 10 and 11) the inventory pop-up's own controls (see BootData::
+// (Games 10 to 15) the inventory pop-up's own controls (see BootData::
 // InventoryControls): the header's close button (its description at byte 311, there when the word at 307 is set) and
 // slider (the text pop-ups' form); after the slots, the byte at 1264 (an item coming in while the pop-up is up goes
 // last), the byte at 1265 (taking an item closes the pop-up), six entries of 247 bytes from 1266 (a word saying the tab
 // is there, the value it chooses, its button's description), six labels' places in the picture from 2748 and the
-// chosen label's place at 2844. A button's description: its picture's name and the one it lies on, its number, four
+// chosen label's place at 2844. (The 2876-byte form, games 13 and 14, has a rectangle of 16 bytes after the slots:
+// everything from 1264 on lies 16 bytes later.) A button's description: its picture's name and the one it lies on, its number, four
 // looks, what it restores, its place (the view's when its in-scene word, 16 bytes on, is set), the hovered-look and
 // pointer words, a word, its first state, its press time in ms and its click sound's description.
 BootData::PopupButton Engine::readPopupButton(const Bytes& data, size_t at) const {
@@ -1649,6 +1650,7 @@ void Engine::readInventoryControls(const Chunk* popup) {
     boot_.inventoryControls = {};
     inventoryTabPressMs_.clear();
     if (!popup || popup->data.size() < 2860) return;
+    const size_t later = popup->data.size() >= 2876 ? 16 : 0;
     BootData::InventoryControls& c = boot_.inventoryControls;
     const auto button = [&](size_t at) { return readPopupButton(popup->data, at); };
     In h(popup->data);
@@ -1663,16 +1665,16 @@ void Engine::readInventoryControls(const Chunk* popup) {
     } else {
         c.slider = {};
     }
-    h.seek(1264);
+    h.seek(1264 + later);
     c.addLastWhileOpen = h.u8() != 0;
     c.takeCloses = h.u8() != 0;
     for (size_t i = 0; i < 6; ++i) {
-        const size_t at = 1266 + i * 247;
+        const size_t at = 1266 + later + i * 247;
         h.seek(at);
         const bool there = h.s32() != 0;
         const int32_t value = h.s32();
         In l(popup->data);
-        l.seek(2748 + i * 16);
+        l.seek(2748 + later + i * 16);
         const Rect label = l.rect();
         if (!there) continue;
         BootData::PopupButton p = button(at + 8);
@@ -1680,7 +1682,7 @@ void Engine::readInventoryControls(const Chunk* popup) {
         c.tabs.push_back(p);
         c.labels.push_back(label);
     }
-    h.seek(2844);
+    h.seek(2844 + later);
     c.labelPlace = h.rect();
     c.read = true;
     inventoryTabPressMs_.assign(c.tabs.size(), -1);

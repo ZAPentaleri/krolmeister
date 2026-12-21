@@ -59,8 +59,8 @@ local function record(kind, config)
         error(string.format("bad argument #%d to '%s' (%s expected, got %s)", -2, kind,
                             KrolBoot.typeName("sound_channel", "SoundChannel"), isValue(v) and "userdata" or type(v)), 3)
     end
-    -- (Games 31 and 32: an overlay made without a source or an onScreen takes its picture's own for each one missing:
-    -- a picture's whole source and the place its entry keeps, a film's whole frame at the origin; see DefaultRects.)
+    -- (Games 30 to 32: an overlay made without a source or an onScreen takes its picture's own for each one missing:
+    -- see KrolBoot.defaultRects.)
     if kind == "Overlay" and krol.feature.overlayRectsFromPicture and type(r.ovl) == "string" and r.ovl ~= ""
        and (r.source == nil or r.onScreen == nil) then
         local v = KrolBoot.defaultRects(r.ovl)

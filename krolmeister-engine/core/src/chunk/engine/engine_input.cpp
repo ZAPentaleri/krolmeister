@@ -1204,9 +1204,14 @@ bool Engine::handleInterface(bool released) {
         // only when its description asks it (game 11's does, game 10's not); with an item in hand, wherever the click,
         // the item comes back in, heard as news, the GLOB sound plays on its channel, and the pop-up stays up. Nothing
         // else closes it: a click on nothing does nothing.)
+        if (boot_.inventoryControls.read && clickInventoryControls()) return true;
         if (has(Feature::inventoryPopup) && boot_.inventoryControls.read) {
-            if (clickInventoryControls()) return true;
             clickPopupItem(over);
+            return true;
+        }
+        // (Games 12 to 15: a click on the slider's thumb or its track is the slider's (see stepInventoryControls).)
+        if (boot_.inventoryControls.read && (inventoryThumbHover_.contains(pointerX_, pointerY_) ||
+                                             boot_.inventoryControls.slider.track.contains(pointerX_, pointerY_))) {
             return true;
         }
         if (over != -1) {

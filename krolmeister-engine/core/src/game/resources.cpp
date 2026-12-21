@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cstdlib>
 
 namespace krol::game {
 
@@ -433,6 +434,25 @@ bool Resources::filmPlace(const std::string& name, Rect& place) const {
     };
     place = Rect{at(0), at(4), at(8), at(12)};
     return true;
+}
+
+bool Resources::installedSetting(const std::string& key, int& value) const {
+    for (const std::string& path : package_->list("config")) {
+        if (path.size() < 4 || lowerAscii(path.substr(path.size() - 4)) != ".ini") continue;
+        const Bytes bytes = package_->open(path)->readAll();
+        size_t at = 0;
+        while (at < bytes.size()) {
+            size_t end = at;
+            while (end < bytes.size() && bytes[end] != '\n') ++end;
+            const std::string line(bytes.begin() + ptrdiff_t(at), bytes.begin() + ptrdiff_t(end));
+            at = end + 1;
+            const size_t equals = line.find('=');
+            if (equals == std::string::npos || line.substr(0, equals) != key) continue;
+            value = std::atoi(line.c_str() + equals + 1);
+            return true;
+        }
+    }
+    return false;
 }
 
 std::unique_ptr<Video> Resources::video(const std::string& name) const {

@@ -1,6 +1,6 @@
 # The Windows client
 
-How to use the Windows client: one program file, `Krolmeister-0.35.4-windows.exe`, from this repository's Releases page
+How to use the Windows client: one program file, `Krolmeister-0.35.5-windows.exe`, from this repository's Releases page
 on GitHub (built from source, it is in `builds/windows/`; see [engine.md](engine.md)). It needs nothing beside it and
 nothing installed. It plays games in the classic view with a keyboard and mouse.
 

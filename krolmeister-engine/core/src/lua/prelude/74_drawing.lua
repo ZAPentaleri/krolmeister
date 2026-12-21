@@ -192,6 +192,13 @@ function draw.Text(r)
     if r.revealAll == false and not empty then text = string.sub(text, 1, r.revealed or 0) end
     local color = colors[mark or r.fontColor or 0]
     local o = r.onScreen
+    -- (Games 22 to 25 and 01R: a text's place is carried by its transform, so one hanging on a transformer goes where
+    -- the transformer puts it, as its pictures do; its letters keep their size.)
+    if krol.feature.textFollowsTransform and getmetatable(r.transform) == Matrix and r.transform ~= Matrix.identity then
+        local m = r.transform
+        o = Rect:New(o.left * m.a + o.top * m.c + m.tx, o.left * m.b + o.top * m.d + m.ty,
+                     o.right * m.a + o.bottom * m.c + m.tx, o.right * m.b + o.bottom * m.d + m.ty)
+    end
     local dy = tonumber(r.yOffset) or 0
     -- (Games 22 to 25 and 01R, as game 22 does: a text given `useBackground` true is drawn on a box from 4 left of its
     -- place and 1 above to 2 beyond its words' width and height, filled in its `bg` color (255/16/53/60 when not given)

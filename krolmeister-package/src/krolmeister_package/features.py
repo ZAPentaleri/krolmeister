@@ -157,7 +157,7 @@ SIKES = [
          "inventoryBoxAt": 290, "movementFlag": 0, "movementOffValue": 0, "summaryTextBoxAt": 274, "versionFontAt": 435}},
     {"title": "08", "from": "07",
      "add": [
-         "devFloatBoxMisrouted", "textTablesApart", "listEntryMarks"],
+         "devFloatBoxMisrouted", "textTablesApart", "listEntryMarks", "listsInSave"],
      "drop": [
          "gridKeypadHundredKeys", "silentLinesByTimer", "textScrollStopsAtEnd"],
      "layouts": {
@@ -166,7 +166,7 @@ SIKES = [
      "add": [
          "devValuesFloatsBetween", "listPageLinks", "namedTimeLengths", "viewedItemAddedOnReturn"],
      "drop": [
-         "devFloatBoxMisrouted", "oneTimer"]},
+         "devFloatBoxMisrouted", "oneTimer", "listsInSave"]},
     {"title": "10", "from": "09",
      "add": [
          "animLoadedByPlace", "barOpeningAsked", "buttonPressTime", "cannotVolumeFromInventory", "captionTallBar",
@@ -184,7 +184,7 @@ SIKES = [
          "inventorySlotsInView", "itemSoundChunk", "keypadPointersWithheld", "mazeChaseQuietChannelSounds",
          "mazeChaseTurnByTurn", "memoryPageChangeClick", "orderingLightsOnly", "passwordExitUnlit",
          "passwordTextFromLeft", "phoneWithoutFontText", "putBackSoundGlob", "textBoxChunks", "textBoxSizeFromWords",
-         "tileMoveNoSlotByte", "buildFinishClickLeaves"],
+         "tileMoveNoSlotByte", "buildFinishClickLeaves", "listsInSave"],
      "drop": [
          "listPageLinks", "viewedItemAddedOnReturn",
          "arrowKeyFreezesPointer", "arrowKeyWord", "autotextSurfaces", "blackFadeBeforeLoad", "celStrideWord",
@@ -207,7 +207,7 @@ SIKES = [
          "cheatTimer", "tallCaptionBar", "waitingTextRouted"],
      "drop": [
          "animLoadedByPlace", "cheatLogicMarks", "devEndConversationKey", "multiBuildSlotScene", "popWithoutPushEnds",
-         "replyMarks", "slotFilledAtJudging", "thingsFormTen", "buildFinishClickLeaves"],
+         "replyMarks", "slotFilledAtJudging", "thingsFormTen", "buildFinishClickLeaves", "listsInSave"],
      "layouts": {
          "cheatForm": "oneTargetPerTimer", "devTimerCount": 10, "figuresClock": "timerIndex", "tallBarAt": 276, "versionFontAt": 341}},
     {"title": "12", "from": "11",
@@ -229,7 +229,7 @@ SIKES = [
          "randomFilmPointerWord", "recordRemarkWords", "remarkSoundStored", "remarkWordsTimedByInventory",
          "replyEndsLine", "replyOnlySetsFlag", "shortItemRemarks", "stopSoundGroups", "thumbHoldEndsOffThumb",
          "unknownConditionQuits",
-         "buildDropsAtLastPointer", "buildHandleShapeUnlit", "inventoryControls", "keypadPointersWithheld",
+         "buildDropsAtLastPointer", "buildHandleShapeUnlit", "keypadPointersWithheld",
          "mazeChaseQuietChannelSounds", "mazeChaseTurnByTurn", "orderingLightsOnly", "passwordExitUnlit",
          "passwordTextFromLeft", "phoneWithoutFontText", "putBackSoundGlob", "textBoxSizeFromWords",
          "tileMoveNoSlotByte"],
@@ -347,7 +347,7 @@ SIKES = [
          "rendersByRecordWordsKeepScreen", "replyMarks", "savedContinueSound", "sceneTurnTimes", "screenButtonPress",
          "screenPictureBmp", "secondaryFilmMark", "slotQuestions", "soundLoadErrorBox", "startKeysOpenMenu",
          "startupWaitsForSound", "textSecondColor", "textTablesApart", "trialSoundsAtOpening", "wideFontClasses",
-         "frameButtonsAfterInventoryBox", "framePictureChunk", "captionsInFrameWindow", "listEntryMarks",
+         "frameButtonsAfterInventoryBox", "framePictureChunk", "captionsInFrameWindow", "listEntryMarks", "listsInSave",
          "textBoxLitFontWords", "plainTextInFrameTextBox", "inventoryChunkWhole",
          "inventoryFormByItemSize", "matchUncappedScore",
          "overrideLockHotspotPointer", "passwordFewKeys", "puzzleTableChunk", "rippedLetterShortRecord",
@@ -423,7 +423,7 @@ CHRISTENSEN = [
          "buttonNumberByPlace", "buttonReleasesFocus", "buttonsFade", "captionCheckEachFrame", "captionSetting",
          "changeForStoppedStreamFatal", "changeToNoSceneDropped", "changeWaitingKept", "channelGroupRanges",
          "clickTakenByYes", "destroyFirstByName", "placeNamesStream", "teardownSavesRecords", "channelListWithGroups",
-         "channelUnlistedPast100", "clickPassBeforeWork", "rightClickPass", "recordsWalkJoined",
+         "channelUnlistedPast100", "clickPassBeforeWork", "rightClickPass", "recordsWalkJoined", "volumesFromSettingsFile",
          "cheatKeysNeedLoaded", "cheatNoWatchOrConsole", "checkBoxReadsInitiallyChecked", "checkMarkByFontHeight",
          "checkWordsAfterMark", "clickTiesByMadeOrder", "colorNoNumber", "colorNumberWord", "controlsFade",
          "convoMakers", "ctrlAChoosesAll", "cursorNoSetter", "depthMiddleOnly", "depthNamesStrict",
@@ -595,6 +595,7 @@ CHRISTENSEN = [
          "vectorTimesVectorLarger"]},
     {"title": "22", "from": "21",
      "add": [
+         "textFollowsTransform",
          "activationToldOverrideOnly", "afreshSceneWaits", "anySceneChangeMarksPlayed", "askOfThingAnswersNo",
          "askingByPromptFlag", "beginKeepsWaitingChange", "blendEndsByTime", "blendLerpScript", "blendMinLength",
          "blendTestNeedsName", "blendedTransformAtBlendEnd", "blendingStepLocked", "buttonFlashByLooks", "buttonsFlash",
@@ -692,7 +693,7 @@ CHRISTENSEN = [
          "itemViewablePopUp",
          "movieTellsDone",
          "changeToNoSceneDropped", "clickTakenByYes", "destroyFirstByName", "placeNamesStream", "teardownSavesRecords",
-         "clickPassBeforeWork", "rightClickPass", "recordsWalkJoined",
+         "clickPassBeforeWork", "rightClickPass", "recordsWalkJoined", "volumesFromSettingsFile",
          "afreshSceneWaits", "awardsFromScreenTests", "beginStreamPlainArgs", "boxTurnsOnRelease",
          "buttonNumberByPlace", "buttonReleasesFocus", "buttonsFade", "captionCheckEachFrame", "captionSetting",
          "changeForStoppedStreamFatal", "channelGroupRanges", "channelListWithGroups", "channelUnlistedPast100",
@@ -779,13 +780,13 @@ CHRISTENSEN = [
          "brainNamesHashOrder", "developerHarnessSwitch", "gameExeName", "gameIsSidecar", "hotspotCursorTile",
          "hubNodeAfterOwn", "hubNodeBeforeRoot", "intGrid", "keyBacktick", "noDepthGlobal",
          "overlayDrawAndDefaultRectsFixed", "pointLenField", "processRecord", "processRefusedNames", "showLinkDirect",
-         "sliderKnobStep", "tableKeysort", "filmPlaceAtEnd"],
+         "sliderKnobStep", "tableKeysort", "filmPlaceAtEnd", "overlayRectsFromPicture"],
      "drop": [
          "animatorStageDoneByName", "bink2EdgeMotionOwn", "depthMiddleOnly", "depthNamesStrict",
          "overlayOnlyDrawFixed"]},
     {"title": "31", "from": "30",
      "add": [
-         "autotextSafeGet", "buttonIsLeft", "hotspotSlide", "logFormatAndStack", "overlayCopies", "pointNormalized", "overlayRectsFromPicture",
+         "autotextSafeGet", "buttonIsLeft", "hotspotSlide", "logFormatAndStack", "overlayCopies", "pointNormalized",
          "radioGroupNameSettable", "recordDetach", "streamGcThrottle"],
      "drop": [
          "changeRefusedWhileScriptRuns", "editBoxCharsByFocusAlone", "hubNodeAfterOwn", "overlayDrawAndDefaultRectsFixed",

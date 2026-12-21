@@ -76,6 +76,9 @@ function krol_start(scripts)
         if was[5] == false then KrolBoot.captionsOn = false end
         if type(was[6]) == "table" then KrolBoot.matteColor = Color:New(was[6][1], was[6][2], was[6][3], was[6][4]) end
     end
+    -- (Games 19 to 25, 01R and both Dossier games: a kind of sound with no volume kept starts at the loudness the
+    -- installed settings file gives, 50 when it gives none.)
+    if krol.feature.volumesFromSettingsFile then KrolBoot.installedVolumes() end
     for i = 1, #scripts do
         local ours = string.sub(scripts[i], 1, 3) == "UI_" or string.sub(scripts[i], 1, 4) == "PUI_"
         archive = ours and "pui_default" or ""

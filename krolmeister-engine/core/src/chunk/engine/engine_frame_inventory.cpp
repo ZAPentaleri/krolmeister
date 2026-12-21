@@ -353,7 +353,7 @@ void Engine::lightInventorySlots() {
 std::vector<int16_t> Engine::inventoryShown() const {
     std::vector<int16_t> out;
     const size_t slots = boot_.inventorySlots.size();
-    if (!has(Feature::inventoryPopup) || !boot_.inventoryControls.read) {
+    if (!boot_.inventoryControls.read) {
         for (size_t n = 0; n < itemOrder_.size() && n < slots; ++n) out.push_back(itemOrder_[n]);
         return out;
     }
@@ -446,7 +446,7 @@ void Engine::clickPopupItem(int16_t over) {
 void Engine::closeInventoryPopup() {
     if (!inventoryOpen_) return;
     const BootData::InventoryControls& c = boot_.inventoryControls;
-    if (has(Feature::inventoryPopup) && c.read && c.closeRead) {
+    if (c.read && c.closeRead) {
         if (inventoryClosePressMs_ >= 0) return;
         inventoryClosePressMs_ = int32_t(c.close.delayMs);
         if (!c.close.sound.empty()) playSound(c.close.sound, c.close.channel, 1, c.close.volume);
@@ -457,7 +457,7 @@ void Engine::closeInventoryPopup() {
 
 // Each frame: an opening's first choices, the presses' ends and the slider's thumb.
 void Engine::stepInventoryControls(uint32_t deltaMs, bool pressedNow) {
-    if (!has(Feature::inventoryPopup) || !boot_.inventoryControls.read) return;
+    if (!boot_.inventoryControls.read) return;
     const BootData::InventoryControls& c = boot_.inventoryControls;
     if (inventoryOpen_ && !inventoryWasOpen_) {
         inventoryTab_ = c.tabs.empty() ? -1 : c.tabs.front().value;
