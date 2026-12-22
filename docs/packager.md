@@ -102,7 +102,7 @@ A package is an ordinary uncompressed ZIP file (ZIP64 when a game needs it), nam
 | `config/` | the settings and identification files from the installation's top folder |
 | `alt/` | a second file of the same name but different content (from another disc, or the CD copy of a file) |
 | `exe/` | the game program, when it holds reply logic the engine can read |
-| `manifest.json` | the game's identity, its engine and features, a list of every file with its size and checksum, and what the engine needs to know about the game |
+| `manifest.json` | the game's identity, its engine, a list of every file with its size and checksum, and what the engine needs to know about the game |
 
 Left out: programs and libraries (but for the case above), DirectX installers, manuals, license texts, logs, saved
 games.
@@ -110,9 +110,14 @@ games.
 ## Engines, features and game numbers
 
 The packager decides the form of a game's data from the installation, not from the game's title, and writes into the
-manifest the engine that runs it (Sikes or Christensen), the game's features and layouts (the behaviors in which it
-differs from the other games of its engine) and the names of its kinds of record. If it cannot tell, it still writes
-the package and says why; the clients can then show its files but not play it.
+manifest the engine that runs it (Sikes or Christensen) and the names of its kinds of record. If it cannot tell, it
+still writes the package and says why; the clients can then show its files but not play it.
+
+The game's features and layouts (the behaviors in which it differs from the other games of its engine) are not
+written by the packager: every client carries them in its game feature table, `krolmeister-engine/core/data/game-features.json`,
+and finds the game there by its canonical number, so a change to them needs a new build, not a new package. The
+packager writes an empty table of the package's own into the manifest (`game_features`); a table put there changes
+that game's switches over the built-in ones (see [package-format.md](spec/package-format.md), "Behavior switches").
 
 Every package also carries a **canonical number** for sorting: two figures for the main series (`11`), `D` and two
 figures for the Dossier series (`D01`), and `01R` for the remake of the first game. The clients list games in that

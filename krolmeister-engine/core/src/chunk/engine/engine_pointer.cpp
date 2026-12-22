@@ -247,6 +247,16 @@ void Engine::choosePointerKind() {
     const int16_t lastItem = pointerItem_;
     const bool lastOver = pointerOver_;
     const int8_t lastEdge = pointerEdgeWay_;
+    // (Games 3 to 12: the pointer takes the view's shapes while the shape drawn last, every pixel of it, overlaps the
+    // view by a pixel or more, though its hot spot may lie off the view; only then is it off the view.)
+    bool shapeOverView = false;
+    if (pointerAtShapeCorner() && !pointerTableInSets()) {
+        int32_t w = 0, h = 0, hotX = 0, hotY = 0;
+        shownPointerShape(w, h, hotX, hotY);
+        const Rect drawn{pointerX_ - hotX, pointerY_ - hotY, pointerX_ - hotX + std::max(w, 1), pointerY_ - hotY + std::max(h, 1)};
+        const Rect& v = boot_.viewport;
+        shapeOverView = drawn.left < v.right && drawn.right > v.left && drawn.top < v.bottom && drawn.bottom > v.top;
+    }
     pointerItem_ = -1;
     pointerOver_ = false;
     pointerEdgeWay_ = 0;
@@ -304,7 +314,8 @@ void Engine::choosePointerKind() {
     }
     // (Games 3 to 5: a turning strip off the view is the view's, see Engine::turnWay.)
     const bool offViewStrip = has(Feature::turningStripsByShape) && !movementOff_ && !arrowKeys_.on && turnWay() != 0;
-    if (inventoryOpen_ || (!pointerInViewport(vx, vy) && !offViewStrip)) {
+    const bool inView = pointerInViewport(vx, vy) || shapeOverView;
+    if (inventoryOpen_ || (!inView && !offViewStrip)) {
         // Over the game's frame and bar the pointer is the arrow; it lights up over a button or an item. With an
         // item in hand, and no pop-up open, the item stays the pointer there too, as in the original.
         pointerKind_ = pointerArrow();
@@ -378,7 +389,11 @@ void Engine::choosePointerKind() {
     const int stripWay = byStrips && !movementOff_ && !arrowKeys_.on && !exitHeld ? turnWay() : 0;
     const bool atEdge = byStrips ? stripWay == 1 || stripWay == 2 : vx < boot_.horizontalEdge || vx >= boot_.viewport.width() - boot_.horizontalEdge;
     const bool towardLeft = byStrips ? stripWay == 1 : vx < boot_.horizontalEdge;
-    if (!filmWindow() && frames > 1 && edgeTurnAllowed && edgeMayTurn && !exitHeld && !has(Feature::noEdgePointer) && atEdge) {
+    // (Games 3 to 12: with the hot spot off the view (the shape still over it), the side edges answer only from the
+    // row above the view's top to the row below its bottom.)
+    const bool edgeRows = !shapeOverView || boot_.viewport.contains(pointerX_, pointerY_) ||
+                          (pointerY_ >= boot_.viewport.top - 1 && pointerY_ <= boot_.viewport.bottom);
+    if (!filmWindow() && frames > 1 && edgeTurnAllowed && edgeMayTurn && !exitHeld && !has(Feature::noEdgePointer) && atEdge && edgeRows) {
         // (Game 2: likewise the turning look (2) of the set shown, at either edge.)
         if (pointerTableInSets()) {
             pointerPlayLook_ = 2;
@@ -525,6 +540,8 @@ void Engine::renderPointer() {
     // the game's own full screens keep the game's.
     if (modern() && (screen_now_ == Screen::Game || screen_now_ == Screen::Phone || screen_now_ == Screen::Notebook)) return;
     if (colorFade_.blind && screen_now_ == Screen::Game) return;  // (game 16: hidden while its fade goes to its color)
+    // (Games 10 to 15: not drawn while a film has left the pointer's step out; see filmPointerOff.)
+    if (filmPointerOffNow()) return;
     if (!pointerShown_ || pointerX_ < 0 || boot_.pointerShapes.empty() || (screen_now_ == Screen::Game && (pointerHeldByRecord() || pointerDrawnByRecord()))) return;
     const bool item = pointerItem_ != -1 && size_t(pointerItem_) < boot_.items.size();
     const size_t slot = pointerSlot();

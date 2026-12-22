@@ -57,8 +57,8 @@ enum class Layout : uint16_t {
 // The features one game has.
 class Features {
 public:
-    // The set a package's list of feature names and its layouts (each given as its text: a number, or a form's value
-    // name) give; a name not known here is an error. A package that lists none has none.
+    // The set a list of feature names and layouts (each given as its text: a number, or a form's value
+    // name) give; a name not known here is an error. None given: none.
     static Features fromNames(const std::vector<std::string>& names, const std::vector<std::pair<std::string, std::string>>& layouts);
     bool has(Feature f) const { return bits_[size_t(f)]; }
     int layout(Layout l) const { return layouts_[size_t(l)]; }

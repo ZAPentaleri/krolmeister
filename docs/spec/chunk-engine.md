@@ -3,8 +3,8 @@
 The engine for the games whose scenes are lists of action records, games 1 (Secrets Can Kill) to 18 (The Phantom of
 Venice), for developers. One `krol::game::Engine` (`core/src/chunk/engine.h`) runs one game from one package. This
 chapter describes the engine as the games of the forms `inventory_controls`, `raycast_maze`, `phone_camera` and
-`standalone_camera` (games 10 to 14) lay out their data; the other forms differ by the named features and layouts their
-packages list (`core/src/chunk/features.def`), and their records' layouts are in
+`standalone_camera` (games 10 to 14) lay out their data; the other forms differ by the named features and layouts the game
+feature table gives them (`core/data/game-features.json`, named in `core/src/chunk/features.def`), and their records' layouts are in
 [chunk-record-layouts.md](chunk-record-layouts.md). The screen is 640 by 480; in games 16 to 18 the interface's
 panels are drawn at 800 by 600 around the 640 by 480 game.
 

@@ -277,7 +277,29 @@ double Typefaces::draw(Surface* screen, const Rect& clip, const std::string& tex
     };
     std::vector<Line> lines;
     size_t start = 0;
-    while (start <= chars.size()) {
+    // (The interface library's breaking: see libraryBreaks. The place to break is marked only after the character has
+    // been measured with the line; the line ends after its place, its trailing spaces not counted in its width.)
+    while (wrap && libraryBreaks_ && start <= chars.size()) {
+        const double room = in.width() - 1;
+        size_t end = start, place = SIZE_MAX;
+        double width = 0;
+        while (end < chars.size() && chars[end] != '\n') {
+            const double w = advance(end);
+            if (place != SIZE_MAX && width + w > room) break;
+            width += w;
+            if (chars[end] == ' ' || chars[end] == '-') place = end;
+            ++end;
+        }
+        const bool broken = end < chars.size() && chars[end] != '\n';
+        size_t to = broken ? place + 1 : end;
+        const size_t next = broken ? place + 1 : end + 1;
+        while (to > start && chars[to - 1] == ' ') --to;
+        double drawn = 0;
+        for (size_t i = start; i < to; ++i) drawn += advance(i);
+        lines.push_back({start, to, drawn});
+        start = next;
+    }
+    while (!(wrap && libraryBreaks_) && start <= chars.size()) {
         size_t end = start, lastSpace = SIZE_MAX;
         double width = 0, widthAtSpace = 0;
         while (end < chars.size() && chars[end] != '\n') {

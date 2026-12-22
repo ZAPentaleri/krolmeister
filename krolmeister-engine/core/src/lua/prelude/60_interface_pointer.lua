@@ -134,23 +134,20 @@ local function interfaceMouse(x, y, clicked, pressed, down)
                     from, to = 0, 1
                 end
             elseif krol.feature.panelWindowsTakePointer then
-                -- (The second Dossier game, as its interface does: a panel is reached only by the pointer inside its
-                -- own rectangle, so things of a scrolled panel lying outside it are never under the pointer; inside,
-                -- its control under the pointer takes it, and with none the panel keeps the pointer from the scene
-                -- unless made with captureClicks false.)
+                -- (The second Dossier game, as its interface does: the control under the pointer takes it wherever it
+                -- lies, inside the panel's own rectangle or not (the conversation box's scroll bar lies beside its
+                -- panel's rectangle); with none, the panel keeps the pointer from the scene inside its rectangle
+                -- unless made with captureClicks false. Its pointer's shape is the panel's only inside the rectangle:
+                -- see `KrolBoot.shapeAt`.)
                 local area = p.bg and (p.bg.at or p.bg.c.onScreen)
-                if isValue(area) and not inRect(area, x, y) then
-                    from, to = 0, 1
+                local taker, at = KrolBoot.panelTaker(p, x, y)
+                if taker then
+                    from, to = at, at
+                elseif isValue(area) and inRect(area, x, y) and p.config.captureClicks ~= false then
+                    swallowed = true
+                    return
                 else
-                    local taker, at = KrolBoot.panelTaker(p, x, y)
-                    if taker then
-                        from, to = at, at
-                    elseif isValue(area) and p.config.captureClicks ~= false then
-                        swallowed = true
-                        return
-                    else
-                        from, to = 0, 1
-                    end
+                    from, to = 0, 1
                 end
             end
             for j = from, to, by do

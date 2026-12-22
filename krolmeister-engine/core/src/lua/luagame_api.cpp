@@ -2,6 +2,7 @@
 
 #include "luagame.h"
 #include "luagame_internal.h"
+#include "../base/game_features.h"
 #include "../game/fonts.h"
 #include "physics.h"
 #include "krolmath.h"
@@ -1385,10 +1386,10 @@ LuaGame::LuaGame(std::shared_ptr<GamePackage> package) : package_(std::move(pack
     // (These games draw dozens of pictures in every frame: enough are kept decoded that none is decoded twice in a
     // frame.)
     resources_.setImageBudget(160u * 1024 * 1024);
-    // (The number hash of the interpreter's tables, chosen by the package's features before the interpreter is made;
+    // (The number hash of the interpreter's tables, chosen by the game's features before the interpreter is made;
     // the choice there before is put back should the game not be made.)
-    for (const Json& n : package_->manifest()["features"].array) {
-        if (n.str() == Features::name(Feature::numberKeysHashShifted)) numberHashShifted_ = true;
+    for (const std::string& n : gameSwitches(package_->manifest()).features) {
+        if (n == Features::name(Feature::numberKeysHashShifted)) numberHashShifted_ = true;
     }
     struct HashChoice {
         int before = krol_lua_number_hash_shifted;
@@ -1484,16 +1485,11 @@ LuaGame::LuaGame(std::shared_ptr<GamePackage> package) : package_(std::move(pack
             const std::string game = canonical.type == Json::Type::Number ? std::to_string(canonical.integer()) : canonical.str();
             lua_pushstring(L_, game.c_str());
             lua_setfield(L_, -2, "game");
-            // (The game's features and layouts, as the package lists them. krol.feature and krol.layout tell the
-            // prelude, each by name; a name neither has is an error.)
+            // (The game's features and layouts: the built-in game feature table's, with the package's own laid over
+            // it. krol.feature and krol.layout tell the prelude, each by name; a name neither has is an error.)
             try {
-                std::vector<std::string> names;
-                for (const Json& n : package_->manifest()["features"].array) names.push_back(n.str());
-                std::vector<std::pair<std::string, std::string>> layouts;
-                for (const auto& [n, value] : package_->manifest()["layouts"].object) {
-                    layouts.emplace_back(n, value.type == Json::Type::Number ? std::to_string(int(value.integer(0))) : value.str());
-                }
-                features_ = Features::fromNames(names, layouts);
+                const GameSwitches switches = gameSwitches(package_->manifest());
+                features_ = Features::fromNames(switches.features, switches.layouts);
             } catch (...) {
                 lua_close(L_);
                 L_ = nullptr;
@@ -1532,8 +1528,9 @@ LuaGame::LuaGame(std::shared_ptr<GamePackage> package) : package_(std::move(pack
                 lua_setfield(L_, -2, "screen_height");
             }
             if (has(Feature::picturesUnkeyed)) resources_.setKeyed(false);
-            // (See Typefaces::d3dxFonts.)
+            // (See Typefaces::d3dxFonts and libraryBreaks: the games whose interface library draws with D3DX fonts.)
             fonts_->d3dxFonts(has(Feature::fontsD3dx));
+            fonts_->libraryBreaks(has(Feature::fontsD3dx));
             if (has(Feature::bink2EdgeMotionOwn)) resources_.setBink2Library(Bink2Library::kRevisionFOnly);
             // (A sound's gain, as in the originals: its record's volume times its group's, as given; at layout 2 that
             // product, at 3 that product squared; at 1 the game plays through DirectSound, at its attenuation of the

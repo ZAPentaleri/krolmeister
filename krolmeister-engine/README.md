@@ -320,7 +320,7 @@ core/                 portable engine core; no platform's code
                       krolmath (the shared math), ltable_numbers.c (the interpreter's tables, with a game's number
                       hash), and the engine's own Lua in parts, joined in order at build time (prelude/, and games
                       26 to 32's manager framework, framework/); features.def, the
-                      features and layouts a package may list (the Sikes engine's: chunk/features.def)
+                      features and layouts a title may have (the Sikes engine's: chunk/features.def)
   src/testaids/       test-only code: the content survey's counters, the automatic player, the engine's query aids,
                       the records', puzzles' and phone's test aids (*.inc, included at their sources' ends, built
                       only in a build for tests, KROL_TEST_TOOLS: see query.h), the tools' load check and PNG

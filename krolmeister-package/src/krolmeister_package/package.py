@@ -305,12 +305,11 @@ def _engine(form):
     return {"name": name} if name else None
 
 
-def _features(canonical):
-    """The manifest's "features" and "layouts" for the title with this canonical number (see features.py); none for a
-    title that lists none."""
-    from . import features
-    found = features.of(canonical) if canonical is not None else None
-    return {"features": found[0], "layouts": found[1]} if found else {}
+def _game_features(manifest=None):
+    """The manifest's "game_features": the package's own game feature table, laid over the one the engine carries
+    (krolmeister-engine/core/data/game-features.json). Empty in a new package; one a package already has is kept."""
+    kept = (manifest or {}).get("game_features")
+    return {"game_features": kept if isinstance(kept, dict) else {"titles": []}}
 
 
 def _sound_channels(form, found=None):
@@ -550,7 +549,7 @@ def write_package(plan, output, progress=None, allow_unknown=False):
                 "money": _money(plan.game.id if plan.game else None),
                 "icon_variants": _icon_variants(plan.game.id if plan.game else None),
                 "icon_themes": _icon_themes(plan.game.id if plan.game else None),
-                **_features(plan.game.canonical if plan.game else None),
+                **_game_features(),
                 "exe": plan.exe,
                 "exe_note": plan.exe_note,
                 **({"reply_table": plan.reply_table} if getattr(plan, "reply_table", None) else {}),
@@ -574,7 +573,8 @@ def refresh_tables(package):
     Brought up to date: the engine that runs the game, and the tables that depend only on the form of the game's data
     (what each record type number means, where puzzles keep their outcomes, controls, sound channels, pointer shapes),
     both decided from the package's own files; those that depend on which game it is (the scenes that are a device's
-    face, its features and layouts); and the game's canonical number.
+    face); the game's canonical number; and the package's own game feature table (an empty one where there is none,
+    in place of the features and layouts a package made before kept in its manifest).
     The game's files are copied as they are, and nothing else in the manifest changes.
     Returns the names of what changed.
     """
@@ -650,14 +650,17 @@ def refresh_tables(package):
              "money": _money((manifest.get("game") or {}).get("id")),
              "icon_variants": _icon_variants((manifest.get("game") or {}).get("id")),
              "icon_themes": _icon_themes((manifest.get("game") or {}).get("id")),
-             **_features((manifest.get("game") or {}).get("canonical"))}
+             **_game_features(manifest)}
     changed += [name for name, table in fresh.items() if manifest.get(name) != table]
+    old_switches = [name for name in ("features", "layouts") if name in manifest]
+    if old_switches:
+        changed.append("features and layouts (now the engine's)")
     if not changed:
         return changed
     # (Keys keep the order a newly made package has.)
     updated = {}
     for key, value in manifest.items():
-        if key in fresh:
+        if key in fresh or key in old_switches:
             continue
         if key == "exe":
             updated.update(fresh)

@@ -120,7 +120,26 @@ bool Engine::barPopupPlace(Rect& place, Rect& track) const {
 // and right columns and from the viewport's top row to the screen's last row. The frame's own reading of the device
 // leaves it off. Game 12 has no such check: its shape setters do not run the hold. The games' menus are another mode.)
 bool Engine::pointerHold(Rect& area) const {
-    const bool held = pointerHoldArea(area);
+    bool held = pointerHoldArea(area);
+    // (Games 1 to 12: each frame in play the system's pointer, the shape's corner, is kept within the screen less the
+    // shown shape's size, so that the whole shape stays on the screen; game 12's holds above are of that corner too.
+    // Each is given here as the points the hot spot may take.)
+    if (pointerAtShapeCorner() && !modern() && !boot_.pointerShapes.empty()) {
+        int32_t w = 0, h = 0, hotX = 0, hotY = 0;
+        shownPointerShape(w, h, hotX, hotY);
+        if (!held && screen_now_ == Screen::Game) {
+            area = Rect{0, 0, std::max(0, screen_.width - w), std::max(0, screen_.height - h)};
+            held = true;
+            // (Games 3 to 11: while a conversation runs, the corner is kept below the pointer table's rows of the
+            // view as well.)
+            if (talking_ != nullptr && !pointerTableInSets() && boot_.talkPointerRead) {
+                area.top = std::max(area.top, boot_.talkPointerBottom + 1);
+                area.bottom = std::max(area.bottom, area.top);
+            }
+        }
+        if (held) area = area.moved(hotX, hotY);
+        return held;
+    }
     if (!has(Feature::pointerHoldByShape) || modern()) return held;
     if (screen_now_ != Screen::Game && screen_now_ != Screen::Notebook && screen_now_ != Screen::Phone) return held;
     int32_t w = 0, h = 0, hotX = 0, hotY = 0;
@@ -344,6 +363,13 @@ bool Engine::takePointerMove(int32_t& x, int32_t& y) {
         y = pointerPendingY_;
         pointerPendingX_ = pointerPendingY_ = -1;
         moved = true;
+    }
+    // (Games 1 to 12: the places above are the shape's corner; the hot spot lies the shown shape's hot spot within.)
+    if (moved && pointerAtShapeCorner()) {
+        int32_t w = 0, h = 0, hotX = 0, hotY = 0;
+        shownPointerShape(w, h, hotX, hotY);
+        x += hotX;
+        y += hotY;
     }
     // (Game 12: each frame in play, pop-ups included, a pointer that went farther across or down
     // than the settings file's two numbers since the frame before is set that far from where it stood, in the direction

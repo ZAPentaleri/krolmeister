@@ -77,8 +77,17 @@ function fit() {
 }
 window.addEventListener("resize", fit);
 
+// (While a game is played, the keys a browser keeps for itself, Ctrl+Shift+Tab among them, are asked for where the
+// browser offers that (keyboard lock, Chrome and Edge): it holds only while the page is shown full screen.)
+function lockKeys(on) {
+    if (!navigator.keyboard || !navigator.keyboard.lock) return;
+    if (on) navigator.keyboard.lock().catch(() => {});
+    else navigator.keyboard.unlock();
+}
+
 function leave(text) {
     playing = false;
+    lockKeys(false);
     playPart.style.display = "none";
     startPart.style.display = "";
     why.textContent = text || "";
@@ -502,6 +511,7 @@ worker.onmessage = (event) => {
         startPart.style.display = "none";
         playPart.style.display = "block";
         playing = true;
+        lockKeys(true);
         // (A clearing asked for, DD-035, is done once the game has opened without its kept progress.)
         if (openName && readKept("krol.clear@" + openName, "0") === "1") writeKept("krol.clear@" + openName, "0");
         // (Whether the game has the sound library's settings, kept so its row shows them from now on.)
@@ -614,6 +624,11 @@ function tell() {
 }
 canvas.addEventListener("pointermove", (event) => { place(event); tell(); });
 canvas.addEventListener("pointerdown", (event) => {
+    // (Only the left and the right buttons, as the originals take them.)
+    if (event.button !== 0 && event.button !== 2) {
+        event.preventDefault();
+        return;
+    }
     canvas.setPointerCapture(event.pointerId);
     place(event);
     if (!outside) {
@@ -628,6 +643,7 @@ canvas.addEventListener("pointerleave", () => { if (playing) worker.postMessage(
 window.addEventListener("focus", () => { if (playing) worker.postMessage({ type: "active", on: true }); });
 window.addEventListener("blur", () => { if (playing) worker.postMessage({ type: "active", on: false }); });
 canvas.addEventListener("pointerup", (event) => {
+    if (event.button !== 0 && event.button !== 2) return;
     place(event);
     if (event.button === 2) buttons.right = false; else buttons.down = false;
     tell();
@@ -666,7 +682,7 @@ window.addEventListener("keydown", (event) => {
     if (paste) pasteHeld = { type: "key", code: event.keyCode, down: true, character };
     else if (!event.repeat || !((event.ctrlKey && event.keyCode === 86) || (event.shiftKey && event.keyCode === 45))) worker.postMessage({ type: "key", code: event.keyCode, down: true, character });
     // (Keys the browser would act on itself are kept for the game while it is played.)
-    if (["Tab", "Backspace", " ", "F1", "F2", "F5", "F6", "F7", "F8", "F10"].includes(event.key) || event.key.startsWith("Arrow")) event.preventDefault();
+    if (["Tab", "Backspace", " ", "F1", "F2", "F3", "F5", "F6", "F7", "F8", "F10"].includes(event.key) || event.key.startsWith("Arrow")) event.preventDefault();
 });
 window.addEventListener("keyup", (event) => {
     if (playing && pasteHeld && pasteHeld.code === event.keyCode) worker.postMessage(pasteHeld);

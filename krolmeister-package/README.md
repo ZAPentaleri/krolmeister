@@ -94,17 +94,16 @@ a package older than version 3.
 ## Engine, features and record names
 
 The app has two engines: `sikes`, for the games whose logic is in chunk scripts, and `christensen`, for the games whose
-logic is in Lua scripts. The manifest names the game's engine as `engine.name`, and lists, in `features` and `layouts`,
-the behaviors the game has and the forms of what it reads, each by a name the engine recognizes (see
-[package-format.md](../docs/spec/package-format.md)).
+logic is in Lua scripts. The manifest names the game's engine as `engine.name`. The behaviors the game has and the
+forms of what it reads (its features and layouts) are not the package's: the engine carries them for every title in
+its game feature table, `krolmeister-engine/core/data/game-features.json`. The manifest holds only the package's own
+table laid over it, `game_features`, empty as the packager writes it (see
+[package-format.md](../docs/spec/package-format.md), "Behavior switches").
 
 - The packager decides the game's engine from the installation's data: the archive format and the shape of the boot
   file, which together are the form of the data. The game's title plays no part, so a game of the same form found later
   would be recognized the same way. A form is named for what sets its data apart (`map_screen`, `phone_camera`,
   `arx_scripts`, ...).
-- The features and layouts are the title's own, from `features.py`: each engine's titles in the order they came out, the
-  first title's lists as the base and every other title's as its differences from a title before it. The manifest
-  carries the title's whole list.
 - The original engines numbered their kinds of action record differently from game to game. The app's engines do not
   know those numbers. Each package's manifest tells the engine, in `records`, the name of the mechanic behind every
   record type number of the game's form, for example `"209": "turning"`. The packager holds one table per form, not per
@@ -144,8 +143,9 @@ written (the place in the main series, or nothing), and nothing reads the two as
 
 A package made before packages had this field has none. The app shows such a game with no number, among the others like
 it at the top of its list in the order of the alphabet. `krolmeister-package refresh` adds the field to an existing
-package without the installation; it also names the engine and lists the features and layouts of a package made before
-they were, deciding the form again from the package's own files.
+package without the installation; it also names the engine of a package made before it was, deciding the form again
+from the package's own files, and puts an empty `game_features` in place of the features and layouts lists a package
+made before kept.
 
 ## Packaging from a disc image
 
@@ -305,7 +305,6 @@ was not tested.
 | `disc.py` | Reading disc images (ISO, CUE+BIN, MDF/MDS), a disc's files in a folder, and the installer archive on them |
 | `archive.py` | Unpacking a `.zip` or `.7z` that holds a game's discs |
 | `engines/` | Telling the forms of the games' data apart, the engine that runs each, and the record names for each: `chunk_engines.py` (the forms of the games of chunk scripts), `scripted_engines.py` (the forms of the games whose logic is in scripts), `form_lookups.py` (what a form gives a package, by its name) and `boot.py` (telling a game's form from its data) |
-| `features.py` | Each title's features and layouts, as a base and each title's differences |
 | `exe_extract.py` | Finding the reply routines in a game program, for the manifest |
 | `program_texts.py` | Finding the texts some mechanics show in a game program, through the code that uses them or by their place in its data, for the manifest |
 | `supplements.py` | Supplement files (`.krolsup`): finding the entry for an installation and placing its reply table |

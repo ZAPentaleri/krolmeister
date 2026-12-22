@@ -440,8 +440,9 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
     private fun keyGoing(event: KeyEvent, down: Boolean): Boolean {
         val keyCode = event.keyCode
         if (down) {
-            // V changes the view, in either view, while the game is not taking typed text.
-            if (typingRow < 0 && keyCode == KeyEvent.KEYCODE_V) {
+            // V changes the view, in either view, while the game is not taking typed text, no Ctrl or Alt is held and
+            // the view can be changed; otherwise it goes to the game (Ctrl+V, the version box of games 1 to 16).
+            if (typingRow < 0 && keyCode == KeyEvent.KEYCODE_V && modernOffered && !event.isCtrlPressed && !event.isAltPressed) {
                 switchView()
                 return true
             }

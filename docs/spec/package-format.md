@@ -47,8 +47,7 @@ Format version 3. The core reads versions 1 to 3 and refuses others with a messa
 | `sound_channels` | object | `{"voice": [...], "music": [...], "effects": [...]}`: which channel numbers carry which kind, which the volume sliders act on |
 | `pointers` | object | `{"move": {shape number: direction}}`: which pointer shapes are arrows (`left`, `right`, `forward`, `back`, `up`, `down`, `around`, `turn-left`, `turn-right`). The scripted games (D01, D02, 01R, 19 to 32) give `{"classes": {pointer name: class}}` instead: the class the modern view is told for each pointer name of the game's cursor script, `look`, `zoom`, `touch`, `take`, `apply`, `grab`, `talk`, `item`, `carry`, `pay`, `hide`, `arrow` or `none`, or with a way `go:<way>`, `rotate:turn-left`/`turn-right`, `nudge:<up, down, left, right, up-left, up-right, down-left, down-right>`; a name ending `*` covers the names it begins. The chunk-script games (1 to 18, and the earliest form of the engine) give both: `move` as above, and `classes` keyed by pointer kind, or `kind.look` where a kind's lit look differs, in the same names, with `nudge` also without a way, `go:any`, `go:turn-up`, `go:turn-down`, `go:turn-up-left`, `go:turn-up-right`, `go:turn-down-left`, `go:turn-down-right`, and three classes of their own: `cant` (a hand that may not), `camera` (a viewfinder) and `busy` (a waiting picture) |
 | `devices` | object | `{"art": [...]}`: scene picture names that are the face of a device (a computer screen, a telephone), where the modern view marks nothing |
-| `features` | list | The names of the behaviors the game has, each one the engine asks for by name (for example `"lowFlagsApart"`, `"cheatMenu"`, `"screenWide"`). The engine names and describes every feature it supports in its features table (`core/src/chunk/features.def` for the chunk engine, `core/src/lua/features.def` for the scripted engine); a name it does not know is an error, and a feature not listed is off. Absent: none |
-| `layouts` | object | Layout name → number or form name: a number for something the game reads by size or place (where a field of a boot chunk is, a table's size), the name of a form for a layout that selects one (which form of the program, of the phone, of the sound law; each form layout's type lists its names), named and described in the same tables. A layout not listed is 0 (a form layout none). Absent: none |
+| `game_features` | object | The package's own game feature table, laid over the one the engine carries (see "Behavior switches"): `{"titles": [...]}`, in the same form. `{"titles": []}` as the packager writes it. Absent: none |
 | `exe` | object or null | The program's reply logic: its file under `exe/`, how its parts load, where the reply and goodbye routine tables and the storage of flags, items and difficulty are, as the packager found them by structure; and `texts`, where text some mechanics show lies in it |
 | `exe_note` | text | Why there is no `exe`, in words for the player |
 | `reply_table` | object, optional | Present only when `exe` is null and a supplement gave the reply logic: `from` (`"supplement"`), `supplement` (`{file, made_from}`: the supplement file's name and its entry's account of how it was made), `match` (`{program, size, sha256}`: the installed program the entry is for), `storage`, `texts`, `replies` and `goodbyes`; see "Supplement files" |
@@ -58,13 +57,37 @@ Format version 3. The core reads versions 1 to 3 and refuses others with a messa
 
 `refresh_tables` brings an existing package's `engine`, the tables that depend on the form of its data (`records`,
 `puzzles`, `record_units`, `record_pointers`, `controls`, `sound_channels`, `pointers`; the form decided again from the
-package's own files), those that depend on which game it is (`devices`, `features`, `layouts`) and the game's
-`canonical` up to what the current packager would write, copying every game file unchanged.
+package's own files), those that depend on which game it is (`devices`) and the game's `canonical` up to what the
+current packager would write, copying every game file unchanged. It adds an empty `game_features` where there is none
+(one the package has is kept) and takes out the `features` and `layouts` lists a package made before kept.
 
-The packager keeps each title's features and layouts in `krolmeister_package/features.py`, one list for each engine,
-its titles in the order they came out: the first title's features and layouts are the base, and every other title
-names a title listed before it and gives only how it differs (the features it adds and drops, the layouts whose values
-change). The manifest carries the title's whole list.
+## Behavior switches
+
+A game's behavior switches are its **features** (the behaviors it has, each one the engine asks for by name, for
+example `"lowFlagsApart"`, `"cheatMenu"`, `"screenWide"`) and **layouts** (a number for something the game reads by
+size or place, such as where a field of a boot chunk is; or, for a layout that selects a form, the form's name: which
+form of the program, of the phone, of the sound law). The engines name and describe every feature and layout they
+support in their features tables (`core/src/chunk/features.def` for the chunk engine, `core/src/lua/features.def` for
+the scripted engine); a name an engine does not know is an error, a feature not given is off and a layout not given is
+0 (a form layout none).
+
+The switches are not the package's: they are in the **game feature table** built into every client and test tool,
+`krolmeister-engine/core/data/game-features.json` (put into the program as text when the build is configured). The
+engine finds the game in it by the manifest's `game.canonical`, so a change to a title's switches reaches existing
+packages with a new build, without packaging again.
+
+The table is JSON: `{"format": "krolmeister-game-features", "version": 1, "about": [...], "titles": [...]}`. `titles`
+lists steps in order, each engine's titles in the order they came out. A step is `{"title", "from", "add", "drop",
+"layouts"}`, all but `title` optional: with `from` it starts from the switches of that title (listed before it);
+without one, from what its own title already has (nothing for a title not yet listed). It then adds the features in
+`add`, drops those in `drop` and sets the layouts in `layouts` (0, `""` or null drops one). The first title of each
+engine is its base; every other title gives only how it differs from the one it is from.
+
+A package may change its game's switches with a table of its own, the manifest's `game_features`, in the same form:
+its steps are applied after the built-in table's. A step for the game without `from` changes the game's built-in
+switches (`{"title": "11", "add": ["cheatMenu"], "layouts": {"sheetPages": 3}}`); one with `from` replaces them. The
+packager writes an empty table. A package made before the table kept the title's whole lists in its manifest as
+`features` and `layouts`; the engine no longer reads them, and takes the built-in table's switches instead.
 
 ## Recognizing the game
 

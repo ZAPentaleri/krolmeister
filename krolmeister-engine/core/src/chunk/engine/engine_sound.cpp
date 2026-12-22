@@ -11,6 +11,7 @@
 #include <cstdlib>
 #include <cstring>
 
+#include "../../base/game_features.h"
 #include "../records/records.h"
 
 namespace krol::game {
@@ -102,9 +103,13 @@ uint32_t Engine::bufferLoops(uint32_t loops) const {
 }
 
 // (Games 1, 2 and V01: the games that mix through a sound library of their own, see setBufferLaw; read from
-// the package's layouts, so a client can tell before the game runs.)
+// the game's layouts, so a client can tell before the game runs.)
 bool Engine::soundLibraryGame(const GamePackage& package) {
-    const SoundLaw law = SoundLaw(Features::valueIndex(Layout::soundLaw, package.manifest()["layouts"]["soundLaw"].str()));
+    std::string named;
+    for (const auto& [name, value] : gameSwitches(package.manifest()).layouts) {
+        if (name == "soundLaw") named = value;
+    }
+    const SoundLaw law = SoundLaw(Features::valueIndex(Layout::soundLaw, named));
     return law == SoundLaw::dwsLibrary || law == SoundLaw::sosLibrary;
 }
 

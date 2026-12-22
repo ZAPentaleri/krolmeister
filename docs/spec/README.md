@@ -62,6 +62,6 @@ Each takes `--check`, which exits with 1 when the file it writes is out of date.
   chapter says so.
 - **The engines** are two: the chunk engine (named `sikes` in a package), for the games of chunk scripts, and the
   scripted engine (`christensen`), for the games of Lua scripts. What differs between the games of one engine is a
-  named feature or layout the game's package lists. The forms of the games' data, which the packager tells apart, are
+  named feature or layout, given for each title by the game feature table every client carries. The forms of the games' data, which the packager tells apart, are
   named for what sets each apart (`title_strings`, `index_table`, `raycast_maze`, `area_manager_script` and so on).
   See [engine-families.md](../engine-families.md).

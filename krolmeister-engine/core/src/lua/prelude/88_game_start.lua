@@ -76,6 +76,12 @@ function krol_start(scripts)
         if was[5] == false then KrolBoot.captionsOn = false end
         if type(was[6]) == "table" then KrolBoot.matteColor = Color:New(was[6][1], was[6][2], was[6][3], was[6][4]) end
     end
+    -- (The games whose fonts grow with the text size: with no size kept, it starts as the installed settings file's
+    -- FontScale gives it, in thousandths (1270 in games 19 to 25 and 01R as installed), 1000 when it gives none.)
+    if krol.feature.fontScaleBySize and not (type(was) == "table" and tonumber(was[4])) then
+        local installed = tonumber((krol.installed_setting("FontScale")))
+        KrolBoot.textScale = (installed and installed > 0 and installed or 1000) / 1000
+    end
     -- (Games 19 to 25, 01R and both Dossier games: a kind of sound with no volume kept starts at the loudness the
     -- installed settings file gives, 50 when it gives none.)
     if krol.feature.volumesFromSettingsFile then KrolBoot.installedVolumes() end

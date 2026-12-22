@@ -210,7 +210,7 @@ def main(argv=None):
     p.add_argument("--quiet", action="store_true")
     p.set_defaults(func=_cmd_pack)
 
-    p = sub.add_parser("refresh", help="bring packages' engine, canonical number, features and tables up to date, without the installation")
+    p = sub.add_parser("refresh", help="bring packages' engine, canonical number and tables up to date, without the installation")
     p.add_argument("packages", nargs="+")
     p.set_defaults(func=_cmd_refresh)
 

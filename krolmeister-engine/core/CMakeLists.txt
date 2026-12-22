@@ -143,6 +143,13 @@ add_library(krolcore STATIC ${KROL_SHARED_SOURCES})
 if(KROL_EMULATION)
     target_sources(krolcore PRIVATE ${KROL_CHUNK_SOURCES})
     target_compile_definitions(krolcore PUBLIC KROL_EMULATION=1)
+    # Each title's behavior switches (data/game-features.json, see src/base/game_features.h) are put into the program
+    # as text when the build is configured, so every client and test tool carries the same table.
+    file(READ data/game-features.json KROL_GAME_FEATURES_HEX HEX)
+    string(REGEX REPLACE "([0-9a-f][0-9a-f])" "char(0x\\1)," KROL_GAME_FEATURES_BYTES "${KROL_GAME_FEATURES_HEX}")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS data/game-features.json)
+    configure_file(src/base/game_features_table.cpp.in ${CMAKE_CURRENT_BINARY_DIR}/game_features_table.cpp @ONLY)
+    target_sources(krolcore PRIVATE src/base/game_features.cpp ${CMAKE_CURRENT_BINARY_DIR}/game_features_table.cpp)
 endif()
 if(KROL_NEO)
     target_compile_definitions(krolcore PUBLIC KROL_NEO=1)

@@ -5762,7 +5762,7 @@ public:
             // screen's top-left corner and its shape back to the plain arrow (the held item's, with one in hand); here
             // the shape follows from the puzzle's own pointer each frame, and the platform makes the move where it has
             // a pointer to move.)
-            if (pointerToCorner_) e.askPointerJump(0, 0);
+            if (pointerToCorner_) e.askPointerJumpToCorner();
             picture_ = e.resources().image(image_);
             deal(e);
             page_ = 0;

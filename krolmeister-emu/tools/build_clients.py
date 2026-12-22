@@ -132,7 +132,7 @@ def build_android(version, scratch=None, debug=False, neo=False, release=True):
             clear_read_only(os.path.join(workspace.BUILD_DIRS, name))
     # (Kotlin's own folder, outside the repository: given as a full path, since the Kotlin compiler reads a relative
     # one from its own working folder; Kotlin does not make the folder itself.)
-    kotlin_dir = os.path.join(workspace.BUILD_DIRS, client, "kotlin")
+    kotlin_dir = os.path.join(workspace.DATA, "build-dirs", client, "kotlin")
     os.makedirs(os.path.join(kotlin_dir, "sessions"), exist_ok=True)
     env = dict(os.environ)
     if os.path.isdir(JAVA_HOME):
@@ -146,6 +146,11 @@ def build_android(version, scratch=None, debug=False, neo=False, release=True):
     tasks = (["assembleRelease"] if release else []) + (["assembleDebug"] if debug or not release else [])
     into = scratch or os.path.join(BUILDS, client)
     extra = (["-PkrolBuildsInto=" + into] if scratch else []) + (["-PkrolFlavor=NEO"] if neo else [])
+    # (Gradle's own folders go to the working data's build folder, which no file-syncing mirror watches: a mirrored
+    # folder keeps files open while it copies them, and Gradle then cannot clean up its output.)
+    gradle_dirs = os.path.join(workspace.DATA, "build-dirs", client)
+    os.makedirs(gradle_dirs, exist_ok=True)
+    extra.append("-PkrolGameBuildDir=" + gradle_dirs)
     # (At most KROL_JOBS compiles at once when the environment says so, on a machine shared with other work.)
     if os.environ.get("KROL_JOBS", "").isdigit():
         extra.append("-PkrolJobs=" + os.environ["KROL_JOBS"])

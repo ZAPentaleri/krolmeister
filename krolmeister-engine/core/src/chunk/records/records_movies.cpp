@@ -372,7 +372,7 @@ public:
                 e.setPointerTravelLimitOff(pointerWord_ != 1);
             }
             // (Games 10 to 15: likewise with the mark that leaves their
-            // pointer's step out; see Engine::filmPointerOff.)
+            // pointer's step out and the pointer undrawn; see Engine::filmPointerOff.)
             if (!withEndFlags_ && e.has(Feature::filmPointerMark)) {
                 pointerStepWas_ = e.filmPointerOff();
                 pointerStepTaken_ = true;

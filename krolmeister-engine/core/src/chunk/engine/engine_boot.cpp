@@ -12,6 +12,7 @@
 #include <cstring>
 
 #include "../records/records.h"
+#include "../../base/game_features.h"
 #include "../../game/leftover.h"
 
 namespace krol::game {
@@ -80,14 +81,9 @@ void Engine::readFeaturesAndRecordTypes() {
                     "the package again with the current one.");
     }
     gameCode_ = manifest["game"]["canonical"].str();
-    // The game's features and layouts, as the package lists them.
-    std::vector<std::string> listed;
-    for (const Json& n : manifest["features"].array) listed.push_back(n.str());
-    std::vector<std::pair<std::string, std::string>> layouts;
-    for (const auto& [n, value] : manifest["layouts"].object) {
-        layouts.emplace_back(n, value.type == Json::Type::Number ? std::to_string(int(value.integer(0))) : value.str());
-    }
-    features_ = Features::fromNames(listed, layouts);
+    // The game's features and layouts: the built-in game feature table's, with the package's own laid over it.
+    const GameSwitches switches = gameSwitches(manifest);
+    features_ = Features::fromNames(switches.features, switches.layouts);
     resources_.exactNames(has(Feature::exactResourceNames));
     // (Games 3 to 5: each scene frame is unpacked into a buffer fresh from the heap, so a
     // frame that unpacks short leaves leftover memory: pixels, so by DD-031 leftover.h's 16-bit

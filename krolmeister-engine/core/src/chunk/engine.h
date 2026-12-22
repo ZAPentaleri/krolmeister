@@ -480,6 +480,19 @@ public:
         pointerJumpX_ = x;
         pointerJumpY_ = y;
     }
+    // (Games 1 to 12: the system's pointer stands at the corner of the shape drawn, and the shape's hot spot, that far
+    // within it, is the point that hovers and clicks; so the places the game holds or moves the system's pointer to are
+    // the shape's corner. Games 13 to 18 hold and move the hot spot itself; game V01 by its own steps.)
+    bool pointerAtShapeCorner() const {
+        return form<PointerTable>(Layout::pointerTable) != PointerTable::renumbered && !has(Feature::bootSummaryWithPalette);
+    }
+    // The same to the screen's top-left corner: there the shape's corner, where the shape's corner is the system's
+    // pointer (see pointerAtShapeCorner), else the hot spot.
+    void askPointerJumpToCorner() {
+        int32_t w = 0, h = 0, hotX = 0, hotY = 0;
+        if (pointerAtShapeCorner()) shownPointerShape(w, h, hotX, hotY);
+        askPointerJump(hotX, hotY);
+    }
     // (Game 1) the word that leaves the pointer's step in play out, so that its travel limit
     // is not applied (see takePointerMove): cleared at every scene load, set by a secondary film as it starts unless
     // its pointer word is 1, and put back as it was when the film ends (see Movie::execute).
@@ -488,7 +501,7 @@ public:
     // (Games 10 to 15) the mark that leaves the pointer's step out in play:
     // set by a film as it starts unless its pointer word is 1 (then cleared), put back as it was when the film ends,
     // and cleared by every scene load. While it is set the step does not run: nothing is under the pointer, a click
-    // does nothing and the pointer keeps the shape it had (see handlePointer and choosePointer).
+    // does nothing, and the pointer is not drawn (see handlePointer, choosePointer and renderPointer).
     bool filmPointerOff() const { return filmPointerOff_; }
     void setFilmPointerOff(bool off) { filmPointerOff_ = off; }
     bool filmPointerOffNow() const {

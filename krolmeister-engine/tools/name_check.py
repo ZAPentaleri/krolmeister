@@ -43,6 +43,8 @@ import subprocess
 import sys
 import zipfile
 
+import game_features
+
 import workspace
 
 EMU = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # (the engine's folder)
@@ -545,7 +547,7 @@ def check_lua(pkg):
         scripts += 1
         scan(name, main, uses)
     known = entries | pkg.stems()
-    caseless = match_rules(pkg.manifest.get("features") or [])
+    caseless = match_rules(game_features.of_manifest(pkg.manifest)[0])
     out = ["scripts read: %d" % scripts] + ["script not read: " + f for f in failed]
 
     # Tables of declared names, and the three tables of names if none are declared.
@@ -605,7 +607,7 @@ def check_lua(pkg):
     # Names the engine may lack. (Besides what the scripts define by name: every name in a text of Lua the scripts
     # hold to run, and every name a text the scripts join others to begins.)
     engine_prefixes = set()
-    defined = engine_names(pkg.manifest.get("features") or [], engine_prefixes) | uses.global_writes | uses.field_defs
+    defined = engine_names(game_features.of_manifest(pkg.manifest)[0], engine_prefixes) | uses.global_writes | uses.field_defs
     for table, names in uses.declared.items():
         if table not in DECLARING:
             defined.update(names)

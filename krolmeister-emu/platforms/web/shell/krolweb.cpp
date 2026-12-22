@@ -317,14 +317,21 @@ EMSCRIPTEN_KEEPALIVE void krolweb_pointer(int x, int y, int down, int rightDown)
 }
 
 // The wheel turned, 120 a notch, more than zero turned away from the player: a scripted game's (LuaGame::wheel), and
-// games 12 to 15's text pop-ups (Engine::wheelTurned).
+// games 12 to 15's text pop-ups and games 16 to 18's scrolling panels (Engine::wheelTurned); and game 18's list boxes,
+// in lines (Engine::wheel): the turn's whole notches, toward the player more, times 3 lines a notch, as the Android
+// client gives them (a browser tells no wheel-lines setting).
 EMSCRIPTEN_KEEPALIVE void krolweb_wheel(int units) {
 #if KROL_NEO
     if (neo) neo->wheel(units);
 #endif
 #if KROL_EMULATION
     if (game) game->wheel(units);
-    if (classic) classic->wheelTurned(units);
+    if (classic) {
+        constexpr int kWheelLines = 3;
+        const int lines = (-units / 120) * kWheelLines;
+        if (lines != 0) classic->wheel(lines);
+        classic->wheelTurned(units);
+    }
 #endif
 }
 

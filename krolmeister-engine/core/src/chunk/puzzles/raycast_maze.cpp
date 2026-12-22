@@ -793,7 +793,10 @@ private:
         watchX_ = px;
         watchY_ = py;
         watchPause_ = false;
-        const int32_t jumpX = (e.boot().viewport.width() - 1) / 4, jumpY = (e.boot().viewport.height() - 1) / 2;
+        // (The jump is of the system's pointer, the shape's corner: the hot spot lands the shape's hot spot beyond.)
+        int32_t shapeW = 0, shapeH = 0, hotX = 0, hotY = 0;
+        if (e.pointerAtShapeCorner()) e.shownPointerShape(shapeW, shapeH, hotX, hotY);
+        const int32_t jumpX = (e.boot().viewport.width() - 1) / 4 + hotX, jumpY = (e.boot().viewport.height() - 1) / 2 + hotY;
         jumpX_ = jumpX - e.boot().viewport.left;
         jumpY_ = jumpY - e.boot().viewport.top;
         watchRectFromJump_ = true;

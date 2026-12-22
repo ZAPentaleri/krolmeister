@@ -11,6 +11,15 @@ Windows, browser) is a thin shell around it. For playing, see the client guides.
 | Sikes, the chunk engine (chunk scripts) | Secrets Can Kill to The Phantom of Venice (games 1 to 18), and the earliest form of the engine | The game's scenes are lists of action records. The engine recognizes each kind of record by the name the package gives it, and runs it as the original engine did. Story-dependent replies in games 1 to 11 come from the game's own program, which the package carries |
 | Christensen, the scripted engine (Lua scripts) | The two Dossier games, Secrets Can Kill Remastered, and The Haunting of Castle Malloy to Sea of Darkness (games 19 to 32) | The game's logic is compiled Lua 5.1. The engine runs those scripts, and supplies in Lua and C++ what the original program supplied: the interface, records, sound, video, physics and so on |
 
+Where the games of one engine differ, the engine is told by named **behavior switches** (features and layouts), never
+by the game's title. They are in the game feature table, `core/data/game-features.json`, built into every client and
+test tool when the build is configured; the engine finds the game there by its canonical number when the package is
+opened (`src/base/game_features.h`). A change to a title's switches is a change to that file and a new build: packages
+need not be made again. A package may lay a table of its own over the built-in one, in its manifest's `game_features`
+(the same form; the packager writes it empty), to change its game's switches; see
+[package-format.md](spec/package-format.md), "Behavior switches". `python tools/game_features.py TITLE` (or `PACKAGE.krolpkg`) prints
+a title's switches as the engine resolves them, and `krolassets <package> --switches` prints the engine's own.
+
 Both kinds show the game as the original did (the classic view). The Android client also has a modern view for the
 main-series games, which adapts the same game to a phone.
 
@@ -62,6 +71,7 @@ the game).
 ```text
 krolmeister-engine/
   core/                 the engine: no platform's code
+    data/               the game feature table (game-features.json): each title's behavior switches
     src/base/, src/archive/, src/media/
                         bytes and files, archives and packages, pictures, sound and video decoding
     src/game/           what both engines use: sound mixing, awards, the record reader, drawing, resources, typefaces
@@ -147,7 +157,10 @@ Checks the asset side of a package: decodes a spread of everything in it and rep
 
 ```sh
 krolassets <package> [--all] [--sample N]
+krolassets <package> --switches
 ```
+
+With `--switches` it prints only the game's behavior switches as the engine resolves them (`feature NAME`, `layout NAME VALUE`).
 
 ### kroltouch
 

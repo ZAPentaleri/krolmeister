@@ -1,7 +1,7 @@
 # The browser client
 
 How to use the browser client, a web page that plays a package from your computer, and the other builds of the page. The
-page is `Krolmeister-0.35.10-web.html`, from this repository's Releases page on GitHub (built from source, it is in
+page is `Krolmeister-0.35.11-web.html`, from this repository's Releases page on GitHub (built from source, it is in
 `builds/web/`; see [engine.md](engine.md)). It is one file, about 12 MB, with the engine inside it, and it works opened
 straight from the disk, with no server. The package is read where it lies; nothing is uploaded and nothing is sent
 anywhere.
@@ -50,6 +50,14 @@ The start screen has **Text in all games**: *Original* (the default), the games 
 the screen's own resolution (the picture's size on the page times the device's pixel ratio), so that they stay sharp
 when the picture is enlarged. Each game opened before can follow that or have its own. The choice takes effect when a
 game is begun, and is kept by the browser as the choices above are.
+
+## Keys
+
+The games take their keys as in the originals. A browser keeps some key combinations for itself, though, and never
+passes them to the page: Ctrl+Shift+Tab, which turns on the makers' developer or cheat mode in many of the games, is
+one. In Chrome and Edge the page asks for those keys while a game is played (keyboard lock), which the browser grants
+only while the page is shown full screen. Outside full screen, and in browsers without keyboard lock (Firefox,
+Safari), the developer and cheat modes cannot be reached in the browser client; the Windows client has them.
 
 ## In the background
 

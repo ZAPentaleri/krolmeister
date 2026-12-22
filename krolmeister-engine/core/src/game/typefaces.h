@@ -47,6 +47,12 @@ public:
     // about a point thick that falls across two rows or columns (t's bar, a thin stem) at its strongest point. Off
     // unless set; set for games 16 to 18 in Engine::loadPanels and for the Lua games in LuaGame::LuaGame.
     void d3dxFonts(bool on) { d3dx_ = on; }
+    // On, wrapped text breaks as the games' interface library breaks a text control's words: a line may end after a
+    // space or a hyphen, and a character that takes the line, its trailing spaces counted, past the room (the
+    // rectangle's width less one point) moves the line's end back to the last such place before it, so a space or
+    // hyphen that does not fit goes to the next line; a word with no such place before it stays on its line. Off unless
+    // set; set with d3dxFonts for the Lua games that draw with D3DX fonts.
+    void libraryBreaks(bool on) { libraryBreaks_ = on; }
     // The player's text setting (see TextLook): smoothed, every letter is drawn gray-edged at every height, whatever
     // the rule above; native, as the original look, each letter also kept with the picture (Surface::letters). The
     // original look unless set.
@@ -90,6 +96,7 @@ private:
     std::unique_ptr<Faces> faces_;
     bool ansi_ = false;  // (see ansiPage)
     bool d3dx_ = false;  // (see d3dxFonts)
+    bool libraryBreaks_ = false;  // (see libraryBreaks)
     TextLook look_ = TextLook::original;  // (see look)
     mutable bool cyrillic_ = false;  // (see Narrow)
 };

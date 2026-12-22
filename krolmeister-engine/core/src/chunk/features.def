@@ -7,12 +7,12 @@
 //     FORM(name, Type)
 // and one row per form type, listing its values' names (the engine's enum class Type, none first):
 //     FORM_TYPE(Type, value, value, ...)
-// A package lists the features its game has and its layouts (the manifest's "features" and "layouts", written by the
-// packager): a number for a LAYOUT, the value's name for a FORM; a feature it does not list is off, a layout it does
-// not list is 0 (a form none). Forms are asked by name (Engine::form), never by their order.
+// The game feature table (data/game-features.json, src/base/game_features.h) gives each title's features and layouts:
+// a number for a LAYOUT, the value's name for a FORM; a feature it does not give is off, a layout it does not give is
+// 0 (a form none). Forms are asked by name (Engine::form), never by their order.
 // Kept in the order the features were named.
 
-// The pointer's step is left out while a film's mark is set (see filmPointerOffNow).
+// The pointer's step is left out, and the pointer not drawn, while a film's mark is set (see filmPointerOffNow).
 FEATURE(filmPointerMark)
 // Only the records' own words turn the main-rendering word on and off (see rendersByRecordWords).
 FEATURE(rendersByRecordWords)

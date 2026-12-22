@@ -49,7 +49,7 @@ in the log saying where; the next frame goes on as usual.
 
 ## Start-up
 
-The package's features and layouts are given to the prelude as `krol.feature` and `krol.layout` (each by its
+The game's features and layouts (the game feature table's, see [package-format.md](package-format.md)) are given to the prelude as `krol.feature` and `krol.layout` (each by its
 name), and the game's canonical number as `krol.game`. `krol_start` is called with the start-up scripts, run in this
 order:
 

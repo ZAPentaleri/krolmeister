@@ -168,31 +168,55 @@ function KrolBoot.pointerShape(x, y)
         local own = KrolBoot.namedPanelShape(plain)
         if own ~= nil then return own end
     end
-    local shape, best = nil, nil
+    local shape = nil
     -- (Games 26 to 32, as games 26 and 31 do it: the scene's cursor pass, see `KrolBoot.cursorPass`.)
     if KrolBoot.cursorPass then
         shape = KrolBoot.cursorPass(x, y)
     elseif not swallowed then
         -- (The first Dossier game: its streams all lie in one layer, so every one hears it; see
         -- `krol.feature.streamInputLayers`.)
+        -- (The handlers are asked from the nearest, those equally near the last made first: a scripted record
+        -- (`AR:Override`) answers with what its `ChangeCursor` gives, if anything; a place with its `cursor` while
+        -- the pointer is on it. The first to answer gives the shape.)
         local layerFrom = krol.feature.streamLayers and KrolBoot.captureFrom(false) or nil
+        local list = {}
         for k = 1, #streams do
             local st = streams[k]
             if KrolBoot.hears(k, layerFrom) and not (st.paused or st.held) then
                 for i = 1, #st.records do
-                    local r = krol.backing(st.records[i])
-                    if r.krolActive and not r.done and type(r.cursor) == "table" and placed(r) then
-                        local px, py = x, y
-                        local m = r.transform
-                        if getmetatable(m) == Matrix and not (m.a == 1 and m.b == 0 and m.c == 0 and m.d == 1 and m.tx == 0 and m.ty == 0) then
-                            local inv = m:Inverse()
-                            px, py = x * inv.a + y * inv.c + inv.tx, x * inv.b + y * inv.d + inv.ty
-                        end
-                        local z = KrolBoot.ownDepth(r) + KrolBoot.streamShare(k)
-                        if onPlace(r, px, py) and (best == nil or z >= best) then
-                            shape, best = r.cursor, z
-                        end
+                    local u = st.records[i]
+                    local r = krol.backing(u)
+                    if r.krolActive and not r.done and ((r.kind == "Override" and type(r.ChangeCursor) == "function")
+                                                       or (type(r.cursor) == "table" and placed(r))) then
+                        list[#list + 1] = { u = u, r = r, st = st, z = KrolBoot.ownDepth(r) + KrolBoot.streamShare(k), made = k * 1e5 + i }
                     end
+                end
+            end
+        end
+        table.sort(list, function(a, b)
+            if a.z ~= b.z then return a.z > b.z end
+            return a.made > b.made
+        end)
+        for _, e in ipairs(list) do
+            local r = e.r
+            if r.kind == "Override" and type(r.ChangeCursor) == "function" then
+                local was = KrolBoot.enterStreamScene and KrolBoot.enterStreamScene(e.st)
+                local ok, answer = pcall(r.ChangeCursor, e.u, Point:New(x, y), mouseIn)
+                if KrolBoot.leaveStreamScene then KrolBoot.leaveStreamScene(was) end
+                if ok and type(answer) == "table" then
+                    shape = answer
+                    break
+                end
+            elseif type(r.cursor) == "table" then
+                local px, py = x, y
+                local m = r.transform
+                if getmetatable(m) == Matrix and not (m.a == 1 and m.b == 0 and m.c == 0 and m.d == 1 and m.tx == 0 and m.ty == 0) then
+                    local inv = m:Inverse()
+                    px, py = x * inv.a + y * inv.c + inv.tx, x * inv.b + y * inv.d + inv.ty
+                end
+                if onPlace(r, px, py) then
+                    shape = r.cursor
+                    break
                 end
             end
         end

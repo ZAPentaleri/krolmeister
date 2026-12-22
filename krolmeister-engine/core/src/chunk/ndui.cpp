@@ -1419,10 +1419,13 @@ const Panels::TextLayout& Panels::layOut(const std::string& text, const Font& fo
         if (run.empty()) runStart = i;
         const char c = text[i++];
         run += font.upper && uint8_t(c) < 0x80 ? char(std::toupper(uint8_t(c))) : c;
-        if (breakChar(c)) saved = {true, i, run.size(), runId, pen.underline};
         // (A space never makes the face's measure take another line, so the run is measured again only after others.
-        // Games 16 to 18: by their own measure, at every character; see moreThanOneLine.)
+        // Games 16 to 18: by their own measure, at every character; see moreThanOneLine. They mark a place to break
+        // only after the run with the character has been measured, so a character that takes the run past the room
+        // breaks the line at the place before it, never at itself: a hyphen or space that does not fit goes to the
+        // next line, as the second hyphen of "--" can.)
         const bool ownMeasure = markup_ != PanelLibrary::none && wrap;
+        if (!ownMeasure && breakChar(c)) saved = {true, i, run.size(), runId, pen.underline};
         if (saved.valid && (ownMeasure ? moreThanOneLine(run, right - pen.x) : c != ' ' && measured(run, right - pen.x, wrap, nullptr) > 1)) {
             if (saved.runId == runId) {
                 run.resize(saved.length);
@@ -1438,6 +1441,8 @@ const Panels::TextLayout& Panels::layOut(const std::string& text, const Font& fo
             i = saved.pos;
             // (The place is used once, so the reading always moves on.)
             saved.valid = false;
+        } else if (ownMeasure && breakChar(c)) {
+            saved = {true, i, run.size(), runId, pen.underline};
         }
     }
     queue();

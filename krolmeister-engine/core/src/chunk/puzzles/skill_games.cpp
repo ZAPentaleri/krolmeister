@@ -3548,7 +3548,7 @@ public:
     void execute(Engine& e) override {
         const uint32_t now = e.totalTimeMs();
         if (state == State::Begin) {
-            if (pointerToCorner_) e.askPointerJump(0, 0);  // (as the memory game's start)
+            if (pointerToCorner_) e.askPointerJumpToCorner();  // (as the memory game's start)
             picture_ = e.resources().image(image_);
             cleared_.fill(false);
             scores_.fill(0);
@@ -4152,7 +4152,7 @@ public:
     void execute(Engine& e) override {
         const uint32_t now = e.totalTimeMs();
         if (state == State::Begin) {
-            if (pointerToCorner_) e.askPointerJump(0, 0);  // (as the memory game's start)
+            if (pointerToCorner_) e.askPointerJumpToCorner();  // (as the memory game's start)
             picture_ = e.resources().has(image_) ? e.resources().image(image_) : nullptr;
             for (size_t i = 0; i < 3; ++i) {
                 screen_[i] = e.resources().has(screenImage_[i]) ? e.resources().image(screenImage_[i]) : nullptr;

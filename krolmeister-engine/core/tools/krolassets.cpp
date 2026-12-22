@@ -3,8 +3,10 @@
 // Command-line check of the asset pipeline: opens a package and decodes its contents.
 //
 //   krolassets <package> [--all] [--sample N]
+//   krolassets <package> --switches
 //
-// Without --all it decodes a spread of N items of each kind (default 40).
+// Without --all it decodes a spread of N items of each kind (default 40). With --switches it prints only the game's
+// behavior switches as the engine resolves them (src/base/game_features.h): "feature NAME" and "layout NAME VALUE".
 #include <algorithm>
 #include <chrono>
 #include <sstream>
@@ -21,6 +23,7 @@
 #include <vector>
 
 #include "chunk/exelogic.h"
+#include "base/game_features.h"
 #include "base/json.h"
 #include "media/media.h"
 #include "archive/package.h"
@@ -86,6 +89,12 @@ int main(int argc, char** argv) {
     int failures = 0;
     try {
         GamePackage package(openFile(argv[1]));
+        if (argc > 2 && !std::strcmp(argv[2], "--switches")) {
+            const GameSwitches switches = gameSwitches(package.manifest());
+            for (const std::string& n : switches.features) std::printf("feature %s\n", n.c_str());
+            for (const auto& [n, value] : switches.layouts) std::printf("layout %s %s\n", n.c_str(), value.c_str());
+            return 0;
+        }
         const GameInfo& info = package.info();
         std::printf("%s (%d) [%s], %zu files, made by %s\n", info.title.c_str(), info.year, info.id.c_str(),
                     package.zip().members().size(), info.createdBy.c_str());

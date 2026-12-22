@@ -10,8 +10,9 @@ Krolmeister runs every game it supports on one of two engines:
   Secrets Can Kill Remastered and games 19 to 32. Named for Peter Christensen, Lead Programmer in game 32's own credits,
   who brought Lua to the series in 2008.
 
-A package names its engine (the manifest's `engine`), and lists the behaviors its game has and the forms of what it
-reads (its `features` and `layouts`; see [spec/package-format.md](spec/package-format.md)). Every difference between
+A package names its engine (the manifest's `engine`); the behaviors its game has and the forms of what it reads (its
+features and layouts) are in the engine's game feature table, `krolmeister-engine/core/data/game-features.json`, found
+by the game's canonical number (see [spec/package-format.md](spec/package-format.md), "Behavior switches"). Every difference between
 the games of one engine is such a named feature or layout, never a test of the game's title or of an engine version.
 Engines have no versions and no ranges of games.
 
@@ -117,4 +118,5 @@ enumerations script appears only in 22, Secrets Can Kill Remastered and 23; and 
 3. List what it asks for that the engine lacks (new script objects, methods, record kinds), and whether any of it
    is a difference in a basic model (how scenes, streams or the interface work) rather than an addition.
 4. The packager learns to recognize its data's form, and the differences between it and the games before it are
-   given as named features and layouts in its package (the packager's `features.py`), never by its title.
+   given as named features and layouts in the engine's game feature table (`krolmeister-engine/core/data/game-features.json`),
+   never by its title.

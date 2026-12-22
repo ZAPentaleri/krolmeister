@@ -67,13 +67,13 @@ Features Features::fromNames(const std::vector<std::string>& names, const std::v
     for (const std::string& n : names) {
         size_t i = 0;
         while (i < size_t(Feature::count) && n != kNames[i]) ++i;
-        if (i == size_t(Feature::count)) throw Error("The package names a feature this engine does not know: " + n);
+        if (i == size_t(Feature::count)) throw Error("The game feature table names a feature this engine does not know: " + n);
         out.bits_[i] = true;
     }
     for (const auto& [n, text] : layouts) {
         size_t i = 0;
         while (i < size_t(Layout::count) && n != kLayoutNames[i]) ++i;
-        if (i == size_t(Layout::count)) throw Error("The package names a layout this engine does not know: " + n);
+        if (i == size_t(Layout::count)) throw Error("The game feature table names a layout this engine does not know: " + n);
         out.layouts_[i] = layoutFromText(kLayoutValueNames[i], n, text);
     }
     return out;
