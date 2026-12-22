@@ -235,12 +235,9 @@ local function interfaceDrawAll(sx, sy, down)
                             picture(w.overlay, boxAt(w.overlay), isValue(tint) and tint or nil)
                         end
                     elseif w.kind == "Bg" and w.panel.scrolls and krol.feature.scrollPanelBgControl then
-                        -- (Games 22 to 25 and 01R, as game 22's interface does, and games 19, 20 and 21 and the Dossier
-                        -- games: a scrolling panel's background is a control like the others, drawn moved by the scroll
-                        -- and within the panel's window.)
-                        local dy = w.panel.scrolled or 0
-                        if within and not KrolBoot.wholeIn then krol.clip(within.left, within.top, within.right, within.bottom) end
-                        picture(w.overlay, Rect:New(o.left, o.top - dy, o.right, o.bottom - dy), nil)
+                        -- (Games 19 to 25, 01R and the Dossier games: a scrolling panel's background is a control like
+                        -- the others, but its picture is not drawn: the original's task list shows its window's picture
+                        -- only from the panel round it, not again scaled into the list.)
                     elseif w.kind == "EditBox" and krol.feature.controlsFade then
                         -- (Games 19 to 22 and the Dossier games: while shown, the text box's picture closes 1 - 0.7^(30
                         -- x the frame's seconds) of the way toward its normal color whatever its state, from clear at

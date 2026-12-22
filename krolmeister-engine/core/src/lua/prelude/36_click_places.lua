@@ -82,6 +82,9 @@ function work.NavLogic(u, r, dt)
             x, y = x * inv.a + y * inv.c + inv.tx, x * inv.b + y * inv.d + inv.ty
         end
         local over = onPlace(r, x, y)
+        -- (Game 19: a place works out whether the pointer is over it at each of its updates, so the pointer takes its shape
+        -- while over it, as the knocker's hand on the castle door shows in the original.)
+        if krol.feature.placeHoverInWork then r.mouseOver = over end
         -- (Games 20 to 25, 01R and the second Dossier game, as the original does: a place knows whether the pointer is over it (`mouseOver`),
         -- set as it is told of a pointer move (see `KrolBoot.pointerMove`, which also calls a held push button's `OnUp`
         -- and `OnDown` as it slides off and back on). One whose `mouseMode` is "OnDownAndUp" is a push button: pressed

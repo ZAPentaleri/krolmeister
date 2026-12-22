@@ -408,6 +408,8 @@ FEATURE(movieSpanFitted)
 FEATURE(volumesFromSettingsFile)
 // A text is drawn moved by its transform's translation, so one hanging on a transformer follows it.
 FEATURE(textFollowsTransform)
+// A place works out whether the pointer is over it (its mouseOver) at each of its updates.
+FEATURE(placeHoverInWork)
 FEATURE(filmOwnSize)
 // A Bink 2 film given no onScreen (or an empty one) is shown at the place its file keeps at its end, its source that
 // place's size from the frame's top left.
@@ -951,7 +953,7 @@ FEATURE(scrollBarAsListBar)
 FEATURE(scrollBarWholeState)
 // A check box's mark lies a quarter of its font's height below the place's top, the room halved toward zero.
 FEATURE(checkMarkByFontHeight)
-// A scrolling panel's background is a control like the others, moved by the scroll.
+// A scrolling panel's background is a control like the others, moved by the scroll; its picture is not drawn.
 FEATURE(scrollPanelBgControl)
 // A read-out shows the text its value was written into.
 FEATURE(readOutShowsWritten)
