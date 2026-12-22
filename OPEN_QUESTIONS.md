@@ -81,6 +81,11 @@ proved wrong often enough that such points are treated as unconfirmed too.
   same decisions as a table, which the packager adds to the package when the program gives none; the game program
   from an original disc, given with `--executable`, works as well. The supplement holds only logic (sound names as
   references, tests and scenes), no dialogue, and ships beside the packager, which finds it there by itself.
+- **Native-resolution text** (the text setting's third choice). Seen in headless pictures only (games 16, 19 and 22 at
+  two and three times): not yet on a phone or in the Windows or browser window. Open: how long the Android client
+  takes to enlarge each frame itself with it on (the system enlarges it otherwise); letters inside a picture the game
+  enlarges or blends itself (games 22 to 25's scene, a held frame's copy) stay as the game drew them; NEO games keep
+  their smoothed text; the browser and Windows clients take the choice when a game is begun, Android at once.
 
 ## The bar, the notebook and the phone
 

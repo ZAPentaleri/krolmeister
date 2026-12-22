@@ -32,7 +32,7 @@ void giveSettings(game::Engine& engine, const OpeningSettings& settings, std::st
     engine.setClockFormat24(settings.clockFormat24);
     engine.setSetupDrift(settings.setupDrift);
     engine.setLibraryAudio(settings.libraryOriginal);
-    engine.setSmoothText(settings.smoothText);
+    engine.setTextLook(settings.textLook);
     // (Games 10 to 13 offer their brightness only full screen, as the originals do.)
     if (settings.enableGamma) engine.setEnableGamma(*settings.enableGamma);
     if (settings.fullScreen) engine.setFullScreen(*settings.fullScreen);
@@ -97,7 +97,7 @@ OpenedGame openGame(const std::shared_ptr<GamePackage>& package, const OpeningSe
     game.awards().setPictures(settings.awardPictures);
     if (settings.showPointer) game.showPointer(*settings.showPointer);
     game.setBonusEdition(settings.bonusEdition);
-    game.setSmoothText(settings.smoothText);
+    game.setTextLook(settings.textLook);
     if (settings.seedChanceFromClock) game.seedChanceFromClock();
     if (settings.windowMode) game.setWindowMode(*settings.windowMode);
     game.setDebugOutput(settings.debugOutput);

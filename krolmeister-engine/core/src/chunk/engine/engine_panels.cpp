@@ -183,6 +183,7 @@ void Engine::composePanels() {
     // on the screen, and that sprite's begin sets the linear filter, which mixes the four nearest), then the panels
     // over it.
     if (panelScreen_.width != kPanelWidth || panelScreen_.height != kPanelHeight) panelScreen_.resize(kPanelWidth, kPanelHeight);
+    panelScreen_.letters.clear();  // (drawn afresh: see Typefaces::look)
     const int32_t sw = screen_.width, sh = screen_.height;
     for (int32_t y = 0; y < kPanelHeight; ++y) {
         const int64_t fy = std::max<int64_t>(0, (int64_t(y) * 2 + 1) * sh * 128 / kPanelHeight - 128);

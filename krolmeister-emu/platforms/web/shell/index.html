@@ -87,15 +87,18 @@
   <p>Bonus Edition Content: the extras the games' Special and Bonus Editions had (games on Nancy's phone,
      an extra award, outtakes and more). Takes effect when a game is begun.</p>
   <label class="row"><input id="bonusAll" type="checkbox"> Bonus Edition Content in all games (unless set for a game below)</label>
-  <!-- Smooth text (DD-033): off for every game unless switched on here; each game opened before can follow that or
-       be set on or off for itself. -->
-  <p>Smooth text: letters drawn with soft edges at every size. Off, each game draws its text as the original did.
-     Takes effect when a game is begun.</p>
-  <label class="row"><input id="smoothAll" type="checkbox"> Smooth text in all games (unless set for a game below)</label>
+  <!-- Text (DD-033): the original look for every game unless another is chosen here; each game opened before can
+       follow that or be set for itself. -->
+  <p>Text: Original, each game draws its text as the original did. Smoothed, letters drawn with soft edges at every
+     size. Native resolution, the same words in the same places drawn at the screen's own resolution, so that they stay
+     sharp when the game is enlarged (the games' own lettered pictures stay as they are). Takes effect when a game is
+     begun.</p>
+  <label class="row">Text in all games (unless set for a game below):
+    <select id="textAll"><option value="0">Original</option><option value="1">Smoothed</option><option value="2">Native resolution</option></select></label>
   <!-- Each game's own settings, for every game opened before: its Bonus Edition Content, and its award pictures
        (off unless chosen; when on, each picture is offered as a download). -->
   <p>Each game's own settings: its Bonus Edition Content, its award pictures (a picture of each award screen,
-     as the original game wrote one, offered as a download) and its smooth text. The games with a sound library of their own also have
+     as the original game wrote one, offered as a download) and its text. The games with a sound library of their own also have
      two more, shown once the game has been opened here: volume drift (the original cut each volume to a whole number
      as its set-up page was left, so a volume could come back one lower at each visit; off unless chosen) and audio
      quality (as the original: the sound as the game's own library made it, 8 bits at 22,050 samples a second; or

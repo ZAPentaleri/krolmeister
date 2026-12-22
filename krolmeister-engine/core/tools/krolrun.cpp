@@ -164,11 +164,11 @@ using krol::tools::savePng;
 // folder "fonts" where this is run, or the source tree's third_party/fonts beside the program's own folder or above it
 // (a copy of this program in a scratch folder under the project). With none found, texts measure nothing (a tooltip,
 // sized by its text, then never shows), so that is said at the start.
-// KROL_SMOOTH_TEXT=1: the player's "Smooth text" setting on (DD-033).
+// KROL_TEXT_LOOK=original|smoothed|native (or KROL_SMOOTH_TEXT=1, smoothed): the player's text setting (DD-033).
 std::vector<std::string> fontsFolders;
 void giveTypefaces(Engine& engine) {
     if (!engine.wantsTypefaces()) return;
-    if (const char* smooth = std::getenv("KROL_SMOOTH_TEXT")) engine.setSmoothText(std::strcmp(smooth, "0") != 0);
+    if (const auto look = krol::tools::askedTextLook()) engine.setTextLook(*look);
     size_t given = 0;
     for (const krol::lua::StandInFont& face : krol::lua::kStandInFonts) {
         for (const std::string& folder : fontsFolders) {

@@ -416,7 +416,7 @@ int playCommand(int argc, char** argv) {
     if (soundOff()) game.mixer().setGameClock(true);  // (KROL_SOUND_OFF=1, see soundOff)
     // (KROL_BONUS=0: the player's "Bonus Edition Content" setting off, DD-025.)
     if (const char* bonus = std::getenv("KROL_BONUS")) game.setBonusEdition(std::strcmp(bonus, "0") != 0);
-    if (const char* smooth = std::getenv("KROL_SMOOTH_TEXT")) game.setSmoothText(std::strcmp(smooth, "0") != 0);
+    if (const auto look = krol::tools::askedTextLook()) game.setTextLook(*look);
     // (real sound only when it is to be written out)
     game.resources().setSilent(std::getenv("KROL_SOUND") == nullptr);
     // (KROL_POINTER, if set, has the game's own pointer drawn into the screens kept.)
@@ -682,7 +682,7 @@ int serveCommand(char** argv) {
     if (soundOff()) game.mixer().setGameClock(true);  // (KROL_SOUND_OFF=1, see soundOff)
     // (KROL_BONUS=0: the player's "Bonus Edition Content" setting off, DD-025.)
     if (const char* bonus = std::getenv("KROL_BONUS")) game.setBonusEdition(std::strcmp(bonus, "0") != 0);
-    if (const char* smooth = std::getenv("KROL_SMOOTH_TEXT")) game.setSmoothText(std::strcmp(smooth, "0") != 0);
+    if (const auto look = krol::tools::askedTextLook()) game.setTextLook(*look);
     game.resources().setSilent(std::getenv("KROL_SOUND") == nullptr);
     if (std::getenv("KROL_POINTER")) game.showPointer(true);
     if (const char* saves = std::getenv("KROL_SAVES")) game.setSaveFolder(saves);
@@ -958,7 +958,7 @@ int replayCommand(int argc, char** argv) {
     if (soundOff()) game.mixer().setGameClock(true);  // (KROL_SOUND_OFF=1, see soundOff)
     // (KROL_BONUS=0: the player's "Bonus Edition Content" setting off, DD-025.)
     if (const char* bonus = std::getenv("KROL_BONUS")) game.setBonusEdition(std::strcmp(bonus, "0") != 0);
-    if (const char* smooth = std::getenv("KROL_SMOOTH_TEXT")) game.setSmoothText(std::strcmp(smooth, "0") != 0);
+    if (const auto look = krol::tools::askedTextLook()) game.setTextLook(*look);
     // (real sound only when it is to be written out)
     game.resources().setSilent(std::getenv("KROL_SOUND") == nullptr);
     if (const char* saves = std::getenv("KROL_SAVES")) game.setSaveFolder(saves);
@@ -1130,7 +1130,7 @@ int sweepCommand(int argc, char** argv) {
     if (soundOff()) game.mixer().setGameClock(true);  // (KROL_SOUND_OFF=1, see soundOff)
     // (KROL_BONUS=0: the player's "Bonus Edition Content" setting off, DD-025.)
     if (const char* bonus = std::getenv("KROL_BONUS")) game.setBonusEdition(std::strcmp(bonus, "0") != 0);
-    if (const char* smooth = std::getenv("KROL_SMOOTH_TEXT")) game.setSmoothText(std::strcmp(smooth, "0") != 0);
+    if (const auto look = krol::tools::askedTextLook()) game.setTextLook(*look);
     // (real sound only when it is to be written out)
     game.resources().setSilent(std::getenv("KROL_SOUND") == nullptr);
     for (const krol::lua::StandInFont& face : krol::lua::kStandInFonts) {

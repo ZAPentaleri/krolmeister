@@ -126,9 +126,9 @@ public:
     // Whether the game's Special or Bonus Edition content is shown (DD-025): the player's "Bonus Edition Content"
     // setting, for all games or this one. On unless the platform says otherwise; set before start().
     void setBonusEdition(bool on) { bonusEdition_ = on; }
-    // The player's "Smooth text" setting (DD-033), for all games or this one: see game::Typefaces::smooth. Off
+    // The player's text setting (DD-033), for all games or this one: see game::Typefaces::look. The original look
     // unless the platform says otherwise.
-    void setSmoothText(bool on);
+    void setTextLook(game::TextLook look);
     // Seeds the scripts' chance from the clock, as the first Dossier game does once as it starts (the C library seeded
     // with the time, so its picks differ from sitting to sitting). The platforms call it, before start(), for a game a
     // player plays; the test tools never do, so their runs keep their fixed seed. Only for the games that do so (D01);

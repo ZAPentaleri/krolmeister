@@ -13,6 +13,98 @@ void Surface::resize(int32_t w, int32_t h, uint32_t fillColor) {
     width = std::max(w, 0);
     height = std::max(h, 0);
     pixels.assign(size_t(width) * size_t(height), fillColor);
+    letters.clear();
+}
+
+namespace {
+
+// Two letters drawn by the same face, glyph, size and color at the same point.
+bool sameLetter(const Letter& a, const Letter& b) {
+    return a.shapes == b.shapes && a.glyph == b.glyph && a.scaleX == b.scaleX && a.scaleY == b.scaleY && a.x == b.x && a.y == b.y &&
+           std::equal(a.color, a.color + 4, b.color);
+}
+
+// Whether the letter still shows anywhere it changed a point of the picture.
+bool letterShows(const Letter& l, const Surface& s) {
+    for (int32_t y = l.box.top; y < l.box.bottom; ++y) {
+        for (int32_t x = l.box.left; x < l.box.right; ++x) {
+            const size_t i = size_t(y - l.box.top) * size_t(l.box.width()) + size_t(x - l.box.left);
+            if (l.before[i] != l.after[i] && l.showsAt(x, y, s.pixels[size_t(y) * size_t(s.width) + size_t(x)])) return true;
+        }
+    }
+    return false;
+}
+
+// The letters src holds carried into dst by a blit of the source area s to the area d of dst (dstBefore: d's points
+// before the blit, row by row): each letter where it shows in src, what lies under it laid over dst's points as they
+// were.
+void carryLetters(Surface& dst, const Rect& d, const std::vector<uint32_t>& dstBefore, const Surface& src, int32_t sx, int32_t sy) {
+    const int32_t ox = d.left - sx, oy = d.top - sy;
+    std::vector<Letter> carried;
+    for (const Letter& l : *src.letters.get()) {
+        const Rect to = l.box.moved(ox, oy).clipped(d);
+        if (to.empty()) continue;
+        Letter n;
+        n.shapes = l.shapes;
+        n.glyph = l.glyph;
+        n.scaleX = l.scaleX;
+        n.scaleY = l.scaleY;
+        n.x = l.x + ox;
+        n.y = l.y + oy;
+        std::copy(l.color, l.color + 4, n.color);
+        n.box = to;
+        const size_t count = size_t(to.width()) * size_t(to.height());
+        n.before.resize(count);
+        n.after.resize(count);
+        n.shown.resize(count);
+        bool any = false;
+        for (int32_t y = to.top; y < to.bottom; ++y) {
+            for (int32_t x = to.left; x < to.right; ++x) {
+                const size_t i = size_t(y - to.top) * size_t(to.width()) + size_t(x - to.left);
+                const int32_t px = x - ox, py = y - oy;
+                const size_t li = size_t(py - l.box.top) * size_t(l.box.width()) + size_t(px - l.box.left);
+                const uint32_t was = dstBefore[size_t(y - d.top) * size_t(d.width()) + size_t(x - d.left)];
+                const uint32_t now = dst.pixels[size_t(y) * size_t(dst.width) + size_t(x)];
+                const bool shows = l.showsAt(px, py, src.pixels[size_t(py) * size_t(src.width) + size_t(px)]);
+                n.after[i] = now;
+                n.before[i] = shows ? overPoint(l.before[li], was) : now;
+                n.shown[i] = shows ? 1 : 0;
+                any = any || (shows && n.before[i] != now);
+            }
+        }
+        if (any) carried.push_back(std::move(n));
+    }
+    if (carried.empty()) return;
+    std::vector<Letter>& list = dst.letters.list();
+    for (Letter& n : carried) {
+        list.erase(std::remove_if(list.begin(), list.end(), [&](const Letter& o) { return sameLetter(o, n); }), list.end());
+        list.push_back(std::move(n));
+    }
+}
+
+}  // namespace
+
+void keepLetter(Surface& s, Letter letter) {
+    std::vector<Letter>& list = s.letters.list();
+    // (A letter drawn over another that still shows: what lies under both is the first one's, and the first is left
+    // as the new one leaves it, still showing.)
+    for (Letter& o : list) {
+        const Rect both = o.box.clipped(letter.box);
+        if (both.empty()) continue;
+        for (int32_t y = both.top; y < both.bottom; ++y) {
+            for (int32_t x = both.left; x < both.right; ++x) {
+                const size_t i = size_t(y - letter.box.top) * size_t(letter.box.width()) + size_t(x - letter.box.left);
+                const size_t oi = size_t(y - o.box.top) * size_t(o.box.width()) + size_t(x - o.box.left);
+                if (!o.showsAt(x, y, letter.before[i])) continue;
+                o.after[oi] = letter.after[i];
+                letter.before[i] = o.before[oi];
+            }
+        }
+    }
+    list.erase(std::remove_if(list.begin(), list.end(), [&](const Letter& o) { return sameLetter(o, letter); }), list.end());
+    // (Letters long covered are let go now and then.)
+    if (list.size() >= 4096) list.erase(std::remove_if(list.begin(), list.end(), [&](const Letter& o) { return !letterShows(o, s); }), list.end());
+    list.push_back(std::move(letter));
 }
 
 Surface toSurface(const Image& image, bool keyed) {
@@ -103,6 +195,13 @@ void blit(Surface& dst, int32_t dx, int32_t dy, const Surface& src, Rect srcRect
     if (d.empty()) return;
     const int32_t sx = s.left + (d.left - dx);
     const int32_t sy = s.top + (d.top - dy);
+    std::vector<uint32_t> before;
+    const bool carry = src.letters.any() && &src != &dst;
+    if (carry) {
+        before.resize(size_t(d.width()) * size_t(d.height()));
+        for (int32_t y = 0; y < d.height(); ++y)
+            std::memcpy(&before[size_t(y) * size_t(d.width())], &dst.pixels[size_t(d.top + y) * dst.width + d.left], size_t(d.width()) * 4);
+    }
     for (int32_t y = 0; y < d.height(); ++y) {
         const uint32_t* in = &src.pixels[size_t(sy + y) * src.width + sx];
         uint32_t* out = &dst.pixels[size_t(d.top + y) * dst.width + d.left];
@@ -112,15 +211,12 @@ void blit(Surface& dst, int32_t dx, int32_t dy, const Surface& src, Rect srcRect
             if (a == 255) {
                 out[x] = p;
             } else if (a != 0) {
-                const uint32_t q = out[x];
                 // (Each color on its own: divided together, what is left over from one spills into the next.)
-                const uint32_t r = ((p & 0xFFu) * a + (q & 0xFFu) * (255 - a)) / 255;
-                const uint32_t g = (((p >> 8) & 0xFFu) * a + ((q >> 8) & 0xFFu) * (255 - a)) / 255;
-                const uint32_t b = (((p >> 16) & 0xFFu) * a + ((q >> 16) & 0xFFu) * (255 - a)) / 255;
-                out[x] = 0xFF000000u | (b << 16) | (g << 8) | r;
+                out[x] = overPoint(p, out[x]);
             }
         }
     }
+    if (carry) carryLetters(dst, d, before, src, sx, sy);
 }
 
 void blitAdded(Surface& dst, int32_t dx, int32_t dy, const Surface& src, Rect srcRect, const Rect& clip, uint32_t amount) {
@@ -151,6 +247,16 @@ void blitAdded(Surface& dst, int32_t dx, int32_t dy, const Surface& src, Rect sr
 
 void fill(Surface& dst, Rect area, uint32_t color) {
     const Rect d = area.clipped(dst.bounds());
+    if (dst.letters.any()) {
+        if (d.left <= 0 && d.top <= 0 && d.right >= dst.width && d.bottom >= dst.height) {
+            dst.letters.clear();
+        } else {
+            std::vector<Letter>& list = dst.letters.list();
+            list.erase(std::remove_if(list.begin(), list.end(), [&](const Letter& l) { return l.box.clipped(d).width() == l.box.width() &&
+                                                                                                 l.box.clipped(d).height() == l.box.height(); }),
+                       list.end());
+        }
+    }
     for (int32_t y = d.top; y < d.bottom; ++y) {
         std::fill_n(&dst.pixels[size_t(y) * dst.width + d.left], d.width(), color);
     }

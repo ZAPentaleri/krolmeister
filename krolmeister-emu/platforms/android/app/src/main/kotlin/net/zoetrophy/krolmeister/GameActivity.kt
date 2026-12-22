@@ -86,6 +86,9 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
     private var switchedToOwn = false   // the app's own keyboard has taken over from the device's
     private var pausedByPlayer = false
     @Volatile private var pointerSeconds = 0  // how long the game's pointer stays after use; 0 is for ever
+    // The game picture's size on the screen, in pixels (see NativeEngine.gameDraw).
+    @Volatile private var pictureWidth = 0
+    @Volatile private var pictureHeight = 0
 
     /** The game picture, which also takes typed text from the on-screen keyboard. */
     private inner class GameView(context: Context) : SurfaceView(context) {
@@ -742,9 +745,9 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
         val trackpad = prefs.trackpadSpeed
         val stick = prefs.stickSpeed
         toGame { NativeEngine.gameTouchSettings(it, mode, trackpad, stick) }
-        // (The game's "Smooth text", DD-033: changed in the settings while the game plays, it takes effect at once.)
-        val smooth = prefs.smoothText(intent.data.toString())
-        toGame { NativeEngine.gameSmoothText(it, smooth) }
+        // (The game's text, DD-033: changed in the settings while the game plays, it takes effect at once.)
+        val look = prefs.textLook(intent.data.toString())
+        toGame { NativeEngine.gameTextLook(it, look) }
         // (The game's own award pictures setting: changed in the settings while the game plays, it takes effect at once.)
         val awardPictures = prefs.awardPictures(intent.data.toString())
         toGame { NativeEngine.gameAwardPictures(it, awardPictures) }
@@ -853,6 +856,8 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
                 val x = (w - gw) / 2
                 val y = (h - gh) / 2
                 surfaceView.layout(x, y, x + gw, y + gh)
+                pictureWidth = gw
+                pictureHeight = gh
                 controls.layout(0, 0, w, h)
                 modern?.layout(0, 0, w, h)
                 watchLine?.let { it.layout(0, 0, w, it.measuredHeight) }
@@ -940,8 +945,8 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
             NativeEngine.gammaSetting(prefs.hiddenValue("enablegamma", -1))
             // (The game's own award pictures setting, off unless chosen for it.)
             NativeEngine.awardPicturesSetting(Prefs(this).awardPictures(intent.data.toString()))
-            // (The game's "Smooth text", DD-033: its own choice or the one for all games.)
-            NativeEngine.smoothTextSetting(prefs.smoothText(intent.data.toString()))
+            // (The game's text, DD-033: its own choice or the one for all games.)
+            NativeEngine.textLookSetting(prefs.textLook(intent.data.toString()))
             // (Games 1, 2 and V01: the game's own set-up page drift and audio quality, DD-032.)
             NativeEngine.librarySettings(prefs.setupDrift(intent.data.toString()), prefs.libraryOriginal(intent.data.toString()))
             handle = NativeEngine.startGame(descriptor.detachFd(), saved, Saves.folder(this, uri).path,
@@ -1105,7 +1110,7 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
                 continue
             }
             val typing = NativeEngine.gameFrame(h, delta, clock, state)
-            synchronized(surfaceLock) { surface?.let { NativeEngine.gameDraw(h, it) } }
+            synchronized(surfaceLock) { surface?.let { NativeEngine.gameDraw(h, it, pictureWidth, pictureHeight) } }
             longest = maxOf(longest, (System.nanoTime() - began) / 1_000_000)
             if (clock - longestSince >= 10_000) {
                 if (longest > 100) android.util.Log.i("krolmeister", "longest frame of the last ${(clock - longestSince) / 1000} s: $longest ms")

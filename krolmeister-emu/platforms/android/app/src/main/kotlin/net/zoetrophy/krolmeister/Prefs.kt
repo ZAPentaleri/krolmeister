@@ -85,11 +85,13 @@ class Prefs(context: Context) {
         else -> get(BONUS_EDITION) == 1
     }
 
-    /** Whether [game]'s text is drawn smooth: its own choice if it has one, else the choice for every game (DD-033). */
-    fun smoothText(game: String?): Boolean = when (if (game != null) getPerGame(SMOOTH_TEXT_GAME, game) else 0) {
-        1 -> true
-        2 -> false
-        else -> get(SMOOTH_TEXT) == 1
+    /** How [game]'s text is drawn: its own choice if it has one, else the choice for every game (DD-033). 0 the
+     *  original look, 1 smoothed, 2 native resolution. */
+    fun textLook(game: String?): Int = when (if (game != null) getPerGame(TEXT_LOOK_GAME, game) else 0) {
+        1 -> 1
+        2 -> 0
+        3 -> 2
+        else -> get(TEXT_LOOK).coerceIn(0, 2)
     }
 
     /** How [game]'s award pictures are written: 0 off, 1 JPEG, 2 PNG, 3 PNG made larger (its own setting). */
@@ -264,11 +266,14 @@ class Prefs(context: Context) {
         val BONUS_EDITION = Option("bonus_edition", R.string.set_bonus_edition, 1, intArrayOf(1, 0), R.string.note_bonus_edition, onOff)
         val BONUS_EDITION_GAME = Option("bonus_edition_game", R.string.set_bonus_edition_game, 0, intArrayOf(0, 1, 2),
             label = oneOf(R.string.bonus_as_all, R.string.on, R.string.off))
-        // Smooth text (DD-033): off for every game unless switched on here, and each game may follow that or be set on
-        // or off for itself. Read by the engine as the game starts.
-        val SMOOTH_TEXT = Option("smooth_text", R.string.set_smooth_text, 0, intArrayOf(0, 1), R.string.note_smooth_text, onOff)
-        val SMOOTH_TEXT_GAME = Option("smooth_text_game", R.string.set_smooth_text_game, 0, intArrayOf(0, 1, 2),
-            label = oneOf(R.string.bonus_as_all, R.string.on, R.string.off))
+        // The text (DD-033): the original look for every game unless another is chosen here (0 the original look, 1
+        // smoothed, 2 native resolution), and each game may follow that or be set for itself (0 as for all games, 1
+        // smoothed, 2 the original look, 3 native resolution). Read by the engine as the game starts, and at once
+        // while it plays.
+        val TEXT_LOOK = Option("smooth_text", R.string.set_text_look, 0, intArrayOf(0, 1, 2), R.string.note_text_look,
+            oneOf(R.string.text_original, R.string.text_smoothed, R.string.text_native))
+        val TEXT_LOOK_GAME = Option("smooth_text_game", R.string.set_text_look_game, 0, intArrayOf(0, 2, 1, 3),
+            label = named(0 to R.string.bonus_as_all, 2 to R.string.text_original, 1 to R.string.text_smoothed, 3 to R.string.text_native))
         // What a game does while the app is in the background: 0 stops entirely (time, scenes and sound), 1 only its
         // sound stops, 2 nothing stops. The same choice in every client, for every game.
         val BACKGROUND = Option("background", R.string.set_background, 0, intArrayOf(0, 1, 2), R.string.note_background,
@@ -290,7 +295,7 @@ class Prefs(context: Context) {
          *  V01). */
         val SOUND_LIBRARY by lazy { setOf(SETUP_DRIFT, AUDIO_QUALITY) }
         /** Options kept for each game on its own, always, whatever [ownSettings] says. */
-        val PER_GAME by lazy { setOf(BONUS_EDITION_GAME, SMOOTH_TEXT_GAME, AWARD_PICTURES, SETUP_DRIFT, AUDIO_QUALITY) }
+        val PER_GAME by lazy { setOf(BONUS_EDITION_GAME, TEXT_LOOK_GAME, AWARD_PICTURES, SETUP_DRIFT, AUDIO_QUALITY) }
 
         // Captions in the modern view (DD-017).
         val CAPTIONS = Option("captions", R.string.set_captions, 1, intArrayOf(1, 0), R.string.note_captions, onOff)
@@ -366,7 +371,7 @@ class Prefs(context: Context) {
             R.string.settings_typing to listOf(KEYBOARD),
             R.string.settings_classic_place to listOf(CLASSIC_OFFSET_X, CLASSIC_OFFSET_Y),
             R.string.settings_bonus to listOf(BONUS_EDITION, BONUS_EDITION_GAME),
-            R.string.settings_text to listOf(SMOOTH_TEXT, SMOOTH_TEXT_GAME),
+            R.string.settings_text to listOf(TEXT_LOOK, TEXT_LOOK_GAME),
             // (This game's own settings, shown only when the screen is opened from a game.)
             R.string.settings_this_game to listOf(AWARD_PICTURES, SETUP_DRIFT, AUDIO_QUALITY),
             R.string.settings_background to listOf(BACKGROUND),

@@ -7,17 +7,21 @@
 // sends their contents with "open" (they then replace what the browser held), and the worker sends them back
 // whenever they have changed ("saves"), for the page to write to that file.
 //
-// From the page:  {type: "open", file, saves, bonus, smoothText, hidden, awardPictures, setupDrift, libraryOriginal,
+// From the page:  {type: "open", file, saves, bonus, textLook, hidden, awardPictures, setupDrift, libraryOriginal,
 //                 clearKept}   {type: "pointer", x, y, down, right}   {type: "key", code, down, character}
 //                 {type: "type", text}   {type: "pause", on}   {type: "close"}   {type: "wheel", units}
-//                 {type: "clipboard", text}
+//                 {type: "clipboard", text}   {type: "view", width, height}   (the picture's size on the page in
+//                 the screen's own pixels, for native-resolution text)
 //                 {type: "leave"}   {type: "active", on}   {type: "box-ok"}   {type: "clear-answer", yes}
 //                 (clearKept: Clear saved state, DD-035: before the game opens, "clear-ask" says what takes it back
 //                 to where it was last left, and "clear-answer" removes it, or not, and opens the game)
 //                 (saves: null, or {name: ArrayBuffer} for each file of the game's saves; hidden: {debugOutput,
 //                 testingMode, sidecar, clockFormat})
 // To the page:    {type: "ready"}   {type: "opened", width, height, soundLibrary}   {type: "failed", why}
-//                 {type: "frame", width, height, picture, sound, rate, typing, hold}   {type: "log", text}
+//                 {type: "frame", width, height, picture, sound, rate, typing, hold, native}   {type: "log", text}
+//                 (native: null, or, with native-resolution text, {width, height, patches}: the picture is then the
+//                 screen without its letters, to be shown at width by height, and each patch {left, top, width,
+//                 height, pixels} its letters at that size, laid over it)
 //                 {type: "saves", files}   {type: "quit", message}   {type: "copied", text}   {type: "link", url}
 //                 {type: "box", mark, caption, text}   (a game's message box over the game, with DebugOutput on:
 //                 "box-ok" closes it)
@@ -46,6 +50,7 @@ let sinceSave = 0;
 let folder = null;         // the open game's folder of saved games
 let opening = null;        // an "open" waiting for the player's answer to Clear saved state
 let sent = "";             // a fingerprint of the saved games last sent to the page
+let view = null;           // the picture's size on the page, {width, height}, in the screen's own pixels
 // authoring:begin
 // The authoring link: the engine's function for it, whether the editor has said hello to the game open, and when the
 // state was last sent with a frame's reports (four times a second).
@@ -147,7 +152,10 @@ var Module = {
         api = {
             open: Module.cwrap("krolweb_open", "number", ["string", "string", "string"]),
             bonus: Module.cwrap("krolweb_bonus", null, ["number"]),
-            smoothText: Module.cwrap("krolweb_smooth_text", null, ["number"]),
+            textLook: Module.cwrap("krolweb_text_look", null, ["number"]),
+            native: Module.cwrap("krolweb_native", "number", ["number", "number"]),
+            nativeBase: Module.cwrap("krolweb_native_base", "number", []),
+            nativePatch: Module.cwrap("krolweb_native_patch", "number", ["number"]),
             said: Module.cwrap("krolweb_said", "string", []),
             tick: Module.cwrap("krolweb_tick", null, ["number"]),
             pointer: Module.cwrap("krolweb_pointer", null, ["number", "number", "number", "number"]),
@@ -262,7 +270,16 @@ function frame() {
     authorFrame();
     // authoring:end
     const width = api.width(), height = api.height();
-    const picture = Module.HEAPU8.slice(api.screen(), api.screen() + width * height * 4).buffer;
+    // (Native-resolution text, DD-033: the screen without its letters, and the letters at the page's size in patches.)
+    const patchCount = view ? api.native(view.width, view.height) : -1;
+    const base = patchCount >= 0 ? api.nativeBase() : api.screen();
+    const picture = Module.HEAPU8.slice(base, base + width * height * 4).buffer;
+    const patches = [];
+    for (let i = 0; i < patchCount; ++i) {
+        const facts = new Int32Array(Module.HEAPU8.buffer, api.nativePatch(i), 5);
+        const [left, top, w, h, at] = facts;
+        patches.push({ left, top, width: w, height: h, pixels: Module.HEAPU8.slice(at, at + w * h * 4).buffer });
+    }
     owed += gone * RATE / 1000;
     const frames = Math.floor(owed);
     owed -= frames;
@@ -273,7 +290,9 @@ function frame() {
     const at32 = api.hold() >> 2;
     const heldNow = new Int32Array(Module.HEAPU8.buffer).slice(at32, at32 + 5);
     const hold = heldNow[0] ? [heldNow[1], heldNow[2], heldNow[3], heldNow[4]] : null;
-    postMessage({ type: "frame", width, height, picture, sound, rate: RATE, typing: api.wantsTyping() === 1, hold }, [picture, sound]);
+    postMessage({ type: "frame", width, height, picture, sound, rate: RATE, typing: api.wantsTyping() === 1, hold,
+                  native: patchCount >= 0 ? { width: view.width, height: view.height, patches } : null },
+                [picture, sound, ...patches.map((p) => p.pixels)]);
     // (A web link the game asked to open, for the page to open.)
     const link = api.link();
     if (link) postMessage({ type: "link", url: link });
@@ -308,8 +327,9 @@ function frame() {
 function openGame(m) {
     // (The player's "Bonus Edition Content" choice for this game, DD-025; on unless the page says not.)
     api.bonus(m.bonus === false ? 0 : 1);
-    // (The player's "Smooth text" choice for this game, DD-033; off unless the page says on.)
-    api.smoothText(m.smoothText ? 1 : 0);
+    // (The player's text choice for this game, DD-033: 0 the original look unless the page says 1 smoothed or 2
+    // native resolution.)
+    api.textLook(Number(m.textLook) || 0);
     // (The game's own award pictures setting: 0 off, 1 as the original (JPEG or BMP, by the game), 2 PNG, 3 PNG made
     // larger.)
     api.awardPictures(Number(m.awardPictures) || 0);
@@ -396,6 +416,8 @@ onmessage = (event) => {
         api.windowActive(m.on ? 1 : 0);
     } else if (m.type === "clipboard") {
         api.clipboard(m.text || "");
+    } else if (m.type === "view") {
+        view = m.width > 0 && m.height > 0 ? { width: m.width, height: m.height } : null;
     // authoring:begin
     } else if (m.type === "author") {
         authorCall(m.json);

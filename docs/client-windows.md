@@ -1,6 +1,6 @@
 # The Windows client
 
-How to use the Windows client: one program file, `Krolmeister-0.35.9-windows.exe`, from this repository's Releases page
+How to use the Windows client: one program file, `Krolmeister-0.35.10-windows.exe`, from this repository's Releases page
 on GitHub (built from source, it is in `builds/windows/`; see [engine.md](engine.md)). It needs nothing beside it and
 nothing installed. It plays games in the classic view with a keyboard and mouse.
 
@@ -44,6 +44,7 @@ a game.
 | Pointer | The game's own, or the system's |
 | Saved games, unless chosen otherwise for a game | Beside the game's package, or in a folder you choose |
 | Bonus Edition Content in all games | On (the default) or off; a game's own choice in the main window takes its place |
+| Text in all games | Original (the default), Smoothed, or Native resolution (the letters drawn again at the window's resolution, so they stay sharp when the picture is enlarged); a game's own choice in the main window ("As for all games", "Original", "Smoothed", "Native resolution") takes its place. Takes effect when a game is begun |
 | When Krolmeister is in the background | Pause the game (the default), Pause the sound only, or Keep playing: while the window is without the focus or made small |
 
 Settings are kept in `%APPDATA%\Krolmeister\krolmeister.ini`.

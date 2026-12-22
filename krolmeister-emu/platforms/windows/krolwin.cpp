@@ -52,6 +52,7 @@
 #include "input/keyboard.h"
 #include "base/json.h"
 #include "game/fonts.h"
+#include "game/native_text.h"
 #if KROL_EMULATION
 #include "lua/luagame.h"
 #endif
@@ -223,7 +224,7 @@ struct Game {
     // 8 bits at 22,050 a second) or 1 cleaner.
     int setupDrift = 0;
     int audioQuality = 0;
-    int smoothText = 0;  // its "Smooth text" (DD-033): 0 as for all games, 1 on, 2 off
+    int textLook = 0;  // its text (DD-033): 0 as for all games, 1 smoothed, 2 the original look, 3 native resolution
 };
 struct Settings {
     bool fullScreen = false;
@@ -234,7 +235,7 @@ struct Settings {
     bool savesBeside = true;  // saved games beside the package, or in savesFolder
     std::wstring savesFolder;
     bool bonusEdition = true;  // the games' Bonus Edition Content (DD-025), unless a game is set otherwise
-    bool smoothText = false;  // "Smooth text" (DD-033), unless a game is set otherwise
+    int textLook = 0;  // the text (DD-033), unless a game is set otherwise: 0 the original look, 1 smoothed, 2 native resolution
     // When the window loses the focus or is made small: 0 the game stops entirely (time, scenes and sound), 1 only its
     // sound stops, 2 nothing stops. The same choice in every client, for every game.
     int background = 0;
@@ -271,7 +272,7 @@ void loadSettings() {
         else if (key == "saves") settings.savesBeside = value != "folder";
         else if (key == "savesfolder") settings.savesFolder = wide(value);
         else if (key == "bonus") settings.bonusEdition = value != "0";
-        else if (key == "smoothtext") settings.smoothText = value == "1";
+        else if (key == "smoothtext") settings.textLook = std::clamp(std::atoi(value.c_str()), 0, 2);
         else if (key == "background") settings.background = value == "sound" ? 1 : value == "nothing" ? 2 : 0;
         else if (key == "debugoutput") settings.debugOutput = value == "1";
         else if (key == "testingmode") settings.testingMode = value == "1";
@@ -280,7 +281,7 @@ void loadSettings() {
         else if (key == "enablegamma") settings.enableGamma = value == "1" ? 1 : value == "0" ? 0 : -1;
         else if (key == "game") {
             // (the package, its title, its own save file, its Bonus Edition Content, its award pictures, its set-up
-            // page drift, its audio quality and its smooth text, apart by tabs; a line may end after the third part
+            // page drift, its audio quality and its text, apart by tabs; a line may end after the third part
             // or any later one, and the parts it lacks keep their defaults)
             Game g;
             const size_t t1 = value.find('\t'), t2 = t1 == std::string::npos ? std::string::npos : value.find('\t', t1 + 1);
@@ -289,7 +290,7 @@ void loadSettings() {
             const size_t t5 = t4 == std::string::npos ? std::string::npos : value.find('\t', t4 + 1);
             const size_t t6 = t5 == std::string::npos ? std::string::npos : value.find('\t', t5 + 1);
             const size_t t7 = t6 == std::string::npos ? std::string::npos : value.find('\t', t6 + 1);
-            if (t7 != std::string::npos) g.smoothText = std::clamp(std::atoi(value.substr(t7 + 1).c_str()), 0, 2);
+            if (t7 != std::string::npos) g.textLook = std::clamp(std::atoi(value.substr(t7 + 1).c_str()), 0, 3);
             if (t5 != std::string::npos) g.setupDrift = std::clamp(std::atoi(value.substr(t5 + 1).c_str()), 0, 1);
             if (t6 != std::string::npos) g.audioQuality = std::clamp(std::atoi(value.substr(t6 + 1).c_str()), 0, 1);
             g.package = wide(value.substr(0, t1));
@@ -314,7 +315,7 @@ void saveSettings() {
     text += "saves=" + std::string(settings.savesBeside ? "beside" : "folder") + "\n";
     text += "savesfolder=" + utf8(settings.savesFolder) + "\n";
     text += "bonus=" + std::string(settings.bonusEdition ? "1" : "0") + "\n";
-    text += "smoothtext=" + std::string(settings.smoothText ? "1" : "0") + "\n";
+    text += "smoothtext=" + std::to_string(settings.textLook) + "\n";
     text += "background=" + std::string(settings.background == 1 ? "sound" : settings.background == 2 ? "nothing" : "all") + "\n";
     if (settings.debugOutput) text += "debugoutput=1\n";
     if (settings.testingMode) text += "testingmode=1\n";
@@ -324,7 +325,7 @@ void saveSettings() {
     for (const Game& g : settings.games)
         text += "game=" + utf8(g.package) + "\t" + g.title + "\t" + utf8(g.saveFile) + "\t" + std::to_string(g.bonus) + "\t" +
                 std::to_string(g.awardPictures) + "\t" + std::to_string(g.setupDrift) + "\t" + std::to_string(g.audioQuality) + "\t" +
-                std::to_string(g.smoothText) + "\n";
+                std::to_string(g.textLook) + "\n";
     writeFile(settingsFile(), text);
 }
 
@@ -344,13 +345,19 @@ bool bonusFor(const std::wstring& package) {
     return settings.bonusEdition;
 }
 
-// Whether a game's text is drawn smooth (DD-033): its own choice if it has one, else the choice for all games.
-bool smoothTextFor(const std::wstring& package) {
+// How a game's text is drawn (DD-033): its own choice if it has one, else the choice for all games.
+krol::game::TextLook textLookFor(const std::wstring& package) {
+    using krol::game::TextLook;
     const Game* g = gameFor(package);
-    if (g && g->smoothText == 1) return true;
-    if (g && g->smoothText == 2) return false;
-    return settings.smoothText;
+    if (g && g->textLook == 1) return TextLook::smoothed;
+    if (g && g->textLook == 2) return TextLook::original;
+    if (g && g->textLook == 3) return TextLook::native;
+    return settings.textLook == 1 ? TextLook::smoothed : settings.textLook == 2 ? TextLook::native : TextLook::original;
 }
+
+// (The choices of a game's own text in the order shown: as for all games, the original look, smoothed, native
+// resolution; each kept as Game::textLook numbers it. The same table turns a kept number into its place in the list.)
+constexpr int kTextLookShown[4] = {0, 2, 1, 3};
 
 // How a game's award pictures are written (DD-037): its own choice, off unless chosen.
 krol::game::AwardPictures awardPicturesFor(const std::wstring& package) {
@@ -439,7 +446,7 @@ public:
     std::string said;        // what the game has had to say
     krol::game::AwardPictures awardPictures = krol::game::AwardPictures::Off;  // (the game's own setting)
     bool setupDrift = false, libraryOriginal = true;  // (games 1, 2 and V01: the game's own settings, DD-032)
-    bool smoothText = false;  // (the player's "Smooth text", DD-033)
+    krol::game::TextLook textLook = krol::game::TextLook::original;  // (the player's text setting, DD-033)
     std::shared_ptr<WindowBoxes> boxes = std::make_shared<WindowBoxes>();  // (the DebugOutput boxes, both families)
 
     // Opens a package and starts its game, its saved games unpacked from their file first.
@@ -450,14 +457,14 @@ public:
         awardPictures = awardPicturesFor(packagePath.wstring());
         setupDrift = setupDriftFor(packagePath.wstring());
         libraryOriginal = libraryOriginalFor(packagePath.wstring());
-        smoothText = smoothTextFor(packagePath.wstring());
+        textLook = textLookFor(packagePath.wstring());
         package = std::make_shared<krol::GamePackage>(krol::openFile(pathText(packagePath)));
         title = package->info().title;
         prepareWork();
         krol::client::OpeningSettings opening;
         opening.saveFolder = pathText(work);
         opening.awardPictures = awardPictures;
-        opening.smoothText = smoothText;
+        opening.textLook = textLook;
         opening.showPointer = settings.gamePointer;
         {
             // (The system's language, for a NEO game's first choice of its languages.)
@@ -802,6 +809,10 @@ struct Play {
     bool tracking = false;  // the system is asked to tell when the pointer leaves the window
     wchar_t highSurrogate = 0;
     std::vector<uint32_t> pixels;  // the picture in Windows' order of colors
+    // (Native-resolution text: the picture at the size it is shown, the game's letters drawn over it at that size.)
+    HBITMAP larger = nullptr;
+    uint32_t* largerBits = nullptr;
+    int largerWidth = 0, largerHeight = 0;
 } play;
 
 void WindowBoxes::show(const std::string& text, const std::string& caption, Mark mark) {
@@ -823,7 +834,15 @@ void placePicture() {
 }
 
 void drawPicture(HDC dc) {
-    const auto& s = play.session->screen();
+    const auto& frame = play.session->screen();
+    // (Native-resolution text, DD-033: the frame with its letters left out where they show, and the letters drawn
+    // again at the size the picture is shown; see game/native_text.h.)
+    const RECT& shownAt = play.picture;
+    const int shownWidth = shownAt.right - shownAt.left, shownHeight = shownAt.bottom - shownAt.top;
+    const bool native = play.session->textLook == krol::game::TextLook::native && shownWidth > 0 && shownHeight > 0;
+    krol::game::NativeText text;
+    if (native) text = krol::game::nativeText(frame, frame.bounds(), shownWidth, shownHeight);
+    const auto& s = native ? text.base : frame;
     play.pixels.resize(size_t(s.width) * size_t(s.height));
     // (The engine's points are red, green, blue in that order of bytes; Windows wants blue first.)
     for (size_t i = 0; i < play.pixels.size(); ++i) {
@@ -855,6 +874,32 @@ void drawPicture(HDC dc) {
     // (A NEO game drawn smaller than its screen is always smoothed, so that its text stays whole.)
     if (play.session->neo && (p.right - p.left < s.width || p.bottom - p.top < s.height)) smooth = true;
 #endif
+    if (native && !text.patches.empty()) {
+        if (!play.larger || play.largerWidth != shownWidth || play.largerHeight != shownHeight) {
+            if (play.larger) DeleteObject(play.larger);
+            BITMAPINFO larger = info;
+            larger.bmiHeader.biWidth = shownWidth;
+            larger.bmiHeader.biHeight = -shownHeight;
+            void* bits = nullptr;
+            play.larger = CreateDIBSection(dc, &larger, DIB_RGB_COLORS, &bits, nullptr, 0);
+            play.largerBits = static_cast<uint32_t*>(bits);
+            play.largerWidth = play.larger ? shownWidth : 0;
+            play.largerHeight = play.larger ? shownHeight : 0;
+        }
+        if (play.larger) {
+            HDC memory = CreateCompatibleDC(dc);
+            HGDIOBJ was = SelectObject(memory, play.larger);
+            SetStretchBltMode(memory, smooth ? HALFTONE : COLORONCOLOR);
+            SetBrushOrgEx(memory, 0, 0, nullptr);
+            StretchDIBits(memory, 0, 0, shownWidth, shownHeight, 0, 0, s.width, s.height, play.pixels.data(), &info, DIB_RGB_COLORS, SRCCOPY);
+            GdiFlush();
+            krol::game::layPatches(text, play.largerBits, shownWidth, true);
+            BitBlt(dc, p.left, p.top, shownWidth, shownHeight, memory, 0, 0, SRCCOPY);
+            SelectObject(memory, was);
+            DeleteDC(memory);
+            return;
+        }
+    }
     SetStretchBltMode(dc, smooth ? HALFTONE : COLORONCOLOR);
     SetBrushOrgEx(dc, 0, 0, nullptr);
     StretchDIBits(dc, p.left, p.top, p.right - p.left, p.bottom - p.top, 0, 0, s.width, s.height, play.pixels.data(), &info,
@@ -1277,7 +1322,9 @@ INT_PTR CALLBACK settingsDialog(HWND dialog, UINT message, WPARAM w, LPARAM) {
             CheckRadioButton(dialog, IDC_DEFBESIDE, IDC_DEFFOLDER, settings.savesBeside ? IDC_DEFBESIDE : IDC_DEFFOLDER);
             SetDlgItemTextW(dialog, IDC_FOLDERPATH, settings.savesFolder.c_str());
             CheckDlgButton(dialog, IDC_BONUSALL, settings.bonusEdition ? BST_CHECKED : BST_UNCHECKED);
-            CheckDlgButton(dialog, IDC_SMOOTHTEXTALL, settings.smoothText ? BST_CHECKED : BST_UNCHECKED);
+            HWND text = GetDlgItem(dialog, IDC_TEXTLOOKALL);
+            for (const wchar_t* choice : {L"Original", L"Smoothed", L"Native resolution"}) SendMessageW(text, CB_ADDSTRING, 0, LPARAM(choice));
+            SendMessageW(text, CB_SETCURSEL, WPARAM(settings.textLook), 0);
             HWND background = GetDlgItem(dialog, IDC_BACKGROUND);
             for (const wchar_t* choice : {L"Pause the game", L"Pause the sound only", L"Keep playing"})
                 SendMessageW(background, CB_ADDSTRING, 0, LPARAM(choice));
@@ -1307,7 +1354,7 @@ INT_PTR CALLBACK settingsDialog(HWND dialog, UINT message, WPARAM w, LPARAM) {
                     // (A folder must be chosen for the second choice to mean anything.)
                     settings.savesBeside = IsDlgButtonChecked(dialog, IDC_DEFBESIDE) == BST_CHECKED || settings.savesFolder.empty();
                     settings.bonusEdition = IsDlgButtonChecked(dialog, IDC_BONUSALL) == BST_CHECKED;
-                    settings.smoothText = IsDlgButtonChecked(dialog, IDC_SMOOTHTEXTALL) == BST_CHECKED;
+                    settings.textLook = std::clamp(int(SendDlgItemMessageW(dialog, IDC_TEXTLOOKALL, CB_GETCURSEL, 0, 0)), 0, 2);
                     settings.background = std::clamp(int(SendDlgItemMessageW(dialog, IDC_BACKGROUND, CB_GETCURSEL, 0, 0)), 0, 2);
                     saveSettings();
                     EndDialog(dialog, IDOK);
@@ -1410,13 +1457,13 @@ void showSavePlace(HWND dialog) {
     const bool any = i >= 0 && i < int(settings.games.size());
     std::wstring text = any ? L"In " + saveFileFor(settings.games[size_t(i)].package).wstring() : L"(no game chosen)";
     SetDlgItemTextW(dialog, IDC_SAVEPLACE, text.c_str());
-    for (int id : {IDOK, IDC_REMOVE, IDC_SAVEBESIDE, IDC_SAVEELSEWHERE, IDC_CLEARSTATE, IDC_BONUSGAME, IDC_AWARDPICTURES, IDC_SMOOTHTEXTGAME}) EnableWindow(GetDlgItem(dialog, id), any);
+    for (int id : {IDOK, IDC_REMOVE, IDC_SAVEBESIDE, IDC_SAVEELSEWHERE, IDC_CLEARSTATE, IDC_BONUSGAME, IDC_AWARDPICTURES, IDC_TEXTLOOKGAME}) EnableWindow(GetDlgItem(dialog, id), any);
     // (The chosen game's own settings: its Bonus Edition Content, DD-025, as for all games, on, or off; and its award
     // pictures, off, JPEG as the original, PNG or PNG made larger.)
     SendDlgItemMessageW(dialog, IDC_BONUSGAME, CB_SETCURSEL, WPARAM(any ? settings.games[size_t(i)].bonus : 0), 0);
     SendDlgItemMessageW(dialog, IDC_AWARDPICTURES, CB_SETCURSEL, WPARAM(any ? settings.games[size_t(i)].awardPictures : 0), 0);
-    // (Its smooth text, DD-033: as for all games, on, or off.)
-    SendDlgItemMessageW(dialog, IDC_SMOOTHTEXTGAME, CB_SETCURSEL, WPARAM(any ? settings.games[size_t(i)].smoothText : 0), 0);
+    // (Its text, DD-033: as for all games, the original look, smoothed, or native resolution.)
+    SendDlgItemMessageW(dialog, IDC_TEXTLOOKGAME, CB_SETCURSEL, WPARAM(any ? kTextLookShown[std::clamp(settings.games[size_t(i)].textLook, 0, 3)] : 0), 0);
     // (Games 1, 2 and V01 alone, DD-032: the set-up page's volume drift and the audio quality, shown only for them.)
     const bool library = any && soundLibraryFor(settings.games[size_t(i)].package);
     for (int id : {IDC_SETUPDRIFT, IDC_SETUPDRIFTLABEL, IDC_AUDIOQUALITY, IDC_AUDIOQUALITYLABEL})
@@ -1438,10 +1485,9 @@ INT_PTR CALLBACK startDialog(HWND dialog, UINT message, WPARAM w, LPARAM) {
             }
             ReleaseDC(dialog, dc);
             SendDlgItemMessageW(dialog, IDC_VERSION, WM_SETFONT, WPARAM(smallFont), TRUE);
-            for (const wchar_t* choice : {L"As for all games", L"On", L"Off"}) {
-                SendDlgItemMessageW(dialog, IDC_BONUSGAME, CB_ADDSTRING, 0, LPARAM(choice));
-                SendDlgItemMessageW(dialog, IDC_SMOOTHTEXTGAME, CB_ADDSTRING, 0, LPARAM(choice));
-            }
+            for (const wchar_t* choice : {L"As for all games", L"On", L"Off"}) SendDlgItemMessageW(dialog, IDC_BONUSGAME, CB_ADDSTRING, 0, LPARAM(choice));
+            for (const wchar_t* choice : {L"As for all games", L"Original", L"Smoothed", L"Native resolution"})
+                SendDlgItemMessageW(dialog, IDC_TEXTLOOKGAME, CB_ADDSTRING, 0, LPARAM(choice));
             {
                 const std::wstring larger = L"PNG, " + std::to_wstring(krol::game::kAwardPictureScale) + L" times larger";
                 // (The faithful value writes each game's own form, a JPEG or a BMP by the game: no form named here,
@@ -1547,12 +1593,12 @@ INT_PTR CALLBACK startDialog(HWND dialog, UINT message, WPARAM w, LPARAM) {
                     saveSettings();
                     return TRUE;
                 }
-                case IDC_SMOOTHTEXTGAME: {
+                case IDC_TEXTLOOKGAME: {
                     if (HIWORD(w) != CBN_SELCHANGE) return TRUE;
                     const int i = chosenGame(dialog);
                     if (i < 0 || i >= int(settings.games.size())) return TRUE;
-                    const int chosen = int(SendDlgItemMessageW(dialog, IDC_SMOOTHTEXTGAME, CB_GETCURSEL, 0, 0));
-                    settings.games[size_t(i)].smoothText = std::clamp(chosen, 0, 2);
+                    const int chosen = int(SendDlgItemMessageW(dialog, IDC_TEXTLOOKGAME, CB_GETCURSEL, 0, 0));
+                    settings.games[size_t(i)].textLook = kTextLookShown[std::clamp(chosen, 0, 3)];
                     saveSettings();
                     return TRUE;
                 }

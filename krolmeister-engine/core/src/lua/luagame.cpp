@@ -537,8 +537,12 @@ void LuaGame::movieTrack(int id, bool playing, double fromMs) {
 }
 
 void LuaGame::holdFrame() {
-    if (hasShown_ && shown_.width == screen_.width && shown_.height == screen_.height) screen_.pixels = shown_.pixels;
-    else game::fill(screen_, screen_.bounds(), game::rgb(0, 0, 0));
+    if (hasShown_ && shown_.width == screen_.width && shown_.height == screen_.height) {
+        screen_.pixels = shown_.pixels;
+        screen_.letters = shown_.letters;
+    } else {
+        game::fill(screen_, screen_.bounds(), game::rgb(0, 0, 0));
+    }
 }
 
 void LuaGame::closeMovie(int id) {
@@ -856,7 +860,7 @@ void LuaGame::drawMoved(const Surface& from, const Rect& sourceAsked, const Rect
     }
 }
 
-void LuaGame::setSmoothText(bool on) { fonts_->smooth(on); }
+void LuaGame::setTextLook(game::TextLook look) { fonts_->look(look); }
 
 void LuaGame::setFont(const std::string& kind, Bytes file) {
     if (!fonts_->set(kind, std::move(file))) log("the typeface given for " + kind + " could not be read");
@@ -1050,6 +1054,7 @@ void LuaGame::tick(uint32_t deltaMs) {
         shown_.width = screen_.width;
         shown_.height = screen_.height;
         shown_.pixels = screen_.pixels;
+        shown_.letters = screen_.letters;
         hasShown_ = true;
     }
     typed_.clear();

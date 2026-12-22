@@ -933,7 +933,7 @@ NeoGame::NeoGame(std::shared_ptr<Files> files) : files_(std::move(files)), fonts
         h = std::clamp(int32_t(size.array[1].integer(800)), 120, 2160);
     }
     // (NEO's text is always drawn smooth: no original's look to keep.)
-    fonts_->smooth(true);
+    fonts_->look(game::TextLook::smoothed);
     screen_.resize(w, h);
     clip_ = screen_.bounds();
     random_ = uint64_t(manifest_["seed"].integer(1));
@@ -1111,7 +1111,9 @@ NeoGame::~NeoGame() {
 }
 
 void NeoGame::setFont(const std::string& kind, Bytes file) { fonts_->set(kind, std::move(file)); }
-void NeoGame::setSmoothText(bool on) { fonts_->smooth(on); }
+void NeoGame::setTextLook(game::TextLook look) {
+    fonts_->look(look == game::TextLook::original ? game::TextLook::original : game::TextLook::smoothed);
+}
 
 void NeoGame::setSketchOnly(bool on) {
     lua_getglobal(L_, "host");

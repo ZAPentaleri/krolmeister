@@ -23,6 +23,7 @@
 #include "client/opening.h"
 #include "input/keyboard.h"
 #include "game/fonts.h"
+#include "game/native_text.h"
 #include "archive/package.h"
 #if KROL_EMULATION
 #include "chunk/engine.h"
@@ -101,8 +102,10 @@ std::vector<int16_t> sound;
 
 // Whether the next game opened shows its Bonus Edition Content (DD-025); the page says before each open.
 bool bonusEdition = true;
-// Whether the next game opened draws its text smooth (DD-033); the page says before each open.
-bool smoothText = false;
+// How the next game opened draws its text (DD-033); the page says before each open.
+krol::game::TextLook textLook = krol::game::TextLook::original;
+// With native-resolution text, the frame last asked for at the page's size (krolweb_native).
+krol::game::NativeText nativeShown;
 // The next game's award pictures (DD-037), and the one being handed to the page.
 int awardPictures = 0;
 std::string awardFile, awardBytes;
@@ -124,8 +127,10 @@ extern "C" {
 // The player's "Bonus Edition Content" choice for the next game opened: 1 on, 0 off.
 EMSCRIPTEN_KEEPALIVE void krolweb_bonus(int on) { bonusEdition = on != 0; }
 
-// The player's "Smooth text" choice for the next game opened: 1 on, 0 off.
-EMSCRIPTEN_KEEPALIVE void krolweb_smooth_text(int on) { smoothText = on != 0; }
+// The player's text choice for the next game opened: 0 the original look, 1 smoothed, 2 native resolution.
+EMSCRIPTEN_KEEPALIVE void krolweb_text_look(int look) {
+    textLook = look == 1 ? krol::game::TextLook::smoothed : look == 2 ? krol::game::TextLook::native : krol::game::TextLook::original;
+}
 
 // The next game's own award pictures setting (krol::game::AwardPictures): 0 off, 1 as the original, 2 PNG, 3 PNG made
 // larger.
@@ -191,7 +196,7 @@ EMSCRIPTEN_KEEPALIVE int krolweb_open(const char* packagePath, const char* saves
         krol::client::OpeningSettings settings;
         settings.saveFolder = savesFolder;
         settings.awardPictures = krol::game::AwardPictures(awardPictures);
-        settings.smoothText = smoothText;
+        settings.textLook = textLook;
         settings.showPointer = true;
         // (The browser's language, for a NEO game's first choice of its languages.)
         if (language && *language) settings.language = std::string(language);
@@ -462,6 +467,31 @@ EMSCRIPTEN_KEEPALIVE const uint32_t* krolweb_screen() {
 }
 EMSCRIPTEN_KEEPALIVE int krolweb_width() { return screenNow() ? screenNow()->width : 0; }
 EMSCRIPTEN_KEEPALIVE int krolweb_height() { return screenNow() ? screenNow()->height : 0; }
+
+// Native-resolution text (DD-033): the screen to be shown at width by height pixels, made ready; gives how many patches
+// of letters go over it, or -1 when the game's text is not drawn so (the screen is then shown as krolweb_screen gives
+// it). The screen without its letters is then at krolweb_native_base (the game's own size), and each patch at
+// krolweb_native_patch.
+EMSCRIPTEN_KEEPALIVE int krolweb_native(int width, int height) {
+    const krol::game::Surface* s = screenNow();
+    if (!s || textLook != krol::game::TextLook::native || width <= 0 || height <= 0) return -1;
+    nativeShown = krol::game::nativeText(*s, s->bounds(), width, height);
+    return int(nativeShown.patches.size());
+}
+EMSCRIPTEN_KEEPALIVE const uint32_t* krolweb_native_base() { return nativeShown.base.pixels.data(); }
+// A patch: its left, top, width and height on the page's picture, and where its points lie (red, green, blue and
+// opacity, a byte each, opacity not multiplied in).
+EMSCRIPTEN_KEEPALIVE const int32_t* krolweb_native_patch(int i) {
+    static int32_t facts[5];
+    if (i < 0 || size_t(i) >= nativeShown.patches.size()) return nullptr;
+    const krol::game::TextPatch& p = nativeShown.patches[size_t(i)];
+    facts[0] = p.left;
+    facts[1] = p.top;
+    facts[2] = p.pixels.width;
+    facts[3] = p.pixels.height;
+    facts[4] = int32_t(reinterpret_cast<intptr_t>(p.pixels.pixels.data()));
+    return facts;
+}
 
 // So many frames of sound at a rate, two channels of 16 bits; gives where they lie.
 EMSCRIPTEN_KEEPALIVE const int16_t* krolweb_sound(int frames, int rate) {

@@ -27,7 +27,7 @@ feature a game maker would expect, and its package format, editor and engine int
 
 ## State of the project
 
-This is version 0.35.9; the first public release was 0.35.2. Every client carries the same version number. Each game's
+This is version 0.35.10; the first public release was 0.35.2. Every client carries the same version number. Each game's
 state of play is listed in the Games table of [krolmeister-engine/README.md](krolmeister-engine/README.md#games).
 
 The games run on two engines: **Sikes**, the chunk engine, for the games whose logic is in chunk scripts (Secrets Can

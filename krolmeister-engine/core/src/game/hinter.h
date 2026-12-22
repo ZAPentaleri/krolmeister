@@ -6,7 +6,8 @@
 // edges are found in the outline, the face's alignment zones (baseline, x-height, cap height, ascender, descender)
 // and stem widths are brought to whole pixels, and the rest of the outline follows by interpolation. The fitted
 // outline is scan-converted as Windows does: hard-edged by pixel centers with dropout control, or gray-edged by 4x4
-// samples per pixel (17 levels). Hard-edged, at a size for which the face carries drawn 1-bit bitmaps (EBLC, EBDT), the
+// samples per pixel (17 levels), or finely gray-edged (16 rows a pixel, each crossed exactly: native-resolution
+// text, drawn larger than the game's picture). Hard-edged, at a size for which the face carries drawn 1-bit bitmaps (EBLC, EBDT), the
 // bitmap is drawn instead, as Windows does. Included by typefaces.cpp only.
 #pragma once
 
@@ -222,6 +223,7 @@ struct Instance {
     std::map<int, Function> idefs;
     Zone twilight;
     std::map<int, Rendered> glyphs;
+    std::map<int, Rendered> fine;  // (finely gray-edged: see Raster::draw)
 };
 
 class Interpreter {
@@ -1175,10 +1177,11 @@ private:
 };
 
 // Scan conversion of a fitted outline (26.6 pixels, y up): hard-edged by pixel centers, with dropout control, or
-// gray-edged by 4x4 samples a pixel.
+// gray-edged by 4x4 samples a pixel, or with fine finely gray-edged: 16 rows a pixel, each row's spans covering the
+// pixels they cross by the share they cross.
 class Raster {
 public:
-    static Rendered draw(const Outline& o, bool hard, bool dropout) {
+    static Rendered draw(const Outline& o, bool hard, bool dropout, bool fine = false) {
         Rendered out;
         std::vector<Edge> edges;
         flatten(o, &edges);
@@ -1228,6 +1231,29 @@ public:
                     });
                 }
             }
+        } else if (fine) {
+            constexpr int kRows = 16;
+            std::vector<double> share(size_t(w) * size_t(h), 0.0);
+            for (int r = 0; r < h; ++r) {
+                double* row = &share[size_t(r) * size_t(w)];
+                for (int s = 0; s < kRows; ++s) {
+                    const double yc = top - (r + (s + 0.5) / kRows);
+                    spans(edges, yc, false, &cross);
+                    walk(cross, [&](double a, double b) {
+                        const double x0 = std::clamp(a - left, 0.0, double(w)), x1 = std::clamp(b - left, 0.0, double(w));
+                        if (x1 <= x0) return;
+                        const int i0 = int(std::floor(x0)), i1 = std::min(w - 1, int(std::floor(x1)));
+                        if (i0 == i1) {
+                            row[i0] += x1 - x0;
+                            return;
+                        }
+                        row[i0] += (i0 + 1) - x0;
+                        for (int i = i0 + 1; i < i1; ++i) row[i] += 1.0;
+                        if (i1 < w) row[i1] += x1 - i1;
+                    });
+                }
+            }
+            for (size_t i = 0; i < share.size(); ++i) out.cover[i] = uint8_t(std::clamp(int(std::lround(share[i] * 255.0 / kRows)), 0, 255));
         } else {
             std::vector<int> count(size_t(w) * size_t(h), 0);
             for (int r = 0; r < h; ++r) {
@@ -1547,8 +1573,10 @@ public:
     }
 
     // The glyph drawn at a size (pixels per font unit, across and down), hard- or gray-edged; null if it cannot be.
-    const Rendered* glyph(int glyph, double sx, double sy, bool hard) {
+    // With fine (gray-edged only), finely gray-edged: see Raster::draw.
+    const Rendered* glyph(int glyph, double sx, double sy, bool hard, bool fine = false) {
         if (glyph <= 0 || sx <= 0 || sy <= 0) return nullptr;
+        if (hard) fine = false;
         // (Hinting works at a whole number of pixels to the em down; across keeps the width asked for, so the fitted
         // advances keep the face's set width.)
         if (truetype_) sy = std::max(1.0, std::round(sy * font_.unitsPerEm)) / font_.unitsPerEm;
@@ -1567,9 +1595,10 @@ public:
                 }
             }
         }
-        auto found = in.glyphs.find(glyph);
-        if (found != in.glyphs.end()) return &found->second;
-        if (in.glyphs.size() > 4096) in.glyphs.clear();
+        std::map<int, Rendered>& kept = fine ? in.fine : in.glyphs;
+        auto found = kept.find(glyph);
+        if (found != kept.end()) return &found->second;
+        if (kept.size() > 4096) kept.clear();
         Outline fitted;
         bool dropout = in.gs.dropout;
         ownFit_ = true;
@@ -1588,8 +1617,8 @@ public:
             dropout = true;
         }
         const bool own = ownFit_;
-        Rendered& r = in.glyphs[glyph];
-        r = Raster::draw(fitted, hard, dropout);
+        Rendered& r = kept[glyph];
+        r = Raster::draw(fitted, hard, dropout, fine);
         r.own = own;
         r.advance = advance_;
         return &r;

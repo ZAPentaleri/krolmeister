@@ -26,9 +26,19 @@ Some things the engine does for its own reasons affect play:
   like, and the physics, give the same answers on Android, Windows and in the browser. A game played on
   one therefore goes the same way on another, which is what lets a recorded run be checked everywhere.
 - **Bonus Edition Content** is shown by default and can be switched off by the player.
-- **Smooth text** is off by default: the games draw their text as the originals did, hard-edged at most sizes. On, for
-  all games or a game of its own choice, every letter is drawn with soft edges. It changes only the games whose text is
-  set in typefaces (16 to 27, 01R, D01, D02 and the earliest form of the engine); the others' letters are pictures.
+- **Text** has three choices, for all games or a game of its own: **Original** (the default), the games draw their
+  text as the originals did, hard-edged at most sizes; **Smoothed**, every letter is drawn with soft edges; **Native
+  resolution**, the same words in the same places, sizes and colors, laid out exactly as at the game's own resolution,
+  drawn again at the resolution of the screen the game is shown on, so that they stay sharp when the picture is
+  enlarged. The engine draws the frame as in the original look and keeps each letter with the picture it is drawn into
+  (carried along when that picture is laid on another); the client asks for the frame at its own size
+  (`game/native_text.h`), and where a letter still shows, its points are given back as they lay under it and the letter
+  is drawn over the enlarged frame from its outline, grid-fitted at the larger size. A point the game has covered since
+  keeps what covers it, so pictures drawn over text still cover it. A letter in a picture that is enlarged or blended
+  by the game itself (a scene drawn at its own size and laid on the screen enlarged) stays as the game drew it. The
+  setting changes only the games whose text is set in typefaces (16 to 27, 01R, D01, D02 and the earliest form of the
+  engine); the others' letters are pictures (the games' own bitmap fonts), which stay in the frame as the game draws
+  them. NEO games draw their text smoothed unless the original look is chosen.
 
 ### The sound-library games' settings
 
@@ -194,7 +204,8 @@ Settings by environment:
 | `KROL_ROUTE=FILE` | with `serve`: record everything done, as a route for `replay` |
 | `KROL_REPLAY_SCENES=1` | with `replay`: print each scene as it is entered |
 | `KROL_BONUS=0` | play with Bonus Edition Content off |
-| `KROL_SMOOTH_TEXT=1` | play with Smooth text on (also krolrun) |
+| `KROL_TEXT_LOOK=original\|smoothed\|native` | play with that text setting (also krolrun; `KROL_SMOOTH_TEXT=1` is smoothed); the original look unless set |
+| `KROL_SHOT_SCALE=N` | save every picture N times larger (2 and up), enlarged smoothly as a client shows it, with native-resolution text drawn at that size (also krolrun) |
 | `KROL_PROFILE=1` | with `play`: print where the time went |
 
 The tool looks for the stand-in typefaces in a folder `fonts` where it is run (a copy of `core/third_party/fonts`).

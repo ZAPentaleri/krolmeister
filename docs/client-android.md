@@ -7,7 +7,7 @@ flavor: it plays the packages made from the original games and NEO games
 
 ## Installing
 
-Download `Krolmeister-0.35.9-android.apk` from this repository's Releases page on GitHub (built from source, it is in
+Download `Krolmeister-0.35.10-android.apk` from this repository's Releases page on GitHub (built from source, it is in
 `builds/android/`; see [Building](#building)) and install it (allow installing from that source when Android asks). It
 is the signed release build, for 64-bit ARM devices. A `Krolmeister-X.Y.Z-android-debug.apk` beside it, when there is
 one, is a build for tests only (see [Building](#building)); it cannot be installed over the release, nor the release
@@ -123,6 +123,7 @@ the library, both views' on two tabs.
 | Controls drawn over the picture, Which controls show, Where the controls sit | How the controls look and where (classic view) |
 | Typing | When the on-screen keyboard shows |
 | Bonus Edition Content | On or off for all games; opened from a game, also "As for all games", "On" or "Off" for that game. Takes effect when a game is begun |
+| Text | Original (the default), Smoothed, or Native resolution (the letters drawn again at the screen's resolution, so they stay sharp when the picture is enlarged) for all games; opened from a game, also "As for all games" or one of the three for that game. Takes effect at once |
 | When Krolmeister is in the background | Pause the game (the default), Pause the sound only, or Keep playing (the game goes on without its screen) while another app is in front |
 
 In the classic view, a game's own sound, caption and text-size options are set from the game's own menu, as in the

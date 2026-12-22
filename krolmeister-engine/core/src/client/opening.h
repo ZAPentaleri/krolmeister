@@ -16,6 +16,7 @@
 #include "../game/awards.h"
 #include "../game/fonts.h"
 #include "../game/program_box.h"
+#include "../game/typefaces.h"
 #if KROL_EMULATION
 #include "../chunk/engine.h"
 #include "../lua/luagame.h"
@@ -33,7 +34,7 @@ struct OpeningSettings {
     // The folder the game's saved games are kept in (a Lua game's players too); unset, none is given.
     std::optional<std::string> saveFolder;
     game::AwardPictures awardPictures = game::AwardPictures::Off;  // (DD-037)
-    bool smoothText = false;                                        // (DD-033)
+    game::TextLook textLook = game::TextLook::original;            // (DD-033)
     std::optional<bool> showPointer;  // whether the game draws its own pointer
     std::optional<std::string> language;  // the system's language as a tag ("de-DE"), for a NEO game's first choice
     bool debugOutput = false;         // the makers' hidden DebugOutput

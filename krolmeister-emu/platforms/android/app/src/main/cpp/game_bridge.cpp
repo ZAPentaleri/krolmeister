@@ -28,6 +28,7 @@
 #include "input/keyboard.h"
 #include "input/touch.h"
 #include "game/fonts.h"
+#include "game/native_text.h"
 #if KROL_EMULATION
 #include "chunk/engine.h"
 #include "lua/luagame.h"
@@ -124,6 +125,7 @@ struct GameHandle {
     // plain color goes there instead (the modern view's moment before its menu).
     Rect drawPart;
     bool drawHidden = false;
+    TextLook textLook = TextLook::original;  // (the player's text setting, DD-033: native resolution is drawn in gameDraw)
     // The modern view's copy of the scene picture as last drawn, for gameSceneArea on the screen's thread, and whether
     // there is one (shownLock guards both).
     std::mutex shownLock;
@@ -154,7 +156,7 @@ bool clockFormat24 = false;
 // off, -1 as each game's INI has it.
 int enableGamma = -1;
 int awardPictures = 0;  // (the next game's own award pictures setting, awardPicturesSetting)
-bool smoothText = false;  // (the next game's "Smooth text", smoothTextSetting; DD-033)
+TextLook textLook = TextLook::original;  // (the next game's text, textLookSetting; DD-033)
 // (Games 1, 2 and V01: the next game's own set-up page drift and audio quality, librarySettings; DD-032.)
 bool setupDrift = false, libraryOriginal = true;
 // NativeEngine.openLink, found once as a game starts (on the screen's own thread, whose class loader knows the app).
@@ -260,6 +262,9 @@ void stopAudio(GameHandle& game) {
     game.audio = nullptr;
 }
 
+// The text look the app numbers (0 the original look, 1 smoothed, 2 native resolution).
+TextLook textLookOf(jint look) { return look == 1 ? TextLook::smoothed : look == 2 ? TextLook::native : TextLook::original; }
+
 }  // namespace
 
 extern "C" {
@@ -280,7 +285,8 @@ JNIEXPORT jlong JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_startGame(JN
             if (chars) env->ReleaseStringUTFChars(saveFolder, chars);
         }
         opening.awardPictures = AwardPictures(awardPictures);
-        opening.smoothText = smoothText;
+        opening.textLook = textLook;
+        game->textLook = textLook;
         opening.debugOutput = hiddenDebugOutput;
         opening.boxes = game->boxes;
         opening.testingMode = hiddenTestingMode;
@@ -560,9 +566,10 @@ JNIEXPORT void JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_awardPictures
     awardPictures = std::clamp(int(kind), 0, 3);
 }
 
-// The next game's "Smooth text" (DD-033): on, its letters are drawn with soft edges at every size.
-JNIEXPORT void JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_smoothTextSetting(JNIEnv*, jobject, jboolean on) {
-    smoothText = on == JNI_TRUE;
+// The next game's text (DD-033): the original look, smoothed (soft edges at every size), or native resolution (drawn
+// again at the screen's resolution, see game/native_text.h).
+JNIEXPORT void JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_textLookSetting(JNIEnv*, jobject, jint look) {
+    textLook = textLookOf(look);
 }
 
 // Games 1, 2 and V01 (DD-032): the next game's own set-up page drift (on as the original programs, off by default) and
@@ -770,24 +777,25 @@ JNIEXPORT void JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_gameShowPoint
 #endif
 }
 
-// The running game's "Smooth text" (DD-033), changed while it plays: letters drawn from then on take it.
-JNIEXPORT void JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_gameSmoothText(JNIEnv*, jobject, jlong handle, jboolean on) {
+// The running game's text (DD-033), changed while it plays: as textLookSetting; letters drawn from then on take it.
+JNIEXPORT void JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_gameTextLook(JNIEnv*, jobject, jlong handle, jint look) {
     auto* game = reinterpret_cast<GameHandle*>(handle);
     if (!game) return;
     if (game->watch) return;
     std::lock_guard<std::mutex> lock(game->lock);
+    game->textLook = textLookOf(look);
 #if KROL_NEO
     if (game->neo) {
-        game->neo->setSmoothText(on == JNI_TRUE);
+        game->neo->setTextLook(game->textLook);
         return;
     }
 #endif
 #if KROL_EMULATION
     if (game->lua) {
-        game->lua->setSmoothText(on == JNI_TRUE);
+        game->lua->setTextLook(game->textLook);
         return;
     }
-    if (game->engine) game->engine->setSmoothText(on == JNI_TRUE);
+    if (game->engine) game->engine->setTextLook(game->textLook);
 #endif
 }
 
@@ -1087,31 +1095,39 @@ JNIEXPORT jint JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_gameFrame(JNI
 #endif
 }
 
-// Puts the screen as the last gameFrame left it (its part of it) on the surface.
-JNIEXPORT void JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_gameDraw(JNIEnv* env, jobject, jlong handle, jobject surface) {
+// Puts the screen as the last gameFrame left it (its part of it) on the surface, which shows it at width by height
+// pixels. With native-resolution text (DD-033), the part is put there at that size, its letters drawn again at that
+// size (game/native_text.h); else at the game's own size, which the system enlarges.
+JNIEXPORT void JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_gameDraw(JNIEnv* env, jobject, jlong handle, jobject surface, jint width,
+                                                                            jint height) {
     auto* game = reinterpret_cast<GameHandle*>(handle);
     if (!game || game->watch || !surface) return;
     ANativeWindow* window = ANativeWindow_fromSurface(env, surface);
     if (!window) return;
     std::lock_guard<std::mutex> lock(game->lock);
-    const Surface& screen = game->screen();
-    const Rect part = game->drawPart.clipped(screen.bounds());
+    const Surface& frame = game->screen();
+    const Rect part = game->drawPart.clipped(frame.bounds());
     if (part.empty()) {
         ANativeWindow_release(window);
         return;
     }
-    ANativeWindow_setBuffersGeometry(window, part.width(), part.height(), WINDOW_FORMAT_RGBX_8888);
+    Surface larger;
+    const bool native = game->textLook == TextLook::native && !game->drawHidden && width > 0 && height > 0;
+    if (native) larger = composeNative(nativeText(frame, part, width, height), true);
+    const Surface& screen = native ? larger : frame;
+    const Rect shown = native ? larger.bounds() : part;
+    ANativeWindow_setBuffersGeometry(window, shown.width(), shown.height(), WINDOW_FORMAT_RGBX_8888);
     ANativeWindow_Buffer buffer;
     if (ANativeWindow_lock(window, &buffer, nullptr) == 0) {
-        const int32_t rows = std::min(buffer.height, part.height());
-        const int32_t columns = std::min(buffer.width, part.width());
+        const int32_t rows = std::min(buffer.height, shown.height());
+        const int32_t columns = std::min(buffer.width, shown.width());
         for (int32_t y = 0; y < rows; ++y) {
             uint8_t* row = static_cast<uint8_t*>(buffer.bits) + size_t(y) * buffer.stride * 4;
             if (game->drawHidden) {
                 std::fill(reinterpret_cast<uint32_t*>(row), reinterpret_cast<uint32_t*>(row) + columns, 0xFF3A2A0Bu);
                 continue;
             }
-            std::memcpy(row, &screen.pixels[size_t(part.top + y) * screen.width + size_t(part.left)], size_t(columns) * 4);
+            std::memcpy(row, &screen.pixels[size_t(shown.top + y) * screen.width + size_t(shown.left)], size_t(columns) * 4);
         }
         ANativeWindow_unlockAndPost(window);
     }

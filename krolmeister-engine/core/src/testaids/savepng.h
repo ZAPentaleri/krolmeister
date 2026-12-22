@@ -4,10 +4,15 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <cstdlib>
+#include <cstring>
 #include <fstream>
+#include <optional>
 #include <string>
 
 #include "game/gfx.h"
+#include "game/native_text.h"
+#include "game/typefaces.h"
 
 namespace krol::tools {
 
@@ -34,8 +39,31 @@ inline void chunk(std::string& png, const char* tag, const std::string& body) {
     put32(png, crc32(png, from));
 }
 
-// An uncompressed PNG: enough to look at, with no extra library.
-inline void savePng(const std::string& path, const Surface& s) {
+// The text look asked for (KROL_TEXT_LOOK: original, smoothed or native; KROL_SMOOTH_TEXT=1 smoothed); none unless
+// asked, so that the tools keep the original look.
+inline std::optional<krol::game::TextLook> askedTextLook() {
+    if (const char* look = std::getenv("KROL_TEXT_LOOK")) {
+        if (std::strcmp(look, "native") == 0) return krol::game::TextLook::native;
+        if (std::strcmp(look, "smoothed") == 0) return krol::game::TextLook::smoothed;
+        return krol::game::TextLook::original;
+    }
+    if (const char* smooth = std::getenv("KROL_SMOOTH_TEXT")) {
+        return std::strcmp(smooth, "0") != 0 ? krol::game::TextLook::smoothed : krol::game::TextLook::original;
+    }
+    return std::nullopt;
+}
+
+// An uncompressed PNG: enough to look at, with no extra library. With KROL_SHOT_SCALE=N (2 and up), the picture is
+// saved N times larger as a client shows it enlarged and smoothed, its letters drawn again at that size with native-
+// resolution text (native_text.h).
+inline void savePng(const std::string& path, const Surface& shown) {
+    Surface larger;
+    const char* scaleAsked = std::getenv("KROL_SHOT_SCALE");
+    const int scale = scaleAsked ? std::atoi(scaleAsked) : 1;
+    if (scale >= 2 && shown.width > 0 && shown.height > 0) {
+        larger = krol::game::composeNative(krol::game::nativeText(shown, shown.bounds(), shown.width * scale, shown.height * scale), true);
+    }
+    const Surface& s = scale >= 2 && shown.width > 0 && shown.height > 0 ? larger : shown;
     std::string raw;
     raw.reserve(size_t(s.height) * (size_t(s.width) * 3 + 1));
     for (int32_t y = 0; y < s.height; ++y) {

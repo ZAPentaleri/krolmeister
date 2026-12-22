@@ -90,8 +90,8 @@ object NativeEngine {
      *  larger. */
     external fun awardPicturesSetting(kind: Int)
 
-    /** The next game's "Smooth text" (see [Prefs.SMOOTH_TEXT], DD-033). */
-    external fun smoothTextSetting(on: Boolean)
+    /** The next game's text (see [Prefs.TEXT_LOOK], DD-033): 0 the original look, 1 smoothed, 2 native resolution. */
+    external fun textLookSetting(look: Int)
 
     /** Games 1, 2 and V01: the next game's own set-up page drift (see [Prefs.SETUP_DRIFT]) and audio quality
      *  (see [Prefs.AUDIO_QUALITY]; [original] the sound library's own output). */
@@ -156,8 +156,8 @@ object NativeEngine {
     /** Whether the game's own pointer is drawn into the picture. */
     external fun gameShowPointer(handle: Long, shown: Boolean)
 
-    /** The running game's "Smooth text" (see [Prefs.SMOOTH_TEXT], DD-033), changed while it plays. */
-    external fun gameSmoothText(handle: Long, on: Boolean)
+    /** The running game's text (see [Prefs.TEXT_LOOK], DD-033), changed while it plays: as [textLookSetting]. */
+    external fun gameTextLook(handle: Long, look: Int)
 
     /** The running game's own award pictures setting (see [Prefs.AWARD_PICTURES]), changed while it plays. */
     external fun gameAwardPictures(handle: Long, kind: Int)
@@ -206,8 +206,9 @@ object NativeEngine {
      */
     external fun gameFrame(handle: Long, deltaMs: Int, nowMs: Long, state: IntArray?): Int
 
-    /** Puts the screen as the last [gameFrame] left it on [surface]. */
-    external fun gameDraw(handle: Long, surface: android.view.Surface)
+    /** Puts the screen as the last [gameFrame] left it on [surface], which is [width] by [height] pixels on the screen
+     *  (the size native-resolution text is drawn at, see [textLookSetting]). */
+    external fun gameDraw(handle: Long, surface: android.view.Surface, width: Int, height: Int)
     // A picture of the screen the player took (game 18's cheat-mode P), as PNG bytes; null when none waits.
     external fun gameTakePicture(handle: Long): ByteArray?
 

@@ -20,14 +20,38 @@
 namespace krol::game {
 
 struct Typefaces::Faces {
-    struct Face {
+    struct Face : LetterShapes {
         Bytes file;
         stbtt_fontinfo info{};
         std::unique_ptr<hinting::Hinter> hinter;
+        // (Native-resolution text: the glyph grid-fitted at the larger size and finely gray-edged, else from the
+        // unfitted outline.)
+        bool cover(int glyph, double scaleX, double scaleY, std::vector<uint8_t>& out, int& left, int& top, int& width, int& height) const override {
+            if (hinter) {
+                if (const hinting::Rendered* r = hinter->glyph(glyph, scaleX, scaleY, false, true); r && r->width > 0 && r->height > 0) {
+                    out = r->cover;
+                    left = r->left;
+                    top = r->top;
+                    width = r->width;
+                    height = r->height;
+                    return true;
+                }
+            }
+            int x0 = 0, y0 = 0, x1 = 0, y1 = 0;
+            stbtt_GetGlyphBitmapBox(&info, glyph, float(scaleX), float(scaleY), &x0, &y0, &x1, &y1);
+            width = x1 - x0;
+            height = y1 - y0;
+            if (width <= 0 || height <= 0) return false;
+            out.assign(size_t(width) * size_t(height), 0);
+            stbtt_MakeGlyphBitmap(&info, out.data(), width, height, width, float(scaleX), float(scaleY), glyph);
+            left = x0;
+            top = y0;
+            return true;
+        }
     };
-    std::map<std::string, Face> faces;
+    std::map<std::string, std::shared_ptr<Face>> faces;
     // A kind's face: its own, else its family's, else Verdana's in its style, else Verdana's; its name too.
-    const Face* find(const std::string& kind, std::string* name) const {
+    const std::shared_ptr<Face>* find(const std::string& kind, std::string* name) const {
         auto found = faces.find(kind);
         if (found == faces.end()) found = faces.find(kind.substr(0, kind.find('-')));
         if (found == faces.end() && kind.find('-') != std::string::npos) found = faces.find("verdana" + kind.substr(kind.find('-')));
@@ -69,7 +93,10 @@ Typefaces::Typefaces() : faces_(std::make_unique<Faces>()) {}
 Typefaces::~Typefaces() = default;
 
 bool Typefaces::set(const std::string& kind, Bytes file) {
-    Faces::Face& face = faces_->faces[kind];
+    // (A new face each time: letters kept with pictures keep the face they were drawn in.)
+    auto made = std::make_shared<Faces::Face>();
+    faces_->faces[kind] = made;
+    Faces::Face& face = *made;
     face.file = std::move(file);
     if (face.file.empty() || !stbtt_InitFont(&face.info, face.file.data(), stbtt_GetFontOffsetForIndex(face.file.data(), 0))) {
         faces_->faces.erase(kind);
@@ -154,14 +181,14 @@ std::vector<int> Typefaces::characters(const std::string& text) const {
 }
 
 size_t Typefaces::missing(const std::string& text, const std::string& kind) const {
-    const Faces::Face* own = faces_->find(kind, nullptr);
+    const auto* own = faces_->find(kind, nullptr);
     size_t count = 0;
     for (int c : characters(text)) {
         if (c == ' ' || c == '\n' || c == '\r' || c == '\t') continue;
-        bool drawn = own && stbtt_FindGlyphIndex(&own->info, c) != 0;
+        bool drawn = own && stbtt_FindGlyphIndex(&(*own)->info, c) != 0;
         for (size_t f = 0; !drawn && f < fallbacks_.size(); ++f) {
-            const Faces::Face* other = faces_->find(fallbacks_[f], nullptr);
-            drawn = other && stbtt_FindGlyphIndex(&other->info, c) != 0;
+            const auto* other = faces_->find(fallbacks_[f], nullptr);
+            drawn = other && stbtt_FindGlyphIndex(&(*other)->info, c) != 0;
         }
         if (!drawn) ++count;
     }
@@ -171,8 +198,9 @@ size_t Typefaces::missing(const std::string& text, const std::string& kind) cons
 double Typefaces::draw(Surface* screen, const Rect& clip, const std::string& text, const std::string& kind, double height, const Rect& in,
                        int alignX, int alignY, bool wrap, const uint32_t color[4], double* widest) const {
     std::string name;
-    const Faces::Face* own = faces_->find(kind, &name);
-    if (!own || in.empty() || height < 2) return 0;
+    const auto* ownFace = faces_->find(kind, &name);
+    if (!ownFace || in.empty() || height < 2) return 0;
+    const Faces::Face* own = ownFace->get();
 #ifdef KROL_TEST_TOOLS
     if (screen) testhooks::glyphs(text);
 #endif
@@ -190,11 +218,14 @@ double Typefaces::draw(Surface* screen, const Rect& clip, const std::string& tex
         const stbtt_fontinfo* font;
         float scale, scaleX;
         hinting::Hinter* hinter;
+        std::shared_ptr<const LetterShapes> shapes;
     };
-    const auto setting = [](const Faces::Face* face, float s, float sX) { return Setting{&face->info, s, sX, face->hinter.get()}; };
+    const auto setting = [](const std::shared_ptr<Faces::Face>& face, float s, float sX) {
+        return Setting{&face->info, s, sX, face->hinter.get(), face};
+    };
     std::vector<Setting> settings;
     std::vector<uint8_t> faceAt(chars.size(), 0);
-    settings.push_back(setting(own, scale, scaleX));
+    settings.push_back(setting(*ownFace, scale, scaleX));
     if (!fallbacks_.empty()) {
         std::vector<int> made(fallbacks_.size(), -1);
         for (size_t i = 0; i < chars.size(); ++i) {
@@ -202,12 +233,12 @@ double Typefaces::draw(Surface* screen, const Rect& clip, const std::string& tex
             if (c == ' ' || c == '\n' || stbtt_FindGlyphIndex(font, c) != 0) continue;
             for (size_t f = 0; f < fallbacks_.size(); ++f) {
                 std::string otherName;
-                const Faces::Face* other = faces_->find(fallbacks_[f], &otherName);
-                if (!other || stbtt_FindGlyphIndex(&other->info, c) == 0) continue;
+                const auto* other = faces_->find(fallbacks_[f], &otherName);
+                if (!other || stbtt_FindGlyphIndex(&(*other)->info, c) == 0) continue;
                 if (made[f] < 0 && settings.size() < 255) {
-                    const float s = stbtt_ScaleForPixelHeight(&other->info, float(height));
+                    const float s = stbtt_ScaleForPixelHeight(&(*other)->info, float(height));
                     made[f] = int(settings.size());
-                    settings.push_back(setting(other, s, s * float(lua::standInWidth(otherName.c_str()))));
+                    settings.push_back(setting(*other, s, s * float(lua::standInWidth(otherName.c_str()))));
                 }
                 if (made[f] >= 0) faceAt[i] = uint8_t(made[f]);
                 break;
@@ -217,7 +248,8 @@ double Typefaces::draw(Surface* screen, const Rect& clip, const std::string& tex
     // Gray edges or hard ones, and whether hard edges keep every stroke: see d3dxFonts and smooth. The rule of
     // d3dxFonts takes the height cut to a whole number; without it, hard edges from 14 points up, gray below.
     const bool ruleGray = d3dx_ ? grayEdged(kind, int(height)) : height < 14;
-    const bool gray = smooth_ || ruleGray;
+    const bool smooth = look_ == TextLook::smoothed;
+    const bool gray = smooth || ruleGray;
     // Each letter as the rule draws it, grid-fitted (see hinter.h).
     const auto fitAsRuled = [&](size_t i) -> const hinting::Rendered* {
         const Setting& f = settings[faceAt[i]];
@@ -225,7 +257,7 @@ double Typefaces::draw(Surface* screen, const Rect& clip, const std::string& tex
         return f.hinter->glyph(stbtt_FindGlyphIndex(f.font, chars[i]), f.scaleX, f.scale, !ruleGray);
     };
     // The letter drawn: grid-fitted, unless the player's smooth text is on.
-    const auto fit = [&](size_t i) -> const hinting::Rendered* { return smooth_ ? nullptr : fitAsRuled(i); };
+    const auto fit = [&](size_t i) -> const hinting::Rendered* { return smooth ? nullptr : fitAsRuled(i); };
     const auto advance = [&](size_t i) {
         // (A letter takes its fitted advance, as Windows sets a hinted face; with smooth text too, so that lines break
         // where they would without it.)
@@ -340,6 +372,15 @@ double Typefaces::draw(Surface* screen, const Rect& clip, const std::string& tex
             }
             if (w > 0 && h > 0) {
                 const int32_t left = int32_t(std::floor(x)) + x0, top = int32_t(std::lround(baseline)) + y0;
+                // (Native-resolution text: the letter kept with the picture, with its box's points before and after it,
+                // a point about it each way for the larger letter's edges.)
+                Letter letter;
+                if (look_ == TextLook::native) {
+                    letter.box = Rect{left - 1, top - 1, left + w + 1, top + h + 1}.clipped(clip).clipped(screen->bounds());
+                    for (int32_t py = letter.box.top; py < letter.box.bottom; ++py)
+                        letter.before.insert(letter.before.end(), &screen->pixels[size_t(py) * screen->width + size_t(letter.box.left)],
+                                             &screen->pixels[size_t(py) * screen->width + size_t(letter.box.right)]);
+                }
                 for (int gy = 0; gy < h; ++gy) {
                     const int32_t sy = top + gy;
                     if (sy < clip.top || sy >= clip.bottom) continue;
@@ -355,6 +396,20 @@ double Typefaces::draw(Surface* screen, const Rect& clip, const std::string& tex
                         row[sx] = rgb((color[1] * a + (q & 0xFF) * (255 - a)) / 255, (color[2] * a + ((q >> 8) & 0xFF) * (255 - a)) / 255,
                                       (color[3] * a + ((q >> 16) & 0xFF) * (255 - a)) / 255);
                     }
+                }
+                if (look_ == TextLook::native && !letter.box.empty()) {
+                    for (int32_t py = letter.box.top; py < letter.box.bottom; ++py)
+                        letter.after.insert(letter.after.end(), &screen->pixels[size_t(py) * screen->width + size_t(letter.box.left)],
+                                            &screen->pixels[size_t(py) * screen->width + size_t(letter.box.right)]);
+                    letter.shown.assign(letter.after.size(), 1);
+                    letter.shapes = f.shapes;
+                    letter.glyph = stbtt_FindGlyphIndex(f.font, chars[i]);
+                    letter.scaleX = f.scaleX;
+                    letter.scaleY = f.scale;
+                    letter.x = int32_t(std::floor(x));
+                    letter.y = int32_t(std::lround(baseline));
+                    std::copy(color, color + 4, letter.color);
+                    keepLetter(*screen, std::move(letter));
                 }
             }
             x += advance(i);

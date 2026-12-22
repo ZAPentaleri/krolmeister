@@ -22,13 +22,18 @@ const downloadSaves = document.getElementById("downloadSaves");
 const savesInput = document.getElementById("savesInput");
 const bonusAll = document.getElementById("bonusAll");
 const bonusGames = document.getElementById("bonusGames");
-const smoothAll = document.getElementById("smoothAll");
+const textAll = document.getElementById("textAll");
 
 let playing = false;
 let audio = null;      // made at the player's first act, as browsers ask
 let soundAt = 0;       // when the next piece of sound is due, on the sound clock
 let buttons = { down: false, right: false };
 let at = { x: -1, y: -1 };
+let gameWidth = 0, gameHeight = 0;  // the game's own picture size (the canvas is larger with native-resolution text)
+// (Native-resolution text: the screen without its letters at the game's own size, and one patch of letters, each
+// drawn onto the canvas from here.)
+const baseCanvas = document.createElement("canvas");
+const patchCanvas = document.createElement("canvas");
 let held = null;       // games 12 to 15 holding the pointer to a conversation's pop-up: [left, top, right, bottom]
 let outside = false;   // the last place told lay outside that part
 let openName = "";       // the package of the game open (or last open)
@@ -61,9 +66,14 @@ showSaveControls();
 
 function fit() {
     // The picture as large as the window allows, its shape kept.
-    const scale = Math.min(window.innerWidth / canvas.width, window.innerHeight / canvas.height);
-    canvas.style.width = Math.floor(canvas.width * scale) + "px";
-    canvas.style.height = Math.floor(canvas.height * scale) + "px";
+    if (gameWidth <= 0 || gameHeight <= 0) return;
+    const scale = Math.min(window.innerWidth / gameWidth, window.innerHeight / gameHeight);
+    const width = Math.floor(gameWidth * scale), height = Math.floor(gameHeight * scale);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    // (Its size in the screen's own pixels, for native-resolution text, DD-033.)
+    const ratio = window.devicePixelRatio || 1;
+    worker.postMessage({ type: "view", width: Math.round(width * ratio), height: Math.round(height * ratio) });
 }
 window.addEventListener("resize", fit);
 
@@ -116,13 +126,15 @@ function bonusFor(name) {
     if (own === "2") return false;
     return bonusAll.checked;
 }
-// Whether the game in the package of this file name draws its text smooth (DD-033): its own choice ("krol.smooth@" +
-// the name: "0" as for all games, "1" on, "2" off), else the choice for all games ("krol.smooth", off unless "1").
-function smoothTextFor(name) {
+// How the game in the package of this file name draws its text (DD-033): 0 the original look, 1 smoothed, 2 native
+// resolution. Its own choice ("krol.smooth@" + the name: "0" as for all games, "1" smoothed, "2" the original look,
+// "3" native resolution), else the choice for all games ("krol.smooth": "0" the original look unless "1" or "2").
+function textLookFor(name) {
     const own = readKept("krol.smooth@" + name, "0");
-    if (own === "1") return true;
-    if (own === "2") return false;
-    return smoothAll.checked;
+    if (own === "1") return 1;
+    if (own === "2") return 0;
+    if (own === "3") return 2;
+    return Number(textAll.value) || 0;
 }
 function showBonusGames() {
     bonusGames.textContent = "";
@@ -151,9 +163,10 @@ function showBonusGames() {
         }
         pictures.value = readKept("krol.awardpics@" + name, "0");
         pictures.addEventListener("change", () => writeKept("krol.awardpics@" + name, pictures.value));
-        // (Its smooth text, DD-033: "krol.smooth@" + the package's file name, see smoothTextFor.)
+        // (Its text, DD-033: "krol.smooth@" + the package's file name, see textLookFor.)
         const smooth = document.createElement("select");
-        for (const [value, text] of [["0", "Smooth text: as for all games"], ["1", "Smooth text: on"], ["2", "Smooth text: off"]]) {
+        for (const [value, text] of [["0", "Text: as for all games"], ["2", "Text: original"], ["1", "Text: smoothed"],
+                                     ["3", "Text: native resolution"]]) {
             const option = document.createElement("option");
             option.value = value;
             option.textContent = text;
@@ -216,8 +229,8 @@ function clearQuestion(kind) {
 }
 bonusAll.checked = readKept("krol.bonus", "1") !== "0";
 bonusAll.addEventListener("change", () => writeKept("krol.bonus", bonusAll.checked ? "1" : "0"));
-smoothAll.checked = readKept("krol.smooth", "0") === "1";
-smoothAll.addEventListener("change", () => writeKept("krol.smooth", smoothAll.checked ? "1" : "0"));
+textAll.value = ["0", "1", "2"].includes(readKept("krol.smooth", "0")) ? readKept("krol.smooth", "0") : "0";
+textAll.addEventListener("change", () => writeKept("krol.smooth", textAll.value));
 showBonusGames();
 
 // Opens a game; saves, if given, are its saved games from a file ({packageName, files}) and replace what the
@@ -267,7 +280,7 @@ function openPackage(file, saves) {
     const awardPictures = Number(readKept("krol.awardpics@" + file.name, "0")) || 0;
     const setupDrift = readKept("krol.drift@" + file.name, "0") === "1";
     const libraryOriginal = readKept("krol.audio@" + file.name, "0") !== "1";
-    worker.postMessage({ type: "open", file, saves: given ? given.files : null, bonus: bonusFor(file.name), smoothText: smoothTextFor(file.name),
+    worker.postMessage({ type: "open", file, saves: given ? given.files : null, bonus: bonusFor(file.name), textLook: textLookFor(file.name),
                          hidden, awardPictures, clearKept: readKept("krol.clear@" + file.name, "0") === "1",
                          setupDrift, libraryOriginal });
 }
@@ -481,6 +494,8 @@ worker.onmessage = (event) => {
                 .catch((e) => leave("That package could not be fetched: " + e.message));
         }
     } else if (m.type === "opened") {
+        gameWidth = m.width;
+        gameHeight = m.height;
         canvas.width = m.width;
         canvas.height = m.height;
         fit();
@@ -498,7 +513,33 @@ worker.onmessage = (event) => {
     } else if (m.type === "failed") {
         leave(m.why || "The package could not be opened.");
     } else if (m.type === "frame") {
-        context.putImageData(new ImageData(new Uint8ClampedArray(m.picture), m.width, m.height), 0, 0);
+        const picture = new ImageData(new Uint8ClampedArray(m.picture), m.width, m.height);
+        if (m.native) {
+            // (Native-resolution text, DD-033: the screen without its letters enlarged to the canvas, smoothly, and the
+            // letters drawn at that size over it.)
+            if (canvas.width !== m.native.width || canvas.height !== m.native.height) {
+                canvas.width = m.native.width;
+                canvas.height = m.native.height;
+            }
+            baseCanvas.width = m.width;
+            baseCanvas.height = m.height;
+            baseCanvas.getContext("2d").putImageData(picture, 0, 0);
+            context.imageSmoothingEnabled = true;
+            context.imageSmoothingQuality = "low";
+            context.drawImage(baseCanvas, 0, 0, canvas.width, canvas.height);
+            for (const patch of m.native.patches) {
+                patchCanvas.width = patch.width;
+                patchCanvas.height = patch.height;
+                patchCanvas.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(patch.pixels), patch.width, patch.height), 0, 0);
+                context.drawImage(patchCanvas, patch.left, patch.top);
+            }
+        } else {
+            if (canvas.width !== m.width || canvas.height !== m.height) {
+                canvas.width = m.width;
+                canvas.height = m.height;
+            }
+            context.putImageData(picture, 0, 0);
+        }
         hear(m.sound, m.rate);
         // (A place to type into brings the keyboard up on a phone or tablet.)
         if (m.typing && document.activeElement !== typing) typing.focus({ preventScroll: true });
@@ -556,8 +597,8 @@ fileInput.addEventListener("change", () => {
 // The pointer, in the game's own points whatever the picture's size on the page.
 function place(event) {
     const box = canvas.getBoundingClientRect();
-    at.x = Math.max(0, Math.min(canvas.width - 1, Math.floor((event.clientX - box.left) * canvas.width / box.width)));
-    at.y = Math.max(0, Math.min(canvas.height - 1, Math.floor((event.clientY - box.top) * canvas.height / box.height)));
+    at.x = Math.max(0, Math.min(gameWidth - 1, Math.floor((event.clientX - box.left) * gameWidth / box.width)));
+    at.y = Math.max(0, Math.min(gameHeight - 1, Math.floor((event.clientY - box.top) * gameHeight / box.height)));
     // (While the game holds its pointer to a part of the picture, as games 12 to 15 do in a conversation, the game's
     // pointer is kept inside it and a press outside it is not passed on: a browser cannot move the system's pointer.)
     outside = false;

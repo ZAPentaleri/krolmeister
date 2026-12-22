@@ -1,7 +1,7 @@
 # The browser client
 
 How to use the browser client, a web page that plays a package from your computer, and the other builds of the page. The
-page is `Krolmeister-0.35.9-web.html`, from this repository's Releases page on GitHub (built from source, it is in
+page is `Krolmeister-0.35.10-web.html`, from this repository's Releases page on GitHub (built from source, it is in
 `builds/web/`; see [engine.md](engine.md)). It is one file, about 12 MB, with the engine inside it, and it works opened
 straight from the disk, with no server. The package is read where it lies; nothing is uploaded and nothing is sent
 anywhere.
@@ -42,6 +42,14 @@ The start screen has **Bonus Edition Content in all games** (on by default) and,
 choice of "As for all games", "On" or "Off". The choice takes effect when a game is begun. These choices are kept by
 the browser for the page; if its storage is unavailable (a private window, for one), they last only while the page
 is open.
+
+## Text
+
+The start screen has **Text in all games**: *Original* (the default), the games draw their text as the originals did;
+*Smoothed*, letters with soft edges at every size; or *Native resolution*, the same words in the same places drawn at
+the screen's own resolution (the picture's size on the page times the device's pixel ratio), so that they stay sharp
+when the picture is enlarged. Each game opened before can follow that or have its own. The choice takes effect when a
+game is begun, and is kept by the browser as the choices above are.
 
 ## In the background
 

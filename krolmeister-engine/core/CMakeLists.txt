@@ -63,6 +63,7 @@ set(KROL_SHARED_SOURCES
     src/game/picture_files.cpp
     src/game/data.cpp
     src/game/gfx.cpp
+    src/game/native_text.cpp
     src/game/resources.cpp
     src/game/typefaces.cpp
 )

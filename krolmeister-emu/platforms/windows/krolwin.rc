@@ -26,8 +26,8 @@ BEGIN
     COMBOBOX        IDC_BONUSGAME, 128, 182, 140, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     LTEXT           "&Award pictures:", -1, 14, 202, 110, 9
     COMBOBOX        IDC_AWARDPICTURES, 128, 200, 140, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
-    LTEXT           "Smooth te&xt:", -1, 14, 220, 110, 9
-    COMBOBOX        IDC_SMOOTHTEXTGAME, 128, 218, 140, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Te&xt:", -1, 14, 220, 110, 9
+    COMBOBOX        IDC_TEXTLOOKGAME, 128, 218, 140, 70, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     LTEXT           "Volume &drift:", IDC_SETUPDRIFTLABEL, 14, 238, 110, 9
     COMBOBOX        IDC_SETUPDRIFT, 128, 236, 140, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     LTEXT           "A&udio quality:", IDC_AUDIOQUALITYLABEL, 14, 256, 110, 9
@@ -60,7 +60,8 @@ BEGIN
     GROUPBOX        "Bonus Edition Content", -1, 7, 213, 246, 26
     AUTOCHECKBOX    "Bonus Edition &Content in all games (unless set for a game)", IDC_BONUSALL, 14, 224, 232, 10
     GROUPBOX        "Text", -1, 7, 244, 246, 26
-    AUTOCHECKBOX    "Smooth te&xt in all games (unless set for a game)", IDC_SMOOTHTEXTALL, 14, 255, 232, 10
+    LTEXT           "Te&xt in all games (unless set for a game):", -1, 14, 256, 140, 9
+    COMBOBOX        IDC_TEXTLOOKALL, 156, 254, 90, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     GROUPBOX        "When Krolmeister is in the background", -1, 7, 275, 246, 28
     COMBOBOX        IDC_BACKGROUND, 14, 286, 232, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     DEFPUSHBUTTON   "OK", IDOK, 147, 306, 50, 14

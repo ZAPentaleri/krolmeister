@@ -532,8 +532,8 @@ public:
     // Audio quality: the libraries' own output, 8 bits at 22,050 samples a second held over the device's (the default),
     // or Krolmeister's cleaner mix at the device's rate (see Mixer::setLibraryOriginal).
     void setLibraryAudio(bool original);
-    // The player's "Smooth text" setting (DD-033), for all games or this one: see Typefaces::smooth. Off unless set.
-    void setSmoothText(bool on) { typefaces_.smooth(on); }
+    // The player's text setting (DD-033), for all games or this one: see Typefaces::look. The original look unless set.
+    void setTextLook(TextLook look) { typefaces_.look(look); }
     // (Games 10 to 13) Whether the brightness is in force: the INI's EnableGamma, the game
     // shown full screen (the game asks the screen's gamma ramp only then) and the set-up page's brightness part read.
     bool gammaInForce() const {

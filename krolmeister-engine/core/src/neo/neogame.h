@@ -43,7 +43,8 @@ public:
 
     // A typeface for the interface's text, by kind as game/fonts.h lists them ("arial", "arial-bold" and so on).
     void setFont(const std::string& kind, Bytes file);
-    void setSmoothText(bool on);
+    // The player's text setting: NEO's text is drawn smoothed unless the original look is asked for.
+    void setTextLook(game::TextLook look);
     // The folder the game's saves are kept in; with none, they are kept only while the game runs.
     void setSaveFolder(const std::string& folder) { saveFolder_ = folder; }
     // Whether the game draws its own pointer into the picture.

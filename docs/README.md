@@ -76,8 +76,9 @@ behavior, kept as it was.
   begun, in the games whose scripts ask for the Bonus Edition.
 - **Captions, sound levels, text size** are the games' own options, set from each game's own menu, and kept by the
   client.
-- **Smooth text** (off by default), and for the games that mix their sound through a library of their own, **volume
-  drift** and **audio quality**: see [The sound-library games' settings](engine.md#the-sound-library-games-settings).
+- **Text**: the original look (the default), smoothed, or native resolution (see [engine.md](engine.md)); and for the
+  games that mix their sound through a library of their own, **volume drift** and **audio quality**: see
+  [The sound-library games' settings](engine.md#the-sound-library-games-settings).
 - **When Krolmeister is in the background**: pause the game (the default), pause the sound only, or keep playing.
 
 ## NEO: new games
@@ -103,5 +104,5 @@ and engine interface can change between versions.
 
 ## Versions
 
-Every client carries the same version number, `X.Y.Z`, shown on its first screen; this release is 0.35.9. Builds are
-named with it, for example `Krolmeister-0.35.9-windows.exe`.
+Every client carries the same version number, `X.Y.Z`, shown on its first screen; this release is 0.35.10. Builds are
+named with it, for example `Krolmeister-0.35.10-windows.exe`.
