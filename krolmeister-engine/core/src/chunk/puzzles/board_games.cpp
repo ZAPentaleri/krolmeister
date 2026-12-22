@@ -2405,7 +2405,10 @@ public:
             state = State::Run;
         }
         if (state != State::Run) return;
+        // (A board brought back by a load has its pieces' picture loaded here, its start being passed over.)
+        if (!picture_ && !image_.empty() && e.resources().has(image_)) picture_ = e.resources().image(image_);
         const uint32_t now = e.totalTimeMs();
+        if (now < lastMs_) lastMs_ = now;  // (a clock brought back behind the board's last step)
         const int32_t ticks = int32_t((now - lastMs_) / kTickMs);
         lastMs_ += uint32_t(ticks) * kTickMs;
         for (int32_t t = 0; t < ticks && state == State::Run; ++t) tick(e);

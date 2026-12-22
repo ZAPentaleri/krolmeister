@@ -656,10 +656,26 @@ void Engine::loadScene() {
             ++index;
         }
         if (!pendingRecordStates_.empty()) {
-            for (size_t i = 0; i < records_.size() && i < pendingRecordStates_.size(); ++i) {
-                if (!pendingRecordStates_[i].empty()) records_[i]->restoreState(pendingRecordStates_[i]);
+            if (pendingRecordKeys_.size() == pendingRecordStates_.size()) {
+                // (As the original does: each saved state goes to the record of the same scene and place in it,
+                // wherever it now stands in the list, so records handed over from earlier scenes shift nothing.)
+                for (const std::unique_ptr<Record>& r : records_) {
+                    const uint32_t key = (uint32_t(r->fromScene) << 16) | r->fromIndex;
+                    for (size_t i = 0; i < pendingRecordKeys_.size(); ++i) {
+                        if (pendingRecordKeys_[i] == key && !pendingRecordStates_[i].empty()) {
+                            r->restoreState(pendingRecordStates_[i]);
+                            break;
+                        }
+                    }
+                }
+            } else {
+                // (A game saved before the states were kept with their records' places: by place in the list.)
+                for (size_t i = 0; i < records_.size() && i < pendingRecordStates_.size(); ++i) {
+                    if (!pendingRecordStates_[i].empty()) records_[i]->restoreState(pendingRecordStates_[i]);
+                }
             }
             pendingRecordStates_.clear();
+            pendingRecordKeys_.clear();
         }
     }
 

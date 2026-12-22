@@ -27,8 +27,8 @@ constexpr char kSaveMagic[8] = {'K', 'R', 'O', 'L', 'S', 'A', 'V', 'E'};
 // timers' further times; 11 where the car is on the driving map; 17 the random states, the panels' display
 // state, and each active record's mid-play puzzle state; 19 game 18's scene streams; 23 game 15's item remark
 // overrides' sound descriptions; 26 game 1's film window's entry top; 27 game V01's palette indexes; 29 game 15's
-// characters' looks; 30 the notebook's lists
-constexpr uint32_t kSaveVersion = 30;
+// characters' looks; 30 the notebook's lists; 31 each record state's scene and place in that scene
+constexpr uint32_t kSaveVersion = 31;
 
 void put32(Bytes& out, uint32_t v) {
     for (int i = 0; i < 4; ++i) out.push_back(uint8_t(v >> (8 * i)));
@@ -309,6 +309,8 @@ Bytes Engine::save() const {
     put32(out, uint32_t(records_.size()));
     for (const auto& r : records_) {
         const Bytes rs = r->saveState();
+        // (Each state under its record's own scene and place in that scene: see loadScene.)
+        put32(out, (uint32_t(r->fromScene) << 16) | r->fromIndex);
         put32(out, uint32_t(rs.size()));
         out.insert(out.end(), rs.begin(), rs.end());
     }
@@ -905,8 +907,10 @@ void Engine::restore(const Bytes& saved) {
         { const size_t fl = count(1 << 10); for (size_t i = 0; i < fl; ++i) in.u8(); }  // focus string
         // Record states: held and applied in loadScene after fresh records are created.
         pendingRecordStates_.clear();
+        pendingRecordKeys_.clear();
         const size_t rn = count(10000);
         for (size_t ri = 0; ri < rn; ++ri) {
+            if (version >= 31) pendingRecordKeys_.push_back(in.u32());
             const size_t rl = count(1 << 20);
             Bytes rs(rl);
             for (uint8_t& b : rs) b = in.u8();

@@ -2757,6 +2757,7 @@ private:
     uint16_t figuresFrame_ = 0;      // (game 16) the frame the figures' scene line shows
     bool startKeepsSounds_ = false;  // (games 10 and 11) a load stops no sound itself: start() leaves the channels be
     std::vector<Bytes> pendingRecordStates_;  // applied in loadScene after fresh records are created
+    std::vector<uint32_t> pendingRecordKeys_;  // each state's record: its scene and place in it (none from an older save)
     int queryFor_ = 0;           // what the question on screen was asked for
     bool saveTyping_ = false;    // the name field has been clicked: keys go to it
     // (Games 1 and 2) The button pressed (-1 none; on the slot screen 0 to 21, or 22 for Cancel), the piece of the
