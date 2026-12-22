@@ -329,6 +329,10 @@ _PROGRAM_ERROR_PLACES = [_WRONG_SIZE,
 _MOVIE_MULTI_EXEC = {"shape": r"^[A-Z][a-z]+[A-Z][a-z]+ [a-z]+ [a-z]+ [a-z]+ [a-z]+ [A-Z][a-z]+ [A-Z]+[a-z]\.  "
                               r"[A-Z][a-z]+ [a-z]+ [a-z]+[A-Z][a-z]+ [a-z]+\.$",
                      "names": ["movie_multi_exec"]}
+# (Games 12 to 15) The record table's end: its words when a scene's record finds the table full (the scene's number
+# in it), and the general failure's words the program shows before them, the next text.
+_TOO_MANY_RECORDS = {"shape": r"^: [A-Z][a-z]+ [a-z]+ [a-z]+ [a-z]+ [a-z]+ [a-z]+ %d$", "names": ["too_many_records"],
+                     "lead": [], "trail": ["general_failure"]}
 # Game 13's warning for a conversation record that starts while another conversation is up (the record is ended
 # unsaid); the program shows it only with the makers' DebugOutput switch on, the scene's number in it.
 _TWO_CONVERSATIONS = {"shape": r"^[A-Z][a-z]+: [A-Z][a-z]+ [a-z]+ [a-z]+ \d [a-z]+ [a-z]+ [a-z]+ %d\.  [A-Z][a-z]+ [a-z]+ [a-z]+ "
@@ -1417,7 +1421,7 @@ ENGINES = [
         # writes for an amount below one, placed by its shape alone (one sign byte, then the point) in the program's
         # data, which its scrambled copies keep plain too; the text itself is written nowhere here.
         "program_texts_by_place": dict(_PURSE_SIGN, conditions=_CONDITION_ERROR, sound=_FRAME_ANCHOR_ERROR,
-                                       **_developer_texts("raycast_maze")),
+                                       **_developer_texts("raycast_maze"), **{"program-error": [_TOO_MANY_RECORDS]}),
         # The kinds whose outcomes sit inside their zones (driving, mini-golf, sewing, mirror-light) and
         # the one with a list of answers (two-dial) give no single place for "solved".
         "puzzles": {
@@ -1531,7 +1535,7 @@ ENGINES = [
         },
         "program_texts_by_place": dict(_PURSE_SIGN, conditions=_CONDITION_ERROR, **_developer_texts("raycast_maze"),
                                        # (as the raycast_maze form's, and its own warning)
-                                       **{"program-error": [_TWO_CONVERSATIONS]}),
+                                       **{"program-error": [_TWO_CONVERSATIONS, _TOO_MANY_RECORDS]}),
         # Where these records keep their outcomes has not been worked out for the skip dialog.
         "puzzles": {
             "rotating-lock": {}, "one-build/phone-camera": {}, "step-objects": {}, "word-find": {}, "turning/phone-camera": {}, "blocks": {},
@@ -1639,7 +1643,7 @@ ENGINES = [
         },
         # (And the matching puzzle's time left: its seconds and the puzzle record's own word after them.)
         "program_texts_by_place": dict(_PURSE_SIGN, conditions=_CONDITION_ERROR, **_developer_texts("raycast_maze"),
-                                       **{"program-error": [_MOVIE_MULTI_EXEC],
+                                       **{"program-error": [_MOVIE_MULTI_EXEC, _TOO_MANY_RECORDS],
                                           # (as the raycast_maze form's; this game's sign is above 127 in its code page)
                                           "matching": [{"shape": r"^%2d%s$", "names": ["time_left"]}]}),
         # Where these records keep their outcomes has not been worked out for the skip dialog.
@@ -1752,7 +1756,7 @@ ENGINES = [
             "effects": [3, 4, 5, 6, 7, 8, 9, 10, 11, 18, 20, 21, 22, 23, 25, 31],
         },
         "program_texts_by_place": dict(_PURSE_SIGN, conditions=_CONDITION_ERROR, **_developer_texts("two_characters"),
-                                       **{"program-error": [_MOVIE_MULTI_EXEC]}),  # (as the raycast_maze form's)
+                                       **{"program-error": [_MOVIE_MULTI_EXEC, _TOO_MANY_RECORDS]}),  # (as the raycast_maze form's)
         "puzzles": {
             "rotating-lock/standalone-camera": {}, "password": {}, "build/standalone-camera": {}, "turning/standalone-camera": {}, "paint/two-characters": {}, "magic-box": {},
             "escape-grid": {}, "weight-sort": {}, "ordering:piano/phone-camera": {}, "safe-dial": {}, "quiz/two-characters": {}, "necklace": {},

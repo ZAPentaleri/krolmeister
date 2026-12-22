@@ -149,7 +149,10 @@ Sound decodeHis(const Bytes& file) {
     // Raw PCM starts at 30, or at 32 in later builds; the data size tells which.
     size_t start = version1 ? 28 : 30;
     if (!version1 && file.size() - 30 != pcmSize && file.size() >= 32 && file.size() - 32 == pcmSize) start = 32;
-    const size_t bytes = version1 ? std::min<size_t>(pcmSize, file.size() - start) : file.size() - start;
+    // (Either version: no more than the size at 24 says, where the file holds that much. A later file may carry an
+    // editor's note after its samples, which the games never sound: a playing sound is stopped once its length,
+    // worked out from that size, has gone. A file shorter than its size plays what it holds.)
+    const size_t bytes = std::min<size_t>(pcmSize, file.size() - start);
     if (bits == 8) {
         out.bits = 8;
         out.samples.resize(bytes);

@@ -78,8 +78,10 @@ buttons of one role (game 18's phone and PDA) both stand, the second numbered af
 The inventory: while the `inventory` dialog is open with an action (the game's own pop-up up, kept by the game), the
 client shows its inventory for it and follows the game: it opens and closes when the game reports it, an item in hand
 or not; a tap on an item sends `act(1, item)` and a tap elsewhere in it `act(1, -1)`, each the pop-up's own click
-(games 10 and 11: the item in hand goes back in on a tap, the pop-up staying up, as the original's click does); a tap
-off it, or the inventory button, sends `act(0, action)`, the pop-up's own close. Otherwise the inventory is the
+(games 10 and 11: the item in hand goes back in on a tap, the pop-up staying up, as the original's click does; the
+scripted games whose strips have an inventory button: the pop-up's action is that button's, and `act(0, 1)` presses it,
+opening or closing the pop-up with what is in hand kept, as the game's own button does, a choice in it putting that
+back); a tap off it, or the inventory button, sends `act(0, action)`, the pop-up's own close. Otherwise the inventory is the
 client's own, opened by its button and put away as an item is taken. While the pop-up is up the engine reports the
 bar's other buttons disabled (the originals' bar takes no click then), the menu among them.
 

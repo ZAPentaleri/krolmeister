@@ -4,7 +4,7 @@
 // in third_party/fonts with its license:
 //
 //   Verdana              DejaVu Sans
-//   Tahoma               DejaVu Sans Condensed
+//   Tahoma               Wine's Tahoma (italic: DejaVu Sans Condensed Oblique)
 //   Arial                Arimo
 //   Courier, Courier New TeX Gyre Cursor
 //
@@ -17,7 +17,7 @@ namespace krol::lua {
 // A stand-in does not run to the same width as the face it stands for, so lines would break in other places
 // than the original's. Each has a figure its letters' widths are multiplied by: the width of a passage of plain
 // English set in the named face over its width in the stand-in, both at the same height of line (measured from
-// the two typefaces' own tables; Arimo is made to Arial's widths, so its figure is one).
+// the two typefaces' own tables; Arimo and Wine's Tahoma are made to their faces' widths, so their figure is one).
 struct StandInFont {
     const char* kind;
     const char* file;  // within third_party/fonts
@@ -29,8 +29,8 @@ inline constexpr StandInFont kStandInFonts[] = {
     {"verdana-bold", "dejavu/DejaVuSans-Bold.ttf", 0.955},
     {"verdana-italic", "dejavu/DejaVuSans-Oblique.ttf", 0.966},
     {"verdana-bolditalic", "dejavu/DejaVuSans-BoldOblique.ttf", 0.955},
-    {"tahoma", "dejavu/DejaVuSansCondensed.ttf", 0.944},
-    {"tahoma-bold", "dejavu/DejaVuSansCondensed-Bold.ttf", 0.952},
+    {"tahoma", "wine-tahoma/tahoma.ttf", 1.0},
+    {"tahoma-bold", "wine-tahoma/tahomabd.ttf", 1.0},
     {"tahoma-italic", "dejavu/DejaVuSansCondensed-Oblique.ttf", 0.944},
     {"tahoma-bolditalic", "dejavu/DejaVuSansCondensed-BoldOblique.ttf", 0.952},
     {"arial", "arimo/Arimo-Regular.ttf", 1.0},

@@ -641,6 +641,14 @@ void Engine::loadScene() {
                 ++index;
                 continue;
             }
+            // (Games 12 to 15: the records held, those kept from the scenes before included, fill a table of 240; a
+            // record that finds no room ends the game after the program's box, its words from the package.)
+            if (has(Feature::recordTableOf240) && records_.size() >= 240) {
+                std::string words = placedText("program-error", "too_many_records");
+                if (const size_t at = words.find("%d"); at != std::string::npos) words.replace(at, 2, std::to_string(current_.scene));
+                endProgramWithMessage(placedText("program-error", "general_failure") + words, placedText("conditions", "caption"));
+                return;
+            }
             if (std::unique_ptr<Record> record = loadRecord(chunk.data, *this, &chunk)) {
                 record->fromScene = current_.scene;
                 record->fromIndex = index;

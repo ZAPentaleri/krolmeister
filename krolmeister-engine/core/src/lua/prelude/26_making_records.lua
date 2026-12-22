@@ -45,8 +45,8 @@ local function record(kind, config)
         if krol.feature.particleStagesList and type(r.stages) == "table" then KrolBoot.stagesFromList(r) end
     end
     if kind == "Timer" then KrolBoot.timerStart(r) end
-    -- (Games 20 and 21: a sound record's `endTime` is 0 as it is made, and as it starts the scene's time plus its
-    -- sound's length (0 for none); game 20's theme manager's faders and game 21's gossip faders read it.)
+    -- (Games 19 to 21: a sound record's `endTime` is 0 as it is made, and as it starts the scene's time plus its
+    -- sound's length (0 for none); game 19's credits fade, game 20's theme manager's faders and game 21's gossip faders read it.)
     if kind == "Sound" and krol.feature.soundEndTime then r.endTime = 0 end
     -- (Games 22 to 25 and 01R: a sound made without a channel is an error as it is made. Games 19, 20 and 21 and the
     -- two Dossier games the same: the making reads `channel` by Lua's own check of the channel's type; none of them

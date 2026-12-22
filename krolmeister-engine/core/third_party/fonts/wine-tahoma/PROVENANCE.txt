@@ -1,0 +1,10 @@
+Wine's Tahoma (regular and bold), the stand-in for Tahoma.
+
+Files: tahoma.ttf, tahomabd.ttf, unmodified, from the Wine project's source tree (fonts/), master at commit
+8233e7e4bd1561efabb57705300cf413f03c2f64 (2026-12-21); last changed in f2ba6fa4165b697d0f0f2b5f7af22db0f1700c52
+(tahoma.ttf) and 2e97327d46d3b910def2b164cf3ed6aa0f878aaa (tahomabd.ttf).
+Source: https://gitlab.winehq.org/wine/wine (fonts/tahoma.sfd, fonts/tahomabd.sfd are the editable sources).
+SHA-256: tahoma.ttf f1e0bfc7e7102145f2416fdc19e375fe61d0038910dcf4e8c07750aaaeb8e801
+         tahomabd.ttf 287d63199b931de89a76ea80551df50f74dba9a9a800034f4eb584887684d272
+Copyright (c) 2004 Larry Snyder, based on Bitstream Vera Sans (c) 2003 Bitstream, Inc.
+License: GNU Lesser General Public License, version 2.1 (COPYING.LIB, beside this file).

@@ -88,6 +88,9 @@ function KrolBoot.uiButtons()
                 e.shown = true
                 e.enabled = e.enabled or (m.w.enabled ~= false and m.p.enabled ~= false)
                 e.open = e.open or m.hide or message
+                -- (Something new behind it while the game flashes it, as its scripts flash a button to draw the eye:
+                -- games 24's and 25's phone at a text message.)
+                e.news = e.news or (m.w.flashing ~= nil and m.w.flashing ~= false)
                 if not message then e.press = m end
             end
         end
@@ -204,7 +207,16 @@ function KrolBoot.uiElements()
     -- enabled while the game's own way into its menu would take a click, `KrolBoot.menuOpenable`.)
     -- (Games 26 to 32 report their own, KrolBoot.recordUiElements.)
     if not menu and not KrolBoot.recordUiElements then table.insert(out, 1, { role = "menu", kind = "button", action = 0, shown = true, enabled = openable, open = KrolBoot.modernMenu == true }) end
-    for _, e in ipairs(KrolBoot.uiDialogs()) do out[#out + 1] = e end
+    -- (The inventory's pop-up, while it is up, is closed as the game's own button for the inventory closes it, a press
+    -- of that button: its action is the button's, where the game's strips have one shown to press.)
+    local invButton
+    for _, e in ipairs(out) do
+        if e.role == "inventory" and e.kind == "button" and e.shown and e.enabled and e.press then invButton = e end
+    end
+    for _, e in ipairs(KrolBoot.uiDialogs()) do
+        if e.role == "inventory" and e.open and invButton then e.action = invButton.action end
+        out[#out + 1] = e
+    end
     if KrolBoot.recordUiElements then
         for _, e in ipairs(KrolBoot.recordUiElements()) do out[#out + 1] = e end
     end

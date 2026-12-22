@@ -79,8 +79,7 @@ void Engine::keepLooseFilm(const std::string& name, std::unique_ptr<Video> video
     film->atEnd = atEnd;
     film->volume = volume;
     film->word = word;
-    const uint32_t frameMs = std::max<uint32_t>(video->frameTimeMs(), 1);
-    film->startMs = totalTimeMs_ - frame * frameMs;
+    film->startMs = totalTimeMs_ - uint32_t(video->msOfFrame(frame));
     film->heldAtMs = totalTimeMs_;
     film->video = std::move(video);
     log("film " + name + " left with the films' manager on frame " + std::to_string(frame) + (held ? ", held" : ""));
@@ -108,7 +107,7 @@ int64_t Engine::looseFrame(const std::string& name, bool& paused) const {
     if (film == nullptr || !film->video) return -1;
     paused = film->held;
     const uint32_t count = film->video->frameCount();
-    const uint32_t frame = ((film->held ? film->heldAtMs : totalTimeMs_) - film->startMs) / std::max<uint32_t>(film->video->frameTimeMs(), 1);
+    const uint32_t frame = film->video->frameAtMs((film->held ? film->heldAtMs : totalTimeMs_) - film->startMs);
     return count ? int64_t(std::min(frame, count - 1)) : 0;
 }
 
@@ -140,7 +139,7 @@ void Engine::stepLooseFilms() {
         LooseFilm* film = looseFilms_[i].get();
         bool drop = filmRecordRunning(film->name);
         if (!drop && !film->held && film->video) {
-            const uint64_t length = uint64_t(film->video->frameCount()) * std::max<uint32_t>(film->video->frameTimeMs(), 1);
+            const uint64_t length = film->video->msOfFrame(film->video->frameCount());
             if (totalTimeMs_ - film->startMs >= length) {
                 if (film->atEnd == 4) {
                     film->atEnd = 0;

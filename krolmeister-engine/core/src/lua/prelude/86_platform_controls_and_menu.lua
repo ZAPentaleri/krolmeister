@@ -1,7 +1,7 @@
 -- Part of the Krolmeister Project (2019-2026).
 -- ── the platform's controls and menu ──────────────────────────────────────
 -- Something done with the platform's controls. what: 0 a bar button (0 opens the platform's menu; the inventory's
--- puts back what is in hand, the platform showing the items itself), 1 an item chosen from the platform's
+-- presses the game's own, or puts back what is in hand where there is none), 1 an item chosen from the platform's
 -- inventory (-1: what is in hand put back), 2 a reply picked (counted from zero).
 function krol_modern_act(what, n)
     if what == 0 then
@@ -9,6 +9,15 @@ function krol_modern_act(what, n)
             -- (Only while the game's own way into its menu would take a click.)
             if KrolBoot.menuOpenable() then KrolBoot.modernMenu = true end
         elseif n == 1 then
+            -- (The game's own button for the inventory, as a click on it, where its strips have one shown: it opens
+            -- or closes the inventory's pop-up and leaves what is in hand in hand, as the game's own does; a choice
+            -- in the pop-up puts it back. Without one, what is in hand is put back.)
+            for _, e in ipairs(KrolBoot.uiElements()) do
+                if e.role == "inventory" and e.kind == "button" and e.action == n and e.shown and e.enabled and e.press then
+                    KrolBoot.widgetPress(e.press.w, e.press.p)
+                    return
+                end
+            end
             KrolBoot.putDown()
         elseif n == 30 then
             -- (The game's own button for its money, as a click on it.)

@@ -1640,6 +1640,8 @@ int test(const std::vector<std::wstring>& args) {
     Session session;
     try {
         session.open(package, fs::path(saves) / L"work", fs::path(saves) / L"test.krolsave");
+        // (No output in a test run: the game's sounds play on unheard at their real length all the same.)
+        session.mixer().setGameClock(true);
     } catch (const std::exception& ex) {
         std::printf("FAILED: %s\n", ex.what());
         return 1;

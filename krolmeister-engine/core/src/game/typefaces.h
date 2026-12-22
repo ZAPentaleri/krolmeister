@@ -15,6 +15,9 @@
 
 namespace krol::game {
 
+// The character Windows-1252 gives a byte (0x80 to 0x9F its own table, the rest their own values).
+int ansiCharacter(uint8_t byte);
+
 class Typefaces {
 public:
     Typefaces();
@@ -31,9 +34,10 @@ public:
     // the English releases were made for.) Unset, a text is UTF-8 where it is proper UTF-8, else Latin-1.
     void ansiPage(bool on) { ansi_ = on; }
     // On, letters are drawn as d3dx9's fonts have Windows draw them: gray-edged at the heights listed for the face
-    // (kGrayEdged in typefaces.cpp), else hard-edged, where a stroke about a point thick that falls across two rows
-    // or columns of the unhinted stand-in (t's bar, a thin stem) keeps its strongest point. Off unless set; set for
-    // games 16 to 18 in Engine::loadPanels and for the Lua games in LuaGame::LuaGame.
+    // (kGrayEdged in typefaces.cpp), else hard-edged. Either way a letter is grid-fitted first (hinter.h) unless smooth
+    // text is on; a letter that cannot be fitted is drawn from the unfitted outline, where hard edges keep a stroke
+    // about a point thick that falls across two rows or columns (t's bar, a thin stem) at its strongest point. Off
+    // unless set; set for games 16 to 18 in Engine::loadPanels and for the Lua games in LuaGame::LuaGame.
     void d3dxFonts(bool on) { d3dx_ = on; }
     // The player's "Smooth text" setting: on, every letter is drawn gray-edged at every height, whatever the rule
     // above. Off unless set.

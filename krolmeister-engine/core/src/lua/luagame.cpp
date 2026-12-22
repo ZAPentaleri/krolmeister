@@ -246,7 +246,7 @@ std::string LuaGame::modernFacts() {
     lua_pop(L_, 1);
     // The title's awards as recorded (game/awards.h; docs/modern-ui-interface.md, "Awards"), for any client to list.
     if (!raw.empty() && raw.back() == '}') raw.insert(raw.size() - 1, ",\"awards\":" + awards_.json());
-    // The game's text is UTF-8 where it is proper UTF-8, and otherwise a byte to a character (Latin-1), as it is
+    // The game's text is UTF-8 where it is proper UTF-8, and otherwise a byte to a character (Windows-1252), as it is
     // drawn (see game/typefaces.cpp); every character past plain ASCII is written as an escape.
     std::string out;
     out.reserve(raw.size());
@@ -270,7 +270,7 @@ std::string LuaGame::modernFacts() {
             else c = (c << 6) | (static_cast<unsigned char>(raw[i + k]) & 0x3Fu);
         }
         if (!proper || (more == 2 && c < 0x800) || (more == 3 && (c < 0x10000 || c > 0x10FFFF)) || (c >= 0xD800 && c < 0xE000)) {
-            escape(b);
+            escape(uint32_t(game::ansiCharacter(b)));
             ++i;
             continue;
         }

@@ -50,7 +50,7 @@ function Methods:Reset(config)
     -- (Games 20 to 25, 01R and the second Dossier game: a movie reset is at its first frame again, unless a script then names another; see
     -- `work.Movie`.)
     if krol.feature.movieResetToFirstFrame and r.kind == "Movie" then r.frame, r.shownFrame = nil, nil end
-    -- (Games 20 and 21: a sound reset has its `endTime` 0 again.)
+    -- (Games 19 to 21: a sound reset has its `endTime` 0 again.)
     if krol.feature.soundEndTime and r.kind == "Sound" then r.endTime = 0 end
     -- (The record's script may want to know: the sparkle's sound starts the sparkles so.)
     if type(r.OnReset) == "function" and (not krol.feature.onResetOverrideOnly or r.kind == "Override") then r.OnReset(self) end

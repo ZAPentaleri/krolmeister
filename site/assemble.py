@@ -47,6 +47,8 @@ LICENSE_FILES = [
     ("Arimo", "fonts/arimo/OFL.txt"),
     ("DejaVu", "fonts/dejavu/LICENSE"),
     ("TeX Gyre Cursor", "fonts/tex-gyre-cursor/GUST-FONT-LICENSE.txt"),
+    ("Wine's Tahoma", "fonts/wine-tahoma/PROVENANCE.txt"),
+    ("Wine's Tahoma: GNU LGPL 2.1", "fonts/wine-tahoma/COPYING.LIB"),
 ]
 # GitHub Pages' limits: a file under 100 MB, the published site at most 1 GB.
 FILE_LIMIT = 100 * 1000 * 1000

@@ -212,7 +212,7 @@ SIKES = [
          "cheatForm": "oneTargetPerTimer", "devTimerCount": 10, "figuresClock": "timerIndex", "tallBarAt": 276, "versionFontAt": 341}},
     {"title": "12", "from": "11",
      "add": [
-         "addNewsReplaysChannel", "alarmWords", "alarmsActTogether", "alarmsNotDoubled", "boardGamesPacedBySounds",
+         "recordTableOf240", "addNewsReplaysChannel", "alarmWords", "alarmsActTogether", "alarmsNotDoubled", "boardGamesPacedBySounds",
          "cheatSpinCommits", "cheatTriggerReset", "conversationRecordsKept", "devValuesByWindow",
          "equalWithinHundredthInclusive", "failedTryEndsRecord", "gammaShareDouble", "heldPieceSaved", "keptBoardStays",
          "movingThingsPixelWalls", "noticeAtCorner", "numberShownWhole", "passwordTextFromBoxLeft", "phoneSceneKept",
@@ -466,7 +466,7 @@ CHRISTENSEN = [
          "unlistedChannelRefused", "vectorCountChecked", "vectorDivideGameErrors", "vectorNoEq",
          "vectorNormOneFunction", "vectorOperandWords", "vectorPartCount", "vectorTransformWayChecked",
          "viewportTransformLocation", "wheelToEveryPanel", "wholeArgsRounded", "wholeNumberValues", "xsheetNoGap",
-         "refPictureAndMode"]},
+         "refPictureAndMode", "soundEndTime"]},
     {"title": "D01", "from": "19",
      "add": [
          "activationToldOverrideOnly", "askOfThingAnswersNo", "chanceSeededFromClock", "changedMarkClearedBySave",
@@ -489,7 +489,7 @@ CHRISTENSEN = [
          "vectorNoReflect", "vectorTimesVectorChecked", "wrapGoesBack", "wrapStopsBeforeFirstBreak",
          "pathRemovePoint"],
      "drop": [
-         "itemViewablePopUp",
+         "itemViewablePopUp", "soundEndTime",
          "changeToNoSceneDropped", "changeWaitingKept", "clickTakenByYes", "destroyFirstByName", "placeNamesStream",
          "teardownSavesRecords", "clickPassBeforeWork", "rightClickPass", "recordsWalkJoined", "placeHoverInWork",
          "awardsFromScreenTests", "captionCheckEachFrame", "captionSetting", "channelGroupRanges",
@@ -527,14 +527,14 @@ CHRISTENSEN = [
          "rootPauseHoldsPointer", "rootPauseKeepsShape", "rowHeightFromFont", "runOnceInRecordWork",
          "saveAsksEveryStream", "saveEveryListedStream", "saveRunningStreams", "savedScreenshots",
          "sceneChangesInWorkOrder", "scenePanelsInSceneView", "scriptCaptions", "scrollBarAsListBar",
-         "scrollBarShownIdle", "sheetFilmShowsFrame", "slideOnlyForPlaced", "soundEndTime", "soundIsPlaying",
+         "scrollBarShownIdle", "sheetFilmShowsFrame", "slideOnlyForPlaced", "soundIsPlaying",
          "startListShort", "streamsWorkedUIFirst", "stripFrameDefaultOne", "stripFramesFromOne", "summaryFrameSettable",
          "switchRemakesInterfaceFirst", "tableSortNewList", "teardownSavesRecords", "transformerCarriesDepth",
          "transformerMatrixLive", "uiStreamHeldApart", "valueMakerCountError", "vectorCountLarger", "volumeGroupError",
          "volumeKeptUnplayed", "wordsCenteredAcross",
          "pathRemovePoint"],
      "drop": [
-         "clickPassBeforeWork", "rightClickPass", "recordsWalkJoined", "placeHoverInWork",
+         "recordsWalkJoined", "placeHoverInWork",
          "afreshSceneWaits", "awardsFromScreenTests", "beginStreamPlainArgs", "colorNoNumber", "cursorNoSetter",
          "flagNamesUpper", "gameNoCheatMode", "interfaceScriptsKept", "itemButtonAlwaysAhead", "keyShortTable",
          "matrixRowWritable", "medleyNamesNoCase", "mouseMoveToldInWork", "noGetVolume", "noSetLocationVerb",
@@ -558,6 +558,7 @@ CHRISTENSEN = [
          "taskCaptionIsScripts", "taskHideDropsCaption", "vectorColorNamesCountedLength", "vectorCrossLerp",
          "vectorDotByCount", "vectorNegateByCount", "vectorTimesVectorLarger"],
      "drop": [
+         "clickPassBeforeWork", "rightClickPass",
          "colorFromOneValue", "holdTellsOnPause", "placeEmptySceneNoChange", "beginRunningStreamIgnored",
          "destroyFirstByName",
          "achievementRecords", "achievementStartBeforeRunOnce", "bootBeginsNewGame", "channelGroupRanges",
@@ -691,7 +692,7 @@ CHRISTENSEN = [
          "vectorMadeWOne", "vectorNormSingleSteps", "vectorOperandTypeError", "vectorTimesVectorParts",
          "varTableCaseless"],
      "drop": [
-         "itemViewablePopUp",
+         "itemViewablePopUp", "soundEndTime",
          "movieTellsDone",
          "changeToNoSceneDropped", "clickTakenByYes", "destroyFirstByName", "placeNamesStream", "teardownSavesRecords",
          "clickPassBeforeWork", "rightClickPass", "recordsWalkJoined", "placeHoverInWork", "volumesFromSettingsFile",

@@ -113,27 +113,30 @@ No game has been compared side by side with the original from start to finish.
 
 - **The modern view of games 22 to 25 and 01R.** Seen working in the test tool from a Shadow at the Water's Edge save,
   and in the app on the emulator at the game's start (controls, menu, task list, a caption); a conversation, saving and
-  loading have not been tried in the app; games 22, 24, 25 and 01R have not been tried in it at all. The count beside
-  The Captive Curse's penny button is not shown; places are shown with their rectangles only, not their outlines; the
-  game's "flashing" buttons are not shown as news on the app's controls; what the inventory's control does with an item
-  in hand is a guess. A scripted game keeps nothing of a game in play when the app is left (its progress lives in its
-  own saves).
+  loading have not been tried in the app; games 22, 24, 25 and 01R have not been tried in it at all. Places are shown
+  with their rectangles only, not their outlines. A scripted game keeps nothing of a game in play when the app is left
+  (its progress lives in its own saves). Settled in the test tool: The Captive Curse's coin count is
+  reported and drawn on the money control (its coin button is always switched off in the game, so the control only
+  shows the count); a button the game flashes is reported as news while it flashes; the inventory control presses the
+  game's own inventory button, which opens its pop-up with what is in hand still in hand, a choice in the pop-up putting
+  it back, as the game's own button and pop-up do.
 - **Caption colors.** With "The game's colors" (the usual choice) each line is written in the shared palette's nearest
   color. A part of a line in a chunk font's second color (`<c1>`) is not given its own color. The look has not been
   judged on a screen.
-- **Help in the modern view.** The help control on the modern view's bar is grayed out and does nothing, and help is not
-  in the modern view's menu. The game's own help pages describe the classic controls, and the modern view has no help of
-  its own.
+- **Help in the modern view.** The modern view has no help of its own, and the games' help pages describe the classic
+  controls, so no help control is shown on its bar or in its menu (the grayed-out control is gone).
 - **Finding the outlines of things.** Known to be wrong in these ways:
   - A thing that reaches well outside its box cannot be told from one whose outline has bled into the wall: both
     gargoyles in scenes 2660 and 2667 are rejected, though 2667's outline is right and 2660's only takes in part of a
     sconce.
-  - The three-segment levers of scenes 3081 and 3082: some groups are found whole, some only as the highlight on one
-    segment (and scored confident), one whole but rejected.
-  - Doors, the dragon statue (3331), the serving tray (2107), the shelf (3807), the table (2332) and two pitcher plants
-    (2331, 2333) fall back to the game's box and the oval instead of being found.
-  - Not looked at by anyone: most of the 225 outlines in use, and the roughly 500 boxes left alone as "one of a set laid
-    edge to edge".
+  - The three-segment levers of scenes 3081 and 3082: some groups are found whole; one is found whole but rejected.
+    A piece that covers little of its place is trusted only if it runs the length of the place, so
+    the levers found only as the highlight on one segment, and other such fragments (in 2360, 3332), now fall back
+    cleanly to the box and the oval, as do the shelf (3807) and a few small things that were right (2087, 2711).
+  - Doors, the dragon statue (3331), the serving tray (2107), the table (2332) and two pitcher plants (2331, 2333)
+    fall back to the game's box and the oval instead of being found.
+  - Of the outlines in use (181 trusted after the change above), a sample has been looked at, most of them right; the
+    rest, and the roughly 500 boxes left alone as "one of a set laid edge to edge", have not been looked at.
   - Every threshold was tuned on this one game.
   - Speed: about 150 ms a thing on the emulator, one a frame; not measured on a phone.
 
@@ -244,7 +247,7 @@ No game has been compared side by side with the original from start to finish.
 ## Dossier: Lights, Camera, Curses!
 
 - **Typefaces.** The game asks Windows for Verdana, Tahoma, Arial and Courier by name and carries none. Those cannot be
-  shipped, so open stand-ins take their place: DejaVu Sans for Verdana, DejaVu Sans Condensed for Tahoma, Arimo for
+  shipped, so open stand-ins take their place: DejaVu Sans for Verdana, Wine's Tahoma for Tahoma, Arimo for
   Arial and TeX Gyre Cursor for Courier. How closely lines break where the original's did has not been compared.
 - The goal box shows a "Done!" stamp through the tutorial's first steps and the goal's words only once the light is
   fixed ("Find Molly McKenna"). Whether the original shows a goal earlier has not been checked.

@@ -14,6 +14,7 @@ contains them.
 | Arimo (font) | — | `third_party/fonts/arimo/` | SIL Open Font License 1.1 (see `OFL.txt`) |
 | DejaVu Sans and DejaVu Sans Condensed (fonts) | — | `third_party/fonts/dejavu/` | Bitstream Vera and Arev font licenses; DejaVu changes in the public domain (see `LICENSE`) |
 | TeX Gyre Cursor (font) | — | `third_party/fonts/tex-gyre-cursor/` | GUST Font License 1.0 (see `GUST-FONT-LICENSE.txt`) |
+| Wine's Tahoma, regular and bold (fonts) | Wine source tree, commit 8233e7e4 (2026-12-21); unmodified | `third_party/fonts/wine-tahoma/` | GNU LGPL 2.1 (Copyright © 2004 Larry Snyder, based on Bitstream Vera Sans; see `COPYING.LIB` and `PROVENANCE.txt`). Source, including the editable `fonts/tahoma.sfd` and `fonts/tahomabd.sfd`: https://gitlab.winehq.org/wine/wine |
 
 ## Packager programs
 

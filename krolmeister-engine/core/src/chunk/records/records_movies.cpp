@@ -432,7 +432,7 @@ public:
             startMs_ = takenAtMs_ + toEnd * frameMs - (last - first) * frameMs;
             takenFrom_ = -1;
         }
-        uint32_t step = video_ ? (e.totalTimeMs() - startMs_) / std::max<uint32_t>(video_->frameTimeMs(), 1) : 0;
+        uint32_t step = video_ ? video_->frameAtMs(e.totalTimeMs() - startMs_) : 0;
         // (Game 15: a control's 3 or 4 is acted on once the film reaches its last frame: 3 stops
         // it there, as 0 does, and 4 holds it there, as 1 does.)
         int endCommand = 0;
@@ -1453,7 +1453,7 @@ public:
         if (phase_ == Phase::Playing) {
             const uint32_t count = video_ ? video_->frameCount() : 0;
             const uint32_t last = std::min<uint32_t>(clip.last, count ? count - 1 : 0);
-            const uint32_t at = firstOf(clip) + (e.totalTimeMs() - startMs_) / std::max<uint32_t>(video_ ? video_->frameTimeMs() : 1, 1);
+            const uint32_t at = firstOf(clip) + (video_ ? video_->frameAtMs(e.totalTimeMs() - startMs_) : e.totalTimeMs() - startMs_);
             if (!video_ || at >= last) phase_ = Phase::Ended;
             decode(e, std::min(at, last));
         } else if (phase_ == Phase::Ended && atEnd_ == 3) {
@@ -1585,7 +1585,7 @@ public:
                 rested_ = false;
             } else if (video_) {
                 phase_ = Phase::Playing;
-                startMs_ = e.totalTimeMs() - uint32_t(std::max<int64_t>(shown_ - firstOf(clips_[now_]), 0)) * video_->frameTimeMs();
+                startMs_ = e.totalTimeMs() - uint32_t(video_->msOfFrame(uint64_t(std::max<int64_t>(shown_ - firstOf(clips_[now_]), 0))));
             }
         }
     }

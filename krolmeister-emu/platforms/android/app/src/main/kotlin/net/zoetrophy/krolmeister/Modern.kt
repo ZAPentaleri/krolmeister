@@ -251,8 +251,9 @@ class ModernView(context: Context, private val prefs: Prefs) : View(context) {
     /** The game's own button for its money, if the bar has one. */
     private fun moneyButton(f: Facts?) = f?.bar?.firstOrNull { isMoneyButton(it) }
     /** Whether the money's control only shows the money: pressing it does nothing in the game, as where the game has no
-     *  button for it, or its button is not on its bar now (games 22 and 24 show theirs only once there are coins). */
-    private fun moneyShowOnly(f: Facts?) = (f?.money?.button ?: -1) < 0 || moneyButton(f) == null
+     *  button for it, its button is not on its bar now (games 22 and 24 show theirs only once there are coins), or its
+     *  button is switched off (game 24 keeps its coin button switched off: it only shows the count). */
+    private fun moneyShowOnly(f: Facts?) = (f?.money?.button ?: -1) < 0 || moneyButton(f).let { it == null || it.off }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) = arrange()
 
@@ -321,7 +322,6 @@ class ModernView(context: Context, private val prefs: Prefs) : View(context) {
         }
         if (id == VIEW) return host.switchView()
         if (id != PAUSE && id != SETTINGS && id != KEYBOARD && id != SHIMMER_NOW && id != SPACE && facts?.inGame != true) return
-        if (id == HELP) return  // switched off for now: see drawControl
         when (id) {
             SHIMMER_NOW -> shimmerNow()
             PAUSE -> host.pauseToggled()
@@ -333,7 +333,7 @@ class ModernView(context: Context, private val prefs: Prefs) : View(context) {
             MONEY -> {
                 val f = facts
                 val m = f?.money ?: return
-                if (moneyShowOnly(f) || moneyButton(f)?.off == true) return
+                if (moneyShowOnly(f)) return
                 if (!gamesInventory) inventoryOpen = false
                 host.act(0, m.button)
             }
@@ -351,7 +351,8 @@ class ModernView(context: Context, private val prefs: Prefs) : View(context) {
                 // (The game's pop-up up: its button closes it, as the pop-up's own close control.)
                 if (gamesInventory && f != null && f.inventoryClose >= 0) return host.act(0, f.inventoryClose)
                 if (f != null && f.held == -1 && f.bar.firstOrNull { it.id == INVENTORY }?.off != true) inventoryOpen = !inventoryOpen
-                // puts back what is in hand, clears the "something new" mark, or makes the switched-off remark
+                // puts back what is in hand, clears the "something new" mark, or makes the switched-off remark; in a game
+                // whose inventory is its own pop-up, its own button pressed: the pop-up opens with what is in hand kept
                 host.act(0, INVENTORY)
             }
             else -> {
@@ -1338,11 +1339,9 @@ class ModernView(context: Context, private val prefs: Prefs) : View(context) {
         val showOnly = c.id == MONEY && moneyShowOnly(f)
         // (While the phone or the notebook is up the bar's controls do nothing, as the bar does nothing then in the
         // original.)
-        // Help is switched off in the modern view for now (the game's own help pages describe the classic controls):
-        // to be replaced or repaired later.
         // (The saved games and the quick save work only when the game's own menu could be opened.)
         val menuShut = f?.bar?.firstOrNull { it.id == MENU }?.off != false || f?.inGame != true
-        val off = !showOnly && (button?.off == true || (button != null && f?.inGame != true) || c.id == HELP ||
+        val off = !showOnly && (button?.off == true || (button != null && f?.inGame != true) ||
             ((c.id == SAVES || c.id == QUICKSAVE || c.id == QUIT) && menuShut))
         // (Drawn pressed too while what it opens is up, as the game's own shows its button then.)
         val down = (c === pressed || button?.open == true) && !showOnly
@@ -1481,20 +1480,6 @@ class ModernView(context: Context, private val prefs: Prefs) : View(context) {
                 path.lineTo(cx + u * 0.22f, cy + u * 0.35f)
                 path.moveTo(cx - u * 0.22f, cy + u * 0.65f)
                 path.lineTo(cx + u * 0.22f, cy + u * 0.65f)
-            }
-            HELP -> {
-                // A question mark from the device's own lettering (a drawn one never sat well), as an outline
-                // filled in, set by the middle of its own extent.
-                glyph.typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
-                glyph.textSize = u * 2.7f
-                glyph.getTextPath("?", 0, 1, 0f, 0f, path)
-                path.computeBounds(extent, true)
-                path.offset(cx - extent.centerX(), cy - extent.centerY())
-                val style = paint.style
-                paint.style = Paint.Style.FILL
-                canvas.drawPath(path, paint)
-                paint.style = style
-                return
             }
             TASKS -> {  // a clipboard: its board, its clip, and a tick beside two lines
                 path.addRoundRect(cx - u * 0.75f, cy - u * 0.85f, cx + u * 0.75f, cy + u, u * 0.12f, u * 0.12f, Path.Direction.CW)

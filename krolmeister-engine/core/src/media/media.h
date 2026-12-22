@@ -3,6 +3,8 @@
 // Decoding of images, sound and AVF video into plain buffers the platform can show or play.
 #pragma once
 
+#include <algorithm>
+
 #include "../archive/ciftree.h"
 #include "../base/bytes.h"
 
@@ -84,6 +86,19 @@ public:
     // The file's own rate as its header gives it, frames per `den` seconds, where the format has one (a Bink film);
     // false where it has none.
     virtual bool rate(uint32_t& num, uint32_t& den) const { (void)num; (void)den; return false; }
+    // How long after its start a film shows frame `n`, and which frame it shows `ms` after its start. A film with a
+    // rate of its own keeps it exactly (frame n at n x 1000 x den / num ms, cut to whole ms, so the frames never
+    // drift from the rate); one without steps a whole frame time each.
+    uint64_t msOfFrame(uint64_t n) const {
+        uint32_t num = 0, den = 0;
+        if (rate(num, den) && num && den) return n * 1000ull * den / num;
+        return n * std::max<uint32_t>(frameTimeMs(), 1);
+    }
+    uint32_t frameAtMs(uint64_t ms) const {
+        uint32_t num = 0, den = 0;
+        if (rate(num, den) && num && den) return uint32_t(((ms + 1) * num - 1) / (1000ull * den));
+        return uint32_t(ms / std::max<uint32_t>(frameTimeMs(), 1));
+    }
     // Whether its frames carry a plane of opacity (a Bink film's alpha plane).
     virtual bool hasAlpha() const { return false; }
     // (Told by the record playing it whether it is held still now: for game 18's makers' figures.)

@@ -230,7 +230,7 @@ function KrolBoot.kindStart.Sound(u, r)
             end
         else
             channelOwner[channel] = r
-            -- (Games 20 and 21: its end, the scene's time plus the sound's length; see `record`.)
+            -- (Games 19 to 21: its end, the scene's time plus the sound's length; see `record`.)
             if krol.feature.soundEndTime then r.endTime = (tonumber(Scene.time) or 0) + krol.sound_length(name) end
             caption.begin(r, name)
         end

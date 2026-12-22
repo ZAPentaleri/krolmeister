@@ -753,12 +753,29 @@ Outline estimateOutline(const Surface& picture, const Rect& placeAsked, bool clo
     const float outside = float(size - std::min(size, inPlace)) / float(size);
     const float larger = float(size) / placeArea;
     // (Tuned on examples judged by eye. A thin thing, a lever say, covers little of its place: that
-    // is allowed where its edge is very sharp. Running out to the rim of the searched area is the mark of the
+    // is allowed where its edge is very sharp and it runs the length of its place. Running out to the rim of the searched area is the mark of the
     // surroundings having been taken in with the thing, and counts strongly. A piece that is only part of what
     // was found within the place is a fragment. Sharpness at the edge adds a little, and is not required.)
     // (Anything of the thing outside its place beyond a ribbon's worth, or any reach
     // to the rim, is taken as bleed into the surroundings.)
-    const float coversEnough = sharper >= 2.0f && whole >= 0.8f ? ramp(covers, 0.03f, 0.08f) : ramp(covers, 0.06f, 0.2f);
+    // (A thin thing is one that runs the length of its place, along the place's longer side: a piece covering
+    // little of its place and reaching only partway along it is a fragment, such as the highlight on one segment of
+    // a lever, and is not trusted however sharp its edge. A piece covering under about a fifth of its place is
+    // most often such a fragment too.)
+    int32_t top = h, bottom = -1, left = w, right = -1;
+    for (int32_t y = 0; y < h; ++y) {
+        for (int32_t x = 0; x < w; ++x) {
+            if (!m.get(x, y) || !placeCells.contains(x, y)) continue;
+            top = std::min(top, y);
+            bottom = std::max(bottom, y);
+            left = std::min(left, x);
+            right = std::max(right, x);
+        }
+    }
+    const float spans = bottom < top ? 0.0f
+                        : placeCells.height() >= placeCells.width() ? float(bottom - top + 1) / float(placeCells.height())
+                                                                    : float(right - left + 1) / float(placeCells.width());
+    const float coversEnough = sharper >= 2.0f && whole >= 0.8f && spans >= 0.8f ? ramp(covers, 0.05f, 0.1f) : ramp(covers, 0.1f, 0.32f);
     const float confidence = std::min({coversEnough, 1.0f - ramp(outside, 0.12f, 0.28f), 1.0f - ramp(larger, 1.8f, 3.0f), 1.0f - ramp(along, 0.01f, 0.06f),
                                        ramp(whole, 0.6f, 0.85f)}) *
                              (0.7f + 0.3f * ramp(sharper, 0.8f, 1.6f));

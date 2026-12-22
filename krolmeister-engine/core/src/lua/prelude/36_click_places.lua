@@ -166,7 +166,7 @@ end
 -- the pass and keeps the click from every place; the nearest place under the pointer (`clickFor`) ends it too, and
 -- takes the click in its own work. So a held piece set down by one square's script is not taken up again by the
 -- square under the pointer, whose test still stands as the frame before left it.)
--- (Game 19 the same, over its layers: from the highest layer down, no lower than the highest taking the input (see
+-- (Games 19 and 20 the same, over their layers: from the highest layer down, no lower than the highest taking the input (see
 -- `KrolBoot.captureFrom`), each layer's records from the nearest back, those of equal depth the last to join the layer
 -- first, whichever stream it is of (`krol.feature.clickTiesByMadeOrder`). Its right click is offered in a pass of the
 -- same form to the Overrides' `OnRightClick` (`krol.feature.rightClickPass`, `byRight`); a place takes a right click

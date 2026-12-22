@@ -53,7 +53,7 @@ letters, then `-bold`, `-italic` or `-bolditalic`):
 | Named | Stand-in | Width figure |
 |---|---|---|
 | Verdana | DejaVu Sans | 0.966 (bold 0.955) |
-| Tahoma | DejaVu Sans Condensed | 0.944 (bold 0.952) |
+| Tahoma | Wine's Tahoma (italic: DejaVu Sans Condensed Oblique, 0.944, bold 0.952) | 1 |
 | Arial | Arimo | 1 |
 | Courier, Courier New | TeX Gyre Cursor | 1.059 (bold 1.19) |
 

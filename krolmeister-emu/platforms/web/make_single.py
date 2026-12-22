@@ -21,7 +21,8 @@ from shell_files import shell_text  # noqa: E402  (the shell's files for players
 FONTS = os.path.normpath(os.path.join(HERE, "..", "..", "..", "krolmeister-engine", "core", "third_party", "fonts"))
 FONTS_TABLE = os.path.normpath(os.path.join(HERE, "..", "..", "..", "krolmeister-engine", "core", "src", "game",
                                             "fonts.h"))
-LICENSES = [("DejaVu fonts", "dejavu/LICENSE"), ("Arimo", "arimo/OFL.txt"), ("TeX Gyre Cursor", "tex-gyre-cursor/GUST-FONT-LICENSE.txt")]
+LICENSES = [("DejaVu fonts", "dejavu/LICENSE"), ("Arimo", "arimo/OFL.txt"), ("TeX Gyre Cursor", "tex-gyre-cursor/GUST-FONT-LICENSE.txt"),
+            ("Wine's Tahoma", "wine-tahoma/PROVENANCE.txt"), ("Wine's Tahoma: GNU LGPL 2.1", "wine-tahoma/COPYING.LIB")]
 
 
 def read(path, mode="r"):
@@ -68,7 +69,7 @@ def main():
         raise SystemExit("index.html does not load saves.js and page.js as expected")
     html = html.replace(loads, inside)
     notice = ('<details id="licenses" style="margin-top:2em;color:var(--muted)"><summary>Typefaces and their licenses</summary>'
-              "<p>The open typefaces DejaVu Sans, Arimo and TeX Gyre Cursor are inside this page, standing in for the "
+              "<p>The open typefaces DejaVu Sans, Arimo, TeX Gyre Cursor and Wine's Tahoma are inside this page, standing in for the "
               "Windows typefaces the games name. Their licenses:</p><pre style=\"white-space:pre-wrap\">" + licenses +
               "</pre></details>\n")
     if '<p id="why"></p>' not in html:

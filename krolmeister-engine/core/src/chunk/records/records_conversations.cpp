@@ -803,7 +803,7 @@ private:
                 if (!film.done) {
                     // (Forward a frame at each of the film's own frame times, the last wrapping to the first, until
                     // the end frame.)
-                    const uint32_t steps = (e.totalTimeMs() - film.setMs) / std::max<uint32_t>(film.video->frameTimeMs(), 1);
+                    const uint32_t steps = film.video->frameAtMs(e.totalTimeMs() - film.setMs);
                     const uint32_t toEnd = film.setAt <= endFrame ? endFrame - film.setAt : frames - film.setAt + endFrame;
                     if (steps >= toEnd) {
                         frame = endFrame;

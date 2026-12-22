@@ -296,6 +296,9 @@ FEATURE(recordsTornDown)
 FEATURE(recordLists)
 // A scene's picture that cannot be found ends the game.
 FEATURE(missingSceneArtFatal)
+// The scene's records are held in a table of 240: a record that finds it full ends the game, after the
+// program's message box with the scene's number.
+FEATURE(recordTableOf240)
 // The scene's start always plays its sound, on channel 0.
 FEATURE(sceneSoundAlwaysPlays)
 // The scene's sound stop leaves channel 0.

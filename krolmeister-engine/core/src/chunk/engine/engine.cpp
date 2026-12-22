@@ -273,6 +273,8 @@ void Engine::start() {
     if (boot_.endOfDayFlag != kNoFlag) values_[boot_.dayValue] = 0;  // (the first day)
     dragging_ = nullptr;
     records_.clear();
+    talking_ = nullptr;  // (the records it pointed into are gone; see loadScene)
+    choices_.clear();
     colorFade_ = ColorFade{};
     interfacePointer_ = -1;
     interfacePointerLit_ = false;

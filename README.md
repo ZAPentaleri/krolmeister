@@ -27,7 +27,7 @@ feature a game maker would expect, and its package format, editor and engine int
 
 ## State of the project
 
-This is version 0.35.8; the first public release was 0.35.2. Every client carries the same version number. Each game's
+This is version 0.35.9; the first public release was 0.35.2. Every client carries the same version number. Each game's
 state of play is listed in the Games table of [krolmeister-engine/README.md](krolmeister-engine/README.md#games).
 
 The games run on two engines: **Sikes**, the chunk engine, for the games whose logic is in chunk scripts (Secrets Can
@@ -126,9 +126,9 @@ These are the rules the project is built by.
   library is used for them.
 - The scripted games' scripts are run by Lua 5.1 (Lua.org, PUC-Rio), under the MIT license; their physics by Box2D 2.0.1
   (the zlib license); their math by FDLIBM (Sun's notice).
-- The scripted games ask Windows for typefaces they do not carry. Open ones stand in for them: DejaVu Sans and DejaVu
-  Sans Condensed (for Verdana and Tahoma; the DejaVu and Bitstream Vera license), Arimo (for Arial; the SIL Open Font
-  License) and TeX Gyre Cursor (for Courier; the GUST Font License). Each license is beside its files in
+- The scripted games ask Windows for typefaces they do not carry. Open ones stand in for them: DejaVu Sans (for Verdana;
+  the DejaVu and Bitstream Vera license), Wine's Tahoma (for Tahoma; the GNU LGPL 2.1), Arimo (for Arial; the SIL Open
+  Font License) and TeX Gyre Cursor (for Courier; the GUST Font License). Each license is beside its files in
   `krolmeister-engine/core/third_party/fonts/`.
 - The clients have one version number between them.
 - The project is written in American English.
