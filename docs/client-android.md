@@ -7,7 +7,7 @@ flavor: it plays the packages made from the original games and NEO games
 
 ## Installing
 
-Download `Krolmeister-0.35.11-android.apk` from this repository's Releases page on GitHub (built from source, it is in
+Download `Krolmeister-0.35.12-android.apk` from this repository's Releases page on GitHub (built from source, it is in
 `builds/android/`; see [Building](#building)) and install it (allow installing from that source when Android asks). It
 is the signed release build, for 64-bit ARM devices. A `Krolmeister-X.Y.Z-android-debug.apk` beside it, when there is
 one, is a build for tests only (see [Building](#building)); it cannot be installed over the release, nor the release

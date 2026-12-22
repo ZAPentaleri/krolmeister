@@ -76,8 +76,9 @@ end
 -- and 32 nothing else draws on it (a source of their own), in games 29, 30 and 31 the sound records' volume and pitch
 -- variances draw on the same one, so there the specks share `krol.uniform`.)
 local seed = 1
+local shareTwister = krol.feature.specksShareTwister
 local function chance()
-    if krol.feature.specksShareTwister then return krol.uniform() end
+    if shareTwister then return krol.uniform() end
     seed = (seed * 1103515245 + 12345) % 2147483648
     return seed / 2147483648
 end
@@ -451,61 +452,65 @@ local function stepSpecks(u, r, seconds)
             if st.krolKind == "Path" then st.from = st.position end
         end
     end
-    -- What each stage does to a living speck this step, settled once for the step: the stages and their numbers
-    -- stay as they are while the specks are worked. Each entry is a kind of work and its stage's numbers, in the
-    -- stages' order.
-    local work, works = {}, 0
-    local atMaking = krol.feature.speckStagesAtMaking
-    for _, st in ipairs(r.stageList) do
-        local kind = st.krolKind
-        local entry
-        if ring and takesInit[kind] then
-            -- (these act only as a speck is made, or on the slots: see above)
-        elseif atMaking and (kind == "Rotate" or kind == "RadialForce" or kind == "ScaleFade" or kind == "Fade") then
-            entry = { "made", st }
-        elseif atMaking and stagesAtMaking.made[kind] then
-            -- (games 26 to 32: these act only as a speck is made: see `stagesAtMaking`)
-        elseif not stageInit(st) then
-            if kind == "Force" and st.vector and ringWithForces then
-                entry = { "pull", st.vector.x * seconds, st.vector.y * seconds, (st.vector.z or 0) * seconds }
-            elseif kind == "Force" and st.vector then
-                entry = { "push", st.vector.x * seconds, st.vector.y * seconds, (st.vector.z or 0) * seconds }
-            elseif kind == "Force" and ringWithForces then
-                -- (Games 22 to 25 and 01R, as game 22 does: a force given no vector adds (0, -1, 0) to the speck's
-                -- acceleration each step, not scaled as a vector given is (by one over 900, a thirtieth of a
-                -- second squared): so -900 a second squared here.)
-                entry = { "fall", 900 * seconds }
-            elseif kind == "Position" then
-                entry = { "place", st }
-            elseif kind == "PlaneCollision" and krol.feature.speckPlaneCollision then
-                entry = { "plane", st }
-            elseif kind == "Drag" then
-                entry = { "drag", tonumber(st.factor) or 1 }
-            elseif kind == "Turbulence" then
-                entry = { "stir", (tonumber(st.factor) or 0) * seconds }
-            elseif kind == "Fade" then
-                if krol.feature.speckFadeUnscaled then
-                    -- (Game 22: its Fade holds only `in`, `start` (0) and `duration` (1).
-                    -- With s the speck's share of its life less `start`, over `duration`, and only while s lies
-                    -- within 0 to 1, the alpha is set to 255 s rounded with `in`, else 255 - 255 s rounded: not
-                    -- scaled by the alpha the speck was made with; outside 0 to 1 it is left as it is.)
-                    entry = { "fadeWhole", tonumber(st.start) or 0, tonumber(st.duration) or 1, st["in"] == true or st["in"] == "true" }
-                else
-                    entry = { "fade", tonumber(st.start) or 0, math.max(1e-6, tonumber(st.duration) or 1), tonumber(st.alpha1) or 255,
-                              tonumber(st.alpha2) or 0 }
+    -- What each stage does to a living speck this step, settled once for the step, as the first living speck is
+    -- met: the stages and their numbers stay as they are while the specks are worked. Each entry is a kind of work
+    -- and its stage's numbers, in the stages' order.
+    local work, works = nil, 0
+    local function settleWork()
+        work = {}
+        local atMaking = krol.feature.speckStagesAtMaking
+        for _, st in ipairs(r.stageList) do
+            local kind = st.krolKind
+            local entry
+            if ring and takesInit[kind] then
+                -- (these act only as a speck is made, or on the slots: see above)
+            elseif atMaking and (kind == "Rotate" or kind == "RadialForce" or kind == "ScaleFade" or kind == "Fade") then
+                entry = { "made", st }
+            elseif atMaking and stagesAtMaking.made[kind] then
+                -- (games 26 to 32: these act only as a speck is made: see `stagesAtMaking`)
+            elseif not stageInit(st) then
+                if kind == "Force" and st.vector and ringWithForces then
+                    entry = { "pull", st.vector.x * seconds, st.vector.y * seconds, (st.vector.z or 0) * seconds }
+                elseif kind == "Force" and st.vector then
+                    entry = { "push", st.vector.x * seconds, st.vector.y * seconds, (st.vector.z or 0) * seconds }
+                elseif kind == "Force" and ringWithForces then
+                    -- (Games 22 to 25 and 01R, as game 22 does: a force given no vector adds (0, -1, 0) to the speck's
+                    -- acceleration each step, not scaled as a vector given is (by one over 900, a thirtieth of a
+                    -- second squared): so -900 a second squared here.)
+                    entry = { "fall", 900 * seconds }
+                elseif kind == "Position" then
+                    entry = { "place", st }
+                elseif kind == "PlaneCollision" and krol.feature.speckPlaneCollision then
+                    entry = { "plane", st }
+                elseif kind == "Drag" then
+                    entry = { "drag", tonumber(st.factor) or 1 }
+                elseif kind == "Turbulence" then
+                    entry = { "stir", (tonumber(st.factor) or 0) * seconds }
+                elseif kind == "Fade" then
+                    if krol.feature.speckFadeUnscaled then
+                        -- (Game 22: its Fade holds only `in`, `start` (0) and `duration` (1).
+                        -- With s the speck's share of its life less `start`, over `duration`, and only while s lies
+                        -- within 0 to 1, the alpha is set to 255 s rounded with `in`, else 255 - 255 s rounded: not
+                        -- scaled by the alpha the speck was made with; outside 0 to 1 it is left as it is.)
+                        entry = { "fadeWhole", tonumber(st.start) or 0, tonumber(st.duration) or 1, st["in"] == true or st["in"] == "true" }
+                    else
+                        entry = { "fade", tonumber(st.start) or 0, math.max(1e-6, tonumber(st.duration) or 1), tonumber(st.alpha1) or 255,
+                                  tonumber(st.alpha2) or 0 }
+                    end
                 end
             end
-        end
-        if entry then
-            works = works + 1
-            work[works] = entry
+            if entry then
+                works = works + 1
+                work[works] = entry
+            end
         end
     end
     local max, min, floor = math.max, math.min, math.floor
     local clock, systemLife = r.clock, tonumber(r.life)
     local stepBehind = krol.feature.speckLifeStepBehind
     local planeCollide, speckPlace, stepMade = KrolBoot.planeCollide, KrolBoot.speckPlace, stagesAtMaking.step
-    local kept, keptCount = {}, 0
+    -- (The list the step before left behind is filled again, so that a step makes no new list.)
+    local kept, keptCount = r.krolSpareSpecks or {}, 0
     -- (Games 22 to 25 and 01R, as game 25 does: specks go first in, first out: while the oldest are past the
     -- system's life they are dropped and the ring's first slot moves on; a speck behind a living one stays.)
     local dropping, dropped = ring, 0
@@ -525,6 +530,7 @@ local function stepSpecks(u, r, seconds)
             -- (Games 22 to 25 and 01R, as game 25 does: a stage of the system's own, before the script's, sets every
             -- speck's acceleration to zero each step; a Force adds to it, and the move adds it to the speed.)
             if ring then p.ax, p.ay, p.az = 0, 0, 0 end
+            if not work then settleWork() end
             for j = 1, works do
                 local w = work[j]
                 local what = w[1]
@@ -565,6 +571,8 @@ local function stepSpecks(u, r, seconds)
             end
         end
     end
+    for i = #kept, keptCount + 1, -1 do kept[i] = nil end
+    r.krolSpareSpecks = list
     if ring then
         -- (The slots of the specks gone stay where they are in the ring, with what those specks left.)
         local cap = #(r.slots or {})
@@ -579,25 +587,52 @@ local function stepSpecks(u, r, seconds)
     r.particles = kept
 end
 local function placeSpecks(r)
-    -- (The fields draw.Particle reads: where on the screen, how big, of what color.)
+    -- (The fields draw.Particle reads: where on the screen, how big, of what color. What does not change from speck to
+    -- speck is read once.)
     local s = r.particles
+    -- (Games 22 to 25 and 01R, as games 25 and 22 do: each speck is turned by its angle (the AddAngle stage's
+    -- angleMat) in the vertex fill, whether or not it has a perspective, y upward. With no perspective the turn is
+    -- taken the same way, the screen's matrix then being left. Games 26 to 32: each
+    -- speck's quad, centered on it, is sized, scaled, turned by its angle on the screen with y downward (so the
+    -- other way from games 22 to 25 and 01R's here) and moved to it.)
+    local yDown, yUp = krol.feature.speckAngleYDown, krol.feature.speckAngleYUp
+    local persp = r.perspective
+    -- (Seen through the perspective matrix: see seeAt, whose work this is, done here for every speck at once.)
+    local m4 = persp and krol.feature.specksThroughPerspective and isValue(persp) and krol.backing(persp).m4 or nil
+    local W, H, m1, m2, m4w, m5, m6, m8, m9, m10, m12, m13, m14, m16
+    local moved, ta, tb, tc, td, ttx, tty
+    if m4 then
+        local vl = (KrolBoot.viewportConfig or {}).location
+        W, H = 640, 385
+        if isValue(vl) then W, H = (vl.right or 0) - (vl.left or 0), (vl.bottom or 0) - (vl.top or 0) end
+        m1, m2, m4w, m5, m6, m8, m9, m10, m12, m13, m14, m16 = m4[1], m4[2], m4[4], m4[5], m4[6], m4[8], m4[9], m4[10], m4[12], m4[13], m4[14], m4[16]
+        local t = r.transform
+        moved = getmetatable(t) == Matrix
+        if moved then ta, tb, tc, td, ttx, tty = t.a, t.b, t.c, t.d, t.tx, t.ty end
+    end
+    local abs, max = math.abs, math.max
     for i = 1, #s do
         local p = s[i]
-        if r.perspective then
+        if m4 then
+            local x, y, z = p.x or 0, p.y or 0, p.z or 0
+            local hx = x * m1 + y * m5 + z * m9 + m13
+            local hy = x * m2 + y * m6 + z * m10 + m14
+            local hw = x * m4w + y * m8 + z * m12 + m16
+            if abs(hw) < 1e-6 then hw = 1e-6 end
+            local sx, sy = (hx / hw + 1) * W / 2, (1 - hy / hw) * H / 2
+            if moved then sx, sy = sx * ta + sy * tc + ttx, sx * tb + sy * td + tty end
+            local scale = p.scale
+            p.drawX, p.drawY, p.drawSize, p.drawSizeX = sx, sy, scale * (m6 * H / 2 / max(1e-3, hw)), scale * (m1 * W / 2 / max(1e-3, hw))
+        elseif persp then
             local sx, sy, k, kx = seeAt(r, p)
             p.drawX, p.drawY, p.drawSize, p.drawSizeX = sx, sy, p.scale * k, p.scale * kx
         else
             p.drawX, p.drawY, p.drawSize, p.drawSizeX = p.x, p.y, p.scale, p.scale
         end
-        -- (Games 22 to 25 and 01R, as games 25 and 22 do: each speck is turned by its angle (the AddAngle stage's
-        -- angleMat) in the vertex fill, whether or not it has a perspective, y upward. With no perspective the turn is
-        -- taken the same way, the screen's matrix then being left. Games 26 to 32: each
-        -- speck's quad, centered on it, is sized, scaled, turned by its angle on the screen with y downward (so the
-        -- other way from games 22 to 25 and 01R's here) and moved to it.)
-        if krol.feature.speckAngleYDown then
+        if yDown then
             p.drawAngle = -(tonumber(p.angle) or 0)
         else
-            p.drawAngle = krol.feature.speckAngleYUp and tonumber(p.angle) or 0
+            p.drawAngle = yUp and tonumber(p.angle) or 0
         end
     end
     r.count = #s

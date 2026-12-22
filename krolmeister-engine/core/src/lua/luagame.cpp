@@ -605,9 +605,26 @@ void LuaGame::endScene(double x, double y, double scale) {
     const int32_t left = std::max(0, int32_t(std::floor(x))), top = std::max(0, int32_t(std::floor(y)));
     const int32_t right = std::min(screen_.width, int32_t(std::ceil(x + scene.width * scale)));
     const int32_t bottom = std::min(screen_.height, int32_t(std::ceil(y + scene.height * scale)));
+    // (Each point as enlargedPoint gives it; where a column takes its two scene points and their weights is the same on
+    // every row, so it is worked out once.)
+    struct Column { int32_t x0, x1; double wx; };
+    std::vector<Column> columns(size_t(std::max(0, right - left)));
+    for (int32_t sx = left; sx < right; ++sx) {
+        const double fx = std::clamp((sx + 0.5 - x) / scale - 0.5, 0.0, double(scene.width - 1));
+        const int32_t x0 = int32_t(fx);
+        columns[size_t(sx - left)] = {x0, std::min(x0 + 1, scene.width - 1), fx - x0};
+    }
     for (int32_t sy = top; sy < bottom; ++sy) {
         uint32_t* row = &screen_.pixels[size_t(sy) * size_t(screen_.width)];
-        for (int32_t sx = left; sx < right; ++sx) row[sx] = enlargedPoint(scene, x, y, scale, sx, sy);
+        const double fy = std::clamp((sy + 0.5 - y) / scale - 0.5, 0.0, double(scene.height - 1));
+        const int32_t y0 = int32_t(fy), y1 = std::min(y0 + 1, scene.height - 1);
+        const double wy = fy - y0;
+        const uint32_t* upper = &scene.pixels[size_t(y0) * size_t(scene.width)];
+        const uint32_t* lower = &scene.pixels[size_t(y1) * size_t(scene.width)];
+        for (int32_t sx = left; sx < right; ++sx) {
+            const Column& col = columns[size_t(sx - left)];
+            row[sx] = blendedPoint(upper[col.x0], upper[col.x1], lower[col.x0], lower[col.x1], col.wx, wy);
+        }
     }
     // (Kept, moved rather than copied, for a facade summary of the next frames: see captureLastScene.)
     lastScene_ = std::move(scene);
@@ -619,17 +636,19 @@ void LuaGame::endScene(double x, double y, double scale) {
 // One point of the screen from a scene laid at (x, y) enlarged by the scale: the four nearest of the scene's points
 // blended (see endScene).
 uint32_t LuaGame::enlargedPoint(const Surface& scene, double x, double y, double scale, int32_t sx, int32_t sy) {
-    const auto channel = [](uint32_t p, int shift) { return int32_t((p >> shift) & 0xFF); };
     const double fy = std::clamp((sy + 0.5 - y) / scale - 0.5, 0.0, double(scene.height - 1));
     const int32_t y0 = int32_t(fy), y1 = std::min(y0 + 1, scene.height - 1);
     const double wy = fy - y0;
     const double fx = std::clamp((sx + 0.5 - x) / scale - 0.5, 0.0, double(scene.width - 1));
     const int32_t x0 = int32_t(fx), x1 = std::min(x0 + 1, scene.width - 1);
     const double wx = fx - x0;
-    const uint32_t a = scene.pixels[size_t(y0) * size_t(scene.width) + size_t(x0)];
-    const uint32_t b = scene.pixels[size_t(y0) * size_t(scene.width) + size_t(x1)];
-    const uint32_t c = scene.pixels[size_t(y1) * size_t(scene.width) + size_t(x0)];
-    const uint32_t d = scene.pixels[size_t(y1) * size_t(scene.width) + size_t(x1)];
+    return blendedPoint(scene.pixels[size_t(y0) * size_t(scene.width) + size_t(x0)], scene.pixels[size_t(y0) * size_t(scene.width) + size_t(x1)],
+                        scene.pixels[size_t(y1) * size_t(scene.width) + size_t(x0)], scene.pixels[size_t(y1) * size_t(scene.width) + size_t(x1)], wx, wy);
+}
+
+// Four neighboring points blended: a and b the upper pair, c and d the lower, wx the share across and wy the share down.
+uint32_t LuaGame::blendedPoint(uint32_t a, uint32_t b, uint32_t c, uint32_t d, double wx, double wy) {
+    const auto channel = [](uint32_t p, int shift) { return int32_t((p >> shift) & 0xFF); };
     uint32_t out[3];
     for (int k = 0; k < 3; ++k) {
         const int shift = 8 * k;
@@ -796,6 +815,27 @@ void LuaGame::drawMoved(const Surface& from, const Rect& sourceAsked, const Rect
     const bool wholeMove = m[0] == 1 && m[1] == 0 && m[2] == 0 && m[3] == 1 && m[4] == std::floor(m[4]) && m[5] == std::floor(m[5]) &&
                            source.width() == onScreen.width() && source.height() == onScreen.height();
     const bool smooth = has(Feature::spritesFilteredLinear) && !wholeMove;
+    if (wholeMove && holeRadius_ == 0) {
+        // (Moved by whole points at its own size, with no hole: each screen point takes the picture's point that many
+        // points back, as the general way below works it out, here counted in whole numbers.)
+        const int32_t offX = int32_t(m[4]) + onScreen.left - source.left, offY = int32_t(m[5]) + onScreen.top - source.top;
+        const int32_t fromX = std::max(visit.left, source.left + offX), toX = std::min(visit.right, source.right + offX);
+        const int32_t fromY = std::max(visit.top, source.top + offY), toY = std::min(visit.bottom, source.bottom + offY);
+        for (int32_t y = fromY; y < toY; ++y) {
+            uint32_t* row = &screen_.pixels[size_t(y) * screen_.width];
+            const uint32_t* from = &picture->pixels[size_t(y - offY) * picture->width];
+            for (int32_t x = fromX; x < toX; ++x) {
+                const uint32_t p = from[x - offX];
+                const uint32_t a = (p >> 24) * tint[0] / 255;
+                if (a == 0) continue;
+                const uint32_t r = (p & 0xFF) * tint[1] / 255, g = ((p >> 8) & 0xFF) * tint[2] / 255, b = ((p >> 16) & 0xFF) * tint[3] / 255;
+                const uint32_t q = row[x];
+                row[x] = game::rgb((r * a + (q & 0xFF) * (255 - a)) / 255, (g * a + ((q >> 8) & 0xFF) * (255 - a)) / 255,
+                                   (b * a + ((q >> 16) & 0xFF) * (255 - a)) / 255);
+            }
+        }
+        return;
+    }
     for (int32_t y = visit.top; y < visit.bottom; ++y) {
         uint32_t* row = &screen_.pixels[size_t(y) * screen_.width];
         for (int32_t x = visit.left; x < visit.right; ++x) {

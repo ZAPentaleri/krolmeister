@@ -106,5 +106,5 @@ and engine interface can change between versions.
 
 ## Versions
 
-Every client carries the same version number, `X.Y.Z`, shown on its first screen; this release is 0.35.11. Builds are
-named with it, for example `Krolmeister-0.35.11-windows.exe`.
+Every client carries the same version number, `X.Y.Z`, shown on its first screen; this release is 0.35.12. Builds are
+named with it, for example `Krolmeister-0.35.12-windows.exe`.

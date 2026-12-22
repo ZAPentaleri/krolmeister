@@ -7,8 +7,8 @@
 #   krolmeister-package-cli.exe  console: for scripts and terminal use
 #   reply-logic.krolsup          the reply-logic supplement (games 6 to 9 and 11), found by the packager beside it
 #
-# Uses its own virtual environment under build-dirs\package\build so nothing is installed system-wide. Nothing the
-# build makes stays inside the repository.
+# Uses its own virtual environment under build-dirs\package\build so nothing is installed system-wide; PyInstaller
+# works in the working data's build-dirs\package. Nothing the build makes stays inside the repository.
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $here
@@ -30,6 +30,13 @@ if ($missing) {
     if ($LASTEXITCODE -ne 0) { throw "could not install the tools in $requirements" }
 }
 
+# PyInstaller's working folders go to the working data's build folder, which no file-syncing mirror watches: a mirrored
+# folder keeps files open while it copies them, and PyInstaller then cannot clear its work from the last build.
+$data = python -c "import sys; sys.path.insert(0, r'$here\..\krolmeister-engine\tools'); import workspace; print(workspace.DATA)"
+if ($LASTEXITCODE -ne 0 -or -not $data) { throw "could not find the working data folder" }
+$work = Join-Path $data "build-dirs\package"
+New-Item -ItemType Directory -Force $work | Out-Null
+
 $launcher = Join-Path $here "launcher.py"
 $variants = @(
     @{ Name = "krolmeister-package"; Mode = "--windowed" },
@@ -38,8 +45,8 @@ $variants = @(
 foreach ($v in $variants) {
     & $py -m PyInstaller --noconfirm --clean --onefile $v.Mode --name $v.Name `
         --paths src --paths ..\krolmeister-extract\src `
-        --distpath (Join-Path $out "dist") --workpath (Join-Path $out "build\pyinstaller-$($v.Name)") `
-        --specpath (Join-Path $out "build") `
+        --distpath (Join-Path $out "dist") --workpath (Join-Path $work "pyinstaller-$($v.Name)") `
+        --specpath $work `
         $launcher
     if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed for $($v.Name)" }
     Write-Host "Built $(Join-Path $out "dist\$($v.Name).exe")"

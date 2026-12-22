@@ -4,31 +4,50 @@ local draw = {}
 
 function draw.Particle(r)
     if not r.ovl then return end
-    local clamp = function(v) return math.max(0, math.min(255, v)) end
+    -- (A speck's color held to 0..255 just as math.max(0, math.min(255, v)) holds it: 255 and above, and NaN, give 255;
+    -- a value of another type is left to those two.)
+    local clamp = function(v)
+        if type(v) ~= "number" then return math.max(0, math.min(255, v)) end
+        if v < 255 then
+            if v > 0 then return v end
+            return 0
+        end
+        return 255
+    end
     -- (Specks are in the room's own measure where the record scrolls with the room.)
     local m = r.transform
     local dx, dy = 0, 0
     if getmetatable(m) == Matrix then dx, dy = m.tx, m.ty end
-    for i = 1, #r.particles do
-        local p = r.particles[i]
+    local ovl, drawMoved, cos, sin = r.ovl, krol.image_draw_moved, math.cos, math.sin
+    -- (A source's edges, read once for every speck that shows it: the specks of a record share a few.)
+    local edges = {}
+    local list = r.particles
+    for i = 1, #list do
+        local p = list[i]
         local s = p.source
-        if isValue(s) then
+        if type(s) == "userdata" then
+            local e = edges[s]
+            if not e then
+                e = { s.left, s.top, s.right, s.bottom }
+                edges[s] = e
+            end
+            local left, top, right, bottom = e[1], e[2], e[3], e[4]
             -- (Games 22 to 25 and 01R's specks say where they are seen: see the specks' stages.)
             local x, y, size = p.drawX or p.x, p.drawY or p.y, p.drawSize or p.size
             local sizeX = p.drawSizeX or size
-            local sw, sh = s.right - s.left, s.bottom - s.top
+            local sw, sh = right - left, bottom - top
             local w, h = sw * sizeX / 2, sh * size / 2
             local turn = p.drawAngle or 0
             if w >= 0.5 and h >= 0.5 and turn ~= 0 then
                 -- (The frame's points, from its top left, turned by the angle with y upward and then drawn at the
                 -- speck's sizes across and down, centered on it.)
-                local cs, sn = math.cos(turn), math.sin(turn)
-                krol.image_draw_moved(r.ovl, s.left, s.top, s.right, s.bottom, 0, 0, sw, sh, sizeX * cs, -size * sn, sizeX * sn, size * cs,
-                                      x + dx - sizeX * (sw / 2 * cs + sh / 2 * sn), y + dy + size * (sw / 2 * sn - sh / 2 * cs),
-                                      clamp(p.a), clamp(p.r), clamp(p.g), clamp(p.b))
+                local cs, sn = cos(turn), sin(turn)
+                drawMoved(ovl, left, top, right, bottom, 0, 0, sw, sh, sizeX * cs, -size * sn, sizeX * sn, size * cs,
+                          x + dx - sizeX * (sw / 2 * cs + sh / 2 * sn), y + dy + size * (sw / 2 * sn - sh / 2 * cs),
+                          clamp(p.a), clamp(p.r), clamp(p.g), clamp(p.b))
             elseif w >= 0.5 and h >= 0.5 then
-                krol.image_draw_moved(r.ovl, s.left, s.top, s.right, s.bottom, x - w + dx, y - h + dy, x + w + dx, y + h + dy, 1, 0, 0, 1, 0, 0,
-                                      clamp(p.a), clamp(p.r), clamp(p.g), clamp(p.b))
+                drawMoved(ovl, left, top, right, bottom, x - w + dx, y - h + dy, x + w + dx, y + h + dy, 1, 0, 0, 1, 0, 0,
+                          clamp(p.a), clamp(p.r), clamp(p.g), clamp(p.b))
             end
         end
     end

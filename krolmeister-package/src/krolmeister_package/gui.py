@@ -13,6 +13,7 @@ from . import __version__
 from .locate import find_installs, looks_like_install, search
 from .games import identify
 from .package import PackageError, default_name, make_plan, verify_package, write_package
+from . import supplements as supplements_
 
 
 COLUMNS = ("number", "game", "released", "folder")
@@ -133,6 +134,8 @@ class App:
                     messagebox.showerror("Krolmeister Package", value)
                 elif kind == "done":
                     messagebox.showinfo("Krolmeister Package", value)
+                elif kind == "ask_supplement":
+                    self.ask_supplement(*value)
                 elif kind == "idle":
                     self.busy = False
                     for button in (self.scan_button, self.add_button, self.disc_button, self.pack_button):
@@ -275,6 +278,23 @@ class App:
         if path:
             self.supplement.set(os.path.normpath(path))
 
+    def ask_supplement(self, title, answer):
+        """Asks for a supplement file for a game that needs one; puts the chosen path, or "", on `answer`."""
+        path = ""
+        if messagebox.askokcancel(
+                "Krolmeister Package",
+                "%s needs its reply logic from a supplement file (reply-logic.krolsup, which comes with the "
+                "packager), and none was found.\n\nWithout it, the replies that depend on the story and the goodbyes "
+                "will not work, so the game will not be packaged.\n\nChoose the supplement file now?" % title,
+                icon=messagebox.WARNING):
+            path = filedialog.askopenfilename(title="Choose the supplement file (reply-logic.krolsup)",
+                                              filetypes=[("Krolmeister supplements", "*.krolsup"),
+                                                         ("All files", "*.*")])
+            if path:
+                path = os.path.normpath(path)
+                self.supplement.set(path)
+        answer.put(path)
+
     def choose_output(self):
         folder = filedialog.askdirectory(title="Choose where to save packages")
         if folder:
@@ -308,7 +328,16 @@ class App:
             try:
                 self.events.put(("status", "Reading %s" % label))  # unpacking an archive takes a while
                 plan = make_plan(folder, supplements=supplement or None)
-                notes += ["%s: %s" % (game.title, note) for note in getattr(plan, "supplement_notes", [])]
+                while supplements_.needs_supplement(plan):
+                    answer = queue.Queue()
+                    self.events.put(("ask_supplement", (game.title, answer)))
+                    path = answer.get()
+                    if not path:
+                        raise PackageError("not packaged: it needs the supplement file reply-logic.krolsup")
+                    supplement = path
+                    plan.reply_table, plan.supplement_notes = supplements_.reply_table_for(plan, supplement)
+                notes += ["%s: %s" % (game.title, note) for note in getattr(plan, "supplement_notes", [])
+                          if note != supplements_.MISSING]
                 output = os.path.join(out_dir, default_name(plan))
                 write_package(plan, output, progress)
                 if verify:

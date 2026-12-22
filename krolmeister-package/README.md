@@ -268,7 +268,10 @@ The packager looks for supplements in three ways:
    `krolmeister-package` folder) and the folders up to three levels below it.
 
 A choice made with the option or in the window comes first. If it has no entry for the game's program, the packager says
-so plainly (in the terminal, or in the window's closing message) and goes on to its own folder. The packager ships with
+so plainly (in the terminal, or in the window's closing message) and goes on to its own folder. When a game needs reply
+logic from a supplement and none is found, the game is not packaged: the window asks for the supplement file at once
+(and packages the game when one with its entry is chosen, or skips it if the choice is canceled), and `pack` says how to
+name one and ends with status 1. The packager ships with
 one supplement, `reply-logic.krolsup` (reply logic for the installed programs of games 6 to 9 and 11), beside its
 executables; the build (`build.ps1`) copies it there.
 

@@ -10,6 +10,7 @@ import sys
 from . import __version__
 from .locate import find_installs, looks_like_install
 from .disc import is_disc_image
+from . import supplements as supplements_
 from .package import PackageError, default_name, engine_of, make_plan, read_manifest, verify_package, write_package, refresh_tables
 
 
@@ -77,6 +78,10 @@ def _pack_one(folder, out_dir, args):
     if args.dry_run:
         print("  left out: %s" % (", ".join(plan.excluded) or "nothing"))
         return 0
+    if supplements_.needs_supplement(plan):
+        print("  not packaged: name the supplement file with --supplements FILE, or keep reply-logic.krolsup beside "
+              "the packager")
+        return 1
     if os.path.exists(output) and not args.force:
         print("  exists already; use --force to replace it")
         return 1

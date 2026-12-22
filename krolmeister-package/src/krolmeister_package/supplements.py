@@ -101,6 +101,17 @@ def _search(paths, game_id, mark, notes):
     return None
 
 
+MISSING = ("this game's program gives no reply logic, and no supplement file has it: without one, the replies that "
+           "depend on the story and the goodbyes will not work. Keep reply-logic.krolsup beside the packager, or "
+           "choose it as the supplement file")
+
+
+def needs_supplement(plan):
+    """Whether the plan's game needs reply logic from a supplement and none was found."""
+    return (plan.game is not None and plan.exe is None and getattr(plan, "wrapped_exe", None) is not None
+            and getattr(plan, "reply_table", None) is None)
+
+
 def reply_table_for(plan, chosen=None):
     """The manifest's "reply_table" for a plan whose program yields no reply logic, or None; and notes in words.
 
@@ -125,6 +136,7 @@ def reply_table_for(plan, chosen=None):
     if found is None:
         found = _search(files_in(own_folder()), plan.game.id, mark, notes)
     if found is None:
+        notes.append(MISSING)
         return None, notes
     path, entry = found
     table = {"from": "supplement",

@@ -88,7 +88,8 @@ the package whole and unchanged; the engine runs them from your copy.
   ```
 
   Without the option, a supplement is found when it is chosen in the window or lies in the packager's own folder, as the
-  shipped one does (see [Supplements](../krolmeister-package/README.md#supplements-krolsup) in the packager's README).
+  shipped one does. If none is found, the game is not packaged: the window asks for the file, and `pack` says how to
+  name it (see [Supplements](../krolmeister-package/README.md#supplements-krolsup) in the packager's README).
 
 ## What a package holds
 

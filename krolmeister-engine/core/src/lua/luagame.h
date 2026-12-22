@@ -294,6 +294,7 @@ public:
     // no scene was drawn at its own size yet.
     std::string captureLastScene();
     static uint32_t enlargedPoint(const game::Surface& scene, double x, double y, double scale, int32_t sx, int32_t sy);
+    static uint32_t blendedPoint(uint32_t a, uint32_t b, uint32_t c, uint32_t d, double wx, double wy);
     void putCapture(const std::string& name, std::shared_ptr<const game::Surface> picture) { captures_[name] = std::move(picture); }
     std::shared_ptr<const game::Surface> captured(const std::string& name) const {
         const auto found = captures_.find(name);

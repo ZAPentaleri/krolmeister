@@ -185,7 +185,7 @@ it then writes the table into the manifest as `reply_table`, with `from`, `suppl
 Where the packager looks: first a file or folder the player chose (the `--supplements FILE-OR-FOLDER` option, or the
 window's **Supplement file**); if that has no matching entry it says so and goes on to every `.krolsup` file in its own
 folder (the one its program is in; run from source, the `krolmeister-package` folder) and the folders up to three
-levels below.
+levels below. A game that needs reply logic from a supplement, with none found, is not packaged.
 
 The table, `{storage, texts, replies, goodbyes}`:
 
