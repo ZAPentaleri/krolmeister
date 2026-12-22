@@ -402,7 +402,8 @@
     "framePictureChunk",
     "captionsInFrameWindow",
     "textBoxLitFontWords",
-    "plainTextInFrameTextBox"
+    "plainTextInFrameTextBox",
+    "filmPointerMark"
    ],
    "drop": [
     "arrowKeysStopThere",
@@ -559,7 +560,8 @@
     "listenerFacesForward",
     "oneTimer",
     "summaryMoreScene",
-    "textScrollStopsAtEnd"
+    "textScrollStopsAtEnd",
+    "effectPointerMark"
    ],
    "drop": [
     "filmEndWritesRendering",
@@ -629,7 +631,6 @@
     "fadeDropsClicks",
     "filmClipArea",
     "filmKeepsItemInHand",
-    "filmPointerMark",
     "firstTurnTime400",
     "inventoryPopup",
     "inventorySlotsLit",
@@ -1336,7 +1337,9 @@
     "rippedLetterShortRecord",
     "slotScreenWithNotice",
     "summaryWithoutFontFiles",
-    "turningHotspotHand"
+    "turningHotspotHand",
+    "filmPointerMark",
+    "effectPointerMark"
    ],
    "layouts": {
     "celRules": null,
@@ -1786,6 +1789,7 @@
    "title": "D01",
    "from": "19",
    "add": [
+    "activePointNowhereOffView",
     "activationToldOverrideOnly",
     "askOfThingAnswersNo",
     "chanceSeededFromClock",
@@ -1950,6 +1954,7 @@
    "title": "20",
    "from": "19",
    "add": [
+    "activePointNowhereOffView",
     "colorFromOneValue",
     "holdTellsOnPause",
     "placeEmptySceneNoChange",
@@ -2590,6 +2595,7 @@
     "managerFramework",
     "mouseOverKeptInactive",
     "navLogicNamedHotspot",
+    "nodeTurnSpots",
     "noPanelFontTextGlobals",
     "noPanelGlobal",
     "placeStreamByText",

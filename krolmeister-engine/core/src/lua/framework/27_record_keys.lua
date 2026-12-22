@@ -3,7 +3,8 @@
 -- Three passes, each walking the records by keyZ from the highest down (of equal keyZ the later made first, the
 -- prelude's walk from the front), the first taker ending it. Each frame the key move: the first enabled edit box, or
 -- override whose OnKeyMove answers yes, has the key focus. A key going down: an override takes it if its
--- OnKeyDown(this, key) answers yes; an enabled edit box takes its editing keys; a sink taking keys takes it. A
+-- OnKeyDown(this, key) answers yes; an enabled edit box takes its editing keys; a sink taking keys takes it; a summary
+-- with a background takes the left, right and down arrows (a node's turning, `KrolBoot.makeTurnSpots`). A
 -- character: an override's OnChar(this, char) the same; the edit box with the key focus; a sink. No key coming up is
 -- told. As in the original: a held key's every repeat is a key-down pass (the platforms deliver Windows' repeats as
 -- downs); F10, once down, stays held until the next start-up (the held set is emptied only there); no key is kept for
@@ -138,6 +139,10 @@ function ui.keyWalk(kind, value)
                 if kind == "down" and (krol.feature.editBoxKeysWhileHidden or r.visible ~= false) and ui.editKey(e.u, r, value) then return end
             elseif r.kind == "Sink" and r.handleKeys ~= false then
                 return
+            elseif r.kind == "Summary" and kind == "down" and krol.feature.nodeTurnSpots and KrolBoot.summaryOpen(r) then
+                -- (A summary with a background takes the arrow keys of a node's turning, one of a single frame too;
+                -- see `KrolBoot.makeTurnSpots`.)
+                if KrolBoot.nodeTurnKey(r, value) then return end
             end
         end
     end

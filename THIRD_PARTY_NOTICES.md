@@ -41,6 +41,10 @@ The LGPL libraries are included unmodified, as separate Python modules inside th
 available from the Python Package Index at the versions named above, and `build.ps1` rebuilds the programs from this
 repository, so anyone can build them with changed versions of those libraries.
 
+The Linux packager program (`krolmeister-package-linux`, built by `krolmeister-package/build-linux.sh` at the versions
+fixed in `krolmeister-package/build-requirements-linux.txt`) carries the same parts as the Windows programs, at the same
+versions, under the terms above.
+
 ## Video formats
 
 The Bink video decoders (`krolmeister-engine/core/src/media/bink1.cpp` and `bink2.cpp`) are the project's own code.

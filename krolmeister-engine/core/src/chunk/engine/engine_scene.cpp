@@ -326,7 +326,8 @@ void Engine::loadScene() {
     frameInventoryRun_.pointerTaken = false;  // (games 1 to 9: the load's input reset clears the pointer's
                                      // marks; see tickFrameInventory)
     pointerTravelLimitOff_ = false;  // (game 1: the scene data's set-up clears it)
-    filmPointerOff_ = false;   // (games 10 to 15: likewise; see filmPointerOff)
+    // (Games 3 to 15: likewise; games 7 to 15 set it again while a scene effect is under way. See filmPointerOff.)
+    filmPointerOff_ = has(Feature::effectPointerMark) && effect_.phase != Effect::kNone;
     secondaryFilmUp_ = false;  // (games 1 to 9: likewise; see setSecondaryFilmUp)
     // (Game V01: every scene load takes the text box's words down, the frame showing there,
     // and gives its thumb the whole page to scroll; see blankFrameText.)

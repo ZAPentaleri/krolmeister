@@ -124,6 +124,13 @@ int32_t Engine::placeShape(const Record& r, bool held, bool& overItem) const {
         overItem = true;
         return 3;
     }
+    // (Games 3 to 9: every other place's look is its type's, as the package's `record_pointers` names it (see
+    // recordPointer). The types that move on show it item in hand or not, the item first
+    // marked: games 4 to 9 the moves 14 to 23, game 3 its ways out 14, 61 and 62; over any other the item stays.)
+    if (pointerTypeTable()) {
+        overItem = exitsShowKind3_ ? r.type == 14 || r.type == 61 || r.type == 62 : r.type >= 14 && r.type <= 23;
+        return held && !overItem ? -1 : named;
+    }
     switch (r.type) {
         case 11: case 12: case 98: case 99:
             // The shape the place names. One of the arrows (4 to 26) shows even with an item in hand.
@@ -368,14 +375,17 @@ void Engine::choosePointerKind() {
     // (Games 1 to 15: no edge with the movement setting off; games 1 and 2 nor one that does not turn; see
     // Engine::edgeTurns.)
     const bool edgeMayTurn = !(arrowKeysInPlay() && movementOff_) && edgeTurns(vx < boot_.horizontalEdge);
-    // (Games 1 and 2: the mark that an item in hand was over a place that moves on, left by
-    // the last frame, asks no edge way this frame; the mark is cleared here and set again below while it is so.)
+    // (Games 1 to 3: the mark that an item in hand was over a place that moves on, left by
+    // the last frame, asks no edge way this frame; the mark is cleared here and set again below while it is so.
+    // Games 4 to 9: the same mark, which asks the edges as ever and is kept through a frame they take.)
     const bool exitHeld = itemOverExit_;
     itemOverExit_ = false;
+    const bool markKeepsEdges = pointerTypeTable() && !exitsShowKind3_;
+    const bool edgesMarked = exitHeld && !markKeepsEdges;
     // (While that mark stands the frame takes the view's set, set 0, whatever is in hand: a place lit below shows
-    // set 0's lit look, and with no place the moving-on look stays, so it holds one frame after
-    // the pointer leaves the place.)
-    const bool exitHeldSet0 = exitHeld && pointerTableInSets();
+    // set 0's lit look, and with no place the moving-on look stays (games 4 to 9: set 0's plain look), so it holds
+    // one frame after the pointer leaves the place.)
+    const bool exitHeldSet0 = exitHeld && (pointerTableInSets() || pointerTypeTable());
     if (exitHeldSet0) pointerItem_ = -1;
     // (Game 1: its turning strips, see Engine::turnWay. Whichever of the eight ways they ask,
     // the pointer is the turning look (2) of the set shown: the view's, or the item's while one is in hand.)
@@ -386,14 +396,15 @@ void Engine::choosePointerKind() {
     // (Games 3 to 5: the side strips (see Engine::turnWay) in the edges' stead, with the edges' pointers; the arrow
     // keys' word set, they ask nothing.)
     const bool byStrips = has(Feature::turningStripsByShape);
-    const int stripWay = byStrips && !movementOff_ && !arrowKeys_.on && !exitHeld ? turnWay() : 0;
+    const int stripWay = byStrips && !movementOff_ && !arrowKeys_.on && !edgesMarked ? turnWay() : 0;
     const bool atEdge = byStrips ? stripWay == 1 || stripWay == 2 : vx < boot_.horizontalEdge || vx >= boot_.viewport.width() - boot_.horizontalEdge;
     const bool towardLeft = byStrips ? stripWay == 1 : vx < boot_.horizontalEdge;
     // (Games 3 to 12: with the hot spot off the view (the shape still over it), the side edges answer only from the
     // row above the view's top to the row below its bottom.)
     const bool edgeRows = !shapeOverView || boot_.viewport.contains(pointerX_, pointerY_) ||
                           (pointerY_ >= boot_.viewport.top - 1 && pointerY_ <= boot_.viewport.bottom);
-    if (!filmWindow() && frames > 1 && edgeTurnAllowed && edgeMayTurn && !exitHeld && !has(Feature::noEdgePointer) && atEdge && edgeRows) {
+    if (!filmWindow() && frames > 1 && edgeTurnAllowed && edgeMayTurn && !edgesMarked && !has(Feature::noEdgePointer) && atEdge && edgeRows) {
+        if (markKeepsEdges) itemOverExit_ = exitHeld;
         // (Game 2: likewise the turning look (2) of the set shown, at either edge.)
         if (pointerTableInSets()) {
             pointerPlayLook_ = 2;
@@ -493,6 +504,16 @@ void Engine::choosePointerKind() {
         }
         bool overItem = false;
         const int32_t shape = placeShape(*r, heldItem_ != -1, overItem);
+        // (Games 3 to 9: an item in hand over a place that moves on sets the mark (see above); the frame that first
+        // sets it keeps the item's set: game 3 its plain look, games 4 to 9 its look of the place's type.)
+        if (pointerTypeTable() && overItem && heldItem_ != -1) {
+            itemOverExit_ = true;
+            if (!exitHeld) {
+                pointerOver_ = false;
+                if (markKeepsEdges) pointerPlayLook_ = shape;
+                return;
+            }
+        }
         // (Games 16 and 17: the pointer setter takes the place's pointer only from 0 to the
         // count of pointer kinds, 45 in both; any other but -1 is refused, the pointer left as it was, with
         // the setter's warning when DebugOutput is on, each frame it is asked. No place of either game names one.)
@@ -509,7 +530,7 @@ void Engine::choosePointerKind() {
         }
         return;
     }
-    if (exitHeldSet0) pointerKind_ = 3;
+    if (exitHeldSet0) pointerKind_ = markKeepsEdges ? kPointerPlain : 3;
 }
 
 bool Engine::timedPlaceLive() const {
@@ -540,7 +561,8 @@ void Engine::renderPointer() {
     // the game's own full screens keep the game's.
     if (modern() && (screen_now_ == Screen::Game || screen_now_ == Screen::Phone || screen_now_ == Screen::Notebook)) return;
     if (colorFade_.blind && screen_now_ == Screen::Game) return;  // (game 16: hidden while its fade goes to its color)
-    // (Games 10 to 15: not drawn while a film has left the pointer's step out; see filmPointerOff.)
+    // (Games 3 to 15: not drawn while a film or (7 to 15) a scene effect has left the pointer's step out; see
+    // filmPointerOff.)
     if (filmPointerOffNow()) return;
     if (!pointerShown_ || pointerX_ < 0 || boot_.pointerShapes.empty() || (screen_now_ == Screen::Game && (pointerHeldByRecord() || pointerDrawnByRecord()))) return;
     const bool item = pointerItem_ != -1 && size_t(pointerItem_) < boot_.items.size();

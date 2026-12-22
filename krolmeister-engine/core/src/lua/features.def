@@ -1483,6 +1483,10 @@ FEATURE(loadDataCopied)
 FEATURE(includeIntoCallersScene)
 // A right click is offered as a left click is in its own pass (clickPassBeforeWork), to the scripts' OnRightClick.
 FEATURE(rightClickPass)
+// A node turns by three hotspots of its summary's own, under every record of its scene, and by its summary's arrow keys.
+FEATURE(nodeTurnSpots)
+// The scripts' Cursor.activePoint is the scene's point only while the pointer is in the scene's view, else (-1, -1).
+FEATURE(activePointNowhereOffView)
 
 // The form types: each value a form a game's program, or one part of it, follows.
 // A sound's gain law: DirectSound's attenuation of the record's volume times its group's; that product; that product

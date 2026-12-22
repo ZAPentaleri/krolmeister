@@ -101,6 +101,9 @@ void Engine::beginEffect() {
         effect_.to = Surface(effect_.area.width(), effect_.area.height());  // black
         effect_.phase = Effect::kFading;
     }
+    // (Games 7 to 15: from its start to its end the effect sets the mark that leaves the pointer's step out, so the
+    // pointer is neither drawn nor over anything and a click does nothing; see filmPointerOff.)
+    if (has(Feature::effectPointerMark)) filmPointerOff_ = true;
     log("effect: kind " + std::to_string(kind) + " begun");
 }
 
@@ -130,7 +133,11 @@ void Engine::applyEffect() {
         effect_.phase = Effect::kFading;
         effect_.atMs = 0;
     }
-    if (effect_.phase == Effect::kNone) shown_ = screen_;
+    // (Games 7 to 9: the effect's start draws a frame with the pointer's step left out and takes the picture from
+    // it, so the pointer is in none of the effect's pictures; see beginEffect.)
+    const bool pointerLeftOut = has(Feature::effectPointerMark) && has(Feature::pointerFrozenInEffect) && pointerShown_ &&
+                                withoutPointer_.width == screen_.width && withoutPointer_.height == screen_.height;
+    if (effect_.phase == Effect::kNone) shown_ = pointerLeftOut ? withoutPointer_ : screen_;
     else if (effect_.phase == Effect::kFading) drawEffect(1.0);
 }
 
@@ -186,6 +193,7 @@ void Engine::tickEffect(uint32_t deltaMs) {
         drawEffect(0.0);
         if (fx.kind == 2) {
             fx = Effect{};
+            if (has(Feature::effectPointerMark)) filmPointerOff_ = false;  // (games 7 to 15: see beginEffect)
             log("effect: done");
             return;
         }
@@ -200,6 +208,7 @@ void Engine::tickEffect(uint32_t deltaMs) {
         fx.phase = Effect::kWaiting;
     } else {
         fx = Effect{};
+        if (has(Feature::effectPointerMark)) filmPointerOff_ = false;  // (games 7 to 15: see beginEffect)
         log("effect: done");
     }
 }

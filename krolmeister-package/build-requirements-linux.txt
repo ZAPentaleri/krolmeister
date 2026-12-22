@@ -1,0 +1,20 @@
+# Part of the Krolmeister Project (2019-2026).
+
+# The tools build-linux.sh installs into its private environment, from the Python Package Index only, each at a fixed
+# version and checked against its SHA-256 before it is installed: the versions of build-requirements.txt, for Python
+# 3.13 on 64-bit Linux. Change a version here on purpose only, together with build-requirements.txt, and keep
+# THIRD_PARTY_NOTICES.md in step with it.
+pyinstaller==6.22.3 --hash=sha256:451a4ae14b719365bf1a2f0a99dae7b3463060061c3a394c70d5264cfb439528
+pyinstaller-hooks-contrib==2026.8 --hash=sha256:6d21d65323ea4467753afc21f52d7d0e69416ae8101dd88269bf273ad48db084
+altgraph==0.17.5 --hash=sha256:f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597
+packaging==26.3 --hash=sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c
+py7zr==1.1.4 --hash=sha256:f6f868a457a6bd485b78d26e619045718bcd0b7720a6bf97d5fe86a1523423e8
+backports.zstd==1.8.0 --hash=sha256:44a9004f9e809ea56910d326d21946650369db59eb86edc0c76840f21530704c
+brotli==1.2.0 --hash=sha256:67a91c5187e1eec76a61625c77a6c8c785650f5b576ca732bd33ef58b0dff49c
+inflate64==1.0.4 --hash=sha256:f62a13d0327631778fa2a47c308ae2b07b2659b7bb8564783259ac65949f8c0c
+multivolumefile==0.2.3 --hash=sha256:237f4353b60af1703087cf7725755a1f6fcaeeea48421e1896940cd1c920d678
+psutil==7.2.2 --hash=sha256:076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9
+pybcj==1.0.8 --hash=sha256:e5e67ec32176985bbf941185319a3fe385527b6826d457a8ec67dd43b5f0b5fa
+pycryptodomex==3.24.1 --hash=sha256:9b94a8c647c1f80b4c82c7ac9642dda94a71abbb4efa29ad652c410ad7a39879
+pyppmd==1.3.1 --hash=sha256:bd00522ddfcc292304577386b6c217758c0c10e1fb9ce7877ad7d3b7b821a808
+texttable==1.7.0 --hash=sha256:72227d592c82b3d7f672731ae73e4d1f88cd8e2ef5b075a7a7f01a23a3743917

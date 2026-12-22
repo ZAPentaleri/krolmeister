@@ -190,5 +190,14 @@ do
             programError("inventory", "set_field", 2, tostring(k))
         end,
     })
+    -- The item in hand at the pointer: while the main stream is not paused and an item is in the hand, the pointer
+    -- shape of the item's name (whatever its capitals), when the start-up gives one, is drawn at the pointer by its own
+    -- active point, and the pointer's shape over it (see `pointerDraw`, prelude/77_game_pointer.lua).
+    function KrolBoot.handPointer()
+        if inv.inHand == "" or mainStream.paused == true then return nil end
+        local shape = Cursor[inv.inHand]
+        if type(shape) == "table" and type(shape.source) == "userdata" then return shape end
+        return nil
+    end
 end
 

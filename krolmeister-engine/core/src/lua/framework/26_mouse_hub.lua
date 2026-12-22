@@ -37,6 +37,16 @@ function ui.list()
                     list[#list + 1] = { u = u, r = r, z = KrolBoot.ownDepth(r) + KrolBoot.streamShare(k), made = r.madeOrder or 0,
                                         path = KrolBoot.drawOrderKey(r, KrolBoot.streamShare(k)), clips = clipsAbove(r) }
                 end
+                -- (A node's summary's turning hotspots, its children: enabled while it is, carried by its transform;
+                -- see `KrolBoot.makeTurnSpots`.)
+                if r.krolTurnSpots ~= nil then
+                    for _, sp in ipairs(r.krolTurnSpots) do
+                        sp.r.enabled = sp.r.krolOwnEnabled and r.enabled ~= false
+                        sp.r.invTransform = r.invTransform
+                        list[#list + 1] = { u = sp.u, r = sp.r, z = KrolBoot.streamShare(k), made = sp.r.madeOrder,
+                                            path = KrolBoot.drawOrderKey(sp.r, KrolBoot.streamShare(k)), clips = clipsAbove(sp.r) }
+                    end
+                end
             end
         end
     end
@@ -195,5 +205,81 @@ do
         end
         ui.pointerStep(x, y, not away, pressed, clicked, rightPressed, rightReleased, wheel)
     end
+end
+-- A node's turning (a summary whose background has more than one frame, its frames the node's facings): three hotspots
+-- of the summary's own, made with it, on its three inner nodes, its children at z 0 (so behind every other record of
+-- its scene, enabled only while it is, carried by its transform): the left and right margins (each 47 across, down to 80 above the view's bottom) and the strip of those 80 along
+-- the bottom (`KrolBoot.viewportConfig`). Each shows the interface's node pointer (CursorInit's leftNode, rightNode,
+-- uturnNode) while the pointer is over it, held or not. The pointer coming over a margin turns the node a facing that
+-- way at once; while it stays the summary's update turns it again whenever its wait has passed since its last turn or
+-- check (half a second; a fifth of a second from a right press on a margin until that button comes up there, or the
+-- hold ends with the pointer off it); a left click on a margin turns it at once. A margin turns past the last facing
+-- only when the summary wraps (`wrap`, on unless it says otherwise). A left click on the strip turns the node half way
+-- round, the strip taking the pointer only where the summary allows it (`enableUturn`, on unless it says otherwise).
+-- The summary's key pass, at its keyZ: the left and right arrows going down turn it as its margins do, the down arrow
+-- as its strip does, whatever `enableUturn` says. A frame on is a turn to the left. The facing turned to is shown in
+-- the same frame (see `KrolBoot.nodeTurning`).
+function KrolBoot.nodeTurn(s, how)
+    local st = s.krolStream
+    local n = tonumber(s.bgFrames) or 0
+    if st == nil or n < 2 then return end
+    local cur = (st.frame or 0) % n
+    if s.nodeTarget == nil or s.nodeShown ~= cur then s.nodeTarget, s.nodeShown = cur, cur end
+    if how == "uturn" then
+        s.nodeTarget = (s.nodeTarget + math.floor(n / 2)) % n
+        return
+    end
+    s.krolTurnedAt = s.krolTurnNow or 0
+    if how == "left" and (s.wrap ~= false or cur < n - 1) then
+        s.nodeTarget = (cur + 1) % n
+    elseif how == "right" and (s.wrap ~= false or cur > 0) then
+        s.nodeTarget = (cur + n - 1) % n
+    end
+end
+function KrolBoot.makeTurnSpots(u, r)
+    local vc, pointers = KrolBoot.viewportConfig or {}, KrolBoot.nodePointers or {}
+    local spots = {}
+    for i, how in ipairs({ "left", "right", "uturn" }) do
+        local spot = { kind = "NavLogic", krolTurn = how, z = 0, madeOrder = i, attachedTo = u, krolActive = true,
+                       krolStreamMadeIn = r.krolStreamMadeIn, krolList = r.krolList, uniqueAlias = Hub.name(r.krolInnerNodes[i]),
+                       onScreen = vc[how .. "NodeHotspot"], watchLeft = true, watchRight = how ~= "uturn",
+                       krolOwnEnabled = how ~= "uturn" or r.enableUturn ~= false, mouseOver = false, down = false }
+        spot.enabled = spot.krolOwnEnabled
+        spot.startCursor = pointers[how .. "Node"]
+        spot.downCursor = spot.startCursor
+        local function wait(seconds) return function() r.krolTurnWait = seconds end end
+        local function turn() KrolBoot.nodeTurn(r, how) end
+        if how == "uturn" then
+            spot.OnLeftUp = turn
+        else
+            spot.OnMouseOver, spot.OnLeftUp = turn, turn
+            spot.OnRightDown, spot.OnRightUp, spot.OnLoseMouseFocus = wait(0.2), wait(0.5), wait(0.5)
+        end
+        local su = krol.object(spot, {})
+        Hub.aliases[spot.uniqueAlias] = { u = su }
+        spots[i] = { u = su, r = spot }
+    end
+    r.krolTurnSpots = spots
+end
+-- (The summary's update, each frame of its stream's node while it is enabled, timed by its scene's clock.)
+function KrolBoot.turnSpotsTick(s)
+    local st = s.krolStream
+    local now = st and tonumber(st.time) or 0
+    if s.enabled == false then return end
+    s.krolTurnNow = now
+    if now < (s.krolTurnedAt or 0) + (s.krolTurnWait or 0.5) then return end
+    s.krolTurnedAt = now
+    local spots = s.krolTurnSpots
+    if spots == nil then return end
+    if spots[2].r.mouseOver then KrolBoot.nodeTurn(s, "right")
+    elseif spots[1].r.mouseOver then KrolBoot.nodeTurn(s, "left") end
+end
+-- (The summary's key pass: whether it takes the key.)
+function KrolBoot.nodeTurnKey(s, key)
+    if type(key) == "string" then key = string.byte(key) end
+    local how = (key == 0x25 and "left") or (key == 0x27 and "right") or (key == 0x28 and "uturn") or nil
+    if how == nil then return false end
+    KrolBoot.nodeTurn(s, how)
+    return true
 end
 

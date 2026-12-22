@@ -498,9 +498,10 @@ public:
     // its pointer word is 1, and put back as it was when the film ends (see Movie::execute).
     bool pointerTravelLimitOff() const { return pointerTravelLimitOff_; }
     void setPointerTravelLimitOff(bool off) { pointerTravelLimitOff_ = off; }
-    // (Games 10 to 15) the mark that leaves the pointer's step out in play:
+    // (Games 3 to 15) the mark that leaves the pointer's step out in play:
     // set by a film as it starts unless its pointer word is 1 (then cleared), put back as it was when the film ends,
-    // and cleared by every scene load. While it is set the step does not run: nothing is under the pointer, a click
+    // and cleared by every scene load. (Games 7 to 15: a scene effect also sets it as it begins and clears it as it
+    // ends, and a scene load with one under way sets it again; see beginEffect.) While it is set the step does not run: nothing is under the pointer, a click
     // does nothing, and the pointer is not drawn (see handlePointer, choosePointer and renderPointer).
     bool filmPointerOff() const { return filmPointerOff_; }
     void setFilmPointerOff(bool off) { filmPointerOff_ = off; }
@@ -2257,7 +2258,7 @@ private:
     // defaults), and where it stood the frame before (-1: nowhere yet).
     int32_t pointerTravelX_ = 133, pointerTravelY_ = 100;
     bool pointerTravelLimitOff_ = false;  // (game 1: see pointerTravelLimitOff)
-    bool filmPointerOff_ = false;   // (games 10 to 15: see filmPointerOff)
+    bool filmPointerOff_ = false;   // (games 3 to 15: see filmPointerOff)
     bool secondaryFilmUp_ = false;  // (games 1 and 2: see setSecondaryFilmUp)
     int32_t travelFromX_ = -1, travelFromY_ = -1;
     int32_t pointerPendingX_ = -1, pointerPendingY_ = -1;

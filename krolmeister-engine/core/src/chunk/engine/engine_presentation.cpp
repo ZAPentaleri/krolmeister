@@ -291,7 +291,7 @@ bool Engine::moneyShown() const {
 // The classic view's way into the game's menu, followed as a click on it is taken (tick, handlePointer): never while
 // a screen, a sheet, the cheat menu, the map or a fade is up, a scene is loading or the start-up screens run.
 // Game V01 and games 1 to 9: the frame's menu button, as framePress takes it (no conversation, no press under way,
-// games 1 to 9 no secondary film). Games 10 to 15: the bar's menu button, unless a film has left the pointer's step
+// games 1 to 9 no secondary film, games 3 to 9 nothing that has left the pointer's step out). Games 10 to 15: the bar's menu button, unless a film has left the pointer's step
 // out, the fade of games 11 to 15 runs, a record holds the pointer or a press, the inventory pop-up is up, the pointer
 // is held to the conversation pop-up, the text pop-up covers the button whole, game 10's framed text box raises the
 // bar, or the button is switched off. Games 16 to 18: the panels' save button (with none, their load, options or quit
@@ -303,7 +303,7 @@ bool Engine::gameMenuOpenable() const {
     if (effect_.phase == Effect::kFading || effect_.phase == Effect::kHolding) return false;
     if (boot_.buttons.empty() && !panels_.loaded()) {
         if (!hasFrameButtons() || boot_.frameMenu.empty()) return false;
-        return framePressed_ < 0 && talking_ == nullptr && !(secondaryFilmUp_ && has(Feature::secondaryFilmButtonsOff));
+        return framePressed_ < 0 && talking_ == nullptr && !(secondaryFilmUp_ && has(Feature::secondaryFilmButtonsOff)) && !filmPointerOffNow();
     }
     if (filmPointerOffNow()) return false;
     if (has(Feature::fadeDropsClicks) && effect_.phase != Effect::kNone) return false;

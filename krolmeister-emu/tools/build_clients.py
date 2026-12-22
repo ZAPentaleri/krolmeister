@@ -4,7 +4,7 @@ Builds the app's clients under one version number (DD-018). Every build raises t
 version.properties, and builds each client named with that number; clients not named keep the build they
 have. Then it prints where the latest build of every client is, built now or not.
 
-    python tools/build_clients.py android web windows   (a change to the shared core: every client)
+    python tools/build_clients.py android web windows linux   (a change to the shared core: every client)
     python tools/build_clients.py android         (a change to the Android client only)
     python tools/build_clients.py web             (a change to the browser client only)
     python tools/build_clients.py web web-site    (a change to the browser shell: both browser builds)
@@ -12,6 +12,7 @@ have. Then it prints where the latest build of every client is, built now or not
     python tools/build_clients.py --links         (only print where the latest of each is)
     python tools/build_clients.py windows --scratch FOLDER   (a trial Windows build at the current version, not
                                                   raised, into FOLDER; builds/ and build-dirs/windows/dist untouched)
+    python tools/build_clients.py linux --scratch FOLDER     (the same for the Linux client)
     python tools/build_clients.py android --scratch FOLDER   (a trial Android build, the signed release and the
                                                   debug build, at the current version, not raised, into FOLDER)
     python tools/build_clients.py android --android-debug    (the release and, beside it, the debug build for tests)
@@ -25,7 +26,7 @@ workspace.py): nothing a build makes stays inside the repository.
 
 Which clients a change touches is for whoever made the change to say: the shared core (krolmeister-engine/core/)
 touches every client; platforms/android/ the Android client; platforms/web/ the browser client and the web site's
-player; platforms/windows/ the Windows client.
+player; platforms/windows/ the Windows client; platforms/linux/ the Linux client; platforms/desktop/ both of those.
 
 Clients:
   android   the Android app, by Gradle in platforms/android: the signed release, builds/android/
@@ -52,6 +53,9 @@ Clients:
   windows-neo  the Windows player for NEO games alone (the NEO flavor, DD-049), as above:
             builds/windows-neo/Krolmeister-X.Y.Z-windows-neo.exe; a game's own Windows program is made from it (the
             NEO editor's Export page, or krolmeister-engine/tools/neo_export.py windows)
+  linux     the Linux client, by GCC and CMake (platforms/linux/build.sh), on Windows in WSL (its Ubuntu, or the
+            distribution KROL_WSL_DISTRO names; it needs g++, cmake, libx11-dev and libxext-dev): builds/linux/
+            Krolmeister-X.Y.Z-linux, one program needing beside it only the X Window System's libraries
 
 Every client for players built (and a trial Windows or Android build) is then checked to hold nothing of the
 authoring aids (tools/check_no_authoring.py); an authoring build is checked to hold them. Every NEO build (android-neo,
@@ -73,7 +77,7 @@ import workspace  # noqa: E402
 
 VERSION_FILE = os.path.join(TOP, "version.properties")
 BUILDS = workspace.BUILDS
-CLIENTS = ("android", "android-neo", "web", "web-site", "web-authoring", "windows", "windows-neo")
+CLIENTS = ("android", "android-neo", "web", "web-site", "web-authoring", "windows", "windows-neo", "linux")
 NEO_CLIENTS = ("android-neo", "web-site", "windows-neo")
 AUTHORING_CLIENTS = ("web-authoring",)
 JAVA_HOME = r"C:\Program Files\Eclipse Adoptium\jdk-21.0.4.7-hotspot"
@@ -244,6 +248,36 @@ def build_windows(version, scratch=None, neo=False):
     return out
 
 
+def build_linux(version, scratch=None):
+    """Builds the Linux client into builds/linux; with `scratch`, into that folder instead (its build, dist and the named
+    program all under it). On Windows the build runs in WSL; its folders are in the working data's build-dirs/linux,
+    which no file-syncing mirror watches."""
+    script = os.path.join(TOP, "platforms", "linux", "build.sh")
+    # (The working data's own spelling of its path: CMake keeps the build folder's path as it was first given.)
+    outside = os.path.join(os.path.realpath(workspace.DATA), "build-dirs", "linux")
+    build_dir = os.path.join(scratch, "build") if scratch else os.path.join(outside, "build")
+    dist = os.path.join(scratch, "dist") if scratch else os.path.join(outside, "dist")
+    if os.name == "nt":
+        distro = os.environ.get("KROL_WSL_DISTRO", "Ubuntu")
+
+        def inside(path):
+            return subprocess.run(["wsl.exe", "-d", distro, "--", "wslpath", "-a", path.replace("\\", "/")],
+                                  capture_output=True, text=True, check=True).stdout.strip()
+
+        command = 'KROL_BUILD_DIR="%s" KROL_DIST_DIR="%s" sh "%s" %s' % (inside(build_dir), inside(dist), inside(script),
+                                                                         version)
+        subprocess.run(["wsl.exe", "-d", distro, "--", "bash", "-lc", command], check=True)
+    else:
+        env = dict(os.environ, KROL_BUILD_DIR=build_dir, KROL_DIST_DIR=dist)
+        subprocess.run(["sh", script, version], env=env, check=True)
+    into = scratch or os.path.join(BUILDS, "linux")
+    os.makedirs(into, exist_ok=True)
+    out = os.path.join(into, "Krolmeister-%s-linux" % version)
+    shutil.copyfile(os.path.join(dist, "Krolmeister"), out)
+    os.chmod(out, 0o755)
+    return out
+
+
 def version_key(name):
     """A build's version, then whether it is the build for players (a release before a debug build of one number)."""
     m = re.search(r"Krolmeister-(\d+)\.(\d+)\.(\d+)", name)
@@ -257,7 +291,8 @@ def latest(client):
                "web-site": r"Krolmeister-\d+\.\d+\.\d+-web-site$",
                "web-authoring": r"Krolmeister-\d+\.\d+\.\d+-web-authoring$",
                "windows": r"Krolmeister-\d+\.\d+\.\d+-windows\.exe$",
-               "windows-neo": r"Krolmeister-\d+\.\d+\.\d+-windows-neo\.exe$"}[client]
+               "windows-neo": r"Krolmeister-\d+\.\d+\.\d+-windows-neo\.exe$",
+               "linux": r"Krolmeister-\d+\.\d+\.\d+-linux$"}[client]
     names = [n for n in os.listdir(folder) if re.match(pattern, n)] if os.path.isdir(folder) else []
     if not names:
         return None
@@ -281,17 +316,17 @@ def main(argv):
         # own; nothing in builds/ changes.
         debug_only = "--debug-only" in argv
         given = [a for a in argv if a != "--debug-only"]
-        if len(given) != 3 or given[0] not in ("windows", "android", "android-neo") or given[1] != "--scratch" or \
-                (debug_only and given[0] == "windows"):
-            print("usage: build_clients.py windows|android|android-neo --scratch FOLDER [--debug-only]")
+        if len(given) != 3 or given[0] not in ("windows", "linux", "android", "android-neo") or given[1] != "--scratch" or \
+                (debug_only and given[0] in ("windows", "linux")):
+            print("usage: build_clients.py windows|linux|android|android-neo --scratch FOLDER [--debug-only]")
             return 2
         argv = given
         folder = os.path.abspath(argv[2])
         version = "%d.%d.%d" % read_version()
         print("Version %s (not raised), building %s into %s" % (version, argv[0], folder))
-        if argv[0] == "windows":
-            built = build_windows(version, folder)
-            print("  built windows %s" % built)
+        if argv[0] in ("windows", "linux"):
+            built = (build_windows if argv[0] == "windows" else build_linux)(version, folder)
+            print("  built %s %s" % (argv[0], built))
             outs = [built]
         else:
             built = build_android(version, folder, debug=True, neo=argv[0] == "android-neo", release=not debug_only)
@@ -319,7 +354,8 @@ def main(argv):
                 out = build_android(version, debug="--android-debug" in argv, neo=client == "android-neo")
             else:
                 out = {"web": build_web, "web-site": build_web_site, "web-authoring": build_web_authoring,
-                       "windows": build_windows, "windows-neo": lambda v: build_windows(v, neo=True)}[client](version)
+                       "windows": build_windows, "windows-neo": lambda v: build_windows(v, neo=True),
+                       "linux": build_linux}[client](version)
             print("  built %s %s" % (client, out))
     # (The newest five versions of each client stay in its folder; older ones go into its older/ folder.)
     subprocess.run([sys.executable, os.path.join(TOP, "tools", "arrange_builds.py")])

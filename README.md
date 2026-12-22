@@ -8,12 +8,14 @@
 
 ## ▶️ [Play in your browser](https://zapentaleri.github.io/krolmeister/play/)
 
-The Android app, the Windows program, the browser page and the packager are on the release page, under **Assets**.
+The Android app, the Windows program, the Linux program, the browser page and the packager are on the release page,
+under **Assets**.
 The browser player on the project's web site plays the same packages with nothing to download but the packager: the
 package is read from your own computer, never uploaded.
 
 Krolmeister is an engine for HeR Interactive's Nancy Drew point-and-click adventure games (the titles made before the
-series moved to Unity), written from scratch so that they can be played on Android, on Windows and in a web browser.
+series moved to Unity), written from scratch so that they can be played on Android, on Windows, on Linux and in a web
+browser.
 
 It contains none of the games. You supply your own copy; the packager turns it into a single file, a package
 (`.krolpkg`), that every client opens.
@@ -21,8 +23,9 @@ It contains none of the games. You supply your own copy; the packager turns it i
 **To use it, start with the guide in [docs/README.md](docs/README.md).** In short:
 
 1. Download the packager and a client from this repository's Releases page on GitHub: the Android app (`.apk`), the
-   Windows program (`.exe`) or the browser page (`.html`). The packager comes as two programs, with the supplement
-   `reply-logic.krolsup` beside them.
+   Windows program (`.exe`), the Linux program (`-linux`) or the browser page (`.html`). The packager comes as two
+   Windows programs and one Linux program (`krolmeister-package-linux`), with the supplement `reply-logic.krolsup` to
+   keep beside them.
 2. Run the packager on the computer where your game is installed (or on its disc images) to make a `.krolpkg` file. See
    [docs/packager.md](docs/packager.md).
 3. Open that file in the client. Each client's guide is in [docs/](docs/README.md).
@@ -35,7 +38,7 @@ feature a game maker would expect, and its package format, editor and engine int
 
 ## State of the project
 
-This is version 0.35.12; the first public release was 0.35.2. Every client carries the same version number. Each game's
+This is version 0.35.13; the first public release was 0.35.2. Every client carries the same version number. Each game's
 state of play is listed in the Games table of [krolmeister-engine/README.md](krolmeister-engine/README.md#games).
 
 The games run on two engines: **Sikes**, the chunk engine, for the games whose logic is in chunk scripts (Secrets Can
@@ -56,6 +59,8 @@ The clients:
 - **The Android client** (Android 9 and later): a signed app (MONO: the original games' packages and NEO games), a
   library of your packages, touch controls (or a mouse and keyboard), the classic view and an experimental modern view.
 - **The Windows client**: one program file, keyboard and mouse, the classic view.
+- **The Linux client**: one program file for x86-64 desktops (X11, or Wayland through XWayland), keyboard and mouse,
+  the classic view.
 - **The browser client**: one web page, opened from the disk or served locally, keyboard and mouse, the classic view.
 
 **On a Mac**, play in the browser: the [browser player](https://zapentaleri.github.io/krolmeister/play/) on the
@@ -72,7 +77,7 @@ The Dossier games are played in the classic view only, in every client.
 | `krolmeister-extract/` | A Python library that reads and rewrites the games' data files, byte for byte |
 | `krolmeister-package/` | The packager: a Windows tool that finds an installed game, or reads its disc image, and makes a package from it |
 | `krolmeister-engine/` | The engine: a portable C++ core, its command-line test tools, the tests and the engine's own docs |
-| `krolmeister-emu/` | The emulators: the clients for each platform (Android, Windows, the browser) and their build scripts |
+| `krolmeister-emu/` | The emulators: the clients for each platform (Android, Windows, Linux, the browser) and their build scripts |
 | `krolmeister-neo/` | NEO, for new games: the NEO editor and the three demo games |
 | `site/` | The project's web site (front page, web player, editor and demos), published to GitHub Pages by `.github/workflows/pages.yml` |
 | `docs/` | The guide to using each part: the packager, the extractor, the engine and its tools, and each client (start at `docs/README.md`) |
@@ -95,6 +100,8 @@ Inside `krolmeister-emu/`:
 ```text
 platforms/android/     the Android app
 platforms/windows/     the Windows client, and the test tools built for Windows
+platforms/linux/       the Linux client
+platforms/desktop/     what the Windows and Linux clients share: settings, saved games, a game being played
 platforms/web/         the browser client, and the test tools built for Node
 tests/                 drivers of the clients themselves (client_harness, the emulator and browser runs)
 tools/                 building every client
@@ -108,7 +115,7 @@ These are the rules the project is built by.
 ### What is supported
 
 - Only the games made before the series moved to Unity.
-- Android 9 or later, Windows, and current web browsers (on a Mac, the browser player).
+- Android 9 or later, Windows, Linux (x86-64), and current web browsers (on a Mac, the browser player).
 
 ### Original code only; nothing proprietary is shipped
 
@@ -161,7 +168,7 @@ See [docs/engine.md](docs/engine.md) for the engine and the clients, and [docs/p
 packager. In short, from this folder:
 
 ```sh
-python krolmeister-emu/tools/build_clients.py android web windows
+python krolmeister-emu/tools/build_clients.py android web windows linux
 ```
 
 ## Reporting problems

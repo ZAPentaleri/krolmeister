@@ -1325,6 +1325,9 @@ FEATURE(viewedItemAddedOnReturn)
 FEATURE(sceneSetsFlags110To114)
 // A list page's entries whose word names a scene lead there when clicked (see TextScroll).
 FEATURE(listPageLinks)
+// A scene effect sets the film mark from its start to its end, and a scene load with one under way sets it again
+// (see filmPointerOffNow).
+FEATURE(effectPointerMark)
 // The layout of the boot's INV chunk copied whole (inventoryChunkWhole), an InventoryLayout: 1 noRemarks, 2 twoRemarks,
 // 3 oneRemark (the others told by the item size where inventoryFormByItemSize).
 LAYOUT(inventoryChunkForm)

@@ -228,6 +228,7 @@ function KrolBoot.afterMake(u)
     -- its turns left, right and about, given back in that order.)
     if r.kind == "Summary" and KrolBoot.summaryOpen(r) and (tonumber(r.bgFrames) or 1) > 1 then
         r.krolInnerNodes = { Hub.take(), Hub.take(), Hub.take() }
+        if krol.feature.nodeTurnSpots then KrolBoot.makeTurnSpots(u, r) end
     end
 end
 

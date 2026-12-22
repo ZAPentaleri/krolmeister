@@ -106,6 +106,12 @@ local plainHooks = { over = "OnMouseOver", leave = "OnMouseLeave", lose = "OnLos
 local keyHooks = { keyDown = true, keyUp = true, loseKey = true }
 ui.holderHooks = {}
 function ui.hook(u, r, hook, source)
+    -- (A node's turning hotspot: its own work, and it never goes; see `KrolBoot.makeTurnSpots`.)
+    if r.krolTurn ~= nil then
+        local f = r[plainHooks[hook]]
+        if type(f) == "function" then f() end
+        return
+    end
     local holder = r.krolHolder
     if holder ~= nil then
         local hr = krol.backing(holder)

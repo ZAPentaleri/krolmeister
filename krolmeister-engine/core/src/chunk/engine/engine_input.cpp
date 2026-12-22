@@ -674,7 +674,7 @@ void Engine::handlePointer(uint32_t deltaMs) {
     arrowKeys_.edgeWay = 0;  // (asked anew below, as the edges' hover does each step)
 
     tapPending_ = false;
-    // (Games 10 to 15: while a film has left the pointer's
+    // (Games 3 to 15: while a film or (7 to 15) a scene effect has left the pointer's
     // step out, the step does not run: nothing is under the pointer and a click does nothing; see filmPointerOff.)
     if (filmPointerOffNow()) return;
     stepInventoryControls(deltaMs, pressedNow);  // (games 10 and 11: the inventory pop-up's own controls)

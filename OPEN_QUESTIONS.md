@@ -29,10 +29,9 @@ proved wrong often enough that such points are treated as unconfirmed too.
   are tuning values that have not been tried enough in the hand.
 - After a tap, the pointer left at the edge of a turning view does not turn the view until it is moved. This is an
   addition for touch screens.
-- **Known difference:** in the scripted engine's games from Ransom of the Seven Ships (game 20) to Alibi in Ashes (game
-  25), Secrets Can Kill Remastered and both Dossier games, the original reports the pointer as nowhere (-1, -1) to the
-  game's scripts whenever it is outside the game's view. Krolmeister reports the last point inside the view. No game has
-  been seen to need it to reach its credits. `tools/certify.py` lists this difference for those games.
+- In games 7 to 15 a scene fade takes the pointer away (hidden, over nothing, clicks doing nothing) from its start to
+  its end, as a film that takes the pointer does in games 3 to 15. Whether a click let go during a cross-fade is then
+  taken by the next scene (as Krolmeister does in games 7 to 9) or lost with the pointer has not been settled.
 - The keyboard input shared by every platform (`core/src/input/keyboard.cpp`) has not been tried with games 1 to 18's
   typing places, the on-screen keyboards, or the cheat keys.
 

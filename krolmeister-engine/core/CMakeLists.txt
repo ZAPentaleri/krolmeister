@@ -1,7 +1,7 @@
 # Part of the Krolmeister Project (2019-2026).
 
 # The portable engine core (DD-006). Builds without the Android Gradle project.
-cmake_minimum_required(VERSION 3.22.1)
+cmake_minimum_required(VERSION 3.16...3.22.1)
 
 project(krolcore LANGUAGES C CXX)
 

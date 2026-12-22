@@ -89,6 +89,8 @@ krolmeister-engine/
 krolmeister-emu/
   platforms/android/    the Android app
   platforms/windows/    the Windows client, and the command-line tools built for Windows
+  platforms/linux/      the Linux client
+  platforms/desktop/    what the Windows and Linux clients share (settings, saved games, a game being played)
   platforms/web/        the browser client, and the command-line tools built for Node
   tests/                drivers of the clients themselves (client_harness, emulator and browser runs)
   tools/                building the clients
@@ -100,12 +102,12 @@ krolmeister-emu/
 **Every client at once** (the usual way): from `krolmeister-emu`,
 
 ```sh
-python tools/build_clients.py android web windows
+python tools/build_clients.py android web windows linux
 ```
 
 It raises the shared version once, builds each client named, and writes them to `builds/`, beside the repository
 folder, as `Krolmeister-X.Y.Z-android.apk` (the signed release; see [client-android.md](client-android.md)),
-`Krolmeister-X.Y.Z-web.html` and `Krolmeister-X.Y.Z-windows.exe`. The other builds are named the same way:
+`Krolmeister-X.Y.Z-web.html`, `Krolmeister-X.Y.Z-windows.exe` and `Krolmeister-X.Y.Z-linux`. The other builds are named the same way:
 `android-neo`, `web-site`, `web-authoring` and `windows-neo`. Name only the clients a change touches; a change to the
 core touches them all. `python tools/build_clients.py --links` prints where the latest of
 each is.
@@ -117,6 +119,7 @@ What each needs:
 | Android | Java 17 or later, Android SDK platform 37, NDK r30, CMake 4.1.2 |
 | Browser | Docker, with the `emscripten/emsdk:6.0.12` image |
 | Windows | Visual Studio Build Tools 2022 (its compiler, CMake and Ninja) |
+| Linux | GCC 9 or later, CMake 3.16 or later, and the X11 headers (`libx11-dev`, `libxext-dev`); on Windows, in WSL (Ubuntu, or the distribution `KROL_WSL_DISTRO` names). See [client-linux.md](client-linux.md#building) |
 
 **The build for tests.** The command-line tools (`krolassets`, `kroltouch`, `krolreplies`, `krolrun`, `krollua`) exist
 only in a build with the CMake option `KROL_TEST_TOOLS` on, which also builds the engine's test aids (the named points

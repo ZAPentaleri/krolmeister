@@ -104,6 +104,7 @@ end
 -- the shape to show while the pointer is on it, as `Cursor.Name` or `Cursor.Name.hot`.
 local pointerPicture, pointerDefault = nil, nil
 local nodePointers, nodeEdge = {}, nil  -- (games 22 to 25 and 01R: the node's pointers by name, and the margin the pointer is in)
+KrolBoot.nodePointers = nodePointers  -- (games 26 to 32: the node's turning hotspots show them, see `KrolBoot.makeTurnSpots`)
 CursorInit = {}
 function CursorInit:Create(config)
     for name, shape in pairs(config or {}) do

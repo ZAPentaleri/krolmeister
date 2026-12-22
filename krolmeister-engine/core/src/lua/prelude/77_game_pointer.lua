@@ -270,10 +270,15 @@ local function pointerDraw(rx, ry, x, y)
     -- picture of all shapes is drawn from.)
     if not krol.pointer_shown() or rx < 0 then return end
     local shape = KrolBoot.pointerShape(x, y)
-    if type(shape) ~= "table" or not isValue(shape.source) then return end
-    local picture = shape.picture or pointerPicture
-    if not picture then return end
-    local sr, pt = shape.source, shape.point
-    krol.image_draw(picture, sr.left, sr.top, sr.right, sr.bottom, rx - (pt and pt.x or 0), ry - (pt and pt.y or 0))
+    local function drawShape(s)
+        if type(s) ~= "table" or not isValue(s.source) then return end
+        local picture = s.picture or pointerPicture
+        if not picture then return end
+        local sr, pt = s.source, s.point
+        krol.image_draw(picture, sr.left, sr.top, sr.right, sr.bottom, rx - (pt and pt.x or 0), ry - (pt and pt.y or 0))
+    end
+    -- (Games 26 to 32: the item in hand's own shape first, the pointer's over it; see `KrolBoot.handPointer`.)
+    if KrolBoot.handPointer then drawShape(KrolBoot.handPointer()) end
+    drawShape(shape)
 end
 

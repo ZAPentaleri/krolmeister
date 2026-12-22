@@ -7,6 +7,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #ifndef KROL_NO_THREADS
 #include <atomic>
 #include <condition_variable>
@@ -22,6 +23,20 @@
 #include "media.h"
 
 namespace krol::binkcommon {
+
+// A 32-bit pattern read as the float it holds.
+inline float floatBits(uint32_t bits) {
+    float f;
+    std::memcpy(&f, &bits, sizeof f);
+    return f;
+}
+
+// How many bits a value takes: the place of its highest one bit, counted from one (zero for zero).
+inline int bitWidth(uint32_t v) {
+    int n = 0;
+    for (; v; v >>= 1) ++n;
+    return n;
+}
 
 // Reads bits from the lowest bit of each byte upward. Reading past the end gives zeros and is remembered.
 class BitReader {

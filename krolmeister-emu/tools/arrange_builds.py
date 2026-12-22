@@ -5,7 +5,8 @@ every older version is moved into builds/<platform>/older/. A version is every f
 and folder named Krolmeister-X.Y.Z...; versions are compared by number. Nothing is deleted; a version found in
 older/ that is among the newest five is moved back.
 
-    python tools/arrange_builds.py            arrange android, android-neo, web, web-site, web-authoring, windows and windows-neo
+    python tools/arrange_builds.py            arrange android, android-neo, web, web-site, web-authoring, windows,
+                                              windows-neo and linux
     python tools/arrange_builds.py --list     show what would move, move nothing
 
 tools/build_clients.py runs it after every build.
@@ -20,7 +21,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
 import workspace  # noqa: E402
 
 BUILDS = workspace.BUILDS
-PLATFORMS = ("android", "android-neo", "web", "web-site", "web-authoring", "windows", "windows-neo")
+PLATFORMS = ("android", "android-neo", "web", "web-site", "web-authoring", "windows", "windows-neo", "linux")
 KEEP = 5
 NAME = re.compile(r"^Krolmeister-(\d+)\.(\d+)\.(\d+)")
 

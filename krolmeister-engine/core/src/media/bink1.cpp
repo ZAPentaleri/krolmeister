@@ -488,7 +488,7 @@ private:
 
         // How many bits count a list's next values depends on how many a row can hold.
         const uint32_t across = uint32_t((std::max(width, 8) + 7) & ~7);
-        auto bitsFor = [](uint32_t most) { return int(std::bit_width(most + 511)); };
+        auto bitsFor = [](uint32_t most) { return binkcommon::bitWidth(most + 511); };
         lists_[kTypes].countBits = lists_[kMoveX].countBits = lists_[kMoveY].countBits = bitsFor(across >> 3);
         lists_[kFreshLevels].countBits = lists_[kFixLevels].countBits = bitsFor(across >> 3);
         lists_[kSubTypes].countBits = bitsFor(across >> 4);

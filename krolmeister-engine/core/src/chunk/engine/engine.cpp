@@ -509,7 +509,8 @@ void Engine::tick(uint32_t deltaMs) {
     if (panels_.loaded()) takePanelKeys();
     // (Games 1 to 9: while an arrow key's word is set in play the pointer's step, which
     // also picks its shape and what it is over, does not run: the shape stays as it was; see takeArrowKey.)
-    // (Games 10 to 15: likewise while a film has left the pointer's step out; see filmPointerOff.)
+    // (Games 3 to 15: likewise while a film or (7 to 15) a scene effect has left the pointer's step out; see
+    // filmPointerOff.)
     if (!(arrowKeyWordSet() && has(Feature::arrowKeyFreezesPointer) && screen_now_ == Screen::Game) && !filmPointerOffNow()) choosePointer();
     // (lit through Engine_CursorHot)
     if (has(Feature::pointerHotByPanels) && interfacePointerLit_) pointerOver_ = true;
@@ -678,7 +679,8 @@ void Engine::render() {
     if (has(Feature::fadeVeil)) drawColorFade();
     // (Games 2 to 9: the pointer is the draw list's top entry, so the effect takes its
     // pictures from the frame as drawn with the pointer in it; while the effect moves or rests nothing is drawn anew,
-    // so the pointer stays frozen in its pictures, and outside them where the last frame left it.)
+    // so the pointer stays frozen in its pictures, and outside them where the last frame left it. Games 7 to 9 leave
+    // the pointer out of that frame and every one until the effect ends; see beginEffect.)
     const bool pointerInEffect = has(Feature::pointerFrozenInEffect);
     if (!pointerInEffect) applyEffect();
     if (panels_.loaded()) composePanels();

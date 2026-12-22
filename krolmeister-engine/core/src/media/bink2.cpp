@@ -68,9 +68,9 @@ struct Tables {
     Tables() {
         for (int at = 0; at < 64; ++at) {
             const int turned = (at >> 3) + (at & 7) * 8;
-            revFLumaIntra[at] = std::bit_cast<float>(kRevFLumaIntraWeights[turned]);
-            revFLumaInter[at] = std::bit_cast<float>(kRevFLumaInterWeights[turned]);
-            revFChroma[at] = std::bit_cast<float>(kRevFChromaWeights[turned]);
+            revFLumaIntra[at] = binkcommon::floatBits(kRevFLumaIntraWeights[turned]);
+            revFLumaInter[at] = binkcommon::floatBits(kRevFLumaInterWeights[turned]);
+            revFChroma[at] = binkcommon::floatBits(kRevFChromaWeights[turned]);
         }
     }
 };
@@ -373,7 +373,7 @@ void readBlocksRevG(BitReader& br, int32_t blocks[4][64], uint32_t pattern, int 
 
 // The float32 three units in the last place below a half (0.49999991), which the libraries add before cutting a value
 // toward zero.
-constexpr float kJustUnderHalf = std::bit_cast<float>(0x3EFFFFFDu);
+constexpr float kJustUnderHalf = 0x1.fffffap-2f;
 
 void transformRevF(float* b) {
     auto line = [](float* p, int step) {
@@ -1172,7 +1172,7 @@ private:
                 const FlatTerm* terms = kFlatTerms[y][x >> 2];
                 float sum = 0.0f;
                 for (int t = 0; t < kFlatTermCount[y]; ++t) {
-                    const float product = float(n[terms[t].neighbor]) * std::bit_cast<float>(bits[terms[t].weight + (x & 3)]);
+                    const float product = float(n[terms[t].neighbor]) * binkcommon::floatBits(bits[terms[t].weight + (x & 3)]);
                     sum = t ? sum + product : product;
                 }
                 sum = sum + kJustUnderHalf;

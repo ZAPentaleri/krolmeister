@@ -468,6 +468,8 @@ class DiscPlan:
         self.source_dirs = {}
         self.notes = []        # things the player should know about this disc
         self.exe, self.exe_members, self.exe_note = None, [], ""
+        # (name, bytes) of a program no extracts are taken from, kept for its text alone (as package.Plan's)
+        self.wrapped_exe = None
         taken = {}
         programs = []
         opened = []
@@ -574,6 +576,7 @@ class DiscPlan:
                 notes.append("%s could not be read: %s" % (os.path.basename(self.executable), ex))
         else:
             candidates = [(name, image.read(key)) for name, image, key in programs]
+        kept_scrambled = False
         for name, data in candidates:
             try:
                 self.exe, self.exe_members = exe_extract.extract(data, name)
@@ -581,6 +584,15 @@ class DiscPlan:
                 return
             except exe_extract.NoExtract as ex:
                 notes.append("%s: %s" % (name, ex))
+                # (As for an installation: a scrambled program is kept first; failing one, the first program that
+                # gave no extracts, for its text alone.)
+                try:
+                    scrambled = exe_extract.is_wrapped(data)
+                except exe_extract.NoExtract:
+                    scrambled = None
+                if scrambled is not None and (self.wrapped_exe is None or (scrambled and not kept_scrambled)):
+                    self.wrapped_exe = (name, data)
+                    kept_scrambled = scrambled
         self.exe_note = "; ".join(notes) if notes else "the disc has no game program on it"
 
 

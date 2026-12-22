@@ -65,13 +65,15 @@
 #include "testaids/savepng.h"
 #endif
 #include "resource.h"
+#include "desktop.h"
 
 #ifndef KROL_VERSION
 #define KROL_VERSION "0.0.0"
 #endif
 
-namespace fs = std::filesystem;
 using krol::Bytes;
+
+using namespace krol::desktop;
 
 namespace {
 
@@ -90,7 +92,6 @@ std::string utf8(const std::wstring& s) {
     WideCharToMultiByte(CP_UTF8, 0, s.data(), int(s.size()), out.data(), n, nullptr, nullptr);
     return out;
 }
-std::string pathText(const fs::path& p) { return utf8(p.wstring()); }
 
 // The system's clipboard, as text (for a scripted game's text boxes: see LuaGame::setClipboardText).
 std::string clipboardText() {
@@ -121,7 +122,6 @@ void toClipboard(HWND owner, const std::string& text) {
     CloseClipboard();
 }
 
-fs::path homeFolder;  // given with --home: everything the client keeps goes here
 bool ownApp = false;  // the program is a game's own app: its package beside it, of its own name
 
 fs::path knownFolder(REFKNOWNFOLDERID id) {
@@ -133,276 +133,11 @@ fs::path knownFolder(REFKNOWNFOLDERID id) {
     return out / L"Krolmeister";
 }
 
-// ── base64, for the save file ───────────────────────────────────────────────
-const char kDigits64[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-std::string toBase64(const Bytes& in) {
-    std::string out;
-    out.reserve((in.size() + 2) / 3 * 4);
-    for (size_t i = 0; i < in.size(); i += 3) {
-        const uint32_t n = uint32_t(in[i]) << 16 | (i + 1 < in.size() ? uint32_t(in[i + 1]) << 8 : 0) | (i + 2 < in.size() ? in[i + 2] : 0);
-        out.push_back(kDigits64[n >> 18 & 63]);
-        out.push_back(kDigits64[n >> 12 & 63]);
-        out.push_back(i + 1 < in.size() ? kDigits64[n >> 6 & 63] : '=');
-        out.push_back(i + 2 < in.size() ? kDigits64[n & 63] : '=');
-    }
-    return out;
-}
-Bytes fromBase64(const std::string& in) {
-    Bytes out;
-    uint32_t n = 0;
-    int bits = 0;
-    for (char c : in) {
-        const char* at = std::strchr(kDigits64, c);
-        if (c == '=' || !at || !c) continue;
-        n = n << 6 | uint32_t(at - kDigits64);
-        bits += 6;
-        if (bits >= 8) {
-            bits -= 8;
-            out.push_back(uint8_t(n >> bits & 0xFF));
-        }
-    }
-    return out;
-}
-std::string jsonText(const std::string& s) {
-    std::string out = "\"";
-    for (unsigned char c : s) {
-        if (c == '"' || c == '\\') { out.push_back('\\'); out.push_back(char(c)); }
-        else if (c < 0x20) { char e[8]; std::snprintf(e, sizeof(e), "\\u%04x", c); out += e; }
-        else out.push_back(char(c));
-    }
-    return out + "\"";
-}
-
-// A file of saved games as text: the package's name, then each file's name and its contents in base64, in order.
-std::string savesText(const std::string& packageName, const std::vector<std::pair<std::string, std::string>>& files) {
-    std::string text = "{\n \"krolmeister\": \"saves\",\n \"version\": 1,\n \"package\": " + jsonText(packageName) + ",\n \"files\": {";
-    bool first = true;
-    for (const auto& [name, base64] : files) {
-        text += std::string(first ? "\n" : ",\n") + "  " + jsonText(name) + ": \"" + base64 + "\"";
-        first = false;
-    }
-    text += files.empty() ? "}\n}\n" : "\n }\n}\n";
-    return text;
-}
-
-bool readFile(const fs::path& p, Bytes& out) {
-    std::ifstream in(p, std::ios::binary);
-    if (!in) return false;
-    out.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
-    return true;
-}
-// Written beside its place first, then put in its place: a failed write never loses the file it replaces.
-bool writeFile(const fs::path& p, const std::string& data) {
-    const fs::path part = p.wstring() + L".part";
-    {
-        std::ofstream out(part, std::ios::binary | std::ios::trunc);
-        if (!out) return false;
-        out.write(data.data(), std::streamsize(data.size()));
-        out.close();
-        if (!out) return false;
-    }
-    if (!MoveFileExW(part.c_str(), p.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
-        std::error_code failed;
-        fs::remove(part, failed);
-        return false;
-    }
-    return true;
-}
-
 // ── the client's settings ───────────────────────────────────────────────────
-// Kept as plain text, a setting to a line, in the player's application data.
-struct Game {
-    std::wstring package;   // the package's file
-    std::string title;      // its title, as the package gives it
-    std::wstring saveFile;  // where its saved games go, if chosen for it; empty for the default
-    int bonus = 0;          // its Bonus Edition Content (DD-025): 0 as for all games, 1 on, 2 off
-    // Its award pictures (krol::game::AwardPictures; DD-037): 0 off, 1 as the original (its
-    // own form, a JPEG or a BMP), 2 PNG, 3 PNG made larger. A setting of this game's own, kept with it.
-    int awardPictures = 0;
-    // Games 1, 2 and V01 (DD-032), each a setting of this game's own: its set-up
-    // page's volume drift, 0 off or 1 on as the original; its audio quality, 0 as the original (the sound library's own
-    // 8 bits at 22,050 a second) or 1 cleaner.
-    int setupDrift = 0;
-    int audioQuality = 0;
-    int textLook = 0;  // its text (DD-033): 0 as for all games, 1 smoothed, 2 the original look, 3 native resolution
-};
-struct Settings {
-    bool fullScreen = false;
-    int size = 0;  // 0: fitted to the screen; 1, 2, 3: that many times the game's own size
-    bool smooth = true;
-    bool sound = true;
-    bool gamePointer = true;  // the game's own pointer, or the system's
-    bool savesBeside = true;  // saved games beside the package, or in savesFolder
-    std::wstring savesFolder;
-    bool bonusEdition = true;  // the games' Bonus Edition Content (DD-025), unless a game is set otherwise
-    int textLook = 0;  // the text (DD-033), unless a game is set otherwise: 0 the original look, 1 smoothed, 2 native resolution
-    // When the window loses the focus or is made small: 0 the game stops entirely (time, scenes and sound), 1 only its
-    // sound stops, 2 nothing stops. The same choice in every client, for every game.
-    int background = 0;
-    // The makers' hidden switches, each a stub: shown in no dialog, off unless a line of the
-    // settings file turns them on ("debugoutput=1": games 16, 17 and 26 to 32; "testingmode=1": games 1 and 2;
-    // "sidecar=1": games 30 to 32), and written back only while on.
-    bool debugOutput = false, testingMode = false, sidecar = false;
-    // The games' own INI switch for their clock, set by hand as in the original ("clockformat=24": the twenty-four-hour
-    // clock of games 17 and 18), written back only while on.
-    bool clockFormat24 = false;
-    // The games' own INI switch for their brightness, set by hand as in the original ("enablegamma=1" or "=0": games 10
-    // to 13's EnableGamma; unset, as each game's INI has it), written back only while set.
-    int enableGamma = -1;
-    std::vector<Game> games;
-} settings;
-
+// Kept as plain text, a setting to a line, in the player's application data (desktop.h).
 fs::path settingsFile() { return knownFolder(FOLDERID_RoamingAppData) / L"krolmeister.ini"; }
-
-void loadSettings() {
-    std::ifstream in(settingsFile());
-    std::string line;
-    while (std::getline(in, line)) {
-        if (!line.empty() && line.back() == '\r') line.pop_back();
-        // (A file written by another program may begin with the mark some put before UTF-8.)
-        if (line.size() >= 3 && uint8_t(line[0]) == 0xEF && uint8_t(line[1]) == 0xBB && uint8_t(line[2]) == 0xBF) line.erase(0, 3);
-        const size_t eq = line.find('=');
-        if (eq == std::string::npos) continue;
-        const std::string key = line.substr(0, eq), value = line.substr(eq + 1);
-        if (key == "fullscreen") settings.fullScreen = value == "1";
-        else if (key == "size") settings.size = std::clamp(std::atoi(value.c_str()), 0, 3);
-        else if (key == "smooth") settings.smooth = value == "1";
-        else if (key == "sound") settings.sound = value == "1";
-        else if (key == "pointer") settings.gamePointer = value != "system";
-        else if (key == "saves") settings.savesBeside = value != "folder";
-        else if (key == "savesfolder") settings.savesFolder = wide(value);
-        else if (key == "bonus") settings.bonusEdition = value != "0";
-        else if (key == "smoothtext") settings.textLook = std::clamp(std::atoi(value.c_str()), 0, 2);
-        else if (key == "background") settings.background = value == "sound" ? 1 : value == "nothing" ? 2 : 0;
-        else if (key == "debugoutput") settings.debugOutput = value == "1";
-        else if (key == "testingmode") settings.testingMode = value == "1";
-        else if (key == "sidecar") settings.sidecar = value == "1";
-        else if (key == "clockformat") settings.clockFormat24 = value == "24";
-        else if (key == "enablegamma") settings.enableGamma = value == "1" ? 1 : value == "0" ? 0 : -1;
-        else if (key == "game") {
-            // (the package, its title, its own save file, its Bonus Edition Content, its award pictures, its set-up
-            // page drift, its audio quality and its text, apart by tabs; a line may end after the third part
-            // or any later one, and the parts it lacks keep their defaults)
-            Game g;
-            const size_t t1 = value.find('\t'), t2 = t1 == std::string::npos ? std::string::npos : value.find('\t', t1 + 1);
-            const size_t t3 = t2 == std::string::npos ? std::string::npos : value.find('\t', t2 + 1);
-            const size_t t4 = t3 == std::string::npos ? std::string::npos : value.find('\t', t3 + 1);
-            const size_t t5 = t4 == std::string::npos ? std::string::npos : value.find('\t', t4 + 1);
-            const size_t t6 = t5 == std::string::npos ? std::string::npos : value.find('\t', t5 + 1);
-            const size_t t7 = t6 == std::string::npos ? std::string::npos : value.find('\t', t6 + 1);
-            if (t7 != std::string::npos) g.textLook = std::clamp(std::atoi(value.substr(t7 + 1).c_str()), 0, 3);
-            if (t5 != std::string::npos) g.setupDrift = std::clamp(std::atoi(value.substr(t5 + 1).c_str()), 0, 1);
-            if (t6 != std::string::npos) g.audioQuality = std::clamp(std::atoi(value.substr(t6 + 1).c_str()), 0, 1);
-            g.package = wide(value.substr(0, t1));
-            if (t1 != std::string::npos) g.title = value.substr(t1 + 1, t2 == std::string::npos ? std::string::npos : t2 - t1 - 1);
-            if (t2 != std::string::npos) g.saveFile = wide(value.substr(t2 + 1, t3 == std::string::npos ? std::string::npos : t3 - t2 - 1));
-            if (t3 != std::string::npos) g.bonus = std::clamp(std::atoi(value.substr(t3 + 1).c_str()), 0, 2);
-            if (t4 != std::string::npos) g.awardPictures = std::clamp(std::atoi(value.substr(t4 + 1).c_str()), 0, 3);
-            if (!g.package.empty()) settings.games.push_back(g);
-        }
-    }
-}
-
-void saveSettings() {
-    std::error_code failed;
-    fs::create_directories(settingsFile().parent_path(), failed);
-    std::string text = "# Krolmeister's Windows client: its settings and the games played with it.\n";
-    text += "fullscreen=" + std::string(settings.fullScreen ? "1" : "0") + "\n";
-    text += "size=" + std::to_string(settings.size) + "\n";
-    text += "smooth=" + std::string(settings.smooth ? "1" : "0") + "\n";
-    text += "sound=" + std::string(settings.sound ? "1" : "0") + "\n";
-    text += "pointer=" + std::string(settings.gamePointer ? "game" : "system") + "\n";
-    text += "saves=" + std::string(settings.savesBeside ? "beside" : "folder") + "\n";
-    text += "savesfolder=" + utf8(settings.savesFolder) + "\n";
-    text += "bonus=" + std::string(settings.bonusEdition ? "1" : "0") + "\n";
-    text += "smoothtext=" + std::to_string(settings.textLook) + "\n";
-    text += "background=" + std::string(settings.background == 1 ? "sound" : settings.background == 2 ? "nothing" : "all") + "\n";
-    if (settings.debugOutput) text += "debugoutput=1\n";
-    if (settings.testingMode) text += "testingmode=1\n";
-    if (settings.sidecar) text += "sidecar=1\n";
-    if (settings.clockFormat24) text += "clockformat=24\n";
-    if (settings.enableGamma >= 0) text += "enablegamma=" + std::to_string(settings.enableGamma) + "\n";
-    for (const Game& g : settings.games)
-        text += "game=" + utf8(g.package) + "\t" + g.title + "\t" + utf8(g.saveFile) + "\t" + std::to_string(g.bonus) + "\t" +
-                std::to_string(g.awardPictures) + "\t" + std::to_string(g.setupDrift) + "\t" + std::to_string(g.audioQuality) + "\t" +
-                std::to_string(g.textLook) + "\n";
-    writeFile(settingsFile(), text);
-}
-
-Game* gameFor(const std::wstring& package) {
-    for (Game& g : settings.games) {
-        if (_wcsicmp(g.package.c_str(), package.c_str()) == 0) return &g;
-    }
-    return nullptr;
-}
-
-// Whether a game is played with its Bonus Edition Content (DD-025): its own choice if it has one, else the
-// choice for all games.
-bool bonusFor(const std::wstring& package) {
-    const Game* g = gameFor(package);
-    if (g && g->bonus == 1) return true;
-    if (g && g->bonus == 2) return false;
-    return settings.bonusEdition;
-}
-
-// How a game's text is drawn (DD-033): its own choice if it has one, else the choice for all games.
-krol::game::TextLook textLookFor(const std::wstring& package) {
-    using krol::game::TextLook;
-    const Game* g = gameFor(package);
-    if (g && g->textLook == 1) return TextLook::smoothed;
-    if (g && g->textLook == 2) return TextLook::original;
-    if (g && g->textLook == 3) return TextLook::native;
-    return settings.textLook == 1 ? TextLook::smoothed : settings.textLook == 2 ? TextLook::native : TextLook::original;
-}
-
-// (The choices of a game's own text in the order shown: as for all games, the original look, smoothed, native
-// resolution; each kept as Game::textLook numbers it. The same table turns a kept number into its place in the list.)
-constexpr int kTextLookShown[4] = {0, 2, 1, 3};
-
-// How a game's award pictures are written (DD-037): its own choice, off unless chosen.
-krol::game::AwardPictures awardPicturesFor(const std::wstring& package) {
-    const Game* g = gameFor(package);
-    return krol::game::AwardPictures(g ? std::clamp(g->awardPictures, 0, 3) : 0);
-}
-
-// Games 1, 2 and V01 (DD-032): whether a game's set-up page drifts as the original's (off unless chosen), and whether
-// its sound is its library's own output (unless the cleaner mix is chosen).
-bool setupDriftFor(const std::wstring& package) {
-    const Game* g = gameFor(package);
-    return g && g->setupDrift == 1;
-}
-bool libraryOriginalFor(const std::wstring& package) {
-    const Game* g = gameFor(package);
-    return !g || g->audioQuality == 0;
-}
-
-// Whether a package's game mixes its sound through its own sound library (games 1, 2 and V01), so has the two
-// settings above: read from the package once and remembered while the program runs.
-bool soundLibraryFor(const std::wstring& package) {
-    static std::map<std::wstring, bool> known;
-    const auto found = known.find(package);
-    if (found != known.end()) return found->second;
-    bool library = false;
-    try {
-#if KROL_EMULATION
-        library = krol::game::Engine::soundLibraryGame(krol::GamePackage(krol::openFile(utf8(package))));
-#endif
-    } catch (const std::exception&) {
-        library = false;  // (a package not there now, or not readable: no such settings shown)
-    }
-    known[package] = library;
-    return library;
-}
-
-// Where a game's saved games go: its own choice, or the default place, under the package's name.
-fs::path saveFileFor(const std::wstring& package) {
-    if (Game* g = gameFor(package); g && !g->saveFile.empty()) return g->saveFile;
-    const fs::path p(package);
-    const fs::path name = p.stem().wstring() + L".krolsave";
-    if (!homeFolder.empty()) return homeFolder / name;
-    if (!settings.savesBeside && !settings.savesFolder.empty()) return fs::path(settings.savesFolder) / name;
-    return p.parent_path() / name;
-}
+void loadClientSettings() { loadSettings(settingsFile()); }
+void saveClientSettings() { saveSettings(settingsFile(), "# Krolmeister's Windows client: its settings and the games played with it."); }
 
 // ── a game being played ─────────────────────────────────────────────────────
 // (The typefaces the Lua-engine games use, put into the program as resources named for their files, every character
@@ -428,298 +163,23 @@ public:
     void show(const std::string& text, const std::string& caption, Mark mark) override;
 };
 
-class Session {
-public:
-    std::shared_ptr<krol::GamePackage> package;
-#if KROL_EMULATION
-    std::unique_ptr<krol::lua::LuaGame> lua;
-    std::unique_ptr<krol::game::Engine> classic;
-#endif
-#if KROL_NEO
-    std::unique_ptr<krol::neo::NeoGame> neo;  // a NEO game (DD-049)
-#endif
-    krol::input::Keyboard keyboard;
-    fs::path work;           // the working folder of saves
-    fs::path saveFile;       // the file they are packed into
-    std::string packageName; // the package's file name, as the save file names it
-    std::string title;
-    std::string said;        // what the game has had to say
-    krol::game::AwardPictures awardPictures = krol::game::AwardPictures::Off;  // (the game's own setting)
-    bool setupDrift = false, libraryOriginal = true;  // (games 1, 2 and V01: the game's own settings, DD-032)
-    krol::game::TextLook textLook = krol::game::TextLook::original;  // (the player's text setting, DD-033)
-    std::shared_ptr<WindowBoxes> boxes = std::make_shared<WindowBoxes>();  // (the DebugOutput boxes, both families)
-
-    // Opens a package and starts its game, its saved games unpacked from their file first.
-    void open(const fs::path& packagePath, const fs::path& workFolder, const fs::path& saves) {
-        work = workFolder;
-        saveFile = saves;
-        packageName = pathText(packagePath.filename());
-        awardPictures = awardPicturesFor(packagePath.wstring());
-        setupDrift = setupDriftFor(packagePath.wstring());
-        libraryOriginal = libraryOriginalFor(packagePath.wstring());
-        textLook = textLookFor(packagePath.wstring());
-        package = std::make_shared<krol::GamePackage>(krol::openFile(pathText(packagePath)));
-        title = package->info().title;
-        prepareWork();
-        krol::client::OpeningSettings opening;
-        opening.saveFolder = pathText(work);
-        opening.awardPictures = awardPictures;
-        opening.textLook = textLook;
-        opening.showPointer = settings.gamePointer;
-        {
-            // (The system's language, for a NEO game's first choice of its languages.)
-            wchar_t locale[LOCALE_NAME_MAX_LENGTH] = {};
-            if (GetUserDefaultLocaleName(locale, LOCALE_NAME_MAX_LENGTH) > 0) {
-                std::string tag;
-                for (const wchar_t* c = locale; *c; ++c) tag += char(*c < 128 ? *c : '?');
-                opening.language = tag;
-            }
-        }
-        opening.debugOutput = settings.debugOutput;
-        opening.boxes = boxes;
-        opening.typeface = [](const krol::lua::StandInFont& face, std::string& notes) -> std::optional<Bytes> {
-            Bytes bytes = fontResource(face.file);
-            if (bytes.empty()) {
-                notes += std::string("typeface ") + face.kind + " is missing\n";
-                return std::nullopt;
-            }
-            return bytes;
-        };
-        opening.testingMode = settings.testingMode;
-        opening.clockFormat24 = settings.clockFormat24;
-        opening.setupDrift = setupDrift;
-        opening.libraryOriginal = libraryOriginal;
-        opening.enableGamma = settings.enableGamma;
-        opening.fullScreen = settings.fullScreen;
-        opening.bonusEdition = bonusFor(packagePath.wstring());
-        opening.windowMode = settings.fullScreen ? 0 : 2;
-        opening.sidecar = settings.sidecar;
-        // (A game's web link, Game:ShowLink: handed to the system, as the original does; only a web or mail address.)
-        opening.linkOpener = [](const std::string& url) {
-            const std::string lower = [&] {
-                std::string s = url.substr(0, 8);
-                for (char& c : s) c = char(std::tolower(static_cast<unsigned char>(c)));
-                return s;
-            }();
-            if (lower.rfind("http://", 0) != 0 && lower.rfind("https://", 0) != 0 && lower.rfind("mailto:", 0) != 0) return false;
-            return INT_PTR(ShellExecuteW(nullptr, L"open", wide(url).c_str(), nullptr, nullptr, SW_SHOWNORMAL)) > 32;
-        };
-        // (A game whose logic is in its data chunks: where it had got to, kept in the working folder.)
-        std::optional<Bytes> kept;
-#if KROL_EMULATION
-        if (!neoPackage(*package) && !krol::lua::LuaGame::isLuaGame(*package)) {
-            Bytes bytes;
-            if (readFile(work / L"progress.kept", bytes) && !bytes.empty()) kept = std::move(bytes);
-        }
-#endif
-        krol::client::OpenedGame opened = krol::client::openGame(package, opening, kept, said);
-#if KROL_EMULATION
-        lua = std::move(opened.lua);
-        classic = std::move(opened.classic);
-#endif
-#if KROL_NEO
-        neo = std::move(opened.neo);
-#endif
+// What a game of this client's is given of its own (desktop.h): the typefaces put into the program, the system's
+// language, web links handed to the system, and the DebugOutput boxes.
+Session::Platform windowsPlatform(const std::shared_ptr<WindowBoxes>& boxes) {
+    Session::Platform platform;
+    platform.typeface = fontResource;
+    wchar_t locale[LOCALE_NAME_MAX_LENGTH] = {};
+    if (GetUserDefaultLocaleName(locale, LOCALE_NAME_MAX_LENGTH) > 0) {
+        std::string tag;
+        for (const wchar_t* c = locale; *c; ++c) tag += char(*c < 128 ? *c : '?');
+        platform.language = tag;
     }
-
-    // (Whether a package holds a NEO game: none does in a build without NEO.)
-    static bool neoPackage(const krol::GamePackage& p) {
-#if KROL_NEO
-        return krol::neo::isNeoPackage(p);
-#else
-        (void)p;
-        return false;
-#endif
-    }
-
-#if KROL_EMULATION && KROL_NEO
-    const krol::game::Surface& screen() const { return neo ? neo->screen() : lua ? lua->screen() : classic->screen(); }
-    krol::game::Mixer& mixer() { return neo ? neo->mixer() : lua ? lua->mixer() : classic->mixer(); }
-    bool quitAsked() const { return neo ? neo->quitAsked() : lua ? lua->quitAsked() : classic->quitAsked(); }
-#elif KROL_EMULATION
-    const krol::game::Surface& screen() const { return lua ? lua->screen() : classic->screen(); }
-    krol::game::Mixer& mixer() { return lua ? lua->mixer() : classic->mixer(); }
-    bool quitAsked() const { return lua ? lua->quitAsked() : classic->quitAsked(); }
-#else
-    const krol::game::Surface& screen() const { return neo->screen(); }
-    krol::game::Mixer& mixer() { return neo->mixer(); }
-    bool quitAsked() const { return neo->quitAsked(); }
-#endif
-
-    void tick(uint32_t ms) {
-        try {
-#if KROL_NEO
-            if (neo) neo->tick(ms);
-#endif
-#if KROL_EMULATION
-            if (lua) lua->tick(ms);
-            if (classic) classic->tick(ms);
-#endif
-        } catch (const std::exception& ex) {
-            said += std::string("the game stopped: ") + ex.what() + "\n";
-        }
-#if KROL_NEO
-        if (neo) {
-            for (const std::string& line : neo->takeLog()) said += line + "\n";
-            return;
-        }
-#endif
-#if KROL_EMULATION
-        for (const std::string& line : lua ? lua->takeLog() : classic->takeLog()) said += line + "\n";
-        // (A picture of the screen the player took (game 18's cheat-mode P): kept as a numbered PNG in the folder
-        // the saved games are kept in, after the last there.)
-        std::string name, png;
-        while (classic && classic->takePicture(name, png)) {
-            const fs::path folder = saveFile.parent_path();
-            fs::path file;
-            for (int n = 1; n < 100000; ++n) {
-                file = folder / ("Screenshot" + std::to_string(n) + ".png");
-                if (!fs::exists(file)) break;
-            }
-            std::ofstream out(file, std::ios::binary);
-            out.write(png.data(), std::streamsize(png.size()));
-            said += (out ? "picture kept as " : "a picture could not be kept as ") + pathText(file) + "\n";
-        }
-        // (An award's picture, where the player chose to have the game's award pictures written: in a folder of the
-        // title's own beside its saved games, named for the save file, a file of the same name replaced as the
-        // original replaces it.)
-        std::string bytes;
-        while ((lua ? lua->awards() : classic->awards()).takePicture(name, bytes)) {
-            const fs::path folder = saveFile.parent_path() / (saveFile.stem().wstring() + L" awards");
-            std::error_code failed;
-            fs::create_directories(folder, failed);
-            const fs::path file = folder / wide(name);
-            said += (writeFile(file, bytes) ? "award picture kept as " : "an award picture could not be kept as ") + pathText(file) + "\n";
-        }
-#endif
-    }
-    void pointer(int x, int y, bool left, bool right) {
-#if KROL_NEO
-        if (neo) neo->pointer(x, y, left, right);
-#endif
-#if KROL_EMULATION
-        if (lua) lua->pointer(x, y, left, right);
-        if (classic) {
-            using Engine = krol::game::Engine;
-            classic->pointer(x, y, (left ? uint32_t(Engine::kLeftButton) : 0u) | (right ? uint32_t(Engine::kRightButton) : 0u));
-        }
-#endif
-    }
-    void wheel(int lines) {
-#if KROL_EMULATION
-        if (classic) classic->wheel(lines);
-#else
-        (void)lines;
-#endif
-    }
-    // (A scripted game, and games 12 to 15's text pop-ups, take the wheel as the system gives it, 120 a notch, more
-    // than zero turned away. A scripted game's list boxes scroll the system's wheel lines a notch, as the originals
-    // read it at each turn, given as it comes, its "a page" mark as -1.)
-    void wheelTurned(int units, int systemLines) {
-#if KROL_NEO
-        if (neo) neo->wheel(units);
-#endif
-#if KROL_EMULATION
-        if (lua) {
-            lua->setWheelLines(systemLines);
-            lua->wheel(units);
-        }
-        if (classic) classic->wheelTurned(units);
-#else
-        (void)systemLines;
-#endif
-    }
-    // The message the game's program showed as it ended, and its caption; empty when none.
-#if KROL_EMULATION && KROL_NEO
-    const std::string& endMessage() const { return neo ? neo->endMessage() : lua ? lua->endMessage() : classic->endMessage(); }
-    const std::string& endCaption() const { return neo ? neo->endCaption() : lua ? lua->endCaption() : classic->endCaption(); }
-#elif KROL_EMULATION
-    const std::string& endMessage() const { return lua ? lua->endMessage() : classic->endMessage(); }
-    const std::string& endCaption() const { return lua ? lua->endCaption() : classic->endCaption(); }
-#else
-    const std::string& endMessage() const { return neo->endMessage(); }
-    const std::string& endCaption() const { return neo->endCaption(); }
-#endif
-    void keysToGame() {
-        const auto actions = keyboard.take();
-#if KROL_NEO
-        if (neo) neo->keyboard(actions);
-#endif
-#if KROL_EMULATION
-        if (lua) lua->keyboard(actions);
-        if (classic) krol::input::deliver(*classic, actions);
-#endif
-    }
-
-    // Where a game whose logic is in its data chunks has got to, kept for next time (a Lua game keeps its players
-    // itself, and a NEO game its saves).
-    void keep() {
-#if KROL_EMULATION
-        if (!classic || !classic->gameUnderWay()) return;
-        try {
-            const Bytes bytes = classic->save();
-            writeFile(work / L"progress.kept", std::string(bytes.begin(), bytes.end()));
-        } catch (const std::exception& ex) {
-            said += std::string("the game could not be kept: ") + ex.what() + "\n";
-        }
-#endif
-    }
-
-    // A mark of what the working folder holds: it changes whenever a file there is written.
-    std::string workMark() const {
-        std::string mark;
-        std::error_code failed;
-        for (const auto& entry : fs::directory_iterator(work, failed)) {
-            if (!entry.is_regular_file(failed) || entry.path().extension() == L".part") continue;
-            mark += pathText(entry.path().filename()) + ":" + std::to_string(entry.file_size(failed)) + ":" +
-                    std::to_string(entry.last_write_time(failed).time_since_epoch().count()) + ";";
-        }
-        return mark;
-    }
-
-    // The working folder's files packed into the save file. Gives false if it could not be written.
-    bool pack() {
-        std::vector<std::pair<std::string, fs::path>> files;
-        std::error_code failed;
-        for (const auto& entry : fs::directory_iterator(work, failed)) {
-            const std::wstring ext = entry.path().extension().wstring();
-            if (!entry.is_regular_file(failed) || ext == L".part" || ext == L".new") continue;
-            files.emplace_back(pathText(entry.path().filename()), entry.path());
-        }
-        std::sort(files.begin(), files.end());
-        std::vector<std::pair<std::string, std::string>> packed;
-        for (const auto& [name, path] : files) {
-            Bytes bytes;
-            if (!readFile(path, bytes)) continue;
-            packed.emplace_back(name, toBase64(bytes));
-        }
-        return writeFile(saveFile, savesText(packageName, packed));
-    }
-
-private:
-    // The working folder emptied of what an earlier sitting left, then given the save file's files.
-    void prepareWork() {
-        std::error_code failed;
-        fs::create_directories(work, failed);
-        for (const auto& entry : fs::directory_iterator(work, failed)) {
-            if (entry.is_regular_file(failed)) fs::remove(entry.path(), failed);
-        }
-        Bytes text;
-        if (!readFile(saveFile, text) || text.empty()) return;
-        try {
-            const krol::Json data = krol::Json::parse(std::string(text.begin(), text.end()));
-            if (data["krolmeister"].str() != "saves") throw krol::Error("it is not a file of saved games");
-            for (const auto& [name, value] : data["files"].object) {
-                // (Only plain file names: nothing in the file may write outside the folder.)
-                if (name.empty() || name.find_first_of("/\\:") != std::string::npos || name == "." || name == "..") continue;
-                const Bytes bytes = fromBase64(value.str());
-                writeFile(work / wide(name), std::string(bytes.begin(), bytes.end()));
-            }
-        } catch (const std::exception& ex) {
-            said += "the saved games in " + pathText(saveFile) + " could not be read: " + ex.what() + "\n";
-        }
-    }
-};
+    platform.openLink = [](const std::string& url) {
+        return INT_PTR(ShellExecuteW(nullptr, L"open", wide(url).c_str(), nullptr, nullptr, SW_SHOWNORMAL)) > 32;
+    };
+    platform.boxes = boxes;
+    return platform;
+}
 
 // ── sound ───────────────────────────────────────────────────────────────────
 // The game's mixer is drawn on by a thread of its own and played through Windows' wave output: 44,100 frames a
@@ -1140,9 +600,10 @@ LRESULT CALLBACK gameWindow(HWND window, UINT message, WPARAM w, LPARAM l) {
 // Plays a game in a window until it is left. Gives what it had to say if it could not be opened.
 std::string playGame(const std::wstring& packagePath) {
     Session session;
+    const auto boxes = std::make_shared<WindowBoxes>();  // (the DebugOutput boxes, both families)
     const fs::path work = knownFolder(FOLDERID_LocalAppData) / L"work" / fs::path(packagePath).stem();
     try {
-        session.open(packagePath, work, saveFileFor(packagePath));
+        session.open(packagePath, work, saveFileFor(packagePath), windowsPlatform(boxes));
     } catch (const std::exception& ex) {
         return ex.what();
     }
@@ -1150,9 +611,9 @@ std::string playGame(const std::wstring& packagePath) {
     if (Game* g = gameFor(packagePath)) {
         g->title = session.title;
     } else {
-        settings.games.insert(settings.games.begin(), Game{packagePath, session.title, L""});
+        settings.games.insert(settings.games.begin(), Game{packagePath, session.title, {}});
     }
-    saveSettings();
+    saveClientSettings();
 
     static bool registered = false;
     if (!registered) {
@@ -1356,7 +817,7 @@ INT_PTR CALLBACK settingsDialog(HWND dialog, UINT message, WPARAM w, LPARAM) {
                     settings.bonusEdition = IsDlgButtonChecked(dialog, IDC_BONUSALL) == BST_CHECKED;
                     settings.textLook = std::clamp(int(SendDlgItemMessageW(dialog, IDC_TEXTLOOKALL, CB_GETCURSEL, 0, 0)), 0, 2);
                     settings.background = std::clamp(int(SendDlgItemMessageW(dialog, IDC_BACKGROUND, CB_GETCURSEL, 0, 0)), 0, 2);
-                    saveSettings();
+                    saveClientSettings();
                     EndDialog(dialog, IDOK);
                     return TRUE;
                 }
@@ -1375,7 +836,7 @@ void fillGames(HWND dialog, int choose) {
     HWND list = GetDlgItem(dialog, IDC_GAMES);
     SendMessageW(list, LB_RESETCONTENT, 0, 0);
     for (const Game& g : settings.games) {
-        const std::wstring line = (g.title.empty() ? fs::path(g.package).filename().wstring() : wide(g.title)) + L"    (" + g.package + L")";
+        const std::wstring line = (g.title.empty() ? g.package.filename().wstring() : wide(g.title)) + L"    (" + g.package.wstring() + L")";
         SendMessageW(list, LB_ADDSTRING, 0, LPARAM(line.c_str()));
     }
     if (!settings.games.empty()) SendMessageW(list, LB_SETCURSEL, WPARAM(std::clamp(choose, 0, int(settings.games.size()) - 1)), 0);
@@ -1383,70 +844,30 @@ void fillGames(HWND dialog, int choose) {
 
 int chosenGame(HWND dialog) { return int(SendDlgItemMessageW(dialog, IDC_GAMES, LB_GETCURSEL, 0, 0)); }
 
-#if KROL_EMULATION
-using KeptState = krol::lua::LuaGame::KeptState;
-#else
-// (A build with NEO alone: a NEO game keeps nothing between sittings but the games saved in it, so nothing is cleared.)
-struct KeptState {
-    std::string kind, name;
-    std::vector<std::string> files;
-};
-#endif
-
-// The question Clear saved state asks (DD-035), naming what goes, for what LuaGame::keptState found; empty for nothing.
-std::wstring clearQuestion(const std::wstring& title, const KeptState& state) {
-    const std::wstring head = L"Clear the saved state of " + title + L"?\n\n";
-    const std::wstring use = L"Use it when the game is stuck or keeps going wrong at the same place.\n\n";
-    if (state.kind == "progress") {
-        return head + L"Removed: the progress Krolmeister kept when you last left the game, so it opens at its own menu without "
-                      L"going back to where it was. " + use + L"Kept: the games you saved yourself in the game, and its settings.";
-    }
-    return {};
-}
-
 // Clear saved state (DD-035): finds in the game's file of saved games what takes the game back to where it was last
 // left (LuaGame::keptState), asks, naming exactly that, and writes the file again without it; every other file in it
 // is written back as it was.
 void clearSavedState(HWND dialog, const Game& g) {
-    const fs::path file = saveFileFor(g.package);
-    const std::wstring title = wide(g.title.empty() ? pathText(fs::path(g.package).filename()) : g.title);
-    krol::Json data;
-    KeptState state;
+    const std::wstring title = wide(g.title.empty() ? pathText(g.package.filename()) : g.title);
+    SavedState state;
     try {
-        Bytes bytes;
-        if (readFile(file, bytes) && !bytes.empty()) {
-            data = krol::Json::parse(std::string(bytes.begin(), bytes.end()));
-            if (data["krolmeister"].str() != "saves") throw krol::Error("it is not a file of saved games");
-        }
-        std::vector<std::string> names;
-        for (const auto& [name, value] : data["files"].object) names.push_back(name);
-        krol::GamePackage package(krol::openFile(utf8(g.package)));
-#if KROL_EMULATION
-        state = krol::lua::LuaGame::keptState(package, names, [&](const std::string& wanted) {
-            const Bytes b = fromBase64(data["files"][wanted].str());
-            return std::string(b.begin(), b.end());
-        });
-#endif
+        state = readSavedState(g);
     } catch (const std::exception& ex) {
         MessageBoxW(dialog, (L"The saved state of " + title + L" could not be read:\n" + wide(ex.what())).c_str(), L"Krolmeister",
                     MB_OK | MB_ICONWARNING);
         return;
     }
-    const std::wstring question = clearQuestion(title, state);
+    const std::wstring question = wide(clearQuestion(utf8(title), state.kept));
     if (question.empty()) {
         MessageBoxW(dialog, (L"Nothing to clear: " + title + L" starts fresh each time it is opened, at its own start with "
                              L"nobody playing. Its saved games stay as they are.").c_str(),
                     L"Clear saved state", MB_OK | MB_ICONINFORMATION);
         return;
     }
-    if (MessageBoxW(dialog, (question + L"\n\nThe file changed: " + file.wstring()).c_str(), L"Clear saved state",
+    if (MessageBoxW(dialog, (question + L"\n\nThe file changed: " + state.file.wstring()).c_str(), L"Clear saved state",
                     MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) != IDYES) return;
-    std::vector<std::pair<std::string, std::string>> files;
-    for (const auto& [name, value] : data["files"].object) {
-        if (std::find(state.files.begin(), state.files.end(), name) == state.files.end()) files.emplace_back(name, value.str());
-    }
-    if (!writeFile(file, savesText(data["package"].str(), files))) {
-        MessageBoxW(dialog, (L"The saved games could not be written to\n" + file.wstring()).c_str(), L"Krolmeister", MB_OK | MB_ICONWARNING);
+    if (!krol::desktop::clearSavedState(state)) {
+        MessageBoxW(dialog, (L"The saved games could not be written to\n" + state.file.wstring()).c_str(), L"Krolmeister", MB_OK | MB_ICONWARNING);
         return;
     }
     MessageBoxW(dialog, (L"The saved state of " + title + L" is cleared.").c_str(), L"Clear saved state", MB_OK | MB_ICONINFORMATION);
@@ -1527,8 +948,8 @@ INT_PTR CALLBACK startDialog(HWND dialog, UINT message, WPARAM w, LPARAM) {
                                         MB_OK | MB_ICONWARNING);
                             return TRUE;
                         }
-                        settings.games.insert(settings.games.begin(), Game{file, title, L""});
-                        saveSettings();
+                        settings.games.insert(settings.games.begin(), Game{file, title, {}});
+                        saveClientSettings();
                     }
                     int at = 0;
                     for (size_t i = 0; i < settings.games.size(); ++i) {
@@ -1543,7 +964,7 @@ INT_PTR CALLBACK startDialog(HWND dialog, UINT message, WPARAM w, LPARAM) {
                     const int i = chosenGame(dialog);
                     if (i < 0 || i >= int(settings.games.size())) return TRUE;
                     settings.games.erase(settings.games.begin() + i);
-                    saveSettings();
+                    saveClientSettings();
                     fillGames(dialog, i);
                     showSavePlace(dialog);
                     return TRUE;
@@ -1574,7 +995,7 @@ INT_PTR CALLBACK startDialog(HWND dialog, UINT message, WPARAM w, LPARAM) {
                         if (!GetSaveFileNameW(&save)) return TRUE;
                         g.saveFile = file;
                     }
-                    saveSettings();
+                    saveClientSettings();
                     showSavePlace(dialog);
                     return TRUE;
                 }
@@ -1590,7 +1011,7 @@ INT_PTR CALLBACK startDialog(HWND dialog, UINT message, WPARAM w, LPARAM) {
                     if (i < 0 || i >= int(settings.games.size())) return TRUE;
                     const int chosen = int(SendDlgItemMessageW(dialog, IDC_BONUSGAME, CB_GETCURSEL, 0, 0));
                     settings.games[size_t(i)].bonus = std::clamp(chosen, 0, 2);
-                    saveSettings();
+                    saveClientSettings();
                     return TRUE;
                 }
                 case IDC_TEXTLOOKGAME: {
@@ -1599,7 +1020,7 @@ INT_PTR CALLBACK startDialog(HWND dialog, UINT message, WPARAM w, LPARAM) {
                     if (i < 0 || i >= int(settings.games.size())) return TRUE;
                     const int chosen = int(SendDlgItemMessageW(dialog, IDC_TEXTLOOKGAME, CB_GETCURSEL, 0, 0));
                     settings.games[size_t(i)].textLook = kTextLookShown[std::clamp(chosen, 0, 3)];
-                    saveSettings();
+                    saveClientSettings();
                     return TRUE;
                 }
                 case IDC_AWARDPICTURES: {
@@ -1608,7 +1029,7 @@ INT_PTR CALLBACK startDialog(HWND dialog, UINT message, WPARAM w, LPARAM) {
                     if (i < 0 || i >= int(settings.games.size())) return TRUE;
                     const int chosen = int(SendDlgItemMessageW(dialog, IDC_AWARDPICTURES, CB_GETCURSEL, 0, 0));
                     settings.games[size_t(i)].awardPictures = std::clamp(chosen, 0, 3);
-                    saveSettings();
+                    saveClientSettings();
                     return TRUE;
                 }
                 case IDC_SETUPDRIFT:
@@ -1619,7 +1040,7 @@ INT_PTR CALLBACK startDialog(HWND dialog, UINT message, WPARAM w, LPARAM) {
                     const int chosen = std::clamp(int(SendDlgItemMessageW(dialog, LOWORD(w), CB_GETCURSEL, 0, 0)), 0, 1);
                     if (LOWORD(w) == IDC_SETUPDRIFT) settings.games[size_t(i)].setupDrift = chosen;
                     else settings.games[size_t(i)].audioQuality = chosen;
-                    saveSettings();
+                    saveClientSettings();
                     return TRUE;
                 }
                 case IDC_SETTINGS:
@@ -1685,7 +1106,7 @@ int test(const std::vector<std::wstring>& args) {
     }
     Session session;
     try {
-        session.open(package, fs::path(saves) / L"work", fs::path(saves) / L"test.krolsave");
+        session.open(package, fs::path(saves) / L"work", fs::path(saves) / L"test.krolsave", windowsPlatform(std::make_shared<WindowBoxes>()));
         // (No output in a test run: the game's sounds play on unheard at their real length all the same.)
         session.mixer().setGameClock(true);
     } catch (const std::exception& ex) {
@@ -1742,7 +1163,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
         }
     }
     CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
-    loadSettings();
+    loadClientSettings();
 #ifdef KROL_TEST_TOOLS
     if (!args.empty() && args[0] == L"--play") return test(args);
 #endif

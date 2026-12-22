@@ -67,20 +67,36 @@ def _registry_value(root, key, name):
     return None
 
 
+# Where Steam keeps itself on Linux: its usual folders, and the Flatpak's.
+_LINUX_STEAM = ("~/.steam/steam", "~/.local/share/Steam", "~/.var/app/com.valvesoftware.Steam/.local/share/Steam",
+                "~/.steam/root")
+
+
 def _steam_libraries():
-    path = None
+    paths = []
     if winreg is not None:
-        path = (_registry_value(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam", "SteamPath")
-                or _registry_value(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Valve\Steam", "InstallPath"))
-    if not path:
-        return []
-    libraries = [path]
-    try:
-        with open(os.path.join(path, "steamapps", "libraryfolders.vdf"), "r", encoding="utf-8", errors="replace") as f:
-            libraries += [m.replace("\\\\", "\\") for m in re.findall(r'"path"\s+"([^"]+)"', f.read())]
-    except OSError:
-        pass
-    return [os.path.join(lib, "steamapps", "common") for lib in libraries]
+        paths.append(_registry_value(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam", "SteamPath")
+                     or _registry_value(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Valve\Steam", "InstallPath"))
+    else:
+        paths += [os.path.expanduser(p) for p in _LINUX_STEAM]
+    libraries = []
+    for path in paths:
+        if not path or not os.path.isdir(path):
+            continue
+        libraries.append(path)
+        try:
+            with open(os.path.join(path, "steamapps", "libraryfolders.vdf"), "r", encoding="utf-8", errors="replace") as f:
+                libraries += [m.replace("\\\\", "\\") for m in re.findall(r'"path"\s+"([^"]+)"', f.read())]
+        except OSError:
+            pass
+    # (Linux's Steam folders are often links to one another: each library once.)
+    seen, out = set(), []
+    for lib in libraries:
+        key = os.path.normcase(os.path.realpath(lib))
+        if key not in seen:
+            seen.add(key)
+            out.append(os.path.join(lib, "steamapps", "common"))
+    return out
 
 
 def _gog_games():
@@ -111,8 +127,17 @@ def default_roots():
                       os.path.join(base, "HerInteractive"), os.path.join(base, "Big Fish Games")]
     roots += _steam_libraries()
     roots += _gog_games()
-    for drive in "CDEFGH":
-        roots += ["%s:\\Games" % drive, "%s:\\GOG Games" % drive, "%s:\\Nancy Drew" % drive]
+    if os.name == "nt":
+        for drive in "CDEFGH":
+            roots += ["%s:\\Games" % drive, "%s:\\GOG Games" % drive, "%s:\\Nancy Drew" % drive]
+    else:
+        # (On Linux: games folders in the home folder, and the Program Files folders of Wine's usual prefix.)
+        home = os.path.expanduser("~")
+        roots += [os.path.join(home, "Games"), os.path.join(home, "GOG Games"), os.path.join(home, "Nancy Drew")]
+        for programs in ("Program Files (x86)", "Program Files"):
+            base = os.path.join(home, ".wine", "drive_c", programs)
+            roots += [os.path.join(base, "Nancy Drew"), os.path.join(base, "Her Interactive"),
+                      os.path.join(base, "HerInteractive"), os.path.join(base, "Big Fish Games")]
     seen = set()
     out = []
     for root in roots:

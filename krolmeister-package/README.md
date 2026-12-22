@@ -61,6 +61,8 @@ through this step by step.
 - every Steam library
 - games registered by GOG Galaxy
 - `Games`, `GOG Games` and `Nancy Drew` folders at the top of drives C to H
+- on Linux (`krolmeister-package-linux`, or run from source; see [docs/packager.md](../docs/packager.md#on-linux)): every Steam library, the same
+  folders in the home folder, and the Program Files folders of Wine's usual prefix
 
 A folder counts as an installation when it contains a `Ciftree` folder with game archives in it.
 

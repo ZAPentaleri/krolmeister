@@ -363,6 +363,8 @@ platforms/android/    the Android application: the whole Gradle project
   app/src/main/cpp/     JNI bridge: the only place the core meets Android
   app/src/main/kotlin/  library screen, game screen, settings and debug browser
 platforms/windows/    the Windows client (krolwin.cpp) and build.cmd, which with --test-tools makes the build for tests
+platforms/linux/      the Linux client (krollinux.cpp) and build.sh
+platforms/desktop/    what the Windows and Linux clients share: settings, saved games, a game being played (desktop.cpp)
 platforms/web/        the browser client (shell/) and the container build, which with KROL_TEST_TOOLS=1 makes the
                       test tools for Node
 tests/                client_harness (checks in the clients themselves), announce.py, watch_run.py, emulator_turn.py,
@@ -381,12 +383,12 @@ file a non-POSIX port would replace.
 Clients are built only through one script, from `../krolmeister-emu`:
 
 ```sh
-python tools/build_clients.py android web windows
+python tools/build_clients.py android web windows linux
 ```
 
 It raises the shared version (`version.properties` there) once, builds each client named, and writes them to
-`../../builds/` as `Krolmeister-X.Y.Z-android.apk` (the signed release), `Krolmeister-X.Y.Z-web.html` and
-`Krolmeister-X.Y.Z-windows.exe`, and the other builds the same way (`android-neo`, `web-site`, `web-authoring`,
+`../../builds/` as `Krolmeister-X.Y.Z-android.apk` (the signed release), `Krolmeister-X.Y.Z-web.html`,
+`Krolmeister-X.Y.Z-windows.exe` and `Krolmeister-X.Y.Z-linux`, and the other builds the same way (`android-neo`, `web-site`, `web-authoring`,
 `windows-neo`). Name only the clients a change touches; a change to the core touches them all. `--links` prints where
 the latest of each is. Do not build the app with `gradlew assembleRelease` or `assembleDebug` by itself: the version
 would be raised for one client alone.
@@ -471,6 +473,21 @@ so and stops with exit code 3 rather than leave an old copy in place. `../krolme
 windows` builds the client as `../../builds/windows/Krolmeister-X.Y.Z-windows.exe`;
 `../krolmeister-emu/tools/build_clients.py windows --scratch FOLDER` makes a trial build at the current version, not
 raised, with its build, its programs and the client all in FOLDER.
+
+### The Linux build
+
+The same core builds for Linux with GCC 9 or later (or Clang), CMake 3.16 or later and the X11 headers:
+
+```sh
+sh ../krolmeister-emu/platforms/linux/build.sh [VERSION]
+```
+
+It leaves the Linux client, `Krolmeister`, in `../../build-dirs/linux/dist/`: one program needing beside it only
+`libX11` and `libXext`, its C++ library put inside it and its sound libraries (PulseAudio's, else ALSA's) looked for as
+it runs. `../krolmeister-emu/tools/build_clients.py linux` builds it, on Windows in WSL, as
+`../../builds/linux/Krolmeister-X.Y.Z-linux`, its build folders in the working data's `build-dirs/linux`;
+`linux --scratch FOLDER` makes a trial build as for Windows. Built on an older system (Ubuntu 20.04 under WSL), it runs
+on that one and later ones. The build for tests is not made for Linux.
 
 **The same results everywhere.** The engine deals chance by its own rule (`core/src/base/random.h`) and gives the Lua
 games a `math.random` and a math library of its own, all the same on every platform, so a seed or a recorded route goes

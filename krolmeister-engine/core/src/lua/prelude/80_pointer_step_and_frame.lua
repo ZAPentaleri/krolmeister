@@ -148,8 +148,9 @@ function KrolBoot.frameKeys(dt)
 end
 -- (The node's turning, each frame; gives back the click and the button's going down as they stand after it.)
 function KrolBoot.nodeTurning(x, y, clicked, pressed, down)
-    -- Games 20 to 32, 01R and the second Dossier game's node (a background film whose frames are its facings), as the original does
-    -- it. The interface's start-up names three areas of the scene: a margin at each side and a strip along the bottom
+    -- Games 20 to 25, 01R and the second Dossier game's node (a background film whose frames are its facings), as the
+    -- original does it (games 26 to 32 turn theirs by the summary's own hotspots and keys: `KrolBoot.makeTurnSpots`).
+    -- The interface's start-up names three areas of the scene: a margin at each side and a strip along the bottom
     -- (`leftNodeHotspot`, `rightNodeHotspot`, `uturnNodeHotspot`). The pointer coming into a side margin, where the
     -- node can turn that way (always, unless the summary says `wrap = false`: then not past its last facing to the left
     -- or its first to the right), marks that side and the time; while marked, the pointer shows the interface's left or
@@ -164,6 +165,23 @@ function KrolBoot.nodeTurning(x, y, clicked, pressed, down)
     -- ways and about.
     nodeEdge = nil
     local bareDialog = krol.feature.nodeTurnsAlways
+    -- (Games 26 to 32: every stream's node, by its summary's own hotspots and keys and its update; the facing turned
+    -- to shown in the same frame. See `KrolBoot.makeTurnSpots`.)
+    if krol.feature.nodeTurning and krol.feature.nodeTurnSpots then
+        for k = 1, #streams do
+            local st = streams[k]
+            local s = st.themeSummary
+            local n = (s and s.krolStream == st) and (tonumber(s.bgFrames) or 0) or 0
+            if n > 1 and not st.held then
+                local cur = (st.frame or 0) % n
+                if s.nodeTarget == nil or s.nodeShown ~= cur then s.nodeTarget = cur end
+                KrolBoot.turnSpotsTick(s)
+                if s.nodeTarget ~= cur then st.frame = s.nodeTarget end
+                s.nodeShown = st.frame
+            end
+        end
+        return clicked, pressed
+    end
     if krol.feature.nodeTurning then
         local s = mainStream.themeSummary
         local n = (s and s.krolStream == mainStream) and (tonumber(s.bgFrames) or 0) or 0
@@ -712,7 +730,15 @@ function krol_tick(dt)
     -- in the original: the menu's Quit button stays lit under the quit dialog, the pointer having left it for the
     -- dialog.) (The second Dossier game's interface keeps presses and lettings go only, never a move: the scene is
     -- told where the pointer is over a panel too.)
-    if not swallowed or krol.feature.panelWindowsTakePointer then Cursor.activePoint = Point:New(x, y) end
+    -- (Games 20 to 25, 01R and both Dossier games: the scripts' Cursor answers that point only while the pointer is in
+    -- the scene's view, as `Cursor.inViewport` answers it; otherwise (-1, -1). In the first Dossier game and game 20 a
+    -- panel under the pointer puts it out of the view, see `mouseIn` above.)
+    if krol.feature.activePointNowhereOffView then
+        if not swallowed or krol.feature.panelWindowsTakePointer then KrolBoot.viewPoint = Point:New(x, y) end
+        Cursor.activePoint = (mouseIn and KrolBoot.viewPoint) or Point:New(-1, -1)
+    elseif not swallowed or krol.feature.panelWindowsTakePointer then
+        Cursor.activePoint = Point:New(x, y)
+    end
     -- The main stream is held while a stream that holds it runs.
     local holder = false
     for i = 2, #streams do

@@ -35,7 +35,7 @@ MARKS = (
 )
 # Of those, what each kind of authoring build must show (the browser build has all; a native one the engine's).
 MARKS_ENGINE = (b"neo_author", b"neo_author_hit", b"author_breaks")
-PLAYER_CLIENTS = ("android", "android-neo", "web", "web-site", "windows", "windows-neo")
+PLAYER_CLIENTS = ("android", "android-neo", "web", "web-site", "windows", "windows-neo", "linux")
 
 
 def files_of(path):

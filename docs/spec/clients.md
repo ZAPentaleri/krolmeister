@@ -8,7 +8,7 @@ shows its picture, plays its sound, passes the pointer and keys, and keeps the s
 ## What every client does
 
 1. **Open a package** in place (`GamePackage` over a `Reader` the platform gives: a file descriptor on Android, a file
-   mounted in the browser's worker, a file on Windows). A package whose engine is unknown can still be browsed.
+   mounted in the browser's worker, a file on Windows and Linux). A package whose engine is unknown can still be browsed.
 2. **Make the engine**: `LuaGame` if the package holds a compiled Lua start-up script, else `Engine`. For a scripted
    game, give it the stand-in typefaces (`setFont`, by kind) and a folder for its saves; give either the player's
    Bonus Edition Content choice before it starts.
@@ -21,8 +21,9 @@ shows its picture, plays its sound, passes the pointer and keys, and keeps the s
 6. **Settings** the player chooses on a game's own set-up page belong to the player, not to a saved game; the client
    keeps them per game.
 7. **The system's language**, for a NEO game of several languages (its first choice at a first start): given as a tag
-   in `OpeningSettings.language` (Windows: the user's locale; Android: `Locale.getDefault()`; the browser: the worker's
-   `navigator.language`, passed to `krolweb_open`).
+   in `OpeningSettings.language` (Windows: the user's locale; Linux: `LC_ALL`, `LC_MESSAGES` or `LANG`, `en_US.UTF-8`
+   given as `en-US`; Android: `Locale.getDefault()`; the browser: the worker's `navigator.language`, passed to
+   `krolweb_open`).
 
 ## Android
 
@@ -42,7 +43,7 @@ and for x86_64 too in a build for tests or the emulator; Android 9 and later).
 A real mouse and keyboard are passed as themselves; while a mouse is in use the steering pad steps aside.
 
 Every client hands its keys to the shared keyboard (`core/src/input/keyboard`), which knows the keys still down: as the
-window loses the focus (Android, Windows, the browser) or the game is paused (Android), the client asks it to let them
+window loses the focus (Android, Windows, Linux, the browser) or the game is paused (Android), the client asks it to let them
 all go (`Keyboard::releaseAll`), so a platform that never reports a key's release leaves no key held in any engine.
 
 ## Windows
@@ -57,6 +58,36 @@ switches between a window and full screen. Keyboard and mouse only; the classic 
 `Krolmeister.exe PACKAGE` goes straight into a game; `Krolmeister.exe --play PACKAGE SECONDS --shot FILE.png
 [--saves FOLDER]` runs a game unseen for a time and keeps its last picture (a test mode, only in a build
 with the test tools, KROL_TEST_TOOLS).
+
+What the Windows and Linux clients share apart from their windows, dialogs and sound is in
+`krolmeister-emu/platforms/desktop/desktop.cpp`: the settings file and its lines, the games played and each one's own
+settings, where a game's saves go, the `.krolsave` file and the working folder it is unpacked into and packed from, Clear
+saved state, and a game being played (`Session`). Each client gives a game what is its own through
+`Session::Platform`: its typefaces, the system's language, how a web link is opened, and where the DebugOutput boxes
+are shown.
+
+## Linux
+
+`krolmeister-emu/platforms/linux/krollinux.cpp`: one program for x86-64 Linux, built with GCC and CMake
+(`platforms/linux/build.sh`), needing beside it only the X Window System's libraries (`libX11`, `libXext`; a Wayland
+desktop runs it through XWayland). Its C++ library is linked into it and the stand-in typefaces are put into it by the
+build (`fonts.S`, a table of the files under `core/third_party/fonts` by name). It opens on a window of its own, drawn
+by the client in the system's light colors with Tahoma's stand-in: the same games list, saved-games choices, per-game
+settings and Settings page as the Windows dialog, with the same settings file
+(`$XDG_CONFIG_HOME/Krolmeister/krolmeister.ini`, by default `~/.config/Krolmeister/`). While a game is played its saves
+are worked on in `$XDG_DATA_HOME/Krolmeister/work/` (by default `~/.local/share/Krolmeister/`) and packed into the
+`.krolsave` file as on Windows; `--home FOLDER` keeps all of it in one folder. The picture is put on the window through
+X's shared memory where the display allows it. Sound goes through PulseAudio's simple interface (which PipeWire also
+serves), else ALSA, each library opened as the program runs, at 44,100 frames a second in pieces of 1,024; with
+neither, the mixer takes the game's clock. Files are chosen with `zenity` or `kdialog` when one is installed, else in a
+list of folders and files the client draws. Keys reach the shared keyboard by their Windows numbers, from each key's
+unshifted symbol; typed characters come from the input method (`Xutf8LookupString`); keys held repeat as presses alone,
+as on Windows. As on Windows, a key pressed with Alt held reaches no game but F10, and Alt+Enter and F11 switch
+between a window and full screen (`_NET_WM_STATE_FULLSCREEN`). A scripted game's copied text is offered as the
+`CLIPBOARD` selection, and its paste reads that selection. Keyboard and mouse only; the classic view only.
+
+`Krolmeister PACKAGE` goes straight into a game, and a program named `NAME` with `NAME.krolpkg` beside it plays that
+game at once, keeping its settings and saves in `$XDG_DATA_HOME/NAME`, as a game's own Windows program does.
 
 ## Browser
 
@@ -94,7 +125,7 @@ them all.
 
 ## The `.krolsave` file
 
-The Windows and browser clients share one format, so a game saved in one goes on in the other:
+The Windows, Linux and browser clients share one format, so a game saved in one goes on in the others:
 
 ```json
 {"krolmeister": "saves", "version": 1, "package": "NAME.krolpkg", "files": {"FILE": "BASE64", ...}}

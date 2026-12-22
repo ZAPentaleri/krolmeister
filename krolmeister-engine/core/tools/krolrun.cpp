@@ -2287,6 +2287,11 @@ bool Script::autoPlayLine(const std::string& command, std::istringstream& in) {
                 continue;
             }
             lastStep = step;
+            // (KROL_TAP_SAY set: each tap made while a film or a scene effect has left the pointer's step out, where
+            // the click does nothing, told with its line.)
+            if (std::getenv("KROL_TAP_SAY") && step.rfind("tap ", 0) == 0 && engine.filmPointerOffNow()) {
+                std::printf("  tap while the pointer is left out, line %zu: %s\n", done + 1, step.c_str());
+            }
             remarked << step << '\n';
             uint16_t from = engine.currentScene().scene;
             again.passedNow.clear();

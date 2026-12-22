@@ -84,9 +84,9 @@ struct Explorer {
     uint64_t playedMs = 0;
 
     Explorer(Engine& e, uint32_t seed) : engine(e), random(seed) {
-        // (Games that drop clicks while a fade waits for its next picture: played undrawn, their fades still move on
-        // frame by frame.)
-        if (engine.has(Feature::fadeDropsClicks)) engine.setFadesWithoutPictures(true);
+        // (Games that drop clicks, or leave the pointer's step out, while a fade waits for its next picture: played
+        // undrawn, their fades still move on frame by frame.)
+        if (engine.has(Feature::fadeDropsClicks) || engine.has(Feature::effectPointerMark)) engine.setFadesWithoutPictures(true);
     }
 
     // Runs the game without printing, keeping the lines that tell of something the engine could not do.
@@ -3937,6 +3937,10 @@ struct Explorer {
             quiet(ms);
         } else if (word == "settle") {
             settle();
+        } else if (word == "ready") {
+            // (The game let run while a film or a scene effect has left the pointer's step out, the pointer hidden and
+            // a click doing nothing, until the pointer comes back: a minute at most.)
+            for (uint32_t waited = 0; waited < 60000 && engine.filmPointerOffNow(); waited += quietStepMs) quiet(quietStepMs);
         } else {
             return false;
         }

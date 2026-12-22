@@ -1,8 +1,8 @@
 # The Krolmeister guide
 
 How to use each part of Krolmeister, for players and contributors: turning your own copy of a game into a package,
-playing it on Android, Windows or in a browser, making new games with NEO, and the tools for building and testing the
-engine.
+playing it on Android, Windows, Linux or in a browser, making new games with NEO, and the tools for building and
+testing the engine.
 
 Krolmeister contains none of the games. Everything here starts from a copy you own.
 
@@ -16,6 +16,7 @@ Krolmeister contains none of the games. Everything here starts from a copy you o
 | The Android client | The app: a library of your packages, the games in the classic or the modern view, touch controls | [client-android.md](client-android.md) |
 | The modern view's interface | The roles every game's buttons, dialogs and counters are reported by, for the modern view | [modern-ui-interface.md](modern-ui-interface.md) |
 | The Windows client | One program file: a list of your packages, the games in a window or full screen, keyboard and mouse | [client-windows.md](client-windows.md) |
+| The Linux client | One program file, as the Windows client: a list of your packages, the games in a window or full screen, keyboard and mouse | [client-linux.md](client-linux.md) |
 | The browser client | A web page that plays a package from your computer, keyboard and mouse; also on the project's web site, ready to use (its **Play in your browser** link is at the top of the [README](../README.md)) | [client-browser.md](client-browser.md) |
 | NEO and the NEO editor (`krolmeister-neo`) | The engine for new games, the browser editor that makes them, and three demo mysteries | [NEO: new games](#neo-new-games) |
 | Testing tools | The checks and tests anyone can run on their own copy of a game, all worked out from the game's own data | [testing.md](testing.md) |
@@ -27,10 +28,10 @@ behavior the engine emulates, in enough detail to understand the project or buil
 
 ## Getting a game running
 
-1. **Get the programs.** The packager (two programs and the supplement `reply-logic.krolsup`) and the clients (the
-   Android app, the browser page and the Windows program) are on this repository's Releases page on GitHub, or can be
-   built from source (see [engine.md](engine.md) and [packager.md](packager.md)). The browser client can also be used
-   straight from the project's web site, with nothing to download but the packager (see
+1. **Get the programs.** The packager (two Windows programs, one Linux program and the supplement
+   `reply-logic.krolsup`) and the clients (the Android app, the browser page, the Windows program and the Linux
+   program) are on this repository's Releases page on GitHub, or can be built from source (see [engine.md](engine.md) and [packager.md](packager.md)). The browser client
+   can also be used straight from the project's web site, with nothing to download but the packager (see
    [The web site's player](client-browser.md#the-web-sites-player)).
 2. **Make a package** from your copy with the packager: from an installation (a Steam copy, for example) or from
    the disc images of an older game. See [packager.md](packager.md).
@@ -66,7 +67,7 @@ behavior, kept as it was.
   place where the key was found offers it again, so it can be fetched once more.
 - **Volume drift in Secrets Can Kill and Stay Tuned for Danger (as in the original, off by default).** See
   [The sound-library games' settings](engine.md#the-sound-library-games-settings).
-- **Views.** The Windows client and the browser client show every game in the classic view, with a keyboard and a
+- **Views.** The Windows, Linux and browser clients show every game in the classic view, with a keyboard and a
   mouse. The Android client's modern view is experimental. The Dossier games have the classic view only.
 
 ## Settings that are the same in every client
@@ -86,8 +87,8 @@ behavior, kept as it was.
 ## NEO: new games
 
 NEO is Krolmeister's engine for new first-person mystery games over flat pictures, written for this project. Its
-games are packages too (`.krolpkg`), and the Android, Windows and browser clients open them as they open the original
-games' packages.
+games are packages too (`.krolpkg`), and the Android, Windows, Linux and browser clients open them as they open the
+original games' packages.
 
 NEO is in early alpha: it does not support every feature a game maker would expect, and its package format, editor
 and engine interface can change between versions.
@@ -106,5 +107,5 @@ and engine interface can change between versions.
 
 ## Versions
 
-Every client carries the same version number, `X.Y.Z`, shown on its first screen; this release is 0.35.12. Builds are
-named with it, for example `Krolmeister-0.35.12-windows.exe`.
+Every client carries the same version number, `X.Y.Z`, shown on its first screen; this release is 0.35.13. Builds are
+named with it, for example `Krolmeister-0.35.13-windows.exe`.

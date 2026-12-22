@@ -3,7 +3,7 @@
 How to get and use the packager, `krolmeister-package`, and how to build it. The packager turns your copy of a Nancy
 Drew game into one file, a **package** (`.krolpkg`), that every
 Krolmeister client opens. It only gathers and repackages: the game's files are stored byte for byte as found, and
-nothing is converted. It runs on Windows.
+nothing is converted. It runs on Windows and on Linux ([On Linux](#on-linux)).
 
 ## Getting it
 
@@ -12,6 +12,7 @@ repository's Releases page on GitHub:
 
 - `krolmeister-package.exe`: double-click it for the window. It also takes the commands below.
 - `krolmeister-package-cli.exe`: the same for a command prompt or a script.
+- `krolmeister-package-linux`: the packager for Linux, window and commands in one program ([On Linux](#on-linux)).
 
 To build them from source, see [Building](#building) below.
 
@@ -47,6 +48,10 @@ krolmeister-package-cli refresh <package>...
 - every Steam library
 - games registered by GOG Galaxy
 - `Games`, `GOG Games` and `Nancy Drew` folders at the top of drives C to H
+- on Linux: every Steam library (`~/.steam/steam`, `~/.local/share/Steam`, the Flatpak's
+  `~/.var/app/com.valvesoftware.Steam/.local/share/Steam`, and the libraries their `libraryfolders.vdf` lists), the
+  `Games`, `GOG Games` and `Nancy Drew` folders in the home folder, and `Nancy Drew`, `Her Interactive` and `Big Fish
+  Games` under the Program Files folders of Wine's usual prefix (`~/.wine/drive_c`)
 
 A folder counts as an installation when it has a `Ciftree` folder with game archives in it.
 
@@ -157,3 +162,35 @@ python -m unittest discover -s tests
 
 Run these from the `krolmeister-package` folder. The tests make their own small fake installations and need no
 game.
+
+## On Linux
+
+`krolmeister-package-linux`, from the Releases page, is the packager as one program for a 64-bit (x86-64) Linux with
+the GNU C library 2.29 or later (the systems the [Linux client](client-linux.md) runs on). Nothing needs installing: it
+carries its own Python and Tk. Keep `reply-logic.krolsup` beside it, mark it as a program once (in the file manager's
+Properties, "Allow executing file as program", or `chmod +x krolmeister-package-linux`), and double-click it for the
+window, or give it the commands above in a terminal:
+
+```sh
+./krolmeister-package-linux scan
+./krolmeister-package-linux pack "<installation folder>" -o <output folder>
+```
+
+It finds games installed through Steam (Proton keeps them in the same `steamapps/common` folders) and in Wine's usual
+prefix by itself; **Add folder** or a folder on the command line finds one anywhere else, a Windows drive mounted on
+Linux included. It reads every kind of disc image the Windows packager reads. A package made on Linux is the same as one made
+on Windows, and opens in every client.
+
+It also runs from source with the system's Python 3 (3.8 or later) and its Tk (on Debian and Ubuntu, `python3-tk`),
+from the `krolmeister-package` folder of a copy of this repository, where `.7z` archives need the `py7zr` module:
+
+```sh
+export PYTHONPATH="src:../krolmeister-extract/src"
+python3 -m krolmeister_package
+```
+
+To build the program, on the oldest system it should run on (it runs where the C library is that old or newer):
+`sh build-linux.sh OUT WORK [PYTHON]` in `krolmeister-package` (`OUT` receives the program and the supplement; `WORK`
+holds a private Python environment and the build's work; `PYTHON` is a Python 3.13 built with its shared library,
+`python3.13` by default). The tools come from the Python Package Index only, at the versions
+and SHA-256 sums fixed in `build-requirements-linux.txt`.
