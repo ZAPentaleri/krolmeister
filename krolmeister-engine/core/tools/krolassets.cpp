@@ -6,6 +6,7 @@
 //
 // Without --all it decodes a spread of N items of each kind (default 40).
 #include <algorithm>
+#include <chrono>
 #include <sstream>
 #include <fstream>
 #include "input/touch.h"
@@ -41,6 +42,29 @@ struct Tally {
         if (firstError.empty()) firstError = what;
     }
 };
+
+// Time spent decoding film frames, for the films' cost a frame: the mean and the slowest, with its film.
+struct FrameTimes {
+    unsigned long long frames = 0;
+    double totalMs = 0, worstMs = 0;
+    std::string worstFilm;
+    void add(double ms, const std::string& film) {
+        ++frames;
+        totalMs += ms;
+        if (ms > worstMs) {
+            worstMs = ms;
+            worstFilm = film;
+        }
+    }
+    void print(const char* label) const {
+        if (frames == 0) return;
+        std::printf("  %-28s %8.2f ms a frame, slowest %.2f ms (%s)\n", label, totalMs / double(frames), worstMs, worstFilm.c_str());
+    }
+};
+
+double msSince(std::chrono::steady_clock::time_point from) {
+    return std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - from).count();
+}
 
 void report(const char* label, const Tally& t, size_t total) {
     std::printf("  %-28s %6d of %6zu decoded, %d failed%s%s\n", label, t.tried - t.failed, total, t.failed,
@@ -174,13 +198,18 @@ int main(int argc, char** argv) {
                 else ++other;
             }
             const size_t step = sample && avfTotal > sample ? avfTotal / sample : 1;
+            FrameTimes avfTimes, bink1Times, bink2Times;
             size_t seen = 0;
             for (const std::string& v : videos) {
                 if (extension(v) != "avf" || seen++ % step != 0) continue;
                 ++avf.tried;
                 try {
                     AvfVideo video(package.open(v));
-                    for (uint32_t n = 0; n < video.frameCount(); ++n) video.frame(n);
+                    for (uint32_t n = 0; n < video.frameCount(); ++n) {
+                        const auto began = std::chrono::steady_clock::now();
+                        video.frame(n);
+                        avfTimes.add(msSince(began), v);
+                    }
                 } catch (const std::exception& ex) {
                     avf.fail(v + ": " + ex.what());
                 }
@@ -201,7 +230,9 @@ int main(int argc, char** argv) {
                     std::unique_ptr<Video> video = openVideo(package.open(v));
                     const uint32_t count = video->frameCount();
                     for (uint32_t n = 0; n < count; ++n) {
+                        const auto began = std::chrono::steady_clock::now();
                         const Image img = video->frame(n);
+                        (ext == "bk2" ? bink2Times : bink1Times).add(msSince(began), v);
                         if (img.width != video->width() || img.rgba.empty()) throw Error("bad frame");
                     }
                     binkFrames += count;
@@ -215,6 +246,9 @@ int main(int argc, char** argv) {
             std::printf("  %-28s %6llu\n", "Bink frames decoded", binkFrames);
             failures += binkTally.failed;
             if (other) std::printf("  %-28s %6zu present\n", "other files", other);
+            avfTimes.print("AVF decoding");
+            bink1Times.print("Bink decoding");
+            bink2Times.print("Bink 2 decoding");
             failures += avf.failed;
         }
     } catch (const std::exception& ex) {

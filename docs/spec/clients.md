@@ -13,7 +13,8 @@ shows its picture, plays its sound, passes the pointer and keys, and keeps the s
    game, give it the stand-in typefaces (`setFont`, by kind) and a folder for its saves; give either the player's
    Bonus Edition Content choice before it starts.
 3. **Each frame**: pass the pointer and keys, call `tick` with the real time since the last frame, and show the
-   picture, scaled with its aspect kept.
+   picture, scaled with its aspect kept. Every client gives `tick` at least 1 ms and at most 100 ms at a time: after a
+   slow frame, or a game come back to after a while, the game's clock does not leap ahead.
 4. **Sound**: an audio callback on the platform's audio thread pulls 16-bit stereo from `mixer().mix`.
 5. **Saved games**: give the engine a store, and keep the game as it was when the player leaves (offered as Continue
    Game next time).

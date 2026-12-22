@@ -65,6 +65,7 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
     // The surface the game is shown on while there is one; surfaceLock is held only while a picture is put on it.
     @Volatile private var surface: android.view.Surface? = null
     private val surfaceLock = Any()
+    private val pacer = DisplayPacer(TICK_NANOS)  // the game's frames timed to the display's vsyncs
     private val itemsAsked = HashSet<Int>()  // item pictures asked of the game that have not come yet
     private var resumed = false
     // The automatic player's screen (a test aid): a thread of its own, which only shows what the player's thread
@@ -1029,6 +1030,7 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
             return
         }
         synchronized(surfaceLock) { surface = holder.surface }
+        pacer.start()
     }
 
     override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {}
@@ -1036,6 +1038,7 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
     override fun surfaceDestroyed(holder: SurfaceHolder) {
         // (What is waited for here is a picture being put on the surface, never a frame of the game.)
         synchronized(surfaceLock) { surface = null }
+        pacer.stop()
         running = false
         watchThread?.join()
         watchThread = null
@@ -1050,6 +1053,7 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
      */
     private fun gameLoop(h: Long) {
         var last = System.nanoTime()
+        var carried = 0L  // the part of a millisecond the game's clock has not yet been given, in nanoseconds
         // arrows wanted, pointer used, pointer across and down in thousandths, leave asked, scene picture alone, slider
         // wanted, space wanted, the ways the view can scroll now (see ControlsView.scrollWays)
         val state = IntArray(9)
@@ -1076,11 +1080,23 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
                 // Nothing to show or to run: the game waits for what the screen's thread hands it.
                 forGame.poll(100, java.util.concurrent.TimeUnit.MILLISECONDS)?.let { handOver(it, h) }
                 last = System.nanoTime()
+                carried = 0L
                 continue
             }
-            val now = System.nanoTime()
-            val delta = ((now - last) / 1_000_000).toInt().coerceIn(0, 250)
+            // On the screen, a frame begins on a vsync (see DisplayPacer) and the clock steps by the time between
+            // the frames' vsyncs; unseen, it begins once the last frame's tick is over.
+            val now = if (shown) pacer.awaitFrame(last) else System.nanoTime()
+            val passed = (now - last).coerceAtLeast(0L) + carried
+            // (No more than a tenth of a second at a time, as in every client: see the clients specification.)
+            val delta = (passed / 1_000_000).coerceAtMost(100L).toInt()
+            carried = if (passed >= 100_000_000L) 0L else passed % 1_000_000
             last = now
+            if (shown) {
+                // (What came while the frame waited for its vsync is done before it, as it would have been after a sleep.)
+                while (true) handOver(forGame.poll() ?: break, h)
+                if (!playing) break
+            }
+            val began = System.nanoTime()
             val clock = SystemClock.uptimeMillis()  // the clock finger events are stamped with
             if (!shown) {
                 // (In the background without its screen, as the settings say: the game goes on unseen.)
@@ -1090,7 +1106,7 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
             }
             val typing = NativeEngine.gameFrame(h, delta, clock, state)
             synchronized(surfaceLock) { surface?.let { NativeEngine.gameDraw(h, it) } }
-            longest = maxOf(longest, (System.nanoTime() - now) / 1_000_000)
+            longest = maxOf(longest, (System.nanoTime() - began) / 1_000_000)
             if (clock - longestSince >= 10_000) {
                 if (longest > 100) android.util.Log.i("krolmeister", "longest frame of the last ${(clock - longestSince) / 1000} s: $longest ms")
                 longest = 0
@@ -1206,8 +1222,6 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
                 val ways = scrollWays
                 onScreen { controls.scrollWays = ways }
             }
-            val spent = (System.nanoTime() - now) / 1_000_000
-            if (spent < FRAME_MS) Thread.sleep(FRAME_MS - spent)
         }
         while (true) handOver(forGame.poll() ?: break, h)
         NativeEngine.stopGame(h)
@@ -1297,6 +1311,7 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
         private var goOnAfterSwitch = false
         const val WATCH_SECONDS = "watch_seconds"  // a test aid: see MainActivity
         private const val FRAME_MS = 33L
+        private const val TICK_NANOS = 1_000_000_000L / 30  // a frame of the game: the same 30 a second on every platform
         private const val KEY_BACKSPACE = 8
         private const val KEY_ENTER = 13
 

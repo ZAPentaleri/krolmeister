@@ -618,11 +618,11 @@ int Engine::autotextIndex(const std::string& name) {
     const std::string journal = lowerAscii(placedText("autotext", "journal"));
     if (index < 0 && !journal.empty() && wanted.rfind(journal, 0) == 0) index = std::atoi(wanted.c_str() + journal.size()) + 2;
     // (Games 8 and 9: the list page name with n after it is the surface n + 2, as the
-    // scroll panels name it for their peephole (TextScroll); n from 1 to 3.)
+    // scroll panels name it for their peephole (TextScroll): the surface less 2, so -2 to 3 for surfaces 0 to 5.)
     const std::string listPage = lowerAscii(placedText("autotext", "listpage"));
     if (index < 0 && !listPage.empty() && wanted.rfind(listPage, 0) == 0) {
         const int n = std::atoi(wanted.c_str() + listPage.size());
-        if (n >= 1 && n <= 3) index = n + 2;
+        if (n >= -2 && n <= 3) index = n + 2;
     }
     return index;
 }

@@ -1204,6 +1204,8 @@ FEATURE(captionsInFrameWindow)
 FEATURE(listEntryMarks)
 // The notebook's lists, made only as entries are added in play, are taken back from a saved game.
 FEATURE(listsInSave)
+// A caption is its scene's record, so a load takes it down.
+FEATURE(captionEndsAtLoad)
 // A pop-up's text rectangle is given within its place.
 FEATURE(popupTextInPlace)
 // With the pop-up's in-scene word set, the inventory's area and slots are the view's, moved by its corner.

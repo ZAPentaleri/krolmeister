@@ -18,7 +18,8 @@ contains them.
 ## Packager programs
 
 The packager programs (`krolmeister-package.exe` and `krolmeister-package-cli.exe`, built by
-`krolmeister-package/build.ps1`) are made with PyInstaller. They carry a Python runtime and the libraries below, each
+`krolmeister-package/build.ps1`) are made with PyInstaller, at the versions fixed in
+`krolmeister-package/build-requirements.txt`. They carry a Python runtime and the libraries below, each
 under its own terms. Each library's full license text ships with its source distribution on the Python Package Index
 (`https://pypi.org/project/<name>/`).
 

@@ -133,8 +133,12 @@ powershell -ExecutionPolicy Bypass -File krolmeister-package\build.ps1
 
 This makes a private Python environment under `..\build-dirs\package\build\` (at the top of the workspace, beside
 the repository folder), installs PyInstaller and py7zr into it (nothing is installed system-wide), and writes both
-programs to `..\build-dirs\package\dist\`. It needs Python 3.9 or
-later and the `krolmeister-extract` folder beside `krolmeister-package`.
+programs to `..\build-dirs\package\dist\`. It needs Python 3.13 and the `krolmeister-extract` folder beside
+`krolmeister-package`.
+
+The tools' versions are fixed in `krolmeister-package\build-requirements.txt`. The script installs them only when
+one is missing or at another version, so once they are in place a build needs no network and repeats exactly. To
+move to newer tools, change the versions in that file on purpose and keep `THIRD_PARTY_NOTICES.md` in step.
 
 ## Running from source
 

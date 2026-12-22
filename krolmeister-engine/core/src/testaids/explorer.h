@@ -3869,8 +3869,12 @@ struct Explorer {
             engine.setHeldItem(int16_t(item));
             quiet(kExplorerFrameMs);
         } else if (word == "phone") {
-            engine.openPhone();
-            quiet(300);
+            // (A press on the bar's phone button, as a player's: refused wherever the bar refuses it.)
+            std::string unused;
+            if (!phoneTap("bar:phone", unused)) {
+                driveTrace.push_back("  (no phone button on the bar here)");
+                quiet(300);
+            }
         } else if (word == "call-entry") {
             // (Game 17: the cell phone's dialog shown, and the line of the book's entry
             // pressed, as a click on it is.)

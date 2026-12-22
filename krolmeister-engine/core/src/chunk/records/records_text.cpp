@@ -183,16 +183,16 @@ protected:
     }
     // (Games 8 and 9 (68 and 70; game 9's 68 by the same pair): the record's +2 word is
     // the surface, 0 to 5; another value stops the game, which no record of games 8 and 9 reaches (every one names 0
-    // to 5), so here it is only logged. The text is the record's own for surfaces 0 to 2, else the one handed in (68:
-    // none; 70: its list page). The surface is made on first use and kept, as game 6's (writeAutotext),
-    // and shows that text alone.
+    // to 5), so here it is only logged. The text is the record's for surfaces 0 to 2 (from the text tables when its
+    // from-table byte is set, else its own), else the one handed in (68: none; 70: its list page). The surface is made
+    // on first use and kept, as game 6's (writeAutotext), and shows that text alone.
     // Returns whether it was written.)
     bool writeHandedAutotext(Engine& e, const std::string& handed) {
         if (list_ > 5) {
             e.log("autotext panel: surface " + std::to_string(list_) + " is not a surface");
             return false;
         }
-        const std::string& words = list_ < 3 ? ownText_ : handed;
+        const std::string& words = list_ < 3 ? text_ : handed;
         std::string& kept = e.keptText("autotext surface " + std::to_string(list_));
         const size_t lineEnd = kept.find('\n');
         int32_t width = width_, height = height_ + 20;

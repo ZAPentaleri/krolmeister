@@ -462,6 +462,13 @@ void Engine::restore(const Bytes& saved) {
     // (Games 1 to 9: a load empties the scene, which clears the main-rendering
     // word, and the first scene entered after it sets the word again; it is not kept in the saved game.)
     if (rendersByRecordWordsKeepScreen()) mainRendering_ = true;
+    // (Games 17 and 18: a caption is a record of the scene that shows it, and a load ends the scenes, so the words up
+    // go with them.)
+    if (has(Feature::captionEndsAtLoad)) {
+        caption_.clear();
+        captionLasting_ = false;
+        captionMs_ = 0;
+    }
     In in(saved);
     if (saved.size() < 12 || std::memcmp(saved.data(), kSaveMagic, 8) != 0) throw Error("This is not a saved game.");
     in.skip(8);

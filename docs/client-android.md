@@ -7,7 +7,7 @@ flavor: it plays the packages made from the original games and NEO games
 
 ## Installing
 
-Download `Krolmeister-0.35.6-android.apk` from this repository's Releases page on GitHub (built from source, it is in
+Download `Krolmeister-0.35.7-android.apk` from this repository's Releases page on GitHub (built from source, it is in
 `builds/android/`; see [Building](#building)) and install it (allow installing from that source when Android asks). It
 is the signed release build, for 64-bit ARM devices. A `Krolmeister-X.Y.Z-android-debug.apk` beside it, when there is
 one, is a build for tests only (see [Building](#building)); it cannot be installed over the release, nor the release
@@ -17,7 +17,12 @@ over it, without uninstalling first, which removes the app's saves.
 
 1. Make a package on your computer with the packager (see [packager.md](packager.md)).
 2. Copy the `.krolpkg` file to the phone or tablet, anywhere you can reach in its Files app.
-3. In the app, choose **Add game package** and pick the file. The package is read where it lies and is not copied.
+3. In the app, choose **Add game package** and pick the file, or several at once (long-press one file, then tap the
+   others). Each package is read where it lies and is not copied.
+
+Adding only puts a game in the library: nothing starts. A single game added is noted briefly; for several, a list
+says which were added, which were in the library already (left as they were) and which could not be added, and why.
+Tap a game in the library to play it.
 
 The library lists your games in the order of their numbers (`#11`, `D.1`). A NEO game is listed by its own title,
 with its icon in place of a number, before the numbered games. Long-press a game to remove it from the
@@ -31,6 +36,7 @@ picture to view it, a sound to play it, a video to watch it.
 
 The modern view is off until **Modern view (experimental)** is turned on in the settings. Until then every game is
 played in the classic view, and neither the library's view switch nor the control that changes the view is shown.
+The library's switch appears as soon as the setting is turned on, and goes again as soon as it is turned off.
 
 - **Classic view** (the default): the game as it was, with its own interface and menus, and the app's controls
   around or over it.

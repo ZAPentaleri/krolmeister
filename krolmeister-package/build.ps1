@@ -18,8 +18,17 @@ New-Item -ItemType Directory -Force (Join-Path $out "build") | Out-Null
 $venv = Join-Path $out "build\venv"
 if (-not (Test-Path $venv)) { python -m venv $venv }
 $py = Join-Path $venv "Scripts\python.exe"
-& $py -m pip install --quiet --upgrade pip pyinstaller py7zr
-if ($LASTEXITCODE -ne 0) { throw "could not install PyInstaller and py7zr" }
+# The tools are installed at the versions in build-requirements.txt, and only when one is missing or at another
+# version, so a build with them in place needs no network and repeats exactly.
+$requirements = Join-Path $here "build-requirements.txt"
+$wanted = Get-Content $requirements | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith("#") }
+$have = & $py -m pip freeze
+$missing = $wanted | Where-Object { $have -notcontains $_ }
+if ($missing) {
+    Write-Host "Installing: $($missing -join ', ')"
+    & $py -m pip install --quiet -r $requirements
+    if ($LASTEXITCODE -ne 0) { throw "could not install the tools in $requirements" }
+}
 
 $launcher = Join-Path $here "launcher.py"
 $variants = @(

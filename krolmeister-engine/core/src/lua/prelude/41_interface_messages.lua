@@ -225,6 +225,13 @@ function Message:Send(verb, name, a, b, c)
     -- (Showing and hiding answer yes, which a script or two counts on; the rest answer nothing unless asked for a
     -- value.)
     local result = (verb == "show" or verb == "hide" or verb == "toggleHidden") and true or nil
+    -- (Games 19 to 25, 01R and both Dossier games: a panel taking "enable", "disable", "setText" or "setImage" answers
+    -- yes too. The modal dialog of games 19, 20 and 21 disables the panels behind it one by one, stopping at the first
+    -- that does not answer yes.)
+    if w.kind == "Bg" and krol.feature.messageTableToTakers
+       and (verb == "enable" or verb == "disable" or verb == "setText" or verb == "setImage") then
+        result = true
+    end
     local heard = verb
     if verb == "show" then
         show(true)

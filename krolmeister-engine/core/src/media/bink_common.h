@@ -8,9 +8,14 @@
 #include <cstddef>
 #include <cstdint>
 #ifndef KROL_NO_THREADS
+#include <atomic>
+#include <condition_variable>
 #include <exception>
+#include <memory>
+#include <mutex>
 #include <system_error>
 #include <thread>
+#include <type_traits>
 #endif
 #include <vector>
 
@@ -64,39 +69,110 @@ private:
     uint64_t pos_ = 0;
 };
 
+#ifndef KROL_NO_THREADS
+// A second piece of work offered to the helper thread: taken by whichever side reaches it first.
+struct OfferedWork {
+    void (*run)(void*) = nullptr;
+    void* data = nullptr;
+    std::atomic<bool> taken{false};
+    std::exception_ptr failed;
+    std::mutex lock;
+    std::condition_variable doneSignal;
+    bool done = false;
+    bool take() { return !taken.exchange(true); }
+    void finish() {
+        std::lock_guard<std::mutex> hold(lock);
+        done = true;
+        doneSignal.notify_all();
+    }
+    void awaitDone() {
+        std::unique_lock<std::mutex> hold(lock);
+        doneSignal.wait(hold, [this] { return done; });
+    }
+};
+
+// One thread kept for the second pieces of work of inParallel, started on first use and kept to the end: a new
+// thread for every frame costs more than the work it would share, and may not be given a core in time.
+class WorkHelper {
+public:
+    static WorkHelper* get() {
+        static WorkHelper* helper = start();
+        return helper;
+    }
+    void offer(std::shared_ptr<OfferedWork> work) {
+        std::lock_guard<std::mutex> hold(lock_);
+        queue_.push_back(std::move(work));
+        signal_.notify_one();
+    }
+
+private:
+    static WorkHelper* start() {
+        WorkHelper* helper = new WorkHelper();
+        try {
+            std::thread([helper] { helper->loop(); }).detach();
+        } catch (const std::system_error&) {
+            delete helper;
+            return nullptr;
+        }
+        return helper;
+    }
+    void loop() {
+        for (;;) {
+            std::shared_ptr<OfferedWork> work;
+            {
+                std::unique_lock<std::mutex> hold(lock_);
+                signal_.wait(hold, [this] { return !queue_.empty(); });
+                work = std::move(queue_.front());
+                queue_.erase(queue_.begin());
+            }
+            if (!work->take()) continue;  // (done by the side that offered it)
+            try {
+                work->run(work->data);
+            } catch (...) {
+                work->failed = std::current_exception();
+            }
+            work->finish();
+        }
+    }
+    std::mutex lock_;
+    std::condition_variable signal_;
+    std::vector<std::shared_ptr<OfferedWork>> queue_;
+};
+#endif
+
 // Runs two pieces of work that do not touch each other's data, at the same time where the platform has threads.
+// The second is offered to the helper thread; if the helper has not begun it by the time the first is done, it is
+// done here, so the caller never waits on a thread that has not been given a core.
 template <class A, class B>
 void inParallel(A&& a, B&& b) {
 #ifdef KROL_NO_THREADS
     a();
     b();
 #else
-    std::exception_ptr failed;
-    std::thread other;
-    try {
-        other = std::thread([&] {
-            try {
-                b();
-            } catch (...) {
-                failed = std::current_exception();
-            }
-        });
-    } catch (const std::system_error&) {
-        // No thread to be had: the work is done here instead, below.
+    WorkHelper* helper = WorkHelper::get();
+    if (!helper) {
+        a();
+        b();
+        return;
     }
-    const bool started = other.joinable();
+    // (Shared with the helper's queue, which may pass over it after it is done here.)
+    auto work = std::make_shared<OfferedWork>();
+    using BType = std::remove_reference_t<B>;
+    work->run = [](void* d) { (*static_cast<BType*>(d))(); };
+    work->data = const_cast<void*>(static_cast<const void*>(std::addressof(b)));
+    helper->offer(work);
     try {
         a();
     } catch (...) {
-        if (started) other.join();
+        if (!work->take()) work->awaitDone();
         throw;
     }
-    if (started) {
-        other.join();
-    } else {
+    if (work->take()) {
         b();
+    } else {
+        work->awaitDone();
+        if (work->failed) std::rethrow_exception(work->failed);
     }
-    if (failed) std::rethrow_exception(failed);
 #endif
 }
 

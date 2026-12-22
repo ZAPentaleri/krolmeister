@@ -30,6 +30,11 @@ class MainActivity : Activity() {
     private lateinit var adapter: android.widget.BaseAdapter
     private lateinit var emptyText: TextView
     private var viewSwitch: android.widget.Switch? = null
+    // Shows or hides the view switch the moment the modern view is turned on or off in the settings. (Kept here: the
+    // settings store holds its listeners only weakly.)
+    private val settingsListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == Prefs.MODERN_ON.key || key == Prefs.VIEW.key) runOnUiThread { showViewSwitch() }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -97,6 +102,10 @@ class MainActivity : Activity() {
             textSize = 16f
             switchPadding = pad
             isChecked = Prefs(context).modernView
+            // (Hidden from the start until the modern view is turned on; and its state is never restored by the
+            // system, which would write a stale view back to the settings.)
+            visibility = if (Prefs(context).modernAllowed) android.view.View.VISIBLE else android.view.View.GONE
+            isSaveEnabled = false
             setOnCheckedChangeListener { _, on -> Prefs(context).set(Prefs.VIEW, if (on) 0 else 1) }
             viewSwitch = this
         }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply {
@@ -119,9 +128,10 @@ class MainActivity : Activity() {
         }, LinearLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { gravity = Gravity.CENTER_HORIZONTAL })
         setContentView(root)
         keepClearOfSystemBars()
+        getSharedPreferences("controls", MODE_PRIVATE).registerOnSharedPreferenceChangeListener(settingsListener)
 
-        // Testing aid: `am start -d <package uri>` adds and opens a package directly.
-        intent?.data?.let { addPackage(it, persist = false) }
+        // Testing aid: `am start -d <package uri>` adds a package to the library (without playing it).
+        intent?.data?.let { addPackages(listOf(it), persist = false) }
         // Testing aid, debug build only: `am start --ei watch_seconds N [--ei watch_seed S] [--ei watch_tries T]`
         // has the automatic player play a game from the library on screen (see GameActivity).
         val debuggable = (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
@@ -150,8 +160,20 @@ class MainActivity : Activity() {
         super.onResume()
         reload()
         // (The view may have been changed in the settings or in a game.)
-        viewSwitch?.isChecked = Prefs(this).modernView
-        viewSwitch?.visibility = if (Prefs(this).modernAllowed) android.view.View.VISIBLE else android.view.View.GONE
+        showViewSwitch()
+    }
+
+    override fun onDestroy() {
+        getSharedPreferences("controls", MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(settingsListener)
+        super.onDestroy()
+    }
+
+    /** The view switch shows only once the modern view is turned on in the settings, and then shows the view chosen. */
+    private fun showViewSwitch() {
+        val switch = viewSwitch ?: return
+        val prefs = Prefs(this)
+        if (switch.isChecked != prefs.modernView) switch.isChecked = prefs.modernView
+        switch.visibility = if (prefs.modernAllowed) android.view.View.VISIBLE else android.view.View.GONE
     }
 
     private fun prefs() = getSharedPreferences("library", MODE_PRIVATE)
@@ -259,42 +281,102 @@ class MainActivity : Activity() {
         false
     }
 
+    /** Asks for one or more package files at once. */
     private fun pickPackage() {
         startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = "*/*"
+            putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
         }, REQUEST_PICK)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        val uri = data?.data
-        if (requestCode == REQUEST_PICK && resultCode == RESULT_OK && uri != null) addPackage(uri, persist = true)
+        if (requestCode != REQUEST_PICK || resultCode != RESULT_OK || data == null) return
+        // (Several files come as a list of clips; one may come as the result's own location instead.)
+        val picked = mutableListOf<Uri>()
+        data.clipData?.let { clips -> for (i in 0 until clips.itemCount) clips.getItemAt(i).uri?.let { picked += it } }
+        data.data?.let { if (it !in picked) picked += it }
+        if (picked.isNotEmpty()) addPackages(picked, persist = true)
     }
 
-    /** Checks that [uri] is a readable package, then records it in the library and opens it. */
-    private fun addPackage(uri: Uri, persist: Boolean) {
-        try {
-            if (persist) contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            val descriptor = contentResolver.openFileDescriptor(uri, "r")
-                ?: throw RuntimeException(getString(R.string.cannot_open_file))
-            val handle = NativeEngine.openPackage(descriptor.detachFd())
-            val title = try {
-                NativeEngine.gameInfo(handle)[1]
-            } finally {
-                NativeEngine.closePackage(handle)
+    /** The name of the file at [uri], as the device's files app gives it, for telling the player about it. */
+    private fun fileName(uri: Uri): String = try {
+        contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+            if (it.moveToFirst()) it.getString(0) else null
+        }
+    } catch (e: Exception) {
+        null
+    } ?: uri.lastPathSegment ?: uri.toString()
+
+    /**
+     * Checks that each of [uris] is a readable package and records it in the library; nothing is played. A package
+     * already in the library is left as it is. Packages are read on a thread of their own; then the list is made
+     * afresh and the player is told what was added, what was there already and what could not be added, and why.
+     */
+    private fun addPackages(uris: List<Uri>, persist: Boolean) {
+        val known = prefs().all.keys.toSet()
+        Thread {
+            val added = mutableListOf<Pair<Uri, String>>()
+            val already = mutableListOf<String>()
+            val failed = mutableListOf<Pair<String, String>>()
+            for (uri in uris.distinct()) {
+                try {
+                    if (persist) contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    if (uri.toString() in known && isAvailable(uri)) {
+                        already += (prefs().getString(uri.toString(), null) ?: fileName(uri))
+                        continue
+                    }
+                    val descriptor = contentResolver.openFileDescriptor(uri, "r")
+                        ?: throw RuntimeException(getString(R.string.cannot_open_file))
+                    val handle = NativeEngine.openPackage(descriptor.detachFd())
+                    val title = try {
+                        NativeEngine.gameInfo(handle)[1]
+                    } finally {
+                        NativeEngine.closePackage(handle)
+                    }
+                    added += uri to title
+                } catch (e: Exception) {
+                    failed += fileName(uri) to (e.message ?: e.toString())
+                }
             }
-            prefs().edit().putString(uri.toString(), title).apply()
-            reload()
-            open(Entry(uri, title, true))
-        } catch (e: Exception) {
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                if (added.isNotEmpty()) {
+                    val edit = prefs().edit()
+                    for ((uri, title) in added) edit.putString(uri.toString(), title)
+                    edit.apply()
+                    reload()
+                }
+                tellAdded(added.map { it.second }, already, failed)
+            }
+        }.start()
+    }
+
+    /** Tells the player what adding packages did: a short note for one game added, else a list. */
+    private fun tellAdded(added: List<String>, already: List<String>, failed: List<Pair<String, String>>) {
+        if (added.size == 1 && already.isEmpty() && failed.isEmpty()) {
+            android.widget.Toast.makeText(this, getString(R.string.added_one, added[0]), android.widget.Toast.LENGTH_LONG).show()
+            return
+        }
+        if (added.isEmpty() && already.isEmpty() && failed.size == 1) {
             AlertDialog.Builder(this)
                 .setTitle(R.string.cannot_add_package)
-                .setMessage(e.message ?: e.toString())
+                .setMessage(getString(R.string.add_failed_one, failed[0].first, failed[0].second))
                 .setPositiveButton(android.R.string.ok, null)
                 .show()
+            return
         }
+        val lines = added.map { getString(R.string.add_summary_added, it) } +
+            already.map { getString(R.string.add_summary_already, it) } +
+            failed.map { getString(R.string.add_summary_failed, it.first, it.second) }
+        val message = lines.joinToString("\n") + (if (added.isNotEmpty()) "\n\n" + getString(R.string.add_summary_play) else "")
+        AlertDialog.Builder(this)
+            .setTitle(R.string.add_summary_title)
+            .setMessage(message)
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
     }
 
     private fun open(entry: Entry) {

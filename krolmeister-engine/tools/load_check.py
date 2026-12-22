@@ -1,7 +1,7 @@
 # Part of the Krolmeister Project (2019-2026).
 """The load check of a title (part of counting a title nominal; it plays nothing).
 
-    python tools/load_check.py OUT_FOLDER TITLE [TITLE ...] [--tools DIST] [--ends] [--setup FILE]
+    python tools/load_check.py OUT_FOLDER TITLE [TITLE ...] [--tools DIST] [--ends] [--setup FILE] [--survey]
 
 For each title (canonical id as in certify.py: 1 to 32, 01R, D01, D02, V01) the package in the packages folder
 (tools/workspace.py) is checked
@@ -18,7 +18,10 @@ last frame only; --setup FILE (Lua engines) gives scenes the state normal play b
 "SCENE<tab>LUA", the Lua run in the game's own state just before that scene is gone to (krollua's KROL_SCENE_SETUP).
 Without --setup, a Lua title whose set-up file is in the set-ups folder, if one is configured (tools/workspace.py:
 KROL_LOAD_SETUPS or "load_setups", a folder of setup-TITLE.txt files), is checked with that file, so the scenes that
-stop only for want of play's state are not reported again; the summary line names the set-up used.
+stop only for want of play's state are not reported again; the summary line names the set-up used. --survey (chunk
+engines) runs the load check with the content survey (KROL_SURVEY, its survey-*.txt kept beside loadcheck.txt) and
+fails the title on any start-up chunk the package holds that the engine never looks for, apart from those settled as
+unread (BOOT_UNREAD_SETTLED below).
 The tools are test tools, built for Windows only and never into a client; this tool too.
 """
 
@@ -61,11 +64,49 @@ def packages_by_title():
     return out
 
 
-def run(title, package, engine, out, tools, ends, setup=None):
+# (--survey: the start-up chunks a package holds that the engine is settled to leave unread, by tag, each with why.
+# Any other start-up chunk the engine never looks for fails the title.)
+BOOT_UNREAD_SETTLED = {
+    "CD": "the insert-the-disc screen: the packages run from the player's own copy, never a disc",
+    "INTR": "read nowhere in the original",
+    "SLID": "copied by the original, never read",
+    "CANT": "copied by the original, never read",
+    "TH1": "copied by the original, never read",
+    "TH2": "copied by the original, never read",
+    "TMOD": "the makers' test mode, left out by the owner's choice",
+    "DSND": "copied by the original, never read",
+    "SHUI": "the shared-art switch: no record of these games names it",
+    "EVNT": "empty in every game that holds it",
+    "SPUZ": "read where the puzzles' pieces are made, by going through the chunks, not by asking for its tag",
+}
+
+
+def boot_unread(folder):
+    """The start-up chunks of the content survey in FOLDER (survey-chunks.txt, survey-tags.txt) the engine never
+    looked for and that are not settled as unread: a list of (tag, size)."""
+    chunks = os.path.join(folder, "survey-chunks.txt")
+    tags = os.path.join(folder, "survey-tags.txt")
+    if not (os.path.exists(chunks) and os.path.exists(tags)):
+        return None
+    asked = {line.split("\t")[0] for line in open(tags, encoding="latin-1").read().splitlines() if line}
+    out = []
+    for line in open(chunks, encoding="latin-1").read().splitlines():
+        p = line.split("\t")
+        if len(p) >= 4 and p[0] == "CHUNK" and p[1].upper() == "BOOT" and p[2] not in asked:
+            if p[2] not in BOOT_UNREAD_SETTLED:
+                out.append((p[2], int(p[3]) if p[3].isdigit() else 0))
+    return out
+
+
+def run(title, package, engine, out, tools, ends, setup=None, survey=False):
     folder = os.path.join(out, title)
     os.makedirs(folder, exist_ok=True)
     log = os.path.join(folder, "tool-output.txt")
     env = dict(os.environ)
+    if survey:
+        env["KROL_SURVEY"] = "1"
+    else:
+        env.pop("KROL_SURVEY", None)
     used = ""
     if engine in LUA_ENGINES:
         setup = setup or default_setup(title)
@@ -92,12 +133,22 @@ def run(title, package, engine, out, tools, ends, setup=None):
     failed = [l for l in lines if l.startswith("FAILED ")]
     print("%s (engine %s): exit %d; tried %s; %d failures%s" % (title, engine, code, ", ".join(tried), len(failed),
                                                                used))
+    if survey and engine not in LUA_ENGINES:
+        unread = boot_unread(folder)
+        if unread is None:
+            print("%s: no content survey was written" % title)
+            return max(code, 1)
+        for tag, size in unread:
+            print("%s: start-up chunk %s (%d bytes) is never looked for" % (title, tag, size))
+        if unread:
+            return max(code, 1)
     return code
 
 
 def main(argv):
     ends = "--ends" in argv
-    argv = [a for a in argv if a != "--ends"]
+    survey = "--survey" in argv
+    argv = [a for a in argv if a not in ("--ends", "--survey")]
     tools = workspace.WINDOWS_TEST_TOOLS
     if "--tools" in argv:
         at = argv.index("--tools")
@@ -122,7 +173,7 @@ def main(argv):
             worst = 1
             continue
         package, engine = known[key]
-        worst = max(worst, run(key, package, engine, out, tools, ends, setup))
+        worst = max(worst, run(key, package, engine, out, tools, ends, setup, survey))
     return worst
 
 

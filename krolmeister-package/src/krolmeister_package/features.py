@@ -361,6 +361,7 @@ SIKES = [
          "fontCodePage": None, "inventoryChunkForm": None, "renderingStartTypes": None}},
     {"title": "17", "from": "16",
      "add": [
+         "captionEndsAtLoad",
          "callStreamFreesPhone", "changeWaitsForSound", "cheatMenu", "cheatModeKeys", "clickToEveryRecord",
          "clock24Setting", "collectionWarnings", "convoBoxWhileOpen", "errorBoxListsStreams", "fadeEasedBySine",
          "figuresCentered", "filmCommands", "flagMinusOneReadsZero", "inventoryFile", "inventoryHandler",
