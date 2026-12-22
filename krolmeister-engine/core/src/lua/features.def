@@ -426,6 +426,9 @@ FEATURE(xsheetLongNames)
 FEATURE(xsheetNoGap)
 // A talking sheet's written frame is held within the sheet, and the end is marked only past the last frame.
 FEATURE(sheetFrameHeldToEnd)
+// A talking sheet's Reset and Restart load the sheet it names at once, so a sheet held straight after shows its
+// first frame.
+FEATURE(sheetLoadsAtReset)
 // Any record's stages step in the transformer's work, while it is not paused.
 FEATURE(stagesStepAnyRecord)
 // A blend's share of time goes through the record's "<step>AffectLerp", else is eased by sin(t pi / 2).

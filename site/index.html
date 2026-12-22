@@ -16,7 +16,8 @@
      Windows and the web browser. It plays new games made with its own editor, and the classic Nancy Drew games from
      your own copies.</p>
   <nav>
-    <a class="button primary" href="#demos">Play a demo</a>
+    <a class="button primary" href="play/">Play in your browser</a>
+    <a class="button" href="#demos">Play a demo</a>
     <a class="button" href="@RELEASES_URL@">Downloads</a>
     <a class="button" href="editor/">NEO editor</a>
     <a class="button" href="@REPO_URL@">Source code</a>
@@ -24,6 +25,17 @@
 </header>
 
 <main>
+<section id="play">
+  <h2>Play your own games in the browser</h2>
+  <p>Play your own Nancy Drew games in the browser: <a href="play/">open the player</a> and choose a package made
+     with the packager (a <code>.krolpkg</code> file). The packager, on the
+     <a href="@RELEASES_URL@">releases page</a>, turns your installed game or disc into that one file. The package is
+     read from your own computer where it lies, a part at a time, so even a large one opens without waiting for it to
+     load; it is never uploaded.</p>
+  <p class="note">Played with a mouse and keyboard, in the classic view. Saved games are kept in this browser. In
+     Chrome and Edge you can choose a folder of packages instead, and keep the saves beside them.</p>
+</section>
+
 <section id="demos">
   <h2>Play a demo now</h2>
   <p>Three short original mysteries, made to show what the engine does. Each one plays here in your browser:
@@ -76,10 +88,10 @@
   <h2>Downloads</h2>
   <p>Builds for Android, Windows and the browser are on the project's
      <a href="@RELEASES_URL@">releases page on GitHub</a>, with the packaging tool and the demo packages. The
-     player on this site is NEO only: it plays NEO game packages that you choose from your own computer, and nothing
-     else.</p>
+     player on this site is the same browser client, ready to use without a download.</p>
   <ul>
-    <li><a href="play/">Open the browser client</a> and choose a NEO game package (<code>.krolpkg</code>).</li>
+    <li><a href="play/">Open the browser client</a> and choose a game package (<code>.krolpkg</code>) from your own
+        computer.</li>
     <li><a href="editor/">Open the NEO editor</a> to make a game. Its <strong>Play</strong> button hands the game to
         the browser client here.</li>
   </ul>

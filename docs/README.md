@@ -16,7 +16,7 @@ Krolmeister contains none of the games. Everything here starts from a copy you o
 | The Android client | The app: a library of your packages, the games in the classic or the modern view, touch controls | [client-android.md](client-android.md) |
 | The modern view's interface | The roles every game's buttons, dialogs and counters are reported by, for the modern view | [modern-ui-interface.md](modern-ui-interface.md) |
 | The Windows client | One program file: a list of your packages, the games in a window or full screen, keyboard and mouse | [client-windows.md](client-windows.md) |
-| The browser client | A web page that plays a package from your computer, keyboard and mouse | [client-browser.md](client-browser.md) |
+| The browser client | A web page that plays a package from your computer, keyboard and mouse; also on the project's web site, ready to use (its **Play in your browser** link is at the top of the [README](../README.md)) | [client-browser.md](client-browser.md) |
 | NEO and the NEO editor (`krolmeister-neo`) | The engine for new games, the browser editor that makes them, and three demo mysteries | [NEO: new games](#neo-new-games) |
 | Testing tools | The checks and tests anyone can run on their own copy of a game, all worked out from the game's own data | [testing.md](testing.md) |
 
@@ -29,7 +29,9 @@ behavior the engine emulates, in enough detail to understand the project or buil
 
 1. **Get the programs.** The packager (two programs and the supplement `reply-logic.krolsup`) and the clients (the
    Android app, the browser page and the Windows program) are on this repository's Releases page on GitHub, or can be
-   built from source (see [engine.md](engine.md) and [packager.md](packager.md)).
+   built from source (see [engine.md](engine.md) and [packager.md](packager.md)). The browser client can also be used
+   straight from the project's web site, with nothing to download but the packager (see
+   [The web site's player](client-browser.md#the-web-sites-player)).
 2. **Make a package** from your copy with the packager: from an installation (a Steam copy, for example) or from
    the disc images of an older game. See [packager.md](packager.md).
 3. **Open the package in a client.** Each client reads the package where it lies; nothing is uploaded or copied

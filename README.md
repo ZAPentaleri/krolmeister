@@ -6,7 +6,11 @@
 
 ## ⬇️ [Download the latest release](https://github.com/ZAPentaleri/krolmeister/releases/latest)
 
-The Android app, the Windows program, the browser page and the packager are on that page, under **Assets**.
+## ▶️ [Play in your browser](https://zapentaleri.github.io/krolmeister/play/)
+
+The Android app, the Windows program, the browser page and the packager are on the release page, under **Assets**.
+The browser player on the project's web site plays the same packages with nothing to download but the packager: the
+package is read from your own computer, never uploaded.
 
 Krolmeister is an engine for HeR Interactive's Nancy Drew point-and-click adventure games (the titles made before the
 series moved to Unity), written from scratch so that they can be played on Android, on Windows and in a web browser.

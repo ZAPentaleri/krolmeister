@@ -13,9 +13,11 @@
 # krolneo) in build-dirs/web/dist-tests/ (objects in build-dirs/web/build-tests/). Nothing the build makes stays inside
 # the repository folder.
 # With KROL_WEB_SITE=1 (-e KROL_WEB_SITE=1; krolmeister-emu/tools/build_clients.py web-site does this), the player
-# for the project's web site instead: NEO alone, the typefaces fetched by the worker as a game opens, the engine's
-# WebAssembly beside a compressed copy (make_site_player.py), in build-dirs/web/dist-site/ (objects in
-# build-dirs/web/build-site/). KROL_WEB_OUT, when set, names another folder for that build's output.
+# for the project's web site instead: the same engines as the browser client (the original games' packages and NEO
+# games), the typefaces fetched by the worker as a game opens, the engine's WebAssembly beside a compressed copy
+# (make_site_player.py), in build-dirs/web/dist-site/; and within it, in neo/, the NEO player (NEO alone, from which
+# the NEO editor's Export page makes a game's own site). Objects in build-dirs/web/build-site/ and build-site-neo/.
+# KROL_WEB_OUT, when set, names another folder for that build's output.
 # With KROL_WEB_AUTHORING=1 (-e KROL_WEB_AUTHORING=1; krolmeister-emu/tools/build_clients.py web-authoring does this),
 # the authoring build the NEO editor opens instead: NEO alone with its authoring aids (KROL_AUTHORING: the editor's
 # link to the game playing) and the shell's authoring parts (shell_files.py --authoring), in build-dirs/web/
@@ -47,10 +49,18 @@ if [ "${KROL_WEB_AUTHORING:-}" = "1" ]; then
 fi
 if [ "${KROL_WEB_SITE:-}" = "1" ]; then
     SITE_OUT="${KROL_WEB_OUT:-$OUT}"
+    # The NEO player first, in neo/, so that the site's player names it in its list.
+    mkdir -p "$SITE_OUT/build-site-neo"
+    emcmake cmake -S . -B "$SITE_OUT/build-site-neo" -DCMAKE_BUILD_TYPE=Release -DKROL_TEST_TOOLS=OFF -DKROL_EMULATION=OFF -DKROL_NEO=ON \
+        -DKROL_AUTHORING=OFF -DKROL_WEB_FONTS_FETCHED=ON > "$SITE_OUT/build-site-neo/configure.log" 2>&1 \
+        || emcmake cmake -S . -B "$SITE_OUT/build-site-neo" -DCMAKE_BUILD_TYPE=Release -DKROL_TEST_TOOLS=OFF -DKROL_EMULATION=OFF \
+            -DKROL_NEO=ON -DKROL_AUTHORING=OFF -DKROL_WEB_FONTS_FETCHED=ON
+    cmake --build "$SITE_OUT/build-site-neo" -j "${KROL_JOBS:-$(nproc)}" --target krolweb
+    python3 make_site_player.py "$SITE_OUT/build-site-neo" "$SITE_OUT/dist-site/neo" --neo
     mkdir -p "$SITE_OUT/build-site"
-    emcmake cmake -S . -B "$SITE_OUT/build-site" -DCMAKE_BUILD_TYPE=Release -DKROL_TEST_TOOLS=OFF -DKROL_EMULATION=OFF -DKROL_NEO=ON \
+    emcmake cmake -S . -B "$SITE_OUT/build-site" -DCMAKE_BUILD_TYPE=Release -DKROL_TEST_TOOLS=OFF -DKROL_EMULATION=ON -DKROL_NEO=ON \
         -DKROL_AUTHORING=OFF -DKROL_WEB_FONTS_FETCHED=ON > "$SITE_OUT/build-site/configure.log" 2>&1 \
-        || emcmake cmake -S . -B "$SITE_OUT/build-site" -DCMAKE_BUILD_TYPE=Release -DKROL_TEST_TOOLS=OFF -DKROL_EMULATION=OFF \
+        || emcmake cmake -S . -B "$SITE_OUT/build-site" -DCMAKE_BUILD_TYPE=Release -DKROL_TEST_TOOLS=OFF -DKROL_EMULATION=ON \
             -DKROL_NEO=ON -DKROL_AUTHORING=OFF -DKROL_WEB_FONTS_FETCHED=ON
     cmake --build "$SITE_OUT/build-site" -j "${KROL_JOBS:-$(nproc)}" --target krolweb
     python3 make_site_player.py "$SITE_OUT/build-site" "$SITE_OUT/dist-site"

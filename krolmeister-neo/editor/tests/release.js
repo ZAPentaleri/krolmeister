@@ -145,6 +145,14 @@ const site = E.siteMembers(player, new Uint8Array([9]), m2, { "favicon.png": new
 const page = new TextDecoder().decode(site[0][1]);
 ok(site[0][0] === "index.html" && page.includes("<title>Three Rooms</title>") && page.includes('<meta name="krol-game" content="three-rooms.krolpkg">'), "the site's page is the game's own, naming its package");
 ok(site.some(([n]) => n === "three-rooms.krolpkg") && site.some(([n]) => n === "manifest.webmanifest") && !site.some(([n]) => n === "player-files.json"), "the site holds the package and its web manifest, not the player's list");
+const listOf = (o) => new TextEncoder().encode(JSON.stringify(o));
+const sitePlayer = { "index.html": new Uint8Array([1]), "krolweb.wasm": new Uint8Array([2]), "player-files.json": listOf({ flavor: "mono", neo: "neo/" }),
+    "neo/index.html": new Uint8Array([5]), "neo/krolweb.wasm": new Uint8Array([6]), "neo/player-files.json": listOf({ flavor: "neo" }) };
+const taken = E.neoPlayer(sitePlayer);
+ok(taken["krolweb.wasm"][0] === 6 && taken["index.html"][0] === 5 && !taken["neo/index.html"], "the web site's player gives its NEO player for a game's own site");
+let refused = false;
+try { E.neoPlayer({ "player-files.json": listOf({ flavor: "mono" }) }); } catch (e) { refused = true; }
+ok(refused, "a player with no NEO player in it is refused for a game's own site");
 const meta = E.metadataText(m2);
 ok(/Title: Three Rooms/.test(meta) && /Version: 1\.1\.0 \(version code 1001000\)/.test(meta), "the metadata text");
 const table = E.achievementsTable(m2);

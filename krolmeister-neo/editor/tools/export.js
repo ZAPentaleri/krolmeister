@@ -53,8 +53,7 @@ function writeMembers(members, dir) {
     const info = E.appInfo(m);
     if (what === "info") { console.log(JSON.stringify(info)); return; }
     if (what === "site") {
-        const player = readFolder(a, "");
-        if (!player["player-files.json"]) throw new Error(a + " is not the NEO browser client (it has no player-files.json)");
+        const player = E.neoPlayer(readFolder(a, ""));
         const icons = {};
         for (const [file, size] of E.SITE_ICONS) { const bytes = icon(c, size); if (bytes) icons[file] = bytes; }
         const members = E.siteMembers(player, new Uint8Array(fs.readFileSync(pkg)), m, icons);

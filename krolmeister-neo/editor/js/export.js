@@ -354,8 +354,22 @@
             icons: [{ src: "icon-192.png", sizes: "192x192", type: "image/png" }, { src: "icon-512.png", sizes: "512x512", type: "image/png" }] }, null, 2) + "\n";
     };
 
-    // The site's files: [[path, bytes]]. player: { path: bytes } (the browser client's files, as its player-files.json
-    // lists them); icons: { "favicon.png": bytes, ... } (E.SITE_ICONS).
+    // The NEO player's files from a player's folder ({ path: bytes }): the folder itself when its player-files.json is
+    // the NEO player's; the folder its list names ("neo": "neo/") when it is the web site's player, which plays the
+    // original games' packages too.
+    E.neoPlayer = function (folder) {
+        if (!folder["player-files.json"]) throw new Error("that folder is not the browser client for a web site (it has no player-files.json)");
+        const list = JSON.parse(new TextDecoder().decode(folder["player-files.json"]));
+        if (list.flavor === "neo") return folder;
+        if (!list.neo) throw new Error("that folder holds no NEO browser client");
+        const out = {};
+        for (const p of Object.keys(folder)) if (p.startsWith(list.neo)) out[p.slice(list.neo.length)] = folder[p];
+        if (!out["player-files.json"]) throw new Error("the NEO browser client is missing from that folder (" + list.neo + ")");
+        return E.neoPlayer(out);
+    };
+
+    // The site's files: [[path, bytes]]. player: { path: bytes } (the NEO browser client's files, as its
+    // player-files.json lists them); icons: { "favicon.png": bytes, ... } (E.SITE_ICONS).
     E.siteMembers = function (player, packageBytes, m, icons) {
         const info = E.appInfo(m);
         const packageName = (m.id || "game") + ".krolpkg";

@@ -38,8 +38,9 @@ Clients:
             (krolmeister-engine/tools/neo_export.py android)
   web       the browser client, by the Emscripten container: builds/web/Krolmeister-X.Y.Z-web.html (the
             one-file page) and builds/web/Krolmeister-X.Y.Z-web/ (the page as separate files, for serving)
-  web-site  the player for the project's web site (NEO alone, typefaces fetched as a game opens, compressed
-            WebAssembly; platforms/web/make_site_player.py), by the Emscripten container:
+  web-site  the player for the project's web site (the browser client's engines, typefaces fetched as a game
+            opens, compressed WebAssembly; platforms/web/make_site_player.py), with the NEO player (NEO alone, for the
+            NEO editor's Export page) in its folder neo/, by the Emscripten container:
             builds/web-site/Krolmeister-X.Y.Z-web-site/ (a folder, for the site's play/ folder)
   web-authoring
             the authoring player the NEO editor opens (NEO alone, with KROL_AUTHORING: the editor's link to the
@@ -54,7 +55,8 @@ Clients:
 
 Every client for players built (and a trial Windows or Android build) is then checked to hold nothing of the
 authoring aids (tools/check_no_authoring.py); an authoring build is checked to hold them. Every NEO build (android-neo,
-windows-neo, web-site) is checked to hold NEO and nothing of the emulation engines (tools/check_flavors.py).
+windows-neo, and web-site's neo/) is checked to hold NEO and nothing of the emulation engines, and web-site's own
+player to hold both (tools/check_flavors.py).
 
 To make a minor step (a game fully playable): set minor in version.properties and patch
 to -1, so that the next build is X.Y.0.
@@ -213,12 +215,13 @@ def check_authoring(paths, authoring=False):
     return subprocess.run([sys.executable, tool] + (["--authoring"] if authoring else []) + list(paths)).returncode == 0
 
 
-def check_flavors(paths):
-    """Whether NEO builds hold NEO and nothing of the emulation engines: tools/check_flavors.py."""
+def check_flavors(paths, kind="--neo"):
+    """Whether builds hold the engines of their flavor (NEO builds NEO and nothing of the emulation engines; with
+    `kind` "--mono", both): tools/check_flavors.py."""
     if not paths:
         return True
     tool = os.path.join(TOP, "tools", "check_flavors.py")
-    return subprocess.run([sys.executable, tool, "--neo"] + list(paths)).returncode == 0
+    return subprocess.run([sys.executable, tool, kind] + list(paths)).returncode == 0
 
 
 def build_windows(version, scratch=None, neo=False):
@@ -334,9 +337,13 @@ def main(argv):
     if not check_authoring(players) or not check_authoring(authors, authoring=True):
         print("THE AUTHORING CHECK FAILED for a build above.")
         return 4
-    # (A NEO build holds NEO and nothing of the emulation engines.)
-    if not check_flavors([p for p in players if any(os.path.basename(p).startswith("Krolmeister-") and
-                                                    ("-%s" % c) in os.path.basename(p) for c in NEO_CLIENTS)]):
+    # (A NEO build holds NEO and nothing of the emulation engines; the web site's player holds both, and its NEO player
+    # in neo/ NEO alone.)
+    neo_builds = [p for p in players if any(os.path.basename(p).startswith("Krolmeister-") and
+                                            ("-%s" % c) in os.path.basename(p) for c in NEO_CLIENTS)]
+    site = [p for p in neo_builds if os.path.basename(p).endswith("-web-site")]
+    neo_builds = [os.path.join(p, "neo") if p in site else p for p in neo_builds]
+    if not check_flavors(neo_builds) or not check_flavors([os.path.join(p, "krolweb.wasm") for p in site], "--mono"):
         print("THE FLAVOR CHECK FAILED for a build above.")
         return 5
     # (Every build is checked for British spelling in what it holds: the readable text inside each client built now,

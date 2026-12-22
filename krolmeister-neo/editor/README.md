@@ -654,7 +654,8 @@ medal is drawn without one), whether it is hidden until earned, and how it is ea
   refused with a notice that says why.
 - **Web site**: a ZIP of the browser client (NEO alone) and the game, opening straight into it, for any static host or
   for itch.io as an HTML game. The player's files come from the player page when it lists them
-  (`player-files.json`, written by the web-site build), or from its folder.
+  (`player-files.json`, written by the web-site build), or from its folder. The web site's player plays the original
+  games' packages too; its list names the NEO player beside it (`neo/`), which is the one taken.
 - **Windows**: a ZIP of a folder holding the Windows client (a NEO build, `Krolmeister-X.Y.Z-windows-neo.exe`,
   chosen here) named for the game, with its icon and version put in, and the package beside it of the same name.
   Started, it goes straight into the game, under its title; its settings and saves are its own

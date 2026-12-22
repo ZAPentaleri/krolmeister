@@ -59,6 +59,9 @@ function Methods:Reset(config)
     r.krolUnplayed, r.krolUnplayedHeld, r.krolEndsAtStart = nil, nil, nil
     r.ranOnce = false
     if r.kind == "Timer" then KrolBoot.timerReset(self, config) end
+    -- (Games 26 to 32: a talking sheet's reset loads the sheet it names at once, at its first frame; one held straight
+    -- after, as a conversation's fidget holds its first picture between lines, shows that frame.)
+    if r.kind == "Xsheet" and krol.feature.sheetLoadsAtReset then KrolBoot.loadSheet(r) end
 end
 
 -- A movie or a strip of frames can be held where it is and let go on again. (The game's scrolling script holds

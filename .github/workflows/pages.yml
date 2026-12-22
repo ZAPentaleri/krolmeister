@@ -1,6 +1,6 @@
 # Part of the Krolmeister Project (2019-2026).
 # The project's web site on GitHub Pages: on each push to main (or when run by hand), builds the site's browser client
-# (NEO only) in the Emscripten container, assembles the site (site/assemble.py: the front page, the player, the NEO
+# (the original games' packages and NEO games; with the NEO player for the editor's Export) in the Emscripten container, assembles the site (site/assemble.py: the front page, the player, the NEO
 # editor and the NEO demos) and publishes it. Pages must be set to "GitHub Actions" as its source.
 name: Pages
 
@@ -21,7 +21,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       # (The repository in a folder named krolmeister, as the build scripts expect: the workspace above it gets
       # build-dirs/.)

@@ -1,17 +1,25 @@
 """Part of the Krolmeister Project (2019-2026).
 
-Makes the player for the project's web site from its build (build-in-container.sh with KROL_WEB_SITE=1): NEO alone,
-lighter to load than the browser client.
+Makes a player for the project's web site from its build (build-in-container.sh with KROL_WEB_SITE=1), lighter to
+load than the browser client, in one of two flavors:
 
-- The page, its worker and the engine as in the browser client, the page marked as the NEO player (the emulators'
-  settings left out).
-- No data file: the worker fetches the typefaces NEO's interface draws in (Arimo, regular and bold) as the first game
-  opens, with their license beside them.
+- mono: the site's player (play/), the same engines as the browser client (the original games' packages and NEO
+  games), every typeface the engine draws in fetched as the first game opens.
+- neo: NEO alone, the page marked as the NEO player (the emulators' settings left out), only the typefaces NEO's
+  interface draws in (Arimo, regular and bold) fetched. The NEO editor's Export page makes a game's own site from it.
+
+In both:
+
+- The page, its worker and the engine as in the browser client.
+- No data file: the worker fetches the typefaces as the first game opens, with their licenses beside them.
 - The engine's WebAssembly and the typefaces each beside a gzip copy (NAME.gz), which the worker fetches and unpacks
   where the browser can; the plain file otherwise.
-- player-files.json, the list of its files, from which the NEO editor's Export page makes a game's own site.
+- player-files.json, the list of its files, from which the NEO editor's Export page makes a game's own site. A mono
+  player's list names the NEO player in its folder neo/ ("neo": "neo/"), made first, which the Export page takes
+  instead; its own files are listed without it.
 
-    python make_site_player.py BUILD OUT     (BUILD: the CMake build folder holding krolweb.js and krolweb.wasm)
+    python make_site_player.py BUILD OUT [--neo]    (BUILD: the CMake build folder holding krolweb.js and krolweb.wasm;
+                                                     mono unless --neo)
 """
 import gzip
 import json
@@ -29,6 +37,8 @@ FONTS_TABLE = os.path.normpath(os.path.join(HERE, "..", "..", "..", "krolmeister
                                             "fonts.h"))
 # The kinds of typeface NEO's interface draws its text in (the NEO runtime's R.text: regular or bold).
 NEO_KINDS = ("arial", "arial-bold")
+# The folder of a mono player that holds the NEO player.
+NEO_FOLDER = "neo"
 LICENSE_NAMES = ("OFL.txt", "LICENSE", "GUST-FONT-LICENSE.txt")
 
 
@@ -51,6 +61,8 @@ def packed_copy(path):
 
 
 def main(argv):
+    neo = "--neo" in argv
+    argv = [a for a in argv if a != "--neo"]
     if len(argv) != 2:
         print(__doc__)
         return 2
@@ -60,9 +72,12 @@ def main(argv):
         shutil.copyfile(os.path.join(build, name), os.path.join(out, name))
     packed_copy(os.path.join(out, "krolweb.wasm"))
 
-    # The typefaces of the kinds NEO draws in, by the table the engine uses, each with its folder's license.
+    # The typefaces (NEO: the kinds it draws in; mono: every one), by the table the engine uses, each with its
+    # folder's license.
     table = dict(re.findall(r'\{"([a-z\-]+)", "([^"]+)", [0-9.]+\}', read(FONTS_TABLE)))
-    faces = [table[kind] for kind in NEO_KINDS]
+    faces = [table[kind] for kind in NEO_KINDS] if neo else sorted(set(table.values()))
+    if not faces:
+        raise SystemExit("no typefaces read from " + FONTS_TABLE)
     for face in faces:
         into = os.path.join(out, "fonts", os.path.dirname(face))
         os.makedirs(into, exist_ok=True)
@@ -73,11 +88,13 @@ def main(argv):
             if os.path.isfile(source):
                 shutil.copyfile(source, os.path.join(into, license_name))
 
-    # The page, marked as the NEO player, with the version the build was given.
+    # The page, with the version the build was given; a NEO player's marked as such.
     html = shell_text("index.html").replace("@KROL_VERSION@", os.environ.get("KROL_VERSION", "(not numbered)"))
     if '<html lang="en">' not in html:
         raise SystemExit("index.html has no <html lang=\"en\"> to mark")
-    write(os.path.join(out, "index.html"), html.replace('<html lang="en">', '<html lang="en" class="neo">', 1))
+    if neo:
+        html = html.replace('<html lang="en">', '<html lang="en" class="neo">', 1)
+    write(os.path.join(out, "index.html"), html)
     for name in ("page.js", "saves.js"):
         write(os.path.join(out, name), shell_text(name))
     fetch = {"wasm": "krolweb.wasm", "fonts": faces}
@@ -89,13 +106,22 @@ def main(argv):
     write(os.path.join(out, "worker.js"), worker)
 
     # (The list of the player's files, for the NEO editor's Export page, which fetches them to make a game's own site.)
-    listed = sorted(os.path.relpath(os.path.join(here, n), out).replace(os.sep, "/") for here, _, names in os.walk(out)
-                    for n in names if n != "player-files.json")
-    write(os.path.join(out, "player-files.json"), json.dumps({"krolmeister": "player-files", "flavor": "neo",
-                                                              "version": os.environ.get("KROL_VERSION", ""),
-                                                              "files": listed}, indent=1) + "\n")
+    # (A mono player's list leaves out its NEO player's folder, and names it when it is there.)
+    listed = []
+    for here, dirs, names in os.walk(out):
+        if not neo and here == out:
+            dirs[:] = [d for d in dirs if d != NEO_FOLDER]
+        listed += [os.path.relpath(os.path.join(here, n), out).replace(os.sep, "/") for n in names
+                   if n != "player-files.json"]
+    files = {"krolmeister": "player-files", "flavor": "neo" if neo else "mono",
+             "version": os.environ.get("KROL_VERSION", "")}
+    if not neo and os.path.isfile(os.path.join(out, NEO_FOLDER, "player-files.json")):
+        files["neo"] = NEO_FOLDER + "/"
+    files["files"] = sorted(listed)
+    write(os.path.join(out, "player-files.json"), json.dumps(files, indent=1) + "\n")
     total = sum(os.path.getsize(os.path.join(here, n)) for here, _, names in os.walk(out) for n in names)
-    print("made the site's player in %s (%.1f MB with the gzip copies)" % (out, total / 1e6))
+    print("made the site's %s player in %s (%.1f MB with the gzip copies, any player within it included)"
+          % ("NEO" if neo else "mono", out, total / 1e6))
     return 0
 
 

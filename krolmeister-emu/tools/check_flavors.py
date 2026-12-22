@@ -8,7 +8,8 @@ NEO's runtime (in the engine as text) and its messages; in an Android native lib
 games (the modern view, the package browser) is searched for too; a debug build is not shrunk and keeps that code
 unreached, so only its engines are searched.
 
-    python tools/check_flavors.py                    (the latest NEO builds: android-neo, windows-neo, web-site)
+    python tools/check_flavors.py                    (the latest NEO builds: android-neo, windows-neo, and the NEO
+                                                      player in web-site's neo/)
     python tools/check_flavors.py --neo PATH...      (NEO builds: no emulation, all of NEO found)
     python tools/check_flavors.py --emu PATH...      (EMU builds: no NEO, all of the emulation engines found)
     python tools/check_flavors.py --mono PATH...     (MONO builds: both found, which shows that the search finds what
@@ -77,7 +78,8 @@ def found_in(path, marks):
 def latest_neo():
     sys.path.insert(0, os.path.join(TOP, "tools"))
     import build_clients  # noqa: E402
-    return [p for p in (build_clients.latest(c) for c in NEO_CLIENTS) if p]
+    paths = [p for p in (build_clients.latest(c) for c in NEO_CLIENTS) if p]
+    return [os.path.join(p, "neo") if p.endswith("-web-site") else p for p in paths]
 
 
 def check(path, kind):

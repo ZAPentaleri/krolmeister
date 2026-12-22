@@ -100,7 +100,7 @@ built only by `krolmeister-emu/tools/build_clients.py`, which raises the number 
 | `android` | Gradle in `krolmeister-emu/platforms/android` (Android SDK 37, NDK r30, CMake 4.1.2; Java 17) | `../builds/android/Krolmeister-X.Y.Z-android.apk` (signed release, arm64-v8a; Android 9 and later); with `--android-debug` also `Krolmeister-X.Y.Z-android-debug.apk` (tests only) |
 | `android-neo` | as `android`, in the NEO flavor (`-PkrolFlavor=NEO`) | `../builds/android-neo/Krolmeister-X.Y.Z-android-neo.apk`, the Android app for NEO games alone |
 | `web` | the `emscripten/emsdk:6.0.12` container (`krolmeister-emu/platforms/web/build-in-container.sh`) | `../builds/web/Krolmeister-X.Y.Z-web.html`, one file, and the same as separate files |
-| `web-site` | the same container | `../builds/web-site/Krolmeister-X.Y.Z-web-site/`, the player of the project's web site (NEO alone) |
+| `web-site` | the same container | `../builds/web-site/Krolmeister-X.Y.Z-web-site/`, the player of the project's web site (the browser client's engines; the NEO player, NEO alone, in its `neo/`) |
 | `web-authoring` | the same container | `../builds/web-authoring/Krolmeister-X.Y.Z-web-authoring/`, the player the NEO editor opens (never a player release) |
 | `windows` | Visual Studio Build Tools 2022 (`krolmeister-emu/platforms/windows/build.cmd`) | `../builds/windows/Krolmeister-X.Y.Z-windows.exe`, one program |
 | `windows-neo` | the same, in the NEO flavor | `../builds/windows-neo/Krolmeister-X.Y.Z-windows-neo.exe`, the Windows player for NEO games alone |

@@ -2602,6 +2602,7 @@
     "runClockSeconds",
     "screenWide",
     "screenshotNamesAbsent",
+    "sheetLoadsAtReset",
     "shownFrameHeld",
     "singlePrecisionParts",
     "soundUnplayedEndsByUpdate",

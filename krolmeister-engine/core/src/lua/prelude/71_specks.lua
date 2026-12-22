@@ -451,77 +451,118 @@ local function stepSpecks(u, r, seconds)
             if st.krolKind == "Path" then st.from = st.position end
         end
     end
-    local kept = {}
+    -- What each stage does to a living speck this step, settled once for the step: the stages and their numbers
+    -- stay as they are while the specks are worked. Each entry is a kind of work and its stage's numbers, in the
+    -- stages' order.
+    local work, works = {}, 0
+    local atMaking = krol.feature.speckStagesAtMaking
+    for _, st in ipairs(r.stageList) do
+        local kind = st.krolKind
+        local entry
+        if ring and takesInit[kind] then
+            -- (these act only as a speck is made, or on the slots: see above)
+        elseif atMaking and (kind == "Rotate" or kind == "RadialForce" or kind == "ScaleFade" or kind == "Fade") then
+            entry = { "made", st }
+        elseif atMaking and stagesAtMaking.made[kind] then
+            -- (games 26 to 32: these act only as a speck is made: see `stagesAtMaking`)
+        elseif not stageInit(st) then
+            if kind == "Force" and st.vector and ringWithForces then
+                entry = { "pull", st.vector.x * seconds, st.vector.y * seconds, (st.vector.z or 0) * seconds }
+            elseif kind == "Force" and st.vector then
+                entry = { "push", st.vector.x * seconds, st.vector.y * seconds, (st.vector.z or 0) * seconds }
+            elseif kind == "Force" and ringWithForces then
+                -- (Games 22 to 25 and 01R, as game 22 does: a force given no vector adds (0, -1, 0) to the speck's
+                -- acceleration each step, not scaled as a vector given is (by one over 900, a thirtieth of a
+                -- second squared): so -900 a second squared here.)
+                entry = { "fall", 900 * seconds }
+            elseif kind == "Position" then
+                entry = { "place", st }
+            elseif kind == "PlaneCollision" and krol.feature.speckPlaneCollision then
+                entry = { "plane", st }
+            elseif kind == "Drag" then
+                entry = { "drag", tonumber(st.factor) or 1 }
+            elseif kind == "Turbulence" then
+                entry = { "stir", (tonumber(st.factor) or 0) * seconds }
+            elseif kind == "Fade" then
+                if krol.feature.speckFadeUnscaled then
+                    -- (Game 22: its Fade holds only `in`, `start` (0) and `duration` (1).
+                    -- With s the speck's share of its life less `start`, over `duration`, and only while s lies
+                    -- within 0 to 1, the alpha is set to 255 s rounded with `in`, else 255 - 255 s rounded: not
+                    -- scaled by the alpha the speck was made with; outside 0 to 1 it is left as it is.)
+                    entry = { "fadeWhole", tonumber(st.start) or 0, tonumber(st.duration) or 1, st["in"] == true or st["in"] == "true" }
+                else
+                    entry = { "fade", tonumber(st.start) or 0, math.max(1e-6, tonumber(st.duration) or 1), tonumber(st.alpha1) or 255,
+                              tonumber(st.alpha2) or 0 }
+                end
+            end
+        end
+        if entry then
+            works = works + 1
+            work[works] = entry
+        end
+    end
+    local max, min, floor = math.max, math.min, math.floor
+    local clock, systemLife = r.clock, tonumber(r.life)
+    local stepBehind = krol.feature.speckLifeStepBehind
+    local planeCollide, speckPlace, stepMade = KrolBoot.planeCollide, KrolBoot.speckPlace, stagesAtMaking.step
+    local kept, keptCount = {}, 0
     -- (Games 22 to 25 and 01R, as game 25 does: specks go first in, first out: while the oldest are past the
     -- system's life they are dropped and the ring's first slot moves on; a speck behind a living one stays.)
     local dropping, dropped = ring, 0
-    for _, p in ipairs(r.particles) do
-        local lived = (r.clock - p.born) / math.max(1e-6, p.life)
+    local list = r.particles
+    for i = 1, #list do
+        local p = list[i]
+        local lived = (clock - p.born) / max(1e-6, p.life)
         -- (Games 26 to 32: the share its own first stage keeps, one step behind; see `stagesAtMaking`.)
-        if krol.feature.speckLifeStepBehind then lived =(r.clock - p.born - seconds) / math.max(1e-6, p.life) end
-        if dropping and r.clock - p.born >= (tonumber(r.life) or p.life) then
+        if stepBehind then lived = (clock - p.born - seconds) / max(1e-6, p.life) end
+        if dropping and clock - p.born >= (systemLife or p.life) then
             dropped = dropped + 1
             lived = nil
         else
             dropping = false
         end
-        -- (Games 22 to 25 and 01R, as game 25 does: a stage of the system's own, before the script's, sets every
-        -- speck's acceleration to zero each step; a Force adds to it, and the move adds it to the speed.)
-        if ring and lived then p.ax, p.ay, p.az = 0, 0, 0 end
-        for _, st in ipairs(lived and r.stageList or {}) do
-            local kind = st.krolKind
-            if ring and takesInit[kind] then
-                -- (these act only as a speck is made, or on the slots: see above)
-            elseif krol.feature.speckStagesAtMaking and (kind == "Rotate" or kind == "RadialForce" or kind == "ScaleFade" or kind == "Fade") then
-                stagesAtMaking.step(st, p, lived, seconds, chance)
-            elseif krol.feature.speckStagesAtMaking and stagesAtMaking.made[kind] then
-                -- (games 26 to 32: these act only as a speck is made: see `stagesAtMaking`)
-            elseif not stageInit(st) then
-                if kind == "Force" and st.vector and ringWithForces then
-                    p.ax, p.ay, p.az = p.ax + st.vector.x * seconds, p.ay + st.vector.y * seconds, p.az + (st.vector.z or 0) * seconds
-                elseif kind == "Force" and st.vector then
-                    p.vx, p.vy, p.vz = p.vx + st.vector.x * seconds, p.vy + st.vector.y * seconds, p.vz + (st.vector.z or 0) * seconds
-                elseif kind == "Force" and ringWithForces then
-                    -- (Games 22 to 25 and 01R, as game 22 does: a force given no vector adds (0, -1, 0) to the speck's
-                    -- acceleration each step, not scaled as a vector given is (by one over 900, a thirtieth of a
-                    -- second squared): so -900 a second squared here.)
-                    p.ay = p.ay - 900 * seconds
-                elseif kind == "Position" then
-                    KrolBoot.speckPlace(p, st, rnd)
-                elseif kind == "PlaneCollision" and krol.feature.speckPlaneCollision then
-                    KrolBoot.planeCollide(p, st)
-                elseif kind == "Drag" then
-                    local f = tonumber(st.factor) or 1
-                    p.vx, p.vy, p.vz = p.vx * f, p.vy * f, p.vz * f
-                elseif kind == "Turbulence" then
-                    local f = (tonumber(st.factor) or 0) * seconds
+        if lived then
+            -- (Games 22 to 25 and 01R, as game 25 does: a stage of the system's own, before the script's, sets every
+            -- speck's acceleration to zero each step; a Force adds to it, and the move adds it to the speed.)
+            if ring then p.ax, p.ay, p.az = 0, 0, 0 end
+            for j = 1, works do
+                local w = work[j]
+                local what = w[1]
+                if what == "fade" then
+                    local k = max(0, min(1, (lived - w[2]) / w[3]))
+                    local a1 = w[4]
+                    p.a = p.a0 * (a1 + (w[5] - a1) * k) / 255
+                elseif what == "stir" then
+                    local f = w[2]
                     p.vx, p.vy, p.vz = p.vx * (1 + f * (chance() * 2 - 1)), p.vy * (1 + f * (chance() * 2 - 1)), p.vz * (1 + f * (chance() * 2 - 1))
-                elseif kind == "Fade" then
-                    if krol.feature.speckFadeUnscaled then
-                        -- (Game 22: its Fade holds only `in`, `start` (0) and `duration` (1).
-                        -- With s the speck's share of its life less `start`, over `duration`, and only while s lies
-                        -- within 0 to 1, the alpha is set to 255 s rounded with `in`, else 255 - 255 s rounded: not
-                        -- scaled by the alpha the speck was made with; outside 0 to 1 it is left as it is.)
-                        local s = (lived - (tonumber(st.start) or 0)) / (tonumber(st.duration) or 1)
-                        if s >= 0 and s <= 1 then
-                            local rising = st["in"] == true or st["in"] == "true"
-                            p.a = math.floor((rising and 255 * s or 255 - 255 * s) + 0.5)
-                        end
-                    else
-                        local start, length = tonumber(st.start) or 0, math.max(1e-6, tonumber(st.duration) or 1)
-                        local k = math.max(0, math.min(1, (lived - start) / length))
-                        local a1, a2 = tonumber(st.alpha1) or 255, tonumber(st.alpha2) or 0
-                        p.a = p.a0 * (a1 + (a2 - a1) * k) / 255
-                    end
+                elseif what == "drag" then
+                    local f = w[2]
+                    p.vx, p.vy, p.vz = p.vx * f, p.vy * f, p.vz * f
+                elseif what == "pull" then
+                    p.ax, p.ay, p.az = p.ax + w[2], p.ay + w[3], p.az + w[4]
+                elseif what == "push" then
+                    p.vx, p.vy, p.vz = p.vx + w[2], p.vy + w[3], p.vz + w[4]
+                elseif what == "fall" then
+                    p.ay = p.ay - w[2]
+                elseif what == "made" then
+                    stepMade(w[2], p, lived, seconds, chance)
+                elseif what == "place" then
+                    speckPlace(p, w[2], rnd)
+                elseif what == "plane" then
+                    planeCollide(p, w[2])
+                elseif what == "fadeWhole" then
+                    local s = (lived - w[2]) / w[3]
+                    if s >= 0 and s <= 1 then p.a = floor((w[4] and 255 * s or 255 - 255 * s) + 0.5) end
                 end
             end
-        end
-        if lived then
             if ring then p.vx, p.vy, p.vz = p.vx + p.ax, p.vy + p.ay, p.vz + p.az end
             p.x, p.y, p.z = p.x + p.vx * seconds, p.y + p.vy * seconds, p.z + p.vz * seconds
             -- (Games 22 to 25, 32 and 01R: a speck lives out its life whatever its opacity, game 32's own Fade setting
             -- that from 0.)
-            if ring or (lived < 1 and p.a > 0) then kept[#kept + 1] = p end
+            if ring or (lived < 1 and p.a > 0) then
+                keptCount = keptCount + 1
+                kept[keptCount] = p
+            end
         end
     end
     if ring then

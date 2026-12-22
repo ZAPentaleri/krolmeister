@@ -3,8 +3,9 @@
 Assembles the project's web site into a folder, ready for GitHub Pages:
 
     /                 the front page (site/index.html, site/site.css), the repository's addresses filled in
-    play/             the browser client for the site (NEO only; krolmeister-emu/tools/build_clients.py web-site, or
-                      build-in-container.sh with KROL_WEB_SITE=1)
+    play/             the browser client for the site, which plays the original games' packages chosen from the
+                      visitor's own computer and NEO games, with the NEO player for the editor's Export in play/neo/
+                      (krolmeister-emu/tools/build_clients.py web-site, or build-in-container.sh with KROL_WEB_SITE=1)
     editor/           the NEO editor (krolmeister-neo/editor, its tests left out), its Play pointed at play/
     demos/            the NEO demos (krolmeister-neo/demos), each packed from its folder, and their icons
     LICENSE.txt, THIRD_PARTY_NOTICES.txt, licenses/   the license and the third-party parts' license texts
@@ -103,8 +104,11 @@ def player(out, folder):
     missing = [n for n in PLAYER_FILES if not os.path.isfile(os.path.join(folder, n))]
     if missing:
         raise SystemExit("the player in %s lacks %s" % (folder, ", ".join(missing)))
-    if "var KROL_FETCH" not in read(os.path.join(folder, "worker.js")):
-        print("note: %s is not the site's player (NEO only): build it with build_clients.py web-site" % folder)
+    listed = os.path.join(folder, "player-files.json")
+    if "var KROL_FETCH" not in read(os.path.join(folder, "worker.js")) or not os.path.isfile(listed) or \
+            json.loads(read(listed)).get("neo") != "neo/":
+        print("note: %s is not the site's player (with its NEO player in neo/): build it with build_clients.py "
+              "web-site" % folder)
     copy_tree(folder, os.path.join(out, "play"))
 
 

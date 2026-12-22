@@ -137,8 +137,13 @@
         const playerFolder = h("input", { type: "file", webkitdirectory: true, multiple: true, hidden: true });
         const exeInput = h("input", { type: "file", accept: ".exe", hidden: true });
         async function playerFromAddress() {
-            const base = new URL(".", root.NeoPlay.playerUrl()).href;
-            const list = await (await fetch(base + "player-files.json")).json();
+            let base = new URL(".", root.NeoPlay.playerUrl()).href;
+            let list = await (await fetch(base + "player-files.json")).json();
+            // (The web site's player plays the original games' packages too: its list names the NEO player beside it.)
+            if (list.flavor !== "neo" && list.neo) {
+                base = new URL(list.neo, base).href;
+                list = await (await fetch(base + "player-files.json")).json();
+            }
             if (list.flavor !== "neo") throw new Error("the player at " + base + " is not the NEO browser client");
             const out = {};
             for (const f of list.files) {
@@ -160,8 +165,7 @@
             const out = {};
             for (const f of playerFolder.files) out[f.webkitRelativePath.split("/").slice(1).join("/")] = new Uint8Array(await f.arrayBuffer());
             playerFolder.value = "";
-            if (!out["player-files.json"]) throw new Error("that folder is not the NEO browser client (it has no player-files.json)");
-            await siteZip(out);
+            await siteZip(E.neoPlayer(out));
         }));
         exeInput.addEventListener("change", () => busy("The Windows program", async () => {
             const file = exeInput.files[0];

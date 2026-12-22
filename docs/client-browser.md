@@ -85,11 +85,21 @@ opens by default. It is for making games, never a release for players: no build 
 
 ## The web site's player
 
-The project's web site carries a lighter build of the page: NEO only, for the demos and the NEO editor's **Play**.
-It has no data file: the typefaces NEO draws in (Arimo, regular and bold) are fetched as the first game opens, and
-the engine and the typefaces are fetched from gzip copies where the browser can unpack them. Build it with
+The project's web site carries the same page, in its folder `play/` (the **Play in your browser** link at the top of
+the [README](../README.md)): it plays every package
+the downloaded page plays, chosen from your own computer, as well as the demos and the NEO editor's **Play**. The
+package is read where it lies, as with the downloaded page: the browser reads only the parts of the file the game
+asks for, so a package of 1 GB or more is neither copied into memory nor uploaded. Saves are kept by the browser for
+the site, as above.
+
+It is a lighter build to load: it has no data file. The typefaces the games draw in are fetched as the first game
+opens, and the engine and the typefaces are fetched from gzip copies where the browser can unpack them. Build it with
 `python krolmeister-emu/tools/build_clients.py web-site`. A package can also be opened by its address,
-`?package=ADDRESS`, but only from the page's own server.
+`?package=ADDRESS`, but only from the page's own server; such a package is fetched whole, so the address is for small
+packages like the demos.
+
+In its folder `neo/` is the NEO player, the same page with NEO alone, from which the NEO editor's **Export** makes a
+game's own site.
 
 The site itself is in `site/`: `python site/preview.py` assembles it (front page, player, editor, demos) and serves
 it at `http://127.0.0.1:8770/`; `.github/workflows/pages.yml` builds and publishes it on each push to `main`.
