@@ -1,7 +1,7 @@
 # The browser client
 
 How to use the browser client, a web page that plays a package from your computer, and the other builds of the page. The
-page is `Krolmeister-0.35.13-web.html`, from this repository's Releases page on GitHub (built from source, it is in
+page is `Krolmeister-0.35.14-web.html`, from this repository's Releases page on GitHub (built from source, it is in
 `builds/web/`; see [engine.md](engine.md)). It is one file, about 12 MB, with the engine inside it, and it works opened
 straight from the disk, with no server. The package is read where it lies; nothing is uploaded and nothing is sent
 anywhere.

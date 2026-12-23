@@ -1762,7 +1762,11 @@ private:
     }
     int32_t pointerPlayLook_ = -1;  // (game V01, games 1 and 2) the look beyond plain and lit (2
                                   // turning, 3 moving on), or -1
-    bool itemOverExit_ = false;  // (games 1 and 2) the last frame's mark: an item in hand over a place that moves on
+    bool itemOverExit_ = false;  // (games 1 to 9) the last frame's mark: an item in hand over a place that moves on
+    // (Games 4 to 9: the mark leaves the edges and the side strips as they are, so they show the turning pointer and
+    // turn the view with an item in hand as ever; games 1 to 3: while it stands they ask no way, see choosePointerKind.)
+    bool itemMarkKeepsEdges() const { return pointerTypeTable() && !exitsShowKind3_; }
+    bool itemMarkTakesEdges() const { return itemOverExit_ && !itemMarkKeepsEdges(); }
     void loadPointers(const Bytes& table);
     void loadScreens(const std::vector<Chunk>& chunks);
     void loadNotebook(const std::vector<Chunk>& chunks);

@@ -38,14 +38,14 @@ feature a game maker would expect, and its package format, editor and engine int
 
 ## State of the project
 
-This is version 0.35.13; the first public release was 0.35.2. Every client carries the same version number. Each game's
+This is version 0.35.14; the first public release was 0.35.2. Every client carries the same version number. Each game's
 state of play is listed in the Games table of [krolmeister-engine/README.md](krolmeister-engine/README.md#games).
 
 The games run on two engines: **Sikes**, the chunk engine, for the games whose logic is in chunk scripts (Secrets Can
 Kill to The Phantom of Venice), and **Christensen**, the scripted engine, for the games whose logic is in Lua scripts
 (the Dossier games, Secrets Can Kill Remastered, and The Haunting of Castle Malloy to Sea of Darkness). What differs
-from one game to another within an engine is listed in the game's package as named features; see
-[docs/engine-families.md](docs/engine-families.md).
+from one game to another within an engine is listed as named features in a table built into the engine
+(`krolmeister-engine/core/data/game-features.json`); see [docs/engine-families.md](docs/engine-families.md).
 
 Every game in the Games table is nominally supported, and every one has been played from a new game to the credits by
 the project's self-play tools, every puzzle solved by play. The table says which of those runs were replayed the same
@@ -64,8 +64,8 @@ The clients:
 - **The browser client**: one web page, opened from the disk or served locally, keyboard and mouse, the classic view.
 
 **On a Mac**, play in the browser: the [browser player](https://zapentaleri.github.io/krolmeister/play/) on the
-project's web site, or the browser page from a release. The packager is a Windows program, so make the package on a
-Windows PC. A native Mac client is planned for later review
+project's web site, or the browser page from a release. The packager runs on Windows and Linux, so make the package
+on one of those. A native Mac client is planned for later review
 ([issue #94](https://github.com/ZAPentaleri/krolmeister/issues/94)).
 
 The Dossier games are played in the classic view only, in every client.
@@ -75,7 +75,7 @@ The Dossier games are played in the classic view only, in every client.
 | Folder | What it is |
 |---|---|
 | `krolmeister-extract/` | A Python library that reads and rewrites the games' data files, byte for byte |
-| `krolmeister-package/` | The packager: a Windows tool that finds an installed game, or reads its disc image, and makes a package from it |
+| `krolmeister-package/` | The packager: a Windows and Linux tool that finds an installed game, or reads its disc image, and makes a package from it |
 | `krolmeister-engine/` | The engine: a portable C++ core, its command-line test tools, the tests and the engine's own docs |
 | `krolmeister-emu/` | The emulators: the clients for each platform (Android, Windows, Linux, the browser) and their build scripts |
 | `krolmeister-neo/` | NEO, for new games: the NEO editor and the three demo games |

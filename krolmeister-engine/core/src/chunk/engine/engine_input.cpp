@@ -813,10 +813,10 @@ void Engine::handlePointer(uint32_t deltaMs) {
     // (Games 1 to 9, game V01: the edges turn nothing while an arrow key's word is set;
     // games 1 to 15 nor while the movement setting is off; the
     // pointer there is then over the scene as anywhere else.)
-    // (Games 1 and 2: nor while the pointer's mark of an item in hand over a place that moves
-    // on stands, see Engine::choosePointerKind.)
+    // (Games 1 to 3: nor while the pointer's mark of an item in hand over a place that moves
+    // on stands; games 4 to 9 turn as ever with it, see Engine::choosePointerKind.)
     const bool edgesOff = arrowKeyWordSet() || (arrowKeysInPlay() && movementOff_) || !edgeTurns(atLeft) ||
-                               itemOverExit_;
+                               itemMarkTakesEdges();
     // (Games 1 to 15, game V01: the way the
     // edges ask is stepped with the left button held after the summary's slow time, or with the right button alone held
     // after its fast time (see stepArrowKeys). Games 3 to 11: not while the raycast maze
@@ -825,7 +825,7 @@ void Engine::handlePointer(uint32_t deltaMs) {
     // (Game V01 and game 1: their own turning strips, see Engine::turnWay; a step as the
     // edges' turn.)
     if (filmWindow()) {
-        const int way = arrowKeys_.on || movementOff_ || itemOverExit_ ? 0 : turnWay();
+        const int way = arrowKeys_.on || movementOff_ || itemMarkTakesEdges() ? 0 : turnWay();
         arrowKeys_.edgeWay = way;
         if (way != 0) {
             if (pointerDown_ || rightDown_ || (settings_.autoMove && hovering_)) {

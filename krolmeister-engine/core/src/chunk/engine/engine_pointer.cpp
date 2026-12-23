@@ -380,7 +380,7 @@ void Engine::choosePointerKind() {
     // Games 4 to 9: the same mark, which asks the edges as ever and is kept through a frame they take.)
     const bool exitHeld = itemOverExit_;
     itemOverExit_ = false;
-    const bool markKeepsEdges = pointerTypeTable() && !exitsShowKind3_;
+    const bool markKeepsEdges = itemMarkKeepsEdges();
     const bool edgesMarked = exitHeld && !markKeepsEdges;
     // (While that mark stands the frame takes the view's set, set 0, whatever is in hand: a place lit below shows
     // set 0's lit look, and with no place the moving-on look stays (games 4 to 9: set 0's plain look), so it holds
