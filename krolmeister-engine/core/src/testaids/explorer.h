@@ -6476,7 +6476,7 @@ struct Explorer {
     // Out of a scene by one of its ways and straight back in by a way of the scene reached, both open as the game
     // stands; false if no such pair is found or the game is not back. One at a time: a step of the way out or back
     // that would itself step out and back again (a scene change that never comes about by itself, as game 8's) is
-    // not followed into another.
+    // taken alone, with no other stepped into from it.
     bool steppingOut_ = false;
     bool stepOutAndBack(uint16_t scene) {
         if (steppingOut_) return false;

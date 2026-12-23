@@ -561,7 +561,8 @@
     "oneTimer",
     "summaryMoreScene",
     "textScrollStopsAtEnd",
-    "effectPointerMark"
+    "effectPointerMark",
+    "plainTextWrapsLines"
    ],
    "drop": [
     "filmEndWritesRendering",
@@ -606,8 +607,7 @@
    ],
    "drop": [
     "devFloatBoxMisrouted",
-    "oneTimer",
-    "listsInSave"
+    "oneTimer"
    ]
   },
   {
@@ -726,6 +726,7 @@
     "listEntryMarks",
     "textBoxLitFontWords",
     "plainTextInFrameTextBox",
+    "plainTextWrapsLines",
     "inventoryChunkWhole",
     "inventoryFormByItemSize",
     "matchUncappedScore",
@@ -1060,6 +1061,7 @@
    "title": "15",
    "from": "14",
    "add": [
+    "sheetHeadFilmPlaysAlone",
     "alarmWordsInStrip",
     "barResetAtSwitch",
     "characterPlayedMark",
@@ -1328,6 +1330,7 @@
     "listsInSave",
     "textBoxLitFontWords",
     "plainTextInFrameTextBox",
+    "plainTextWrapsLines",
     "inventoryChunkWhole",
     "inventoryFormByItemSize",
     "matchUncappedScore",

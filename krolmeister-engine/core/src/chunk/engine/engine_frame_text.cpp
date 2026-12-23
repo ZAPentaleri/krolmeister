@@ -233,6 +233,47 @@ void Engine::renderFrameTextBox() {
     blit(screen_, left, r.thumbTop, *objects, t.thumbSource, screen_.bounds());
 }
 
+// (The line writer of the text box's writers: a new line asked steps down by the letter's height and a quarter of it;
+// reaching the page's foot less its room there, the words are dropped (false). Then as many characters as stay short
+// of the limit (each taken while the piece so far is), drawn back to the last space when more follow, are drawn on the
+// row from the pen, which moves on by the whole gathered text's width; past 10 short of the limit it goes back to the
+// box's left and asks a new line; so on until the text is drawn. A word too wide for the line, which would keep the
+// writer at it for ever, ends the writing of the rest.)
+bool Engine::writeFrameLine(Surface& target, size_t font, int32_t color, const std::string& whole, int32_t& x, int32_t& y,
+                            bool& newline, int32_t limit, int32_t bottomLimit) {
+    const BootData::FrameTextBox& t = boot_.frameTextBox;
+    size_t i = 0;
+    for (;;) {
+        if (newline) {
+            const int32_t h = fonts_.letterHeight(font);
+            y += h + h / 4;
+            if (y >= bottomLimit) return false;
+            newline = false;
+        }
+        const size_t from = i;
+        std::string piece;
+        while (fonts_.width(font, piece) + x < limit && i < whole.size()) piece += whole[i++];
+        if (quitAsked_) return true;
+        if (i < whole.size()) {
+            if (!piece.empty()) piece.pop_back();
+            const size_t space = piece.rfind(' ');
+            piece.resize(space == std::string::npos ? 0 : space + 1);
+            i = from + piece.size();
+        }
+        if (!piece.empty()) {
+            fonts_.draw(target, font, x, y, piece, target.bounds(), true, color == 1);
+            x += fonts_.width(font, whole);
+            if (quitAsked_) return true;
+        }
+        if (x + 10 > limit) {
+            x = t.left;
+            newline = true;
+        }
+        if (i >= whole.size() || (i == from && !newline)) break;
+    }
+    return true;
+}
+
 // (The original's writing of a conversation's text box: its text is the record's caption field, with captions on a
 // <n>, then each reply shown as <h n><s n and its sound's name>, its words and <n>, then <e>. The caption must hold its
 // begin and end marks (<i>, <o>) within its field, or the game ends with its box. The page is filled with the
@@ -311,47 +352,14 @@ void Engine::writeFrameTextPage(const std::string& caption, const std::string& b
         const size_t at = size_t(std::find(line.begin(), line.end(), '\0') - line.begin());
         if (at + 1 < line.size()) line[at] = c;
     };
-    // (The original's line writer: a new line asked steps down by the letter's height and a quarter of it, ending the
-    // game with its box at the page's foot less its room; then as many characters as stay short of the right limit
-    // (each taken while the piece so far is), drawn back to the last space when more follow, are drawn on the row from
-    // the pen, which moves on by the whole gathered text's width; past 10 short of the right limit it goes back to the
-    // left and asks a new line; so on until the text is drawn. Then the buffer's first 200 bytes are cleared.)
+    // (The line writer up to the right limit, a page full ending the game with its box (see writeFrameLine); then the
+    // buffer's first 200 bytes are cleared.)
     const auto flush = [&]() -> bool {
-        const std::string whole = lineText();
-        size_t i = 0;
-        for (;;) {
-            if (newline) {
-                const int32_t h = fonts_.letterHeight(font);
-                y += h + h / 4;
-                if (y >= bottomLimit) {
-                    messageBoxThenEnd("text-box", "line_full", "a conversation's text runs past the text box's page");
-                    return false;
-                }
-                newline = false;
-            }
-            const size_t from = i;
-            std::string piece;
-            while (fonts_.width(font, piece) + x < rightLimit && i < whole.size()) piece += whole[i++];
-            if (quitAsked_) return false;
-            if (i < whole.size()) {
-                piece.pop_back();
-                int k = int(piece.size());
-                while (!(k >= 0 && k < int(piece.size()) && piece[size_t(k)] == ' ') && k >= 0) --k;
-                ++k;
-                piece.resize(size_t(k));
-                i = from + size_t(k);
-            }
-            if (!piece.empty()) {
-                fonts_.draw(target, font, x, y, piece, target.bounds(), true, color == 1);
-                x += fonts_.width(font, whole);
-                if (quitAsked_) return false;
-            }
-            if (x + 10 > rightLimit) {
-                x = t.left;
-                newline = true;
-            }
-            if (i >= whole.size()) break;
+        if (!writeFrameLine(target, font, color, lineText(), x, y, newline, rightLimit, bottomLimit)) {
+            messageBoxThenEnd("text-box", "line_full", "a conversation's text runs past the text box's page");
+            return false;
         }
+        if (quitAsked_) return false;
         std::fill(line.begin(), line.begin() + 200, '\0');
         return true;
     };
@@ -473,7 +481,8 @@ void Engine::writeFrameTextPage(const std::string& caption, const std::string& b
 
 // (Games 1 and 2: the other records' writer on the box, the one their text box record, their
 // telephone and game 1's hints share, and game 2's riddle in the record's own font. Game V01 has the same
-// writer, its text box record its only user, of which its data has no record. It slides the thumb to the top, counts
+// writer, its text box record its only user, of which its data has no record. Games 3 to 6 the same, for the words
+// other than a conversation's (sound captions, notices); games 7 to 9 wrap them instead (writeFramePlainLines). It slides the thumb to the top, counts
 // no replies or page marks, fills the page with black and writes the text whole, then shows the page; the scroll's
 // range stays as it was. Only <, > and the end of the text are its own: every other character is a word's or a tag's.
 // The words gather in a buffer of 400 bytes; each flushing tag measures them, adds their width to the line's (past the
@@ -489,34 +498,22 @@ bool Engine::writeFramePlainText(const std::string& text, int32_t fontAsked) {
     const BootData::FrameTextBox& t = boot_.frameTextBox;
     if (!t.read || !has(Feature::plainTextInFrameTextBox) || modern() || fonts_.count() == 0) return false;
     if (quitAsked_) return true;
+    const auto fontAt = [&](int32_t n) { return size_t(std::clamp(n, 0, int(fonts_.count()) - 1)); };
+    size_t font = fontAt(fontAsked >= 0 ? fontAsked : t.plainFont);
+    if (has(Feature::plainTextWrapsLines)) {
+        writeFramePlainLines(text, font);
+        return true;
+    }
     FrameTextRun& r = frameText_;
     slideFrameText(0);
     r.replyCount = r.markCount = 0;
     const int32_t pageWidth = t.page.right + 1, pageHeight = t.page.bottom + 1;
     if (r.page.width != pageWidth || r.page.height != pageHeight) r.page = Surface(pageWidth, pageHeight);
     fill(r.page, r.page.bounds(), rgb(0, 0, 0));
-    const auto fontAt = [&](int32_t n) { return size_t(std::clamp(n, 0, int(fonts_.count()) - 1)); };
-    size_t font = fontAt(fontAsked >= 0 ? fontAsked : t.plainFont);
     int32_t color = t.color;
     int32_t x = t.left, y = t.penTop, lineWidth = 0;
     const int32_t rightLimit = t.page.right - t.rightRoom, bottomLimit = t.page.bottom - t.bottomRoom;
     const int32_t room = rightLimit - t.left + 1;
-    // (Games 3 to 9: the words are wrapped at the page's room, never refused; each line a step of the letter's height
-    // and a quarter on, from the pen's first row; then the window may scroll over the rows written, as a
-    // conversation's.)
-    if (has(Feature::captionsInFrameWindow)) {
-        const int32_t h = fonts_.letterHeight(font);
-        for (const std::string& line : fonts_.wrap(font, text, room)) {
-            if (y >= bottomLimit) break;
-            fonts_.draw(r.page, font, t.left, y, line, r.page.bounds(), true, color == 1);
-            y += h + h / 4;
-        }
-        const int32_t windowRows = t.window.bottom - t.window.top + 1;
-        r.range = t.page.top + t.window.bottom < y ? (y - t.page.top + 1) - windowRows : 1;
-        if (r.range <= 0) r.range = 1;
-        r.written = true;
-        return true;
-    }
     bool newline = false, ended = false, inTag = false, tagStarted = false, marksCleared = false, toRight = false;
     char tagLetter = 0;
     std::string argument, words;
@@ -657,6 +654,156 @@ bool Engine::writeFramePlainText(const std::string& text, int32_t fontAsked) {
     }
     r.written = true;
     return true;
+}
+
+// (Games 7 to 9: the other records' writer wraps its words. It slides the thumb to the top, counts no replies or page
+// marks, fills the page with black and begins in the font given (else TBOX 510's) and TBOX 512's color, the pen at the
+// box's left and first row. Only <, > and the end of the text are its own. The words gather until a flushing tag, which
+// hands them to the line writer (see writeFrameLine), its limit the line's room (from the left margin to the right
+// limit, counted from 0); past the page's foot the words are dropped. Tags: c the color, f the font; h a reply's area,
+// with a number its left (the box's) and top (the pen's row less the letter's height), the first one clearing the reply
+// marks, without one its right (the right limit) and bottom (the row and the letter's height), grown by half the
+// letter's height each way, within the pen's first row and the page's foot less its room, when under 6 rows tall; p a
+// page mark's area (r before its number: the words put against the room, less their width); n a new line at the left;
+// r the words against the room, then a new line at the left; t the indent's spaces added to the words; s the reply's
+// sound (kept by the game, nothing drawn); e the end, the words gathered since the last flush left unwritten, as at the
+// text's end. A > outside a tag works the last tag's letter again with none. Then, with three times the foot's room
+// added to the rows written, the page's end ends the game with its box; the rest sets how far the window may scroll,
+// as a conversation's, and the thumb goes to the top.)
+void Engine::writeFramePlainLines(const std::string& text, size_t font) {
+    const BootData::FrameTextBox& t = boot_.frameTextBox;
+    FrameTextRun& r = frameText_;
+    const auto fontAt = [&](int32_t n) { return size_t(std::clamp(n, 0, int(fonts_.count()) - 1)); };
+    int32_t color = t.color;
+    int32_t x = t.left, y = t.penTop;
+    const int32_t rightLimit = t.page.right - t.rightRoom, bottomLimit = t.page.bottom - t.bottomRoom;
+    const int32_t room = rightLimit - t.left + 1;
+    bool newline = false, ended = false, inTag = false, tagStarted = false, marksCleared = false, toRight = false;
+    char tagLetter = 0;
+    std::string argument, words;
+    int16_t replyAt = 0, markAt = 0;
+    const auto areaOf = [](auto& areas, int16_t at) -> FrameTextRun::Area& {
+        return areas[size_t(std::clamp<int>(at, 0, int(areas.size()) - 1))];
+    };
+    const auto flush = [&]() {
+        writeFrameLine(r.page, font, color, words, x, y, newline, room, bottomLimit);
+        words.clear();
+    };
+    const auto tag = [&]() {
+        switch (tagLetter) {
+            case 'c':
+                flush();
+                color = std::atoi(argument.c_str());
+                break;
+            case 'e':
+                ended = true;
+                break;
+            case 'f':
+                flush();
+                font = fontAt(std::atoi(argument.c_str()));
+                break;
+            case 'h': {
+                flush();
+                const int32_t h = fonts_.letterHeight(font);
+                if (!argument.empty()) {
+                    ++r.replyCount;
+                    replyAt = int16_t(std::atoi(argument.c_str()));
+                    FrameTextRun::Area& a = areaOf(r.replies, replyAt);
+                    a.left = t.left;
+                    a.top = y - h;
+                    if (!marksCleared) {
+                        clearReplyMarks();
+                        marksCleared = true;
+                    }
+                } else {
+                    FrameTextRun::Area& a = areaOf(r.replies, replyAt);
+                    a.right = rightLimit;
+                    a.bottom = y + h;
+                    if (a.bottom - a.top < 6) {
+                        a.top -= h / 2;
+                        a.bottom += h / 2;
+                        if (a.top < t.penTop) a.top = t.penTop;
+                        if (a.bottom > bottomLimit) a.bottom = bottomLimit;
+                    }
+                }
+                break;
+            }
+            case 'n':
+                flush();
+                x = t.left;
+                newline = true;
+                break;
+            case 'p':
+                if (toRight) {
+                    x = room - fonts_.width(font, words);
+                    areaOf(r.marks, markAt).left = x;
+                }
+                flush();
+                if (toRight) areaOf(r.marks, markAt).right = x;
+                if (!argument.empty()) {
+                    ++r.markCount;
+                    toRight = argument[0] == 'r';
+                    markAt = int16_t(std::atoi(argument.c_str() + (toRight ? 1 : 0)));
+                    if (!toRight) areaOf(r.marks, markAt).left = x;
+                    areaOf(r.marks, markAt).top = y;
+                } else {
+                    if (!toRight) areaOf(r.marks, markAt).right = x;
+                    areaOf(r.marks, markAt).bottom = y;
+                    toRight = false;
+                }
+                break;
+            case 'r':
+                x = room - fonts_.width(font, words);
+                flush();
+                x = t.left;
+                newline = true;
+                break;
+            case 't':
+                words += std::string(t.indent, ' ');
+                break;
+            default:  // (s and any other: nothing written)
+                break;
+        }
+    };
+    slideFrameText(0);
+    r.replyCount = r.markCount = 0;
+    const int32_t pageWidth = t.page.right + 1, pageHeight = t.page.bottom + 1;
+    if (r.page.width != pageWidth || r.page.height != pageHeight) r.page = Surface(pageWidth, pageHeight);
+    fill(r.page, r.page.bounds(), rgb(0, 0, 0));
+    for (size_t p = 0; p < text.size() && !ended && !quitAsked_; ++p) {
+        const char c = text[p];
+        if (c == '\0') continue;
+        if (c == '<') {
+            inTag = true;
+            tagStarted = false;
+            continue;
+        }
+        if (c == '>') {
+            inTag = false;
+            tag();
+            argument.clear();
+            continue;
+        }
+        if (inTag && !tagStarted) {
+            tagLetter = c;
+            tagStarted = true;
+        } else if (inTag) {
+            if (argument.size() < 24) argument.push_back(c);
+        } else if (words.size() + 1 < 5000) {
+            words.push_back(c);
+        }
+    }
+    if (quitAsked_) return;
+    y += 3 * t.bottomRoom;
+    if (bottomLimit <= y) {
+        messageBoxThenEnd("text-box", "page_full", "a text runs past the text box's page");
+        return;
+    }
+    const int32_t windowRows = t.window.bottom - t.window.top + 1;
+    r.range = t.page.top + t.window.bottom < y ? (y - t.page.top + 1) - windowRows : 1;
+    if (r.range <= 0) r.range = 1;
+    slideFrameText(0);
+    r.written = true;
 }
 
 }  // namespace krol::game

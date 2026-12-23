@@ -570,10 +570,16 @@ public:
     void writeFrameTextBox(const std::string& caption, const std::vector<std::pair<std::string, std::string>>& replies);
     // (One writing of the box's text on its page, or on game 2's lit page; see writeFrameTextBox.)
     void writeFrameTextPage(const std::string& caption, const std::string& box, bool lit);
-    // (Games 1 and 2) The other records' writer on the same box (the text box record, the
-    // telephone, game 1's hints, game 2's riddle), in the given font or TBOX 510's. False when the game has no such box
+    // (Games 1 to 9) The other records' writer on the same box (the text box record, the
+    // telephone, game 1's hints, game 2's riddle; in 3 to 9 every caption but a conversation's), in the given font or
+    // TBOX 510's. False when the game has no such box
     // (or the modern presentation shows the words): the caller shows them its own way. See engine.cpp.
     bool writeFramePlainText(const std::string& text, int32_t font = -1);
+    // (Games 7 to 9) That writer, its words wrapped by the line writer; see engine_frame_text.cpp.
+    void writeFramePlainLines(const std::string& text, size_t font);
+    // The text box writers' line writer: false when the page's foot is reached (see engine_frame_text.cpp).
+    bool writeFrameLine(Surface& target, size_t font, int32_t color, const std::string& whole, int32_t& x, int32_t& y,
+                        bool& newline, int32_t limit, int32_t bottomLimit);
     // (Game V01) A conversation's end: the box's words stay, its slider goes back to the top of the whole page.
     void frameTextBoxDone();
     bool frameTextBoxRead() const { return boot_.frameTextBox.read; }

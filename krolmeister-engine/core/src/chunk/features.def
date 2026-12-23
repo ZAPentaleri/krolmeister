@@ -618,6 +618,8 @@ FEATURE(fadeTakesLeavingFirst)
 FEATURE(frameTextBoxOrnaments)
 // Other records' words are written on the text box on the frame.
 FEATURE(plainTextInFrameTextBox)
+// Those words are wrapped by the line writer, a line that is too wide never refused.
+FEATURE(plainTextWrapsLines)
 // A stream begun with no scene is ended at once.
 FEATURE(streamEndsWithNoScene)
 // A conversation's end goes back to the scene pushed outside the cheat mode too.
@@ -788,6 +790,8 @@ FEATURE(replyOnlySetsFlag)
 FEATURE(replyWaitsForLine)
 // A type-57 line with no replies ends at its sheet's last picture; after its sound the picture goes on by one a pass.
 FEATURE(celLineEndsAtLastFrame)
+// A line sheet's head film plays by itself to its end from the line's start; a type-57 line with no replies waits for it.
+FEATURE(sheetHeadFilmPlaysAlone)
 // With the line cut, the reply's sound is stopped once found playing.
 FEATURE(cutStopsReply)
 // The record's end turns main rendering off.

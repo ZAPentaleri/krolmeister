@@ -1,6 +1,6 @@
 # The Linux client
 
-How to use the Linux client: one program file, `Krolmeister-0.35.14-linux`, from this repository's Releases page on
+How to use the Linux client: one program file, `Krolmeister-0.35.15-linux`, from this repository's Releases page on
 GitHub (built from source, it is in `builds/linux/`; see [engine.md](engine.md)). It plays games in the classic view
 with a keyboard and mouse, as the Windows client does, with the same settings and the same file of saves.
 
@@ -23,8 +23,8 @@ A file downloaded from a browser is not yet marked as a program. Mark it once, i
 ("Allow executing file as program") or in a terminal:
 
 ```sh
-chmod +x Krolmeister-0.35.14-linux
-./Krolmeister-0.35.14-linux
+chmod +x Krolmeister-0.35.15-linux
+./Krolmeister-0.35.15-linux
 ```
 
 It opens on a window with:
@@ -41,7 +41,7 @@ It opens on a window with:
   Tuned for Danger and the earliest form of the engine its volume drift and audio quality.
 - **Settings...**, **Play** and **Close**, and the version in small type.
 
-Double-click a game, or choose it and press **Play** (or Enter). `Krolmeister-0.35.14-linux PACKAGE` in a terminal
+Double-click a game, or choose it and press **Play** (or Enter). `Krolmeister-0.35.15-linux PACKAGE` in a terminal
 goes straight into a game; a file manager that opens `.krolpkg` files with the program does the same.
 
 ## While playing
@@ -76,7 +76,7 @@ that is set), and packed into the file as they change and when the game is left.
 folder, touching nothing else on the computer (for a copy on a stick):
 
 ```sh
-./Krolmeister-0.35.14-linux --home ~/krolmeister-portable
+./Krolmeister-0.35.15-linux --home ~/krolmeister-portable
 ```
 
 ## Packages

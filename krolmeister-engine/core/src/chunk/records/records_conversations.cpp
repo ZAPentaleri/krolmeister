@@ -629,6 +629,10 @@ private:
                     headVideo_.reset();
                     bodyCel_ = Picture{};
                     headCel_ = Picture{};
+                    headFilmAlone_ = e.has(Feature::sheetHeadFilmPlaysAlone);
+                    headFilmStartMs_ = -1;
+                    headFilmDone_ = false;
+                    headPictureRow_ = false;
                     return;
                 }
                 if (sheet.size() == kFilmSheetHeader + size_t(count) * 24 && e.has(Feature::filmSheets)) {
@@ -847,10 +851,13 @@ private:
                 const std::string& name = bodyCels_[at];
                 if (!name.empty() && e.resources().has(name)) bodyCel_ = e.resources().picture(name);
                 const std::string head = at < headCels_.size() ? headCels_[at] : std::string();
+                headPictureRow_ = !head.empty();
                 if (!head.empty()) {
                     // (A listening line's head: a picture named by the frame.)
                     if (e.resources().has(head)) headCel_ = e.resources().picture(head);
                     headNow_.reset();
+                } else if (headFilmAlone_) {
+                    // (The head film goes on by its own clock: see stepHeadFilmAlone.)
                 } else if (!headFilm_.empty() && !headFilmMissing_) {
                     if (!headVideo_) headVideo_ = e.resources().video(headFilm_);
                     if (!headVideo_) {
@@ -902,6 +909,7 @@ private:
                 return;
             }
         }
+        if (headFilmAlone_ && !bodyCels_.empty()) stepHeadFilmAlone(e);
         if (!bodyCels_.empty()) {
             if (bodyCel_.surface) e.draw({kCelZ, bodyCel_.surface, bodyCel_.source, bodyCel_.dest.left, bodyCel_.dest.top});
             if (headCel_.surface) e.draw({kCelZ + 1, headCel_.surface, headCel_.source, headCel_.dest.left, headCel_.dest.top});
@@ -909,6 +917,35 @@ private:
             e.draw({kCelZ, bodyNow_, bodyNow_->bounds(), bodyPlace_.left, bodyPlace_.top});
         }
         if (headNow_) e.draw({kCelZ + 1, headNow_, headNow_->bounds(), headPlace_.left, headPlace_.top});
+    }
+
+    // (Game 15: the sheet's head film, a name that is no picture archive, is opened with the line and plays once by
+    // its own rate from its first frame to its last, whatever the rows; it is done as its last frame is shown, and
+    // stays on it. A row naming a head picture shows that instead. A film that cannot be opened is passed over.)
+    void stepHeadFilmAlone(Engine& e) {
+        if (headFilm_.empty() || headFilmMissing_) return;
+        if (!headVideo_) {
+            headVideo_ = e.resources().video(headFilm_);
+            if (!headVideo_ || headVideo_->frameCount() == 0) {
+                headVideo_.reset();
+                headFilmMissing_ = true;
+                return;
+            }
+        }
+        const uint32_t now = e.totalTimeMs();
+        if (headFilmStartMs_ < 0) headFilmStartMs_ = now;
+        const uint32_t count = headVideo_->frameCount();
+        const uint32_t at = std::min<uint32_t>(headVideo_->frameAtMs(uint64_t(now - uint32_t(headFilmStartMs_))), count - 1);
+        if (at + 1 >= count) headFilmDone_ = true;
+        if (headPictureRow_ || int64_t(at) == headFilmAt_) return;
+        try {
+            headNow_ = std::make_shared<const Surface>(toSurface(headVideo_->frame(at), keyed(e)));
+            headFilmAt_ = int64_t(at);
+            headCel_ = Picture{};
+        } catch (const Error& ex) {
+            e.log("conversation head film " + headFilm_ + " could not be shown: " + ex.what());
+            headFilmMissing_ = true;
+        }
     }
 
     // (Game 17: no color is keyed out; a film's cut-out is its own alpha plane.)
@@ -952,10 +989,11 @@ private:
         return e.has(Feature::celLineEndsAtLastFrame) && spoken < 0 && !holdPose_ && phase_ == Phase::Speaking && celFrame_ >= 0;
     }
     // (Games 13 to 15: the picture shown is the sheet's last, or the line's end row's; a line with no pictures is
-    // over at once.)
+    // over at once. Game 15: and its head film, playing by itself, is done.)
     bool celsAtLast() const {
         if (filmSheet_) {
             if (!sheetFilms_.empty()) return true;
+            if (headFilmAlone_ && headVideo_ && !headFilmMissing_ && !headFilmDone_) return false;
             const size_t stop = rowEnd_ < 0 ? size_t(lastFrame_) : std::min<size_t>(size_t(rowEnd_), lastFrame_);
             const size_t count = !bodyCels_.empty() ? bodyCels_.size() : bodyFrames_.size();
             if (count == 0) return true;
@@ -975,6 +1013,10 @@ private:
     std::map<int32_t, std::shared_ptr<const Surface>> bodyCache_;
     std::shared_ptr<const Surface> bodyNow_, headNow_;
     int64_t headFilmAt_ = -1;
+    // (game 15) the head film plays by its own clock (see stepHeadFilmAlone): when it began, whether it is done, and
+    // whether the row shown names a head picture instead
+    bool headFilmAlone_ = false, headFilmDone_ = false, headPictureRow_ = false;
+    int64_t headFilmStartMs_ = -1;
 
     bool countedSounds_ = false;
     // (games 17, 18) the engine's count of open conversations, once this one has opened

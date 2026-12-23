@@ -71,6 +71,14 @@ proved wrong often enough that such points are treated as unconfirmed too.
 
 ## Text and captions
 
+- **Games 8 and 9: the notebook list page's entry marks.** Where each entry's mark is drawn on a list page depends on
+  a setting an earlier record leaves; which records set it is not yet read, so the marks may sit a few pixels off the
+  original's.
+- **Game 12: picture lines in conversations.** The original ends a line shown as a sequence of pictures at its last
+  picture without waiting for its sound; Krolmeister waits for the sound. How the original steps those pictures is not
+  yet read, so this is not built.
+- **Game 14: the time between one line's sound and the next.** The program adds no pause; the rest of the gap in the
+  original is the computer's own time to load the scene and decode the sound, which only a run of the original shows.
 - Three marks inside a text that this game does not use (right-aligned text, a tab, and a line-spacing switch) are not
   built.
 - With captions off, whether the player's own spoken reply is written out.

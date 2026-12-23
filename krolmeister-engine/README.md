@@ -10,7 +10,7 @@ repository's [README.md](../README.md); how to use each part is in [docs/README.
 Every Nancy Drew game Krolmeister supports, mainline and Dossier. **Runs**: the game is nominally supported — there is
 good confidence a complete game could be played from start to finish: nothing known is unbuilt (records, puzzles,
 interface, managers, scripts) and no question about the game or its engine is open or unconfirmed. Starting, entering
-scenes or navigating without crashing is not enough. Every title listed qualifies. A title is nominal only when
+scenes or navigating without crashing is not enough. A title is nominal only when
 `tools/certify.py TITLE` lists nothing for it but differences recorded as known in `OPEN_QUESTIONS.md`. **Playable**:
 the project's self-play tools have played it from a new game to the credits, every puzzle by play, and the run went
 again the same way. **Human-confirmed**: a person has played it through with no significant bugs. A person's
@@ -18,41 +18,41 @@ play-through is marked only by that person.
 
 | # | Game | Year | State of play | Runs | Playable | Human-confirmed |
 |---|---|---|---|:---:|:---:|:---:|
-| 1 | Secrets Can Kill | 1998 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 2 | Stay Tuned for Danger | 1999 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 3 | Message in a Haunted Mansion | 2000 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 4 | Treasure in the Royal Tower | 2001 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 5 | The Final Scene | 2001 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 6 | Secret of the Scarlet Hand | 2002 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 7 | Ghost Dogs of Moon Lake | 2002 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 8 | The Haunted Carousel | 2003 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 9 | Danger on Deception Island | 2003 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 10 | The Secret of Shadow Ranch | 2004 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 11 | Curse of Blackmoor Manor | 2004 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 12 | Secret of the Old Clock | 2005 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits on an earlier build | ☑ | ☑ | ☐ |
-| 13 | Last Train to Blue Moon Canyon | 2005 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 14 | Danger by Design | 2006 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits on an earlier build | ☑ | ☑ | ☐ |
-| 15 | The Creature of Kapu Cave | 2006 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits on an earlier build | ☑ | ☑ | ☐ |
-| 16 | The White Wolf of Icicle Creek | 2007 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 17 | Legend of the Crystal Skull | 2007 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 18 | The Phantom of Venice | 2008 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 19 | The Haunting of Castle Malloy | 2008 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 20 | Ransom of the Seven Ships | 2009 | Nominal: `tools/certify.py` lists only the known pointer difference (see `OPEN_QUESTIONS.md`) and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 21 | Warnings at Waverly Academy | 2009 | Nominal: `tools/certify.py` lists only the known pointer difference (see `OPEN_QUESTIONS.md`) and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 22 | Trail of the Twister | 2010 | Nominal: `tools/certify.py` lists only the known pointer difference (see `OPEN_QUESTIONS.md`) and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 23 | Shadow at the Water's Edge | 2010 | Nominal: `tools/certify.py` lists only the known pointer difference (see `OPEN_QUESTIONS.md`) and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 24 | The Captive Curse | 2011 | Nominal: `tools/certify.py` lists only the known pointer difference (see `OPEN_QUESTIONS.md`) and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 25 | Alibi in Ashes | 2011 | Nominal: `tools/certify.py` lists only the known pointer difference (see `OPEN_QUESTIONS.md`) and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 26 | Tomb of the Lost Queen | 2012 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits; on 0.35.2 its replay is the same scene for scene | ☑ | ☑ | ☐ |
-| 27 | The Deadly Device | 2012 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits on an earlier build | ☑ | ☑ | ☐ |
-| 28 | Ghost of Thornton Hall | 2013 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits; on 0.35.2 its replay is the same scene for scene | ☑ | ☑ | ☐ |
-| 29 | The Silent Spy | 2013 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 30 | The Shattered Medallion | 2014 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 31 | Labyrinth of Lies | 2014 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 32 | Sea of Darkness | 2015 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| 01R | Secrets Can Kill Remastered | 2010 | Nominal: `tools/certify.py` lists only the known pointer difference (see `OPEN_QUESTIONS.md`) and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| D01 | Dossier: Lights, Camera, Curses! | 2008 | Nominal: `tools/certify.py` lists only the known pointer difference (see `OPEN_QUESTIONS.md`) and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
-| D02 | Dossier: Resorting to Danger! | 2009 | Nominal: `tools/certify.py` lists only the known pointer difference (see `OPEN_QUESTIONS.md`) and the smoke floor passes; played from a new game to the credits and replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| 1 | Secrets Can Kill | 1998 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| 2 | Stay Tuned for Danger | 1999 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| 3 | Message in a Haunted Mansion | 2000 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; replayed to the credits on 0.35.15, recorded again after 0.35.13's pointer fixes | ☑ | ☑ | ☐ |
+| 4 | Treasure in the Royal Tower | 2001 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; replayed to the credits on 0.35.15, recorded again after 0.35.13's pointer fixes | ☑ | ☑ | ☐ |
+| 5 | The Final Scene | 2001 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; replayed to the credits on 0.35.15, recorded again after 0.35.13's pointer fixes | ☑ | ☑ | ☐ |
+| 6 | Secret of the Scarlet Hand | 2002 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; replayed to the credits on 0.35.15, recorded again after 0.35.13's pointer fixes | ☑ | ☑ | ☐ |
+| 7 | Ghost Dogs of Moon Lake | 2002 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; replayed to the credits on 0.35.15, recorded again after 0.35.13's pointer fixes | ☑ | ☑ | ☐ |
+| 8 | The Haunted Carousel | 2003 | Not nominal: one open question (the notebook list page's entry marks; see `OPEN_QUESTIONS.md`); the smoke floor passes on 0.35.15; played to the credits; replayed to the credits on 0.35.15, recorded again after 0.35.13's pointer fixes | ☐ | ☑ | ☐ |
+| 9 | Danger on Deception Island | 2003 | Not nominal: one open question (the notebook list page's entry marks; see `OPEN_QUESTIONS.md`); the smoke floor passes on 0.35.15; played to the credits; replayed to the credits on 0.35.15, recorded again after 0.35.13's pointer fixes | ☐ | ☑ | ☐ |
+| 10 | The Secret of Shadow Ranch | 2004 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.13 | ☑ | ☑ | ☐ |
+| 11 | Curse of Blackmoor Manor | 2004 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.13 | ☑ | ☑ | ☐ |
+| 12 | Secret of the Old Clock | 2005 | Not nominal: one open question (conversation picture lines; see `OPEN_QUESTIONS.md`); the smoke floor passes on 0.35.15; played to the credits on an earlier build; to be replayed on a recent release | ☐ | ☑ | ☐ |
+| 13 | Last Train to Blue Moon Canyon | 2005 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; its recording goes astray early since 0.35.9 and is to be recorded again | ☑ | ☑ | ☐ |
+| 14 | Danger by Design | 2006 | Not nominal: one open question (the time between conversation sounds; see `OPEN_QUESTIONS.md`); the smoke floor passes on 0.35.15; played to the credits on an earlier build; to be replayed on a recent release | ☐ | ☑ | ☐ |
+| 15 | The Creature of Kapu Cave | 2006 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits on an earlier build; to be replayed on a recent release | ☑ | ☑ | ☐ |
+| 16 | The White Wolf of Icicle Creek | 2007 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| 17 | Legend of the Crystal Skull | 2007 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| 18 | The Phantom of Venice | 2008 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| 19 | The Haunting of Castle Malloy | 2008 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits on an earlier build; its recording clicks on the moor before Nancy has moved, which the original does not allow, and is to be recorded again | ☑ | ☑ | ☐ |
+| 20 | Ransom of the Seven Ships | 2009 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| 21 | Warnings at Waverly Academy | 2009 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| 22 | Trail of the Twister | 2010 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| 23 | Shadow at the Water's Edge | 2010 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| 24 | The Captive Curse | 2011 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| 25 | Alibi in Ashes | 2011 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| 26 | Tomb of the Lost Queen | 2012 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| 27 | The Deadly Device | 2012 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits on an earlier build; to be replayed on a recent release | ☑ | ☑ | ☐ |
+| 28 | Ghost of Thornton Hall | 2013 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed on 0.35.2; being replayed after 0.35.13 made turning at a room's edge match the original | ☑ | ☑ | ☐ |
+| 29 | The Silent Spy | 2013 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed on 0.35.2; being replayed after 0.35.13 made turning at a room's edge match the original | ☑ | ☑ | ☐ |
+| 30 | The Shattered Medallion | 2014 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed on 0.35.2; being replayed after 0.35.13 made turning at a room's edge match the original | ☑ | ☑ | ☐ |
+| 31 | Labyrinth of Lies | 2014 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed on 0.35.2; being replayed after 0.35.13 made turning at a room's edge match the original | ☑ | ☑ | ☐ |
+| 32 | Sea of Darkness | 2015 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; its recording goes astray on recent builds (issue #97) | ☑ | ☑ | ☐ |
+| 01R | Secrets Can Kill Remastered | 2010 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| D01 | Dossier: Lights, Camera, Curses! | 2008 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
+| D02 | Dossier: Resorting to Danger! | 2009 | Nominal: `tools/certify.py` lists nothing and the smoke floor passes on 0.35.15; played to the credits; last replayed the same way on 0.35.2 | ☑ | ☑ | ☐ |
 
 **The smoke floor**: a title is nominal only when `tools/certify.py TITLE` prints nothing **and** it passes the smoke
 floor on the current build: quick automated checks of simple, obvious things every game has (boot, the pointer drawn as
