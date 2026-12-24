@@ -17,6 +17,11 @@
 //   | goto SCENE FLAGS AT_MS]...]
 //                                          run the game itself (see src/lua/luagame.h) for that long, unheard, and
 //                                          save its screen into OUT every so often (shot-MS.png) with its log
+//   krollua PACKAGE replay ROUTE [OUT [EVERY_MS]]   a noted run gone again (see replayCommand), its screen kept in OUT
+//                                          every so often; KROL_NO_WASTE=1 nothing made that nobody looks at,
+//                                          KROL_CHECKPOINTS=FOLDER[,EVERY[,scenes]] checkpoints kept, KROL_RESUME=LINE
+//                                          gone on from the nearest one, KROL_REPLAY_SCENES and KROL_REPLAY_STATE what
+//                                          two replays are compared by (docs/testing.md, "Replaying a route faster")
 //
 // Any global a script reads that does not exist comes into being as a recorder: calling it, calling a
 // method on it or reading a field of it is printed (once for each different name) and gives back another
@@ -43,6 +48,7 @@
 #include "game/fonts.h"
 #include "lua/luagame.h"
 #include "archive/package.h"
+#include "testaids/checkpoints.h"
 #include "testaids/loadcheck.h"
 #include "testaids/savepng.h"
 #ifdef KROL_TEST_TOOLS
@@ -408,6 +414,151 @@ uint32_t addSaid(uint32_t said, const std::string& line) {
         while (i < line.size() && std::isxdigit(static_cast<unsigned char>(line[i]))) ++i;
     }
     return said;
+}
+
+// A digest of what the scripts hold, for comparing two replays at their marks (KROL_REPLAY_STATE): every value reached
+// from the globals through keys that are strings, numbers or truth values, in the order of those keys, each table
+// counted once (met again, by the place it was first met at); a record object (krol.object) by its fields. Functions,
+// threads and the values under other keys are counted by kind and number alone, as their addresses differ from run
+// to run.
+class StateDigest {
+public:
+    // (With a listing, every value is also written to it as a line "path = value", to find where two states part.)
+    explicit StateDigest(lua_State* L, std::FILE* listing = nullptr) : L_(L), listing_(listing) {}
+    uint64_t globals() {
+        lua_pushvalue(L_, LUA_GLOBALSINDEX);
+        value(-1);
+        lua_pop(L_, 1);
+        return h_;
+    }
+
+private:
+    void list(const char* what) {
+        if (listing_) std::fprintf(listing_, "%s = %s\n", path_.c_str(), what);
+    }
+    void mix(const void* p, size_t n) {
+        for (size_t i = 0; i < n; ++i) h_ = (h_ ^ static_cast<const unsigned char*>(p)[i]) * 1099511628211ull;
+    }
+    void mixNumber(double d) { mix(&d, sizeof d); }
+    // (A picture of the screen that games 22 to 25 and 01R name by the computer's clock ("DIGITS_SSPIC", see
+    // LuaGame::keepCapture) is counted without its digits, which differ from run to run.)
+    void mixText(const char* s, size_t n) {
+        static const char kClockNamed[] = "_SSPIC";
+        const size_t tail = sizeof kClockNamed - 1;
+        if (n > tail && std::memcmp(s + n - tail, kClockNamed, tail) == 0 &&
+            std::all_of(s, s + n - tail, [](char c) { return std::isdigit(static_cast<unsigned char>(c)) != 0; })) {
+            s += n - tail;
+            n = tail;
+        }
+        mix(&n, sizeof n);
+        mix(s, n);
+    }
+    void value(int at) {
+        const int type = lua_type(L_, at);
+        mix(&type, sizeof type);
+        switch (type) {
+            case LUA_TBOOLEAN: {
+                const int b = lua_toboolean(L_, at);
+                mix(&b, sizeof b);
+                list(b ? "true" : "false");
+                break;
+            }
+            case LUA_TNUMBER: {
+                mixNumber(lua_tonumber(L_, at));
+                char text[40];
+                std::snprintf(text, sizeof text, "%.17g", lua_tonumber(L_, at));
+                list(text);
+                break;
+            }
+            case LUA_TSTRING: {
+                size_t n = 0;
+                const char* s = lua_tolstring(L_, at, &n);
+                mixText(s, n);
+                if (listing_) list(("\"" + std::string(s, std::min<size_t>(n, 200)) + "\"").c_str());
+                break;
+            }
+            case LUA_TTABLE: table(at); break;
+            case LUA_TUSERDATA: {
+                list("object");
+                lua_getfenv(L_, at);
+                if (lua_istable(L_, -1)) table(-1);
+                lua_pop(L_, 1);
+                break;
+            }
+            default: list(lua_typename(L_, type)); break;
+        }
+    }
+    void table(int at) {
+        const void* self = lua_topointer(L_, at);
+        const auto seen = met_.find(self);
+        if (seen != met_.end()) {
+            mixNumber(double(seen->second));
+            if (listing_) list(("(table " + std::to_string(seen->second) + ")").c_str());
+            return;
+        }
+        if (listing_) list(("table " + std::to_string(met_.size())).c_str());
+        met_[self] = met_.size();
+        const int t = lua_gettop(L_) + (at < 0 ? at + 1 : at - lua_gettop(L_));
+        struct Key {
+            int type;
+            double number;
+            std::string text;
+            bool operator<(const Key& o) const {
+                return type != o.type ? type < o.type : type == LUA_TSTRING ? text < o.text : number < o.number;
+            }
+        };
+        std::vector<Key> keys;
+        size_t others = 0;
+        lua_pushnil(L_);
+        while (lua_next(L_, t) != 0) {
+            const int kt = lua_type(L_, -2);
+            if (kt == LUA_TSTRING) {
+                size_t n = 0;
+                const char* s = lua_tolstring(L_, -2, &n);
+                keys.push_back({kt, 0, std::string(s, n)});
+            } else if (kt == LUA_TNUMBER) {
+                keys.push_back({kt, lua_tonumber(L_, -2), {}});
+            } else if (kt == LUA_TBOOLEAN) {
+                keys.push_back({kt, double(lua_toboolean(L_, -2)), {}});
+            } else {
+                ++others;
+            }
+            lua_pop(L_, 1);
+        }
+        std::sort(keys.begin(), keys.end());
+        mixNumber(double(others));
+        if (listing_ && others) list(("(" + std::to_string(others) + " under other keys)").c_str());
+        for (const Key& k : keys) {
+            mix(&k.type, sizeof k.type);
+            if (k.type == LUA_TSTRING) mixText(k.text.data(), k.text.size());
+            else mixNumber(k.number);
+            if (k.type == LUA_TSTRING) lua_pushlstring(L_, k.text.data(), k.text.size());
+            else if (k.type == LUA_TNUMBER) lua_pushnumber(L_, k.number);
+            else lua_pushboolean(L_, k.number != 0);
+            lua_rawget(L_, t);
+            const size_t was = path_.size();
+            if (listing_) {
+                char number[40];
+                std::snprintf(number, sizeof number, "[%.17g]", k.number);
+                path_ += k.type == LUA_TSTRING ? "." + k.text : std::string(number);
+            }
+            value(-1);
+            path_.resize(was);
+            lua_pop(L_, 1);
+        }
+    }
+    lua_State* L_;
+    std::FILE* listing_ = nullptr;
+    std::string path_;
+    uint64_t h_ = 1469598103934665603ull;
+    std::map<const void*, size_t> met_;
+};
+
+// KROL_NO_WASTE=1 (replay): the game run undrawn and unmixed (LuaGame::setDrawing, Mixer::setSamplesLeftOut), save for
+// the frames whose screens are kept; not when the sound is to be written out (KROL_SOUND).
+bool noWasteAsked() {
+    const char* asked = std::getenv("KROL_NO_WASTE");
+    return asked && std::strcmp(asked, "0") != 0 && std::getenv("KROL_SOUND") == nullptr;
 }
 
 int playCommand(int argc, char** argv) {
@@ -953,6 +1104,7 @@ int serveCommand(char** argv) {
 // again at the same times, with nothing choosing for itself; at every mark the game must have said just
 // what it had said then. Ends with the run; the last line says how it went.
 int replayCommand(int argc, char** argv) {
+    std::setvbuf(stdout, nullptr, _IONBF, 0);  // (each line out as it is written: a long replay can be followed)
     auto package = std::make_shared<GamePackage>(openFile(argv[1]));
     krol::lua::LuaGame game(package);
     if (soundOff()) game.mixer().setGameClock(true);  // (KROL_SOUND_OFF=1, see soundOff)
@@ -969,7 +1121,7 @@ int replayCommand(int argc, char** argv) {
             std::printf("typeface %s not found: %s\n", face.kind, ex.what());
         }
     }
-    struct Step { uint32_t at; std::string what, rest; };
+    struct Step { uint32_t at; std::string what, rest; uint32_t line; };
     std::vector<Step> steps;
     {
         std::ifstream in(argv[3]);
@@ -977,14 +1129,41 @@ int replayCommand(int argc, char** argv) {
             std::printf("FAILED: the run %s could not be read\n", argv[3]);
             return 1;
         }
+        uint32_t number = 0;
         for (std::string line; std::getline(in, line);) {
+            ++number;
             if (!line.empty() && line.back() == '\r') line.pop_back();
             std::istringstream words(line);
             Step step;
+            step.line = number;
             if (!(words >> step.at >> step.what)) continue;
             std::getline(words >> std::ws, step.rest);
             steps.push_back(step);
         }
+    }
+    // (KROL_CHECKPOINTS=FOLDER[,EVERY[,scenes]]: checkpoints of the whole game kept in the folder (see
+    // testaids/checkpoints.h, LuaGame::snapshot) between two frames, once EVERY lines of the run (1000 if not said)
+    // have gone since the last, or with "scenes" at the first frame after that in which a scene was entered.
+    // KROL_RESUME=LINE: the replay goes on from the checkpoint of the folder nearest before that line of the run;
+    // a replay gone on so keeps none.)
+    std::string checkpointFolder;
+    uint32_t checkpointEvery = 1000;
+    bool checkpointScenes = false;
+    if (const char* asked = std::getenv("KROL_CHECKPOINTS")) {
+        std::istringstream parts(asked);
+        std::string part;
+        for (int i = 0; std::getline(parts, part, ','); ++i) {
+            if (i == 0) checkpointFolder = part;
+            else if (part == "scenes") checkpointScenes = true;
+            else checkpointEvery = uint32_t(std::max(1, std::atoi(part.c_str())));
+        }
+    }
+    const uint32_t resumeLine = std::getenv("KROL_RESUME") ? uint32_t(std::atol(std::getenv("KROL_RESUME"))) : 0;
+    krol::testaids::CheckpointHead head;
+    if (!checkpointFolder.empty()) {
+        head.program = krol::testaids::programId(argv[0]);
+        head.package = krol::testaids::packageId(*package);
+        head.route = krol::testaids::fileId(argv[3]);
     }
     const std::string out = argc > 4 ? argv[4] : "";
     const uint32_t every = argc > 5 ? uint32_t(std::atoi(argv[5])) : 0;
@@ -995,6 +1174,16 @@ int replayCommand(int argc, char** argv) {
     std::vector<std::pair<uint32_t, std::string>> seen;  // the mark after each scene line, as met
     // (KROL_REPLAY_SCENES: each scene printed with its time as it is entered, to compare two replays' ways.)
     const bool printScenes = std::getenv("KROL_REPLAY_SCENES") != nullptr;
+    // (KROL_REPLAY_STATE: at every mark and at the end, the time, the scripts' chance and a digest of what they hold
+    // (see StateDigest), to compare two replays' states.)
+    const bool printState = std::getenv("KROL_REPLAY_STATE") != nullptr;
+    bool stateListed = false;
+    const bool noWaste = noWasteAsked();
+    if (noWaste) game.mixer().setSamplesLeftOut(true);
+#ifdef KROL_TEST_TOOLS
+    if (noWaste) game.setDrawing(false);
+#endif
+    std::string undrawnRead;  // (no-waste: the first use of a picture of the undrawn screen, and when)
     uint32_t now = 0;
     const auto say = [&] {
         for (const std::string& line : game.takeLog()) {
@@ -1014,7 +1203,55 @@ int replayCommand(int argc, char** argv) {
     SoundOut soundOut;
     const uint32_t last = steps.empty() ? 0 : steps.back().at;
     size_t next = 0, checked = 0;
-    for (uint32_t t = 0; t <= last; t += 33) {
+    uint32_t first = 0;  // (the first frame's time: later when gone on from a checkpoint)
+    // (What the replay itself has counted, kept with a checkpoint.)
+    const auto keepReplay = [&](uint32_t t) {
+        krol::testaids::ByteWriter w;
+        w.u32(t);
+        w.u64(next);
+        w.u64(checked);
+        w.u32(said);
+        w.u64(marks);
+        w.u64(astray);
+        w.u64(scenes);
+        w.text(lastScene);
+        w.text(undrawnRead);
+        w.u32(uint32_t(seen.size()));
+        for (const auto& [mark, scene] : seen) {
+            w.u32(mark);
+            w.text(scene);
+        }
+        return std::move(w.out);
+    };
+    if (resumeLine > 0) {
+        std::string path, why;
+        std::map<std::string, Bytes> parts;
+        if (checkpointFolder.empty() || !krol::testaids::findCheckpoint(checkpointFolder, head, resumeLine, path, why) ||
+            !krol::testaids::readCheckpoint(path, head, parts) || !game.restoreSnapshot(parts, why)) {
+            std::printf("FAILED: replay from line %u: %s\n", unsigned(resumeLine), checkpointFolder.empty() ? "KROL_CHECKPOINTS names no folder" : why.c_str());
+            return 1;
+        }
+        krol::testaids::ByteReader r(parts["replay"]);
+        first = r.u32() + 33;
+        next = size_t(r.u64());
+        checked = size_t(r.u64());
+        said = r.u32();
+        marks = size_t(r.u64());
+        astray = size_t(r.u64());
+        scenes = size_t(r.u64());
+        lastScene = r.text();
+        undrawnRead = r.text();
+        seen.clear();
+        for (uint32_t n = r.u32(); n > 0; --n) {
+            const uint32_t mark = r.u32();
+            seen.emplace_back(mark, r.text());
+        }
+        std::fprintf(stderr, "going on from the checkpoint at line %u, %u ms (%s)\n", unsigned(head.line), unsigned(first), path.c_str());
+    }
+    uint32_t lastCheckpoint = 0;
+    size_t scenesAtCheckpoint = scenes, checkpointsKept = 0, checkpointsMissed = 0;
+    std::string checkpointWhy;
+    for (uint32_t t = first; t <= last; t += 33) {
         // (What was done in this frame, before the frame; the marks made in it, after.)
         size_t after = next;
         for (; after < steps.size() && steps[after].at <= t; ++after) {
@@ -1041,11 +1278,17 @@ int replayCommand(int argc, char** argv) {
                 game.wheel(std::atoi(step.rest.c_str()));
             }
         }
+        const bool shot = every != 0 && !out.empty() && t % every < 33;
+#ifdef KROL_TEST_TOOLS
+        // (No-waste: a frame whose screen is kept is drawn whole, as every frame draws its screen afresh.)
+        if (noWaste) game.setDrawing(shot);
+#endif
         game.tick(33);
         game.mixer().mix(audio.data(), audio.size() / 2, 22050);
         soundOut.add(t, audio);
         now = t;
         say();
+        if (undrawnRead.empty() && !game.undrawnRead().empty()) undrawnRead = std::to_string(t) + " ms: " + game.undrawnRead();
         for (; next < after; ++next) {
             const Step& step = steps[next];
             if (step.what != "mark" && step.what != "end") continue;
@@ -1053,6 +1296,21 @@ int replayCommand(int argc, char** argv) {
             uint32_t wanted = 0;
             char name[128] = "";
             std::sscanf(step.rest.c_str(), "%u %127s", &wanted, name);
+            if (printState) {
+                // (KROL_REPLAY_STATE_LIST=MS,FILE: at the first mark from that time on, what the digest went over is
+                // written to the file, a line a value.)
+                std::FILE* listing = nullptr;
+                if (const char* asked = std::getenv("KROL_REPLAY_STATE_LIST"); asked && !stateListed) {
+                    const char* comma = std::strchr(asked, ',');
+                    if (comma && t >= uint32_t(std::atol(asked))) {
+                        listing = std::fopen(comma + 1, "w");
+                        stateListed = true;
+                    }
+                }
+                std::printf("%u state %016llx chance %016llx said %u\n", t, (unsigned long long)StateDigest(game.state(), listing).globals(),
+                            (unsigned long long)krol::lua::randomState(), said);
+                if (listing) std::fclose(listing);
+            }
             bool fits = false;
             if (step.what == "end") {
                 fits = wanted == said;
@@ -1074,10 +1332,35 @@ int replayCommand(int argc, char** argv) {
             game.debugAuto(px, py, what);
             std::printf("%u probe: %s\n", t, what.substr(0, 160).c_str());
         }
-        if (every != 0 && !out.empty() && t % every < 33) krol::tools::savePng(out + "/shot-" + std::to_string(t) + ".png", game.screen());
+        if (shot) krol::tools::savePng(out + "/shot-" + std::to_string(t) + ".png", game.screen());
+        if (!checkpointFolder.empty() && resumeLine == 0 && next < steps.size() && steps[next].line >= lastCheckpoint + checkpointEvery &&
+            (!checkpointScenes || scenes != scenesAtCheckpoint)) {
+            std::map<std::string, Bytes> parts;
+            std::string why;
+            if (game.snapshot(parts, why)) {
+                parts["replay"] = keepReplay(t);
+                head.line = steps[next].line;
+                krol::testaids::writeCheckpoint(checkpointFolder, head, parts);
+                lastCheckpoint = head.line;
+                scenesAtCheckpoint = scenes;
+                ++checkpointsKept;
+            } else if (++checkpointsMissed == 1) {
+                checkpointWhy = std::to_string(t) + " ms: " + why;
+            }
+        }
+    }
+    if (!checkpointFolder.empty() && resumeLine == 0) {
+        std::fprintf(stderr, "checkpoints kept: %zu in %s; %zu times none could be kept%s%s\n", checkpointsKept, checkpointFolder.c_str(),
+                     checkpointsMissed, checkpointsMissed ? ", the first at " : "", checkpointWhy.c_str());
     }
     std::printf("%s: %zu marks checked, %zu astray; %zu scenes entered, the last %s\n", astray == 0 ? "ok" : "FAILED", marks, astray, scenes,
                 lastScene.c_str());
+    // (A replay undrawn whose game read the points of a picture of the screen may have gone otherwise than a drawn one:
+    // it does not count as passed.)
+    if (!undrawnRead.empty()) {
+        std::printf("FAILED: no-waste: at %s, a picture of the undrawn screen; replay without KROL_NO_WASTE\n", undrawnRead.c_str());
+        return 1;
+    }
     return astray == 0 ? 0 : 1;
 }
 

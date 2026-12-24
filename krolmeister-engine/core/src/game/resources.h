@@ -124,6 +124,12 @@ public:
     // For tests that play the game unheard and much faster than life: every sound is then a silent
     // one of the same length, decoded once and kept small, and no video is made ready ahead.
     void setSilent(bool on) { silent_ = on; }
+#ifdef KROL_TEST_TOOLS
+    // (Test tools, for a replay's checkpoint) The name a sound kept here goes by ("video:" and the film's for a film's
+    // track), "" for one not kept here; and the sound of such a name, decoded again if need be.
+    std::string soundName(const Sound* sound) const;
+    std::shared_ptr<const Sound> soundNamed(const std::string& name);
+#endif
     // An entry's bytes from the archive of that name ("pui_default" for PUI_Default.dat), where two archives
     // have entries of one name; empty if that archive has none of the name.
     Bytes dataFrom(const std::string& archive, const std::string& name) const;

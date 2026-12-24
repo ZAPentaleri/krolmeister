@@ -5,6 +5,7 @@
 #pragma once
 
 #include <array>
+#include <functional>
 #include <map>
 #include <mutex>
 #include <set>
@@ -188,6 +189,16 @@ public:
     // only": the game goes on, its sounds go on unheard).
     void setHeard(bool heard);
     bool heard() const;
+    // Samples left out (for the test tools' replays, which hear nothing): mix() and pass() move every sound on exactly
+    // as mixing would (each channel's place, loops, end and the libraries' calls) but make no samples, giving silence.
+    void setSamplesLeftOut(bool on);
+#ifdef KROL_TEST_TOOLS
+    // (Test tools) The whole mixer as it stands, for a replay's checkpoint (testaids/checkpoints.h): every sound by the
+    // name `nameOf` gives it; false if that names one "" (a sound it cannot name). restoreSnapshot puts such a state
+    // back, `soundOf` giving each sound by its name; the samples-left-out setting stays as it is.
+    bool snapshot(Bytes& out, const std::function<std::string(const Sound*)>& nameOf) const;
+    void restoreSnapshot(const Bytes& in, const std::function<std::shared_ptr<const Sound>(const std::string&)>& soundOf);
+#endif
 
 private:
     struct Voice {
@@ -204,6 +215,10 @@ private:
         int32_t right = -1;                // (kDws: the right side's volume word, see setSides; -1: as the left)
     };
     void mixHeld(int16_t* out, size_t frames, uint32_t rate);  // (mix's work, into zeroed frames; the mutex held)
+    // (With samples left out: a voice moved on by that many frames as the mixing loop moves it, starting again at a
+    // sample and a half on each loop when `restartAtHalf`; true when it played to its end.)
+    static bool moveOn(Voice& v, uint64_t total, uint64_t step, size_t frames, bool restartAtHalf);
+    bool samplesLeftOut_ = false;
     std::array<int32_t, 2> librarySides(int channel, const Voice& v) const;  // (kSos, kDws; the mutex held)
     bool mixLibrary(int channel, Voice& v, Law law, int32_t* sum, size_t frames, uint64_t step, uint64_t total,
                     bool asCalled = false);

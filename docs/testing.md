@@ -57,6 +57,52 @@ full mode adds only the register's open rows and the work lists.
 | `tests/check_sound.py FILE.wav [OTHER.wav]` | Measures a sound the tools wrote (length, loudness by the second, clipping, silence), or how alike two are |
 | `tests/snap.py TOOL ARGS...` | Runs a tool from a snapshot of the build and of the package (`tests/local_tools.py`), so a long run keeps the build it began with |
 
+## Replaying a route faster
+
+A route (a play-through kept as a list of what was done: krolrun's `relive` lines for the chunk titles, krollua's
+`replay` for the scripted ones) is replayed to confirm that a change leaves the game's way as it was. A scripted game's
+route is replayed with `KROL_SAVES` naming an empty folder of its own, as it was recorded: without a save folder no
+player is kept, and a game whose title menu makes one (the second Dossier game) goes another way at once. Two options of the
+build for tests make that quicker; neither changes what the game does, and neither is in a client.
+
+**No waste.** `KROL_NO_WASTE=1` (krolrun: also the script line `nowaste on|off`, before `relive`) replays with nothing
+made that nobody looks at: no film frame decoded, no sound mixed, nothing drawn, composed or enlarged, and (chunk
+titles) no fade's picture made. Everything the game can learn stays as in a drawn, heard replay: films' lengths, frame
+rates and frame counts, each sound's place, its loops, its end and whether it plays (moved on exactly as mixing would),
+timers, the clock, the chances drawn, the pointer, text measures, missing pictures told, and every picture's own
+points (pictures are still decoded, as scripts and puzzles read them). A frame whose screen is kept (krollua's OUT and
+EVERY) is drawn whole (one in which games 26 to 32 hold the last frame shown, drawing nothing, then shows black). In
+the scripted titles a picture taken of the screen while it was not drawn (a screenshot) is
+marked; if the game then reads its points (`krol.image_pixel`, `krol.image_combine`, or bytes put back as a picture),
+the replay ends with `FAILED: no-waste: ...` and must be made without the option. Not with `KROL_SOUND` (krollua) or
+`KROL_RELIVE_DRAWN` (krolrun). A chunk route then replays two to eight times as fast (most in games with many fades),
+a scripted one two to ten times.
+
+**Checkpoints.** While a route is replayed, the whole state of the game can be kept every so many route lines in a
+folder, and a later replay can go on from the nearest checkpoint before a line instead of from the start. A
+checkpoint names the program that made it, the package and the route (by their bytes); one made by another build,
+from another package or along another route is refused. A replay gone on from a checkpoint keeps none itself.
+
+- krolrun: the script line `checkpoints FOLDER [EVERY] [scenes]` before `relive` keeps one in FOLDER every EVERY lines
+  (1000 if not said; with `scenes`, only where the scene is another than at the last one), and `relive FILE from LINE`
+  goes on from the nearest one at or before LINE (`checkpoints FOLDER` naming the folder first). A checkpoint holds the
+  game's saved state, its sounds as they play, the numbers its mechanics keep outside the saved game and the automatic
+  player's settings, and is taken only right after a
+  line where the route itself puts the game back from its saved state (`ahead`, `fresh`, `again`, `reload`), where
+  nothing else is under way.
+- krollua: `KROL_CHECKPOINTS=FOLDER[,EVERY[,scenes]]` keeps one between two frames every EVERY lines of the run (with
+  `scenes`, at the first frame after that in which a scene was entered), and `KROL_RESUME=LINE` goes on from the
+  nearest one at or before LINE. A checkpoint holds the whole interpreter (every value, function and table as it lies,
+  so going through a table's keys keeps its order), the scripts' chances, the mixer, the films open, the pictures taken
+  and the input as told. None is kept while a physics world exists (pachinko, the bento box: its library's state is
+  not kept) or while a coroutine is under way; the tool says how many times none could be kept, and the first reason.
+
+**Comparing two replays.** krolrun writes `relive-lineage.txt` (each `# at` line with the scene, the flags, the items
+and a mark of the whole saved state) and `relive-moves.txt` (every change of scene). krollua prints each scene entered
+with the chances (`KROL_REPLAY_SCENES`) and, with `KROL_REPLAY_STATE`, at every mark the time, a digest of everything
+the scripts hold, the chances and the running mark; `KROL_REPLAY_STATE_LIST=MS,FILE` writes what the digest went over
+at the first mark from that time on, a line a value, to find where two states part.
+
 ## Other tests
 
 - The NEO kit's tests (`krolmeister-engine/tests/neo-kit-*`) and the sample game (`neo-sample`) test the NEO

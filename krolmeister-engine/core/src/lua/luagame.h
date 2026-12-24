@@ -15,6 +15,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -34,6 +35,12 @@ namespace krol::lua {
 
 // The state of the scripts' chance (math.random), for tools that compare two runs.
 uint64_t randomState();
+#ifdef KROL_TEST_TOOLS
+// (Test tools) The scripts' chances as they stand (math.random's generator and krol.uniform's twister), for a replay's
+// checkpoint, and put back.
+Bytes chanceState();
+void setChanceState(const Bytes& state);
+#endif
 
 class LuaGame {
 public:
@@ -104,7 +111,26 @@ public:
         testWithoutPointer_ = screen_;
         testPointerNext_ = true;
     }
+    // (Test tools) With drawing off the game runs as ever but makes no picture, for replays that look at nothing: no
+    // film frame is decoded and nothing is drawn or enlarged, while everything the scripts can learn stays as drawn
+    // play gives it (text measures, films' lengths and rates, pictures and their own points, missing pictures told).
+    // A picture taken of the screen meanwhile is marked as taken undrawn; the first reading of its points (or of a
+    // picture made from its bytes) is kept as undrawnRead, for the tool to tell: from there on the run may differ.
+    void setDrawing(bool on) { drawing_ = on; }
+    // (Test tools) The whole game as it stands between two frames, for a replay's checkpoint (testaids/checkpoints.h),
+    // in tagged parts: the interpreter (lua_snapshot.h), the scripts' chances, the mixer, and the engine's own part (the
+    // films open, the pictures taken, the screens kept, the input as told, what was said once). False, with why, when
+    // it cannot be kept now. restoreSnapshot puts it back into a game started from the same package by the same
+    // program.
+    bool snapshot(std::map<std::string, Bytes>& parts, std::string& why);
+    bool restoreSnapshot(const std::map<std::string, Bytes>& parts, std::string& why);
 #endif
+    bool drawing() const { return drawing_; }
+    // Whether the picture of that name was taken of the screen while nothing was drawn (see setDrawing), and the first
+    // use of such a picture's points, kept: what was read and when ("" if none was).
+    bool takenUndrawn(const std::string& name) const { return !undrawnCaptures_.empty() && undrawnCaptures_.count(name) != 0; }
+    void undrawnUse(const std::string& picture, const char* how);
+    const std::string& undrawnRead() const { return undrawnRead_; }
     // The modern presentation (DD-003; "the modern view" in prelude/82_modern_view.lua): on, the platform draws its own controls,
     // captions, replies, inventory, pointer and menu, and the game's own for those are not drawn.
     void setModern(bool on);
@@ -295,12 +321,26 @@ public:
     std::string captureLastScene();
     static uint32_t enlargedPoint(const game::Surface& scene, double x, double y, double scale, int32_t sx, int32_t sy);
     static uint32_t blendedPoint(uint32_t a, uint32_t b, uint32_t c, uint32_t d, double wx, double wy);
-    void putCapture(const std::string& name, std::shared_ptr<const game::Surface> picture) { captures_[name] = std::move(picture); }
+    // (A picture put from bytes given out of one taken undrawn is marked so too; see setDrawing.)
+    void putCapture(const std::string& name, std::shared_ptr<const game::Surface> picture) {
+        captures_[name] = std::move(picture);
+        if (bytesUndrawn_) undrawnCaptures_.insert(name);
+        else if (!undrawnCaptures_.empty()) undrawnCaptures_.erase(name);
+        bytesUndrawn_ = false;
+    }
+    // (Bytes given out of a picture: see putCapture.)
+    void bytesGiven(const std::string& name) { bytesUndrawn_ = takenUndrawn(name); }
     std::shared_ptr<const game::Surface> captured(const std::string& name) const {
         const auto found = captures_.find(name);
         return found == captures_.end() ? nullptr : found->second;
     }
-    void dropCapture(const std::string& name) { captures_.erase(name); }
+    // A film's first frame as a picture, kept under a name given back ("film|" and the film's name, as no picture of a
+    // game's archives is named), drawn by that name as any picture is; "" if there is no such film.
+    std::string filmPicture(const std::string& film);
+    void dropCapture(const std::string& name) {
+        captures_.erase(name);
+        if (!undrawnCaptures_.empty()) undrawnCaptures_.erase(name);
+    }
     uint32_t movieWidth(int id) const {
         const auto found = movies_.find(id);
         return found == movies_.end() ? 0 : found->second.video->width();
@@ -435,6 +475,10 @@ private:
     bool testPointerNext_ = false, testInTick_ = false;
 #endif
     bool modern_ = false;
+    bool drawing_ = true;                         // (see setDrawing)
+    std::set<std::string> undrawnCaptures_;       // the pictures of the screen taken while it was not drawn
+    bool bytesUndrawn_ = false;                   // the last bytes given out were of such a picture (see capture_put)
+    std::string undrawnRead_;                     // (see undrawnUse)
     // The game's features (see features.h).
     Features features_;
     bool has(Feature f) const { return features_.has(f); }

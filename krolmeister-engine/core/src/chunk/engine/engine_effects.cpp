@@ -137,11 +137,13 @@ void Engine::applyEffect() {
     // it, so the pointer is in none of the effect's pictures; see beginEffect.)
     const bool pointerLeftOut = has(Feature::effectPointerMark) && has(Feature::pointerFrozenInEffect) && pointerShown_ &&
                                 withoutPointer_.width == screen_.width && withoutPointer_.height == screen_.height;
+    if (fadePicturesLeftOut_) return;  // (see setFadePicturesLeftOut)
     if (effect_.phase == Effect::kNone) shown_ = pointerLeftOut ? withoutPointer_ : screen_;
     else if (effect_.phase == Effect::kFading) drawEffect(1.0);
 }
 
 void Engine::drawEffect(double oldWeight) {
+    if (fadePicturesLeftOut_) return;
     const Effect& fx = effect_;
     const int32_t weight = int32_t(oldWeight * 256.0 + 0.5);
     drawEffectPixels(screen_, fx.from, fx.to, fx.area, [weight](uint32_t a, uint32_t b) {
@@ -159,6 +161,7 @@ void Engine::drawEffect(double oldWeight) {
 // is (old - new) / steps cut toward zero (new 0 for a fade to black); step k of the steps shows old - k x that step,
 // held for a whole step time. Step 0 is the old picture; the new picture, or black, comes at steps x the step time.)
 void Engine::drawEffectStep(uint32_t step) {
+    if (fadePicturesLeftOut_) return;
     const Effect& fx = effect_;
     const int32_t steps = std::max<int32_t>(fx.steps, 1), k = int32_t(step);
     drawEffectPixels(screen_, fx.from, fx.to, fx.area, [steps, k](uint32_t a, uint32_t b) {

@@ -15,8 +15,18 @@ local function drawPicture(name, s, o, m, c)
                           m.a, m.b, m.c, m.d, m.tx, m.ty, c and c.a or 255, c and c.r or 255, c and c.g or 255, c and c.b or 255)
 end
 
+-- (Games 30 to 32: an overlay that names a film, a name ending "_BG", "_ANIM" or "_CNV" in any capitals, shows the
+-- film's first frame; this gives that picture's name, nil for any other name.)
+function KrolBoot.overlayFilm(name)
+    if not krol.feature.overlayFilmFirstFrame or type(name) ~= "string" then return nil end
+    local lower = name:lower()
+    if lower:sub(-3) ~= "_bg" and lower:sub(-5) ~= "_anim" and lower:sub(-4) ~= "_cnv" then return nil end
+    return krol.film_picture(name)
+end
+
 function draw.Overlay(r)
     if not r.ovl or not r.onScreen then return end
+    local ovl = KrolBoot.overlayFilm(r.ovl) or r.ovl
     local o = r.onScreen
     if type(o) == "table" and not isValue(o) and o.right == nil then
         -- (A table of places, the picture drawn at each: the later games mark several choices with one overlay so,
@@ -27,12 +37,12 @@ function draw.Overlay(r)
             if isValue(place) and place.right ~= nil and place.right > place.left and place.bottom > place.top then
                 local s = r.source
                 if type(s) == "table" and not isValue(s) and s.right == nil then s = s[k] end
-                drawPicture(r.ovl, s or emptyRect, place, r.transform, r.modColor)
+                drawPicture(ovl, s or emptyRect, place, r.transform, r.modColor)
             end
         end
         return
     end
-    drawPicture(r.ovl, r.source or emptyRect, r.onScreen, r.transform, r.modColor)
+    drawPicture(ovl, r.source or emptyRect, r.onScreen, r.transform, r.modColor)
 end
 
 -- A scene's summary may name a background picture, which lies behind everything.

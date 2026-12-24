@@ -28,6 +28,7 @@
 #include "../game/typefaces.h"
 #ifdef KROL_TEST_TOOLS
 #include "../testaids/testhooks.h"
+#include "../testaids/byte_io.h"
 #endif
 #include "../base/fallback.h"
 
@@ -470,6 +471,7 @@ int lImageDraw(lua_State* L) {
 int lImagePixel(lua_State* L) {
     try {
         const std::string name = luaL_checkstring(L, 1);
+        if (self(L).takenUndrawn(name)) self(L).undrawnUse(name, "a point read of");
         const bool unkeyed = lua_toboolean(L, 4) && name.find(':') == std::string::npos && !self(L).captured(name);
         const std::shared_ptr<const Surface> picture = unkeyed ? self(L).resources().image(name, false) : self(L).pictureNamed(name);
         const int32_t x = int32_t(std::floor(luaL_checknumber(L, 2))), y = int32_t(std::floor(luaL_checknumber(L, 3)));
@@ -569,6 +571,19 @@ int lImageDefaultRects(lua_State* L) {
             lua_pushinteger(L, r.bottom);
         }
         return 8;
+    } catch (const std::exception&) {
+        return 0;
+    }
+}
+
+// krol.film_picture(name) -> the name of a picture that is the film's first frame (see LuaGame::filmPicture); nothing
+// if there is no such film.
+int lFilmPicture(lua_State* L) {
+    try {
+        const std::string name = self(L).filmPicture(luaL_checkstring(L, 1));
+        if (name.empty()) return 0;
+        lua_pushstring(L, name.c_str());
+        return 1;
     } catch (const std::exception&) {
         return 0;
     }
@@ -1071,6 +1086,7 @@ int lCaptureDrop(lua_State* L) {
 int lCaptureBytes(lua_State* L) {
     const std::shared_ptr<const Surface> picture = self(L).captured(luaL_checkstring(L, 1));
     if (!picture) return 0;
+    self(L).bytesGiven(luaL_checkstring(L, 1));
     lua_pushinteger(L, picture->width);
     lua_pushinteger(L, picture->height);
     lua_pushlstring(L, reinterpret_cast<const char*>(picture->pixels.data()), picture->pixels.size() * sizeof(uint32_t));
@@ -1189,6 +1205,9 @@ int lTriangleScaled(lua_State* L) {
 // in game 31). Nothing if either picture is missing or the part is empty.
 int lImageCombine(lua_State* L) {
     try {
+        for (const int at : {1, 6}) {
+            if (self(L).takenUndrawn(luaL_checkstring(L, at))) self(L).undrawnUse(luaL_checkstring(L, at), "points combined of");
+        }
         const std::shared_ptr<const Surface> rgb = self(L).pictureNamed(luaL_checkstring(L, 1));
         const std::shared_ptr<const Surface> alpha = self(L).pictureNamed(luaL_checkstring(L, 6));
         if (!rgb || !alpha) return 0;
@@ -1339,6 +1358,25 @@ int lSoundStopAll(lua_State* L) {
 
 uint64_t randomState() { return luaRandomSeed; }
 
+#ifdef KROL_TEST_TOOLS
+Bytes chanceState() {
+    testaids::ByteWriter w;
+    w.u64(luaRandomSeed);
+    for (uint32_t word : twister.w) w.u32(word);
+    w.u32(uint32_t(twister.next));
+    w.u8(twister.seeded);
+    return std::move(w.out);
+}
+
+void setChanceState(const Bytes& state) {
+    testaids::ByteReader r(state);
+    luaRandomSeed = r.u64();
+    for (uint32_t& word : twister.w) word = r.u32();
+    twister.next = int(r.u32());
+    twister.seeded = r.u8() != 0;
+}
+#endif
+
 namespace {
 
 // Gives the table on the top of the stack a metatable that makes reading a name it lacks an error ("feature" or
@@ -1422,7 +1460,7 @@ LuaGame::LuaGame(std::shared_ptr<GamePackage> package) : package_(std::move(pack
                                   {"movie_track", lMovieTrack}, {"hold_frame", lHoldFrame},
                                   {"movies_close", lMoviesClose}, {"sound_play", lSoundPlay}, {"sound_playing", lSoundPlaying}, {"sound_pitch", lSoundPitch},
                                   {"sound_stop", lSoundStop}, {"sound_length", lSoundLength}, {"sound_pause", lSoundPause}, {"sound_paused", lSoundPaused},{"pointer", lPointer}, {"object", lObject}, {"value_meta", lValueMeta}, {"record_meta", lRecordMeta}, {"backing", lBacking}, {"single", lSingle},
-                                  {"image_draw", lImageDraw}, {"image_draw_moved", lImageDrawMoved}, {"sound_volume", lSoundVolume}, {"text_draw", lTextDraw}, {"text_measure", lTextMeasure}, {"clip", lClip}, {"typed", lTyped}, {"keys", lKeys}, {"wheel", lWheel}, {"wheel_messages", lWheelMessages}, {"wheel_lines", lWheelLines}, {"double_click", lDoubleClick},{"clipboard", lClipboard}, {"clipboard_copy", lClipboardCopy}, {"program_text", lProgramText}, {"fill_value_form", lFillValueForm},{"pointer_shown", lPointerShown}, {"bonus_edition", lBonusEdition}, {"award", lAward}, {"award_withdraw", lAwardWithdraw},{"hole", lHole}, {"hole_placed", lHolePlaced},{"sound_kind", lSoundKind}, {"kind_volume", lKindVolume}, {"save_write", lSaveWrite}, {"save_read", lSaveRead}, {"has", lHas}, {"archive_names", lArchiveNames}, {"fill", lFill},{"sound_stop_all", lSoundStopAll}, {"quit", lQuit}, {"end_program", lEndProgram}, {"rand", lRand}, {"uniform", lUniform},{"image_pixel", lImagePixel}, {"image_size", lImageSize}, {"image_default_rects", lImageDefaultRects}, {"film_place", lFilmPlace}, {"installed_setting", lInstalledSetting}, {"data", lData}, {"capture", lCapture}, {"movie_draw_part", lMovieDrawPart}, {"scene_begin", lSceneBegin}, {"scene_end", lSceneEnd}, {"capture_drop", lCaptureDrop}, {"capture_last_scene", lCaptureLastScene},{"capture_bytes", lCaptureBytes}, {"capture_put", lCapturePut}, {"triangle_scaled", lTriangleScaled}, {"image_combine", lImageCombine}, {"program_file", lProgramFile},{"local_time", lLocalTime}, {"window_mode", lWindowMode}, {"window_mode_choose", lWindowModeChoose}, {"pointer_left", lPointerLeft}, {"window_active", lWindowActive}, {"open_link", lOpenLink}, {"debug_output", lDebugOutput}, {"shows_boxes", lShowsBoxes}, {"show_box", lShowBox}, {nullptr, nullptr}};
+                                  {"image_draw", lImageDraw}, {"image_draw_moved", lImageDrawMoved}, {"sound_volume", lSoundVolume}, {"text_draw", lTextDraw}, {"text_measure", lTextMeasure}, {"clip", lClip}, {"typed", lTyped}, {"keys", lKeys}, {"wheel", lWheel}, {"wheel_messages", lWheelMessages}, {"wheel_lines", lWheelLines}, {"double_click", lDoubleClick},{"clipboard", lClipboard}, {"clipboard_copy", lClipboardCopy}, {"program_text", lProgramText}, {"fill_value_form", lFillValueForm},{"pointer_shown", lPointerShown}, {"bonus_edition", lBonusEdition}, {"award", lAward}, {"award_withdraw", lAwardWithdraw},{"hole", lHole}, {"hole_placed", lHolePlaced},{"sound_kind", lSoundKind}, {"kind_volume", lKindVolume}, {"save_write", lSaveWrite}, {"save_read", lSaveRead}, {"has", lHas}, {"archive_names", lArchiveNames}, {"fill", lFill},{"sound_stop_all", lSoundStopAll}, {"quit", lQuit}, {"end_program", lEndProgram}, {"rand", lRand}, {"uniform", lUniform},{"image_pixel", lImagePixel}, {"image_size", lImageSize}, {"image_default_rects", lImageDefaultRects}, {"film_picture", lFilmPicture}, {"film_place", lFilmPlace}, {"installed_setting", lInstalledSetting}, {"data", lData}, {"capture", lCapture}, {"movie_draw_part", lMovieDrawPart}, {"scene_begin", lSceneBegin}, {"scene_end", lSceneEnd}, {"capture_drop", lCaptureDrop}, {"capture_last_scene", lCaptureLastScene},{"capture_bytes", lCaptureBytes}, {"capture_put", lCapturePut}, {"triangle_scaled", lTriangleScaled}, {"image_combine", lImageCombine}, {"program_file", lProgramFile},{"local_time", lLocalTime}, {"window_mode", lWindowMode}, {"window_mode_choose", lWindowModeChoose}, {"pointer_left", lPointerLeft}, {"window_active", lWindowActive}, {"open_link", lOpenLink}, {"debug_output", lDebugOutput}, {"shows_boxes", lShowsBoxes}, {"show_box", lShowBox}, {nullptr, nullptr}};
     lua_newtable(L_);
     for (const luaL_Reg* f = functions; f->name; ++f) {
         lua_pushlightuserdata(L_, this);

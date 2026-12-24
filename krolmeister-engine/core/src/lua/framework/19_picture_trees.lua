@@ -38,7 +38,7 @@ do
     local rawOverlay = inner.draw.Overlay
     inner.draw.Overlay = function(r, u)
         local tree = r.tree
-        if type(tree) ~= "string" or tree == "" then return rawOverlay(r, u) end
+        if type(tree) ~= "string" or tree == "" or KrolBoot.overlayFilm(r.ovl) then return rawOverlay(r, u) end
         local was = r.ovl
         r.ovl = KrolBoot.treePicture(tree, was)
         local ok, why = pcall(rawOverlay, r, u)

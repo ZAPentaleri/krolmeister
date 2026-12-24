@@ -266,7 +266,7 @@ class App:
             return
         self.events.put(("found", (images, plan.game)))
         message = "Added %s from its disc image." % plan.game.title
-        if plan.exe is None and plan.exe_note:
+        if plan.exe is None and plan.exe_note and supplements_.replies_from_program(plan.game):
             message += " Its game program cannot be used: " + plan.exe_note + "."
         for note in plan.notes:
             message += " Note: " + note + "."

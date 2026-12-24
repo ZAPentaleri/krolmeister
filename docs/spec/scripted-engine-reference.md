@@ -70,6 +70,9 @@ The C++ side gives the engine's own Lua one table, `krol` (the games' scripts ne
 | `krol.image_pixel` | `lImagePixel` | A point of a picture: its name, and the point across and down. Gives its opacity, red, green and blue (0 to 255), or nothing if there is no such picture or the point lies outside it. With a fourth argument true, a picture of the game's archives is read with no key color, whatever the game's own setting (game 20's Ref). |
 | `krol.image_size` | `lImageSize` | A picture's width and height, or nothing if there is no such picture. |
 | `krol.image_default_rects` | `lImageDefaultRects` | krol.image_default_rects(name) -> source and onScreen (left, top, right, bottom each), as an overlay's DefaultRects takes them from what it shows: a name ending "_BG", "_ANIM" or "_CNV" (any capitals) is a film, both rectangles its whole frame at the origin; else a picture, its source the whole picture and its onScreen the place a flat overlay entry keeps after it, or the whole picture at the origin. Nothing if there is no such film or picture. |
+| `krol.film_picture` | `lFilmPicture` | krol.film_picture(name) -> the name of a picture that is the film's first frame (see LuaGame::filmPicture); nothing if there is no such film. |
+| `krol.film_place` | `lFilmPlace` | krol.film_place(name) -> left, top, right, bottom: the place on the screen a Bink 2 film keeps at its end (see Resources::filmPlace); nothing for a film of another form or none of that name. |
+| `krol.installed_setting` | `lInstalledSetting` | krol.installed_setting(key) -> the whole number the installed game's settings file gives for the key (see Resources::installedSetting); nothing if it has none. |
 | `krol.data` | `lData` | An entry of the game's archives, whole, as a string of bytes; nothing if there is none. (For what the engine's Lua reads itself: the later games' animation sheets.) |
 | `krol.capture` | `lCapture` | krol.capture(left, top, right, bottom [, width, height]) -> name: a part of the screen kept as a picture (LuaGame::capture), at the given size if one is given: each of its points is the screen's point at that point's middle, so a part of a scene drawn enlarged comes back at the scene's own size. |
 | `krol.movie_draw_part` | `lMovieDrawPart` | krol.movie_draw_part(id, frame, sl, st, sr, sb, l, t, r, b [, a, b, c, d, tx, ty, alpha, red, green, blue]): a part of a movie's frame (sl..sb) drawn into a rectangle, stretched to it if they differ in size. |
@@ -822,10 +825,12 @@ there is one. Names in capitals are what the games' scripts see; `Krol...` names
 
 ### Making records (`prelude/26_making_records.lua`)
 
-- `record(kind, config)`: A record is active unless it has a test of its own that says otherwise; which record made it
-  has nothing to do with it. (As the original does: a record starts active, and each frame its "active" function is
-  asked if it has one. What clears a room's tutorial's screen-wide place is that a place is done once it is clicked: one
-  left over takes a single click and is gone.)
+- `KrolBoot.defaultRects(name)`: A record is active unless it has a test of its own that says otherwise; which record
+  made it has nothing to do with it. (As the original does: a record starts active, and each frame its "active" function
+  is asked if it has one. What clears a room's tutorial's screen-wide place is that a place is done once it is clicked:
+  one left over takes a single click and is gone.) An overlay's default rectangles for what it shows (left, top, right,
+  bottom of its source, then of its onScreen): see krol.image_default_rects; games 30 to 32's Bink 2 film, its own place
+  kept at the end of its file and its source that place's size from the frame's top left.
 
 ### The streams' depths and the pointer (`prelude/27_stream_depths_and_pointer.lua`)
 
@@ -1070,11 +1075,11 @@ there is one. Names in capitals are what the games' scripts see; `Krol...` names
   through its `OnLeftClick`, and one that answers yes ends the pass and keeps the click from every place; the nearest
   place under the pointer (`clickFor`) ends it too, and takes the click in its own work. So a held piece set down by one
   square's script is not taken up again by the square under the pointer, whose test still stands as the frame before
-  left it.) (Game 19 the same, over its layers: from the highest layer down, no lower than the highest taking the input
-  (see `KrolBoot.captureFrom`), each layer's records from the nearest back, those of equal depth the last to join the
-  layer first, whichever stream it is of (`krol.feature.clickTiesByMadeOrder`). Its right click is offered in a pass of
-  the same form to the Overrides' `OnRightClick` (`krol.feature.rightClickPass`, `byRight`); a place takes a right click
-  only if it is made to.)
+  left it.) (Games 19 and 20 the same, over their layers: from the highest layer down, no lower than the highest taking
+  the input (see `KrolBoot.captureFrom`), each layer's records from the nearest back, those of equal depth the last to
+  join the layer first, whichever stream it is of (`krol.feature.clickTiesByMadeOrder`). Its right click is offered in a
+  pass of the same form to the Overrides' `OnRightClick` (`krol.feature.rightClickPass`, `byRight`); a place takes a
+  right click only if it is made to.)
 - `KrolBoot.pointerMove(x, y, inView, call)`: (Games 22 to 25 and 01R: a pointer move, told to the records as the
   original tells them. As the original and its interface do it: the game's window walks one list of every handler, from
   the back to the front by depth, those of equal depth in the order they were made (the list is kept with a stable
@@ -1157,6 +1162,8 @@ there is one. Names in capitals are what the games' scripts see; `Krol...` names
 - `volumes`: How loud effects, voices and music are (0 to 100), kept for all players. The options panel's sliders ask
   these engine things for the figure and tell them a new one; told a sound's name, one plays it, as a sample of how
   loud.
+- `KrolBoot.installedVolumes()`: Each kind of sound with no volume kept: the loudness the installed settings file gives
+  for it, 50 when it gives none.
 - `KrolBoot.writeSettings()`: (The settings kept for all players: the three volumes, then the text size as a hundredth.)
 - `KrolBoot.matte(verb, a)`: (Games 22 to 25 and 01R's captions: the options' checkbox asks "Engine_ClosedCaption" for
   the setting and sets it 1 or 0. As the original does: setting it shows or hides the caption box, "CCText", and the
@@ -1960,6 +1967,8 @@ there is one. Names in capitals are what the games' scripts see; `Krol...` names
 
 ### Drawing pictures, text and shapes (`prelude/74_drawing.lua`)
 
+- `KrolBoot.overlayFilm(name)`: (Games 30 to 32: an overlay that names a film, a name ending "_BG", "_ANIM" or "_CNV" in
+  any capitals, shows the film's first frame; this gives that picture's name, nil for any other name.)
 - `draw.AnimOverlay(r)`: A scene's summary may name a background picture, which lies behind everything.
 - `KrolBoot.summaryOpen(r)`: (Games 22 to 25 and 01R, as game 22 does: a summary's background is always opened as a
   film, never looked for as a picture; one that cannot be opened stops the original. The film is opened in the summary's
@@ -2273,8 +2282,8 @@ there is one. Names in capitals are what the games' scripts see; `Krol...` names
 ### The platform's controls and menu (`prelude/86_platform_controls_and_menu.lua`)
 
 - `krol_modern_act(what, n)`: Something done with the platform's controls. what: 0 a bar button (0 opens the platform's
-  menu; the inventory's puts back what is in hand, the platform showing the items itself), 1 an item chosen from the
-  platform's inventory (-1: what is in hand put back), 2 a reply picked (counted from zero).
+  menu; the inventory's presses the game's own, or puts back what is in hand where there is none), 1 an item chosen from
+  the platform's inventory (-1: what is in hand put back), 2 a reply picked (counted from zero).
 - `krol_modern_menu(what, name)`: One of the things the platform's menu offers: "continue", "new", "load" or "save" a
   game by name, "exit".
 - `krol_modern_item(n)`: An item's picture as its button in the game's inventory shows it (see

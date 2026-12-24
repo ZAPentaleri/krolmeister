@@ -2963,7 +2963,8 @@
     "sliderKnobStep",
     "tableKeysort",
     "filmPlaceAtEnd",
-    "overlayRectsFromPicture"
+    "overlayRectsFromPicture",
+    "overlayFilmFirstFrame"
    ],
    "drop": [
     "animatorStageDoneByName",

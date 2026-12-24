@@ -675,6 +675,13 @@ public:
     // For an automatic player that draws nothing: each frame's fade step is still taken as though the frame were
     // drawn, so that a fade waiting for the next picture does not wait for good (with the clicks it drops meanwhile).
     void setFadesWithoutPictures(bool on) { fadesWithoutPictures_ = on; }
+    // For a replay that looks at nothing (the test tools' no-waste replays): the fades' steps are taken as ever, but no
+    // picture of a fade is made or kept, nor the last frame copied for one to start from.
+    void setFadePicturesLeftOut(bool on) { fadePicturesLeftOut_ = on; }
+    // For a replay's checkpoint (the test tools'): every number the mechanics keep outside the saved game (see
+    // remembered), and the same put back.
+    const std::map<std::string, int32_t>& allRemembered() const { return remembered_; }
+    void setAllRemembered(std::map<std::string, int32_t> all) { remembered_ = std::move(all); }
 #endif
     // For an automatic player (tests): the live hotspots in screen coordinates, how many replies
     // are on offer, what is carried, a number that tells one state of the game from another
@@ -2407,6 +2414,7 @@ private:
     int32_t pointerX_ = -1, pointerY_ = -1;
     bool drawing_ = true, picturing_ = true;
     bool fadesWithoutPictures_ = false;  // (test tools only: see setFadesWithoutPictures)
+    bool fadePicturesLeftOut_ = false;   // (test tools only: see setFadePicturesLeftOut)
     bool hovering_ = false;  // the pointer has been moved with no button held since a button was last down
     // (Games 1 to 9) while main rendering is off in play the pointer's step
     // does not run: the place a click acts on stays where that step last left it (see Engine::pointer); the device's

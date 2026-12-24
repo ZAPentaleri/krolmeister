@@ -1318,6 +1318,9 @@ FEATURE(overlayDrawAndDefaultRectsFixed)
 // An overlay made without a source or an onScreen takes, for each one missing, its picture's own (as DefaultRects
 // gives them).
 FEATURE(overlayRectsFromPicture)
+// An overlay that names a film (a name ending _BG, _ANIM or _CNV, any capitals) shows the film's first frame, and
+// takes no picture tree.
+FEATURE(overlayFilmFirstFrame)
 // A hotspot has AddKey and RemoveKey, keys that press it.
 FEATURE(hotspotKeys)
 // A record has an animator.

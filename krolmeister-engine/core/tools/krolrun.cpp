@@ -106,9 +106,17 @@
 //                      a line each (see puzzleSweep; tools/puzzle_check.py reads the lines)
 //   drive SECONDS [SEED]   take the game forward along the plan traced back from the win, for SECONDS of real time
 //                      at most; writes drive-lineage.txt (for "relive") and drive-end.sav, and prints where it stopped
-//   relive FILE        go again, exactly, a way that "explore" found and wrote as explore-lineage.txt (several such
-//                      files joined end to end are one way); prints where the game then stands, and writes the way
-//                      again with its "# at" lines as this going found them (relive-lineage.txt)
+//   relive FILE [from LINE]   go again, exactly, a way that "explore" found and wrote as explore-lineage.txt (several
+//                      such files joined end to end are one way); prints where the game then stands, and writes the way
+//                      again with its "# at" lines as this going found them (relive-lineage.txt); "from LINE": gone on
+//                      from the nearest checkpoint at or before that line (see "checkpoints")
+//   nowaste on|off     relives after this make nothing nobody looks at (no fade's picture, no sound's samples; the
+//                      screen is not drawn in a relive anyway), everything the game can learn the same (KROL_NO_WASTE=1:
+//                      on from the start; docs/testing.md)
+//   checkpoints FOLDER [EVERY] [scenes]   relives after this keep checkpoints of the whole game in FOLDER, every EVERY
+//                      lines (1000) right after a line where the way puts the game back ("ahead", "fresh", "again",
+//                      "reload"); with "scenes" only where the scene is another than at the last one. "checkpoints
+//                      off": none (testaids/checkpoints.h)
 //   explore-tries N    make the next "explore" stop after N tries as well, and write each step it takes to
 //                      explore-trace.txt, so that two builds can be compared step for step
 //   explore-drawn on|off   have the next "explore" draw the picture as it plays, as a watched run does
@@ -149,6 +157,7 @@
 #ifdef KROL_TEST_TOOLS
 #include "testaids/testhooks.h"
 #endif
+#include "testaids/checkpoints.h"
 
 using namespace krol;
 using namespace krol::game;
@@ -1075,6 +1084,14 @@ struct Script {
     std::string line;
     std::vector<Loop> loops;  // the "while" lines open, innermost last
     Bytes saved;              // what "save" kept
+    // (Relives without waste: see the script line "nowaste"; KROL_NO_WASTE=1 sets it from the start.)
+    bool noWaste = std::getenv("KROL_NO_WASTE") && std::strcmp(std::getenv("KROL_NO_WASTE"), "0") != 0;
+    // (The checkpoints of relives: see the script line "checkpoints".)
+    std::string checkpointFolder;
+    uint32_t checkpointEvery = 1000;
+    bool checkpointScenes = false;
+    bool keepReliveCheckpoint(const Explorer& again, std::map<std::string, Bytes>& sections);
+    void restoreReliveCheckpoint(Explorer& again, const std::map<std::string, Bytes>& sections);
     int failures = 0;
     int drivesSoFar = 0;  // (drives with a goal add to one lineage)
 };
@@ -2137,6 +2154,60 @@ bool Script::surveyLine(const std::string& command, std::istringstream& in) {
     return true;
 }
 
+// (The saved game's scene, the one being entered when a change is under way, counts its entries as the saved game
+// has them once entered; a checkpoint taken while it is still to be entered (just after the way put the game back)
+// keeps the count as it stands then, put back after the load.)
+uint16_t savedScene(const Bytes& save) {
+    return save.size() >= 16 ? uint16_t(save[12] | (save[13] << 8)) : 0;
+}
+
+// A relive's checkpoint: the game's saved state, its sounds as they play (each by its name, which a sound the
+// resources did not give has not: then none is kept), the numbers its mechanics keep outside the saved game, and the
+// automatic player's own settings.
+bool Script::keepReliveCheckpoint(const Explorer& again, std::map<std::string, Bytes>& sections) {
+    sections["save"] = engine.save();
+    if (!engine.mixer().snapshot(sections["mixer"], [this](const Sound* s) { return engine.resources().soundName(s); })) return false;
+    krol::testaids::ByteWriter w;
+    w.u32(again.quietStepMs);
+    w.u8(again.aheadJustDone_);
+    w.u8(again.lostSeen);
+    w.u8(again.wonSeen);
+    w.u32(engine.sceneCount(savedScene(sections["save"])));
+    sections["player"] = std::move(w.out);
+    krol::testaids::ByteWriter kept;
+    kept.u32(uint32_t(engine.allRemembered().size()));
+    for (const auto& [name, value] : engine.allRemembered()) {
+        kept.text(name);
+        kept.i64(value);
+    }
+    sections["remembered"] = std::move(kept.out);
+    return true;
+}
+
+void Script::restoreReliveCheckpoint(Explorer& again, const std::map<std::string, Bytes>& sections) {
+    const auto at = [&](const char* tag) -> const Bytes& {
+        const auto found = sections.find(tag);
+        if (found == sections.end()) throw Error(std::string("a checkpoint has no ") + tag);
+        return found->second;
+    };
+    engine.restore(at("save"));
+    engine.backToGame();
+    engine.mixer().restoreSnapshot(at("mixer"), [this](const std::string& name) { return engine.resources().soundNamed(name); });
+    krol::testaids::ByteReader r(at("player"));
+    again.quietStepMs = r.u32();
+    again.aheadJustDone_ = r.u8() != 0;
+    again.lostSeen = r.u8() != 0;
+    again.wonSeen = r.u8() != 0;
+    engine.setSceneCount(savedScene(at("save")), r.u32());
+    krol::testaids::ByteReader kept(at("remembered"));
+    std::map<std::string, int32_t> remembered;
+    for (uint32_t n = kept.u32(); n > 0; --n) {
+        const std::string name = kept.text();
+        remembered[name] = int32_t(kept.i64());
+    }
+    engine.setAllRemembered(std::move(remembered));
+}
+
 // The automatic player and the link tests: explore, drive, relive and their settings.
 bool Script::autoPlayLine(const std::string& command, std::istringstream& in) {
     if (command == "links") {
@@ -2224,15 +2295,21 @@ bool Script::autoPlayLine(const std::string& command, std::istringstream& in) {
         for (const std::string& problem : driver.problems) std::printf("  problem: %s\n", problem.c_str());
     } else if (command == "relive") {
         // Goes again, exactly, a way the automatic player found (explore-lineage.txt, or several joined).
-        std::string name;
+        std::string name, word;
         in >> name;
-        std::ifstream file(name.find_first_of("/\\") == std::string::npos ? out + "/" + name : name);
+        // ("relive FILE from LINE": gone on from the checkpoint nearest before that line of the way, from the folder the
+        // line "checkpoints" named; see there.)
+        uint32_t fromLine = 0;
+        if (in >> word && word == "from") in >> fromLine;
+        std::string wayPath = name.find_first_of("/\\") == std::string::npos ? out + "/" + name : name;
+        std::ifstream file(wayPath);
         // (A way kept beside the script that asks for it is found there: a test and its way are kept together.)
         if (!file) {
             const std::string script = scriptPath;
             const size_t slash = script.find_last_of("/\\");
             file.clear();
-            file.open((slash == std::string::npos ? std::string() : script.substr(0, slash + 1)) + name);
+            wayPath = (slash == std::string::npos ? std::string() : script.substr(0, slash + 1)) + name;
+            file.open(wayPath);
         }
         if (!file) {
             std::printf("  FAILED: the way %s could not be read\n", name.c_str());
@@ -2241,18 +2318,52 @@ bool Script::autoPlayLine(const std::string& command, std::istringstream& in) {
         }
         Explorer again(engine, 1);
         if (quietStep) again.quietStepMs = quietStep;
+        krol::testaids::CheckpointHead head;
+        if (!checkpointFolder.empty()) {
+            head.program = krol::testaids::programId(nullptr);
+            head.package = krol::testaids::packageId(*package);
+            head.route = krol::testaids::fileId(wayPath);
+        }
+        uint32_t resumeAt = 0;  // (the line the way goes on from, 0 from the start)
+        if (fromLine > 0) {
+            std::string path, why;
+            std::map<std::string, Bytes> sections;
+            if (checkpointFolder.empty() || !krol::testaids::findCheckpoint(checkpointFolder, head, fromLine, path, why) ||
+                !krol::testaids::readCheckpoint(path, head, sections)) {
+                std::printf("  FAILED: relive from line %u: %s\n", unsigned(fromLine),
+                            checkpointFolder.empty() ? "no \"checkpoints FOLDER\" line before it" : why.c_str());
+                ++failures;
+                return true;
+            }
+            restoreReliveCheckpoint(again, sections);
+            resumeAt = head.line;
+            std::printf("  going on from the checkpoint at line %u (%s)\n", unsigned(resumeAt), path.c_str());
+        }
         // (As the drive does: with or without the screen drawn, as the automatic player has it.)
         // (KROL_RELIVE_DRAWN set: with the screen drawn all the same, for looking at
         // a fault that only shows drawn.)
         engine.setDrawing(std::getenv("KROL_RELIVE_DRAWN") ? true : again.drawn);
+        // (Without waste: no fade's picture made and no sound's samples, each fade and sound moving on as ever.)
+        const bool lean = noWaste && !std::getenv("KROL_RELIVE_DRAWN") && !again.drawn;
+        engine.setFadePicturesLeftOut(lean);
+        engine.mixer().setSamplesLeftOut(lean);
         size_t done = 0, unknown = 0, astray = 0, unlike = 0;
         std::string lastStep;
         std::ofstream movesOut(out + "/relive-moves.txt");
         // (The way as gone now, with each "# at" line telling where the game stood this time: a way to keep
         // that a later going-again matches line for line.)
         std::ofstream remarked(out + "/relive-lineage.txt");
+        uint32_t lastCheckpoint = 0;
+        uint16_t checkpointScene = engine.currentScene().scene;
+        size_t checkpointsKept = 0, checkpointsMissed = 0;
         for (std::string step; std::getline(file, step);) {
             if (!step.empty() && step.back() == '\r') step.pop_back();
+            // (Gone on from a checkpoint: the lines before it were gone already, and are written out as they are.)
+            if (done + 1 < resumeAt) {
+                remarked << step << '\n';
+                ++done;
+                continue;
+            }
             // (Every change of scene on the way is written to relive-moves.txt: the scene left, the scene
             // entered, and the line that did it. The map of the game is checked against what play does.)
             // (A line "# at" says where the game stood at that point of the way when it was first gone:
@@ -2302,9 +2413,33 @@ bool Script::autoPlayLine(const std::string& command, std::istringstream& in) {
             }
             ++done;
             if (engine.screenName() == "credits" || engine.screenName() == "menu") break;
+            // (A checkpoint is kept only where the way itself has just put the game back from its saved state ("ahead",
+            // "fresh", "again", "reload"), so that what a saved game does not hold is as little as can be: so many lines
+            // after the last one, or, with "scenes", in another scene than the last one's.)
+            const bool putBack = step == "ahead" || step == "reload" || step.rfind("fresh ", 0) == 0 || step.rfind("again ", 0) == 0;
+            // (A relive gone on from a checkpoint keeps none: those of the folder stay as the whole relive made them.)
+            if (!checkpointFolder.empty() && resumeAt == 0 && putBack && done + 1 >= lastCheckpoint + checkpointEvery &&
+                (!checkpointScenes || engine.currentScene().scene != checkpointScene) && engine.screenName() == "game") {
+                std::map<std::string, Bytes> sections;
+                if (keepReliveCheckpoint(again, sections)) {
+                    head.line = uint32_t(done + 1);
+                    krol::testaids::writeCheckpoint(checkpointFolder, head, sections);
+                    lastCheckpoint = head.line;
+                    checkpointScene = engine.currentScene().scene;
+                    ++checkpointsKept;
+                } else {
+                    ++checkpointsMissed;
+                }
+            }
         }
-        // (Drawn again from here on, for whatever the script does next.)
+        if (!checkpointFolder.empty() && resumeAt == 0) {
+            std::printf("  checkpoints kept: %zu in %s%s\n", checkpointsKept, checkpointFolder.c_str(),
+                        checkpointsMissed ? (" (" + std::to_string(checkpointsMissed) + " could not be: a sound of no name was playing)").c_str() : "");
+        }
+        // (Drawn and heard again from here on, for whatever the script does next.)
         engine.setDrawing(true);
+        engine.setFadePicturesLeftOut(false);
+        engine.mixer().setSamplesLeftOut(false);
         std::printf("  relived %zu lines (%zu not known); scene %u, screen %s, %u flags set, %zu items\n", done, unknown,
                     unsigned(engine.currentScene().scene), engine.screenName().c_str(), engine.flagsSetCount(),
                     engine.inventory().size());
@@ -2312,6 +2447,22 @@ bool Script::autoPlayLine(const std::string& command, std::istringstream& in) {
         std::string state;
         in >> state;
         playOnly = state != "off";
+    } else if (command == "nowaste") {
+        std::string state;
+        in >> state;
+        noWaste = state != "off";
+    } else if (command == "checkpoints") {
+        // (checkpoints FOLDER [EVERY] [scenes]: relives after this keep checkpoints in the folder (see
+        // testaids/checkpoints.h), and "relive FILE from LINE" goes on from the nearest one before that line;
+        // "checkpoints off": none kept.)
+        std::string folder, more;
+        in >> folder;
+        checkpointFolder = folder == "off" ? std::string() : folder;
+        checkpointScenes = false;
+        while (in >> more) {
+            if (more == "scenes") checkpointScenes = true;
+            else checkpointEvery = uint32_t(std::max(1, std::atoi(more.c_str())));
+        }
     } else if (command == "keep") {
         // (keep FLAG: drives after this leave out every step of a record that would clear that flag;
         // keep -FLAG takes it off the list again.)

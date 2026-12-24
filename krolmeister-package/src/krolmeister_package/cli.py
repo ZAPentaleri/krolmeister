@@ -53,7 +53,7 @@ def _pack_one(folder, out_dir, args):
     if plan.exe:
         print("  game program %s included for its reply logic (%s)" % (
             plan.exe["source"]["name"], _size(plan.exe["source"]["size"])))
-    elif plan.exe_note and "does not contain" not in plan.exe_note:
+    elif plan.exe_note and "does not contain" not in plan.exe_note and supplements_.replies_from_program(plan.game):
         print("  game program not included: %s" % plan.exe_note)
     for note in getattr(plan, "supplement_notes", []):
         print("  %s" % note)

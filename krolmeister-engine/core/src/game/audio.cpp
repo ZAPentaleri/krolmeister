@@ -2,6 +2,10 @@
 
 #include "audio.h"
 
+#ifdef KROL_TEST_TOOLS
+#include "../testaids/byte_io.h"
+#endif
+
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -671,6 +675,15 @@ void Mixer::mixHeld(int16_t* out, size_t frames, uint32_t rate) {
             ++it;
             continue;
         }
+        if (samplesLeftOut_) {
+            if (moveOn(v, total, step, frames, false)) {
+                ended_[it->first] = v.sound;
+                it = voices_.erase(it);
+            } else {
+                ++it;
+            }
+            continue;
+        }
         if (law == kSos || law == kDws) {
             if (library.empty()) library.assign(frames * 2, 0);
             libraryLaw = law;
@@ -740,6 +753,10 @@ void Mixer::mixHeld(int16_t* out, size_t frames, uint32_t rate) {
                 if (!libraryOut_.empty()) libraryPhase_ -= uint64_t(kLibraryCall) << 32;
                 libraryCall();
             }
+            if (samplesLeftOut_) {
+                libraryPhase_ += step;
+                continue;
+            }
             const size_t at = size_t(libraryPhase_ >> 32) * 2;
             out[i * 2] = int16_t(std::clamp(out[i * 2] + libraryOut_[at], -32768, 32767));
             out[i * 2 + 1] = int16_t(std::clamp(out[i * 2 + 1] + libraryOut_[at + 1], -32768, 32767));
@@ -773,6 +790,16 @@ void Mixer::libraryCall() {
             step = soundRate == kLibraryRate ? uint64_t(1) << 32
                                              : uint64_t(uint32_t((uint64_t(soundRate) << 16) / kLibraryRate)) << 16;
         }
+        if (samplesLeftOut_) {
+            if (law == kSos) v.position = (v.position & ~uint64_t(0xFFFFFFFF)) | 0x80000000u;
+            if (moveOn(v, total, step, kLibraryCall, law == kSos)) {
+                ended_[it->first] = v.sound;
+                it = voices_.erase(it);
+            } else {
+                ++it;
+            }
+            continue;
+        }
         if (mixLibrary(it->first, v, law, sum.data(), kLibraryCall, step, total, law == kSos)) {
             ended_[it->first] = v.sound;
             it = voices_.erase(it);
@@ -781,7 +808,7 @@ void Mixer::libraryCall() {
         }
     }
     libraryOut_.assign(kLibraryCall * 2, 0);
-    for (size_t i = 0; i < kLibraryCall; ++i) {
+    for (size_t i = 0; i < kLibraryCall && !samplesLeftOut_; ++i) {
         if (law_ == kSos) {
             libraryOut_[i * 2] = libraryOut_[i * 2 + 1] = int16_t((std::clamp(sum[i * 2], -32768, 32767) >> 8) * 256);
         } else {
@@ -789,6 +816,31 @@ void Mixer::libraryCall() {
             libraryOut_[i * 2 + 1] = int16_t(std::clamp(sum[i * 2 + 1], -128, 127) * 256);
         }
     }
+}
+
+bool Mixer::moveOn(Voice& v, uint64_t total, uint64_t step, size_t frames, bool restartAtHalf) {
+    size_t left = frames;
+    while (left > 0) {
+        if ((v.position >> 32) >= total) {
+            if (v.loopsLeft == 1) return true;
+            if (v.loopsLeft > 1) --v.loopsLeft;
+            if (restartAtHalf) v.position = 0x80000000u;
+            else v.position -= total << 32;
+            if ((v.position >> 32) >= total) return true;
+        }
+        // (The frames taken before the place reaches the end: each is taken while the place is short of it.)
+        const uint64_t end = total << 32;
+        uint64_t n = step == 0 ? left : (end - v.position + step - 1) / step;
+        if (n > left) n = left;
+        v.position += n * step;
+        left -= size_t(n);
+    }
+    return false;
+}
+
+void Mixer::setSamplesLeftOut(bool on) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    samplesLeftOut_ = on;
 }
 
 // One sound mixed as its library mixes it (kSos: HMI SOS, games 1 and 2; kDws: DiamondWare's, game V01), the
@@ -858,5 +910,177 @@ bool Mixer::mixLibrary(int channel, Voice& v, Law law, int32_t* sum, size_t fram
     }
     return false;
 }
+
+#ifdef KROL_TEST_TOOLS
+bool Mixer::snapshot(Bytes& out, const std::function<std::string(const Sound*)>& nameOf) const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    testaids::ByteWriter w;
+    bool named = true;
+    const auto sound = [&](const std::shared_ptr<const Sound>& s) {
+        const std::string name = s ? nameOf(s.get()) : std::string();
+        if (s && name.empty()) named = false;
+        w.text(name);
+    };
+    w.u32(uint32_t(voices_.size()));
+    for (const auto& [channel, v] : voices_) {
+        w.i64(channel);
+        sound(v.sound);
+        w.u64(v.position);
+        w.u32(v.loopsLeft);
+        w.u32(v.volume);
+        w.f64(v.exact);
+        w.u32(v.rate);
+        w.f64(v.panLeft);
+        w.f64(v.panRight);
+        w.u8(v.placed);
+        w.i64(v.trackWord);
+        w.u8(v.ownOver100);
+        w.i64(v.right);
+    }
+    w.u8(paused_);
+    w.u8(gameClock_);
+    w.u8(heard_);
+    w.u64(clockOwed_);
+    w.i64(heldBelow_);
+    w.u32(uint32_t(kinds_.size()));
+    for (const auto& [channel, kind] : kinds_) {
+        w.i64(channel);
+        w.u32(uint32_t(kind));
+    }
+    for (const std::set<int>* group : {&muted_, &pausedChannels_}) {
+        w.u32(uint32_t(group->size()));
+        for (int channel : *group) w.i64(channel);
+    }
+    w.u32(uint32_t(ended_.size()));
+    for (const auto& [channel, s] : ended_) {
+        w.i64(channel);
+        sound(s);
+    }
+    for (int k = 0; k < kKinds; ++k) {
+        w.u32(kindVolume_[k]);
+        w.f64(kindExact_[k]);
+        w.f32(kindShare_[k]);
+        w.u32(kindShareWord_[k]);
+    }
+    w.u32(uint32_t(law_));
+    w.u32(uint32_t(channelLaws_.size()));
+    for (const auto& [channel, law] : channelLaws_) {
+        w.i64(channel);
+        w.u32(uint32_t(law));
+    }
+    w.u32(uint32_t(bufferLaw_.share));
+    w.f64(bufferLaw_.scale);
+    w.f64(bufferLaw_.span);
+    w.i64(bufferLaw_.noKindVolume);
+    w.u8(bufferLaw_.holdVolume);
+    w.u8(bufferLaw_.single);
+    w.i64(libraryMax_);
+    w.i64(libraryNoKind_);
+    w.u8(libraryOriginal_);
+    w.bytes(libraryOut_.data(), libraryOut_.size() * sizeof(int16_t));
+    w.u64(libraryPhase_);
+    w.u32(uint32_t(channelShares_.size()));
+    for (const auto& [channel, share] : channelShares_) {
+        w.i64(channel);
+        w.f32(share);
+    }
+    w.u64(serial_);
+    for (const std::map<int, uint64_t>* marks : {&startedAt_, &stoppedAt_}) {
+        w.u32(uint32_t(marks->size()));
+        for (const auto& [channel, at] : *marks) {
+            w.i64(channel);
+            w.u64(at);
+        }
+    }
+    if (!named) return false;
+    out = std::move(w.out);
+    return true;
+}
+
+void Mixer::restoreSnapshot(const Bytes& in, const std::function<std::shared_ptr<const Sound>(const std::string&)>& soundOf) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    testaids::ByteReader r(in);
+    const auto sound = [&]() -> std::shared_ptr<const Sound> {
+        const std::string name = r.text();
+        return name.empty() ? nullptr : soundOf(name);
+    };
+    voices_.clear();
+    for (uint32_t n = r.u32(); n > 0; --n) {
+        const int channel = int(r.i64());
+        Voice v;
+        v.sound = sound();
+        v.position = r.u64();
+        v.loopsLeft = r.u32();
+        v.volume = r.u32();
+        v.exact = r.f64();
+        v.rate = r.u32();
+        v.panLeft = r.f64();
+        v.panRight = r.f64();
+        v.placed = r.u8() != 0;
+        v.trackWord = int32_t(r.i64());
+        v.ownOver100 = r.u8() != 0;
+        v.right = int32_t(r.i64());
+        if (!v.sound) throw Error("a checkpoint's sound could not be found again");
+        voices_[channel] = std::move(v);
+    }
+    paused_ = r.u8() != 0;
+    gameClock_ = r.u8() != 0;
+    heard_ = r.u8() != 0;
+    clockOwed_ = r.u64();
+    heldBelow_ = int(r.i64());
+    kinds_.clear();
+    for (uint32_t n = r.u32(); n > 0; --n) {
+        const int channel = int(r.i64());
+        kinds_[channel] = Kind(r.u32());
+    }
+    for (std::set<int>* group : {&muted_, &pausedChannels_}) {
+        group->clear();
+        for (uint32_t n = r.u32(); n > 0; --n) group->insert(int(r.i64()));
+    }
+    ended_.clear();
+    for (uint32_t n = r.u32(); n > 0; --n) {
+        const int channel = int(r.i64());
+        ended_[channel] = sound();
+    }
+    for (int k = 0; k < kKinds; ++k) {
+        kindVolume_[k] = r.u32();
+        kindExact_[k] = r.f64();
+        kindShare_[k] = r.f32();
+        kindShareWord_[k] = r.u32();
+    }
+    law_ = Law(r.u32());
+    channelLaws_.clear();
+    for (uint32_t n = r.u32(); n > 0; --n) {
+        const int channel = int(r.i64());
+        channelLaws_[channel] = Law(r.u32());
+    }
+    bufferLaw_.share = BufferLaw::Share(r.u32());
+    bufferLaw_.scale = r.f64();
+    bufferLaw_.span = r.f64();
+    bufferLaw_.noKindVolume = int32_t(r.i64());
+    bufferLaw_.holdVolume = r.u8() != 0;
+    bufferLaw_.single = r.u8() != 0;
+    libraryMax_ = int32_t(r.i64());
+    libraryNoKind_ = int32_t(r.i64());
+    libraryOriginal_ = r.u8() != 0;
+    const Bytes out = r.bytes();
+    libraryOut_.assign(out.size() / sizeof(int16_t), 0);
+    if (!out.empty()) std::memcpy(libraryOut_.data(), out.data(), libraryOut_.size() * sizeof(int16_t));
+    libraryPhase_ = r.u64();
+    channelShares_.clear();
+    for (uint32_t n = r.u32(); n > 0; --n) {
+        const int channel = int(r.i64());
+        channelShares_[channel] = r.f32();
+    }
+    serial_ = r.u64();
+    for (std::map<int, uint64_t>* marks : {&startedAt_, &stoppedAt_}) {
+        marks->clear();
+        for (uint32_t n = r.u32(); n > 0; --n) {
+            const int channel = int(r.i64());
+            (*marks)[channel] = r.u64();
+        }
+    }
+}
+#endif
 
 }  // namespace krol::game

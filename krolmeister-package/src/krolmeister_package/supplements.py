@@ -106,9 +106,15 @@ MISSING = ("this game's program gives no reply logic, and no supplement file has
            "choose it as the supplement file")
 
 
+def replies_from_program(game):
+    """Whether the game's replies and goodbyes are partly decided by its program: the earliest form (V01) and the main
+    series up to game 11. The later games keep all of their reply logic in their data or scripts."""
+    return game is not None and (game.canonical == "V01" or (game.number is not None and 1 <= game.number <= 11))
+
+
 def needs_supplement(plan):
     """Whether the plan's game needs reply logic from a supplement and none was found."""
-    return (plan.game is not None and plan.exe is None and getattr(plan, "wrapped_exe", None) is not None
+    return (replies_from_program(plan.game) and plan.exe is None and getattr(plan, "wrapped_exe", None) is not None
             and getattr(plan, "reply_table", None) is None)
 
 
@@ -118,11 +124,13 @@ def reply_table_for(plan, chosen=None):
     `chosen` is a supplement file or a folder of them that the player named, looked in first."""
     notes = []
     program = getattr(plan, "wrapped_exe", None)
-    if plan.exe is not None or plan.game is None or program is None:
+    if plan.exe is not None or not replies_from_program(plan.game) or program is None:
         if chosen:
             notes.append("the supplement was not needed: %s" % (
                 "the game program gives the reply logic itself" if plan.exe is not None else
-                "the game was not recognized" if plan.game is None else "the installation has no game program"))
+                "the game was not recognized" if plan.game is None else
+                "this game keeps its reply logic in its data" if not replies_from_program(plan.game) else
+                "the installation has no game program"))
         return None, notes
     name, data = program
     mark = fingerprint(name, data)

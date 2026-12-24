@@ -609,6 +609,23 @@ std::shared_ptr<const Sound> Resources::sound(const std::string& name) {
     return sound;
 }
 
+#ifdef KROL_TEST_TOOLS
+std::string Resources::soundName(const Sound* sound) const {
+    for (const auto& [name, kept] : silentSounds_) {
+        if (kept.get() == sound) return name;
+    }
+    for (const auto& [name, kept] : soundCache_) {
+        if (kept.get() == sound) return name;
+    }
+    return std::string();
+}
+
+std::shared_ptr<const Sound> Resources::soundNamed(const std::string& name) {
+    if (name.rfind("video:", 0) == 0) return videoSound(name.substr(6));
+    return sound(name);
+}
+#endif
+
 Bytes Resources::soundHead(const std::string& name, size_t n) const {
 #ifdef KROL_TEST_TOOLS
     testhooks::asked("sound", name);

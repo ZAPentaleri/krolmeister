@@ -26,6 +26,8 @@
 #include "../game/typefaces.h"
 #ifdef KROL_TEST_TOOLS
 #include "../testaids/testhooks.h"
+#include "../testaids/byte_io.h"
+#include "lua_snapshot.h"
 #endif
 
 extern "C" {
@@ -455,7 +457,7 @@ int LuaGame::openMovie(const std::string& name, uint32_t& frames, uint32_t& fram
 
 void LuaGame::drawMovie(int id, uint32_t frame, const Rect& onScreen, const double* moved, const uint32_t* tint, const Rect* sourceAsked) {
     const auto found = movies_.find(id);
-    if (found == movies_.end()) return;
+    if (found == movies_.end() || !drawing_) return;
     Movie& m = found->second;
     if (m.shownFrame != frame) {
         try {
@@ -537,6 +539,7 @@ void LuaGame::movieTrack(int id, bool playing, double fromMs) {
 }
 
 void LuaGame::holdFrame() {
+    if (!drawing_) return;
     if (hasShown_ && shown_.width == screen_.width && shown_.height == screen_.height) {
         screen_.pixels = shown_.pixels;
         screen_.letters = shown_.letters;
@@ -562,7 +565,13 @@ std::string LuaGame::capture(const Rect& area) {
         for (int32_t x = 0; x < picture->width; ++x)
             picture->pixels[size_t(y) * size_t(picture->width) + size_t(x)] =
                 screen_.pixels[size_t(part.top + y) * size_t(screen_.width) + size_t(part.left + x)] | 0xFF000000u;
-    return keepCapture(std::move(picture));
+    const std::string name = keepCapture(std::move(picture));
+    if (!drawing_) undrawnCaptures_.insert(name);
+    return name;
+}
+
+void LuaGame::undrawnUse(const std::string& picture, const char* how) {
+    if (undrawnRead_.empty()) undrawnRead_ = std::string(how) + " " + picture;
 }
 
 std::string LuaGame::capture(double left, double top, double right, double bottom, int32_t width, int32_t height) {
@@ -580,7 +589,9 @@ std::string LuaGame::capture(double left, double top, double right, double botto
             picture->pixels[size_t(y) * size_t(width) + size_t(x)] = p | 0xFF000000u;
         }
     }
-    return keepCapture(std::move(picture));
+    const std::string name = keepCapture(std::move(picture));
+    if (!drawing_) undrawnCaptures_.insert(name);
+    return name;
 }
 
 // The scene drawn at its own size, then laid on the screen enlarged (games 22 to 25 and 01R: its 640 by 385 scene on
@@ -602,6 +613,13 @@ void LuaGame::endScene(double x, double y, double scale) {
     screen_ = std::move(frameKept_);
     clearClip();
     if (scale <= 0) return;
+    if (!drawing_) {
+        lastScene_ = std::move(scene);
+        lastSceneX_ = x;
+        lastSceneY_ = y;
+        lastSceneScale_ = scale;
+        return;
+    }
     const int32_t left = std::max(0, int32_t(std::floor(x))), top = std::max(0, int32_t(std::floor(y)));
     const int32_t right = std::min(screen_.width, int32_t(std::ceil(x + scene.width * scale)));
     const int32_t bottom = std::min(screen_.height, int32_t(std::ceil(y + scene.height * scale)));
@@ -669,7 +687,7 @@ std::string LuaGame::captureLastScene() {
     // the frame no longer shows the scene's own enlarged point there, at the point's middle.)
     const Surface& frame = inScene_ ? frameKept_ : screen_;
     const double x = lastSceneX_, y = lastSceneY_, scale = lastSceneScale_;
-    if (scale > 0 && frame.width > 0 && frame.height > 0) {
+    if (drawing_ && scale > 0 && frame.width > 0 && frame.height > 0) {
         for (int32_t py = 0; py < lastScene_.height; ++py) {
             const int32_t sy = int32_t(std::floor(y + (py + 0.5) * scale));
             if (sy < 0 || sy >= frame.height) continue;
@@ -683,7 +701,9 @@ std::string LuaGame::captureLastScene() {
             }
         }
     }
-    return keepCapture(std::move(picture));
+    const std::string name = keepCapture(std::move(picture));
+    if (!drawing_) undrawnCaptures_.insert(name);
+    return name;
 }
 
 std::string LuaGame::keepCapture(std::shared_ptr<Surface> picture) {
@@ -699,6 +719,15 @@ std::string LuaGame::keepCapture(std::shared_ptr<Surface> picture) {
         while (captures_.count(name));
     }
     captures_[name] = std::move(picture);
+    return name;
+}
+
+std::string LuaGame::filmPicture(const std::string& film) {
+    const std::string name = "film|" + film;
+    if (captures_.count(name)) return name;
+    const std::unique_ptr<Video> video = resources_.video(film);
+    if (!video || video->frameCount() == 0) return "";
+    captures_[name] = std::make_shared<const Surface>(game::toSurface(video->frame(0), false));
     return name;
 }
 
@@ -751,6 +780,7 @@ void LuaGame::drawImage(const std::string& name, const Rect& source, int32_t x, 
 #endif
     try {
         const std::shared_ptr<const Surface> picture = pictureNamed(name);
+        if (!drawing_) return;
         if (holeRadius_ != 0) {
             const Rect from = source.empty() ? picture->bounds() : source;
             const double same[6] = {1, 0, 0, 1, 0, 0};
@@ -766,7 +796,7 @@ void LuaGame::drawImage(const std::string& name, const Rect& source, int32_t x, 
 
 void LuaGame::fillRect(const Rect& area, uint32_t r, uint32_t g, uint32_t b, uint32_t a) {
     const Rect in = area.clipped(clip_);
-    if (in.empty() || a == 0) return;
+    if (in.empty() || a == 0 || !drawing_) return;
     for (int32_t y = in.top; y < in.bottom; ++y) {
         uint32_t* row = &screen_.pixels[size_t(y) * screen_.width];
         for (int32_t x = in.left; x < in.right; ++x) {
@@ -791,7 +821,7 @@ void LuaGame::drawImageMoved(const std::string& name, const Rect& sourceAsked, c
 void LuaGame::drawMoved(const Surface& from, const Rect& sourceAsked, const Rect& onScreen, const double m[6], const uint32_t tint[4]) {
     const Surface* picture = &from;
     const Rect source = (sourceAsked.empty() ? picture->bounds() : sourceAsked).clipped(picture->bounds());
-    if (source.empty() || onScreen.empty() || tint[0] == 0) return;
+    if (source.empty() || onScreen.empty() || tint[0] == 0 || !drawing_) return;
     const double det = m[0] * m[3] - m[1] * m[2];
     if (det > -1e-9 && det < 1e-9) return;
     // Where the rectangle's corners go, for the part of the screen to visit.
@@ -908,7 +938,7 @@ void LuaGame::setFont(const std::string& kind, Bytes file) {
 
 double LuaGame::drawText(const std::string& text, const std::string& kind, double height, const Rect& in, int alignX, int alignY, bool wrap,
                          const uint32_t color[4], bool measureOnly) {
-    return fonts_->draw(measureOnly ? nullptr : &screen_, clip_, text, kind, height, in, alignX, alignY, wrap, color, measureOnly ? &textWide_ : nullptr);
+    return fonts_->draw(measureOnly || !drawing_ ? nullptr : &screen_, clip_, text, kind, height, in, alignX, alignY, wrap, color, measureOnly ? &textWide_ : nullptr);
 }
 
 void LuaGame::start() {
@@ -1072,7 +1102,7 @@ void LuaGame::tick(uint32_t deltaMs) {
     pointerLeftQueued_ = false;
     clearClip();
     setHole(0, 0, 0);
-    game::fill(screen_, screen_.bounds(), game::rgb(0, 0, 0));
+    if (drawing_) game::fill(screen_, screen_.bounds(), game::rgb(0, 0, 0));
 #ifdef KROL_TEST_TOOLS
     testPointer_.drawn = false;
     testPointerNext_ = false;
@@ -1090,7 +1120,7 @@ void LuaGame::tick(uint32_t deltaMs) {
     // (A frame stopped while its scene was being drawn: the screen is the whole frame again, the scene left off.)
     if (inScene_) endScene(0, 0, 0);
     // (Games 26 to 32: the frame shown kept, for a frame the original does not draw: see holdFrame.)
-    if (has(Feature::shownFrameHeld)) {
+    if (has(Feature::shownFrameHeld) && drawing_) {
         shown_.width = screen_.width;
         shown_.height = screen_.height;
         shown_.pixels = screen_.pixels;
@@ -1105,5 +1135,168 @@ void LuaGame::tick(uint32_t deltaMs) {
     // (The guard is left on: what the platform asks of the scripts between frames is watched too, counted with the
     // frame.)
 }
+
+#ifdef KROL_TEST_TOOLS
+namespace {
+
+void putSurface(testaids::ByteWriter& w, const Surface& s) {
+    w.u32(uint32_t(s.width));
+    w.u32(uint32_t(s.height));
+    w.bytes(s.pixels.data(), s.pixels.size() * sizeof(uint32_t));
+}
+
+Surface takeSurface(testaids::ByteReader& r) {
+    Surface s;
+    s.width = int32_t(r.u32());
+    s.height = int32_t(r.u32());
+    const Bytes pixels = r.bytes();
+    s.pixels.resize(pixels.size() / sizeof(uint32_t));
+    if (!pixels.empty()) std::memcpy(s.pixels.data(), pixels.data(), s.pixels.size() * sizeof(uint32_t));
+    return s;
+}
+
+}  // namespace
+
+bool LuaGame::snapshot(std::map<std::string, Bytes>& parts, std::string& why) {
+    if (inScene_ || !log_.empty()) {
+        why = "a frame is under way";
+        return false;
+    }
+    if (!snapshotLua(L_, this, parts["lua"], why)) return false;
+    parts["chance"] = chanceState();
+    if (!mixer_.snapshot(parts["mixer"], [this](const Sound* s) { return resources_.soundName(s); })) {
+        why = "a sound of no name is playing";
+        return false;
+    }
+    testaids::ByteWriter w;
+    w.u32(uint32_t(movies_.size()));
+    for (const auto& [id, m] : movies_) {
+        w.i64(id);
+        w.text(m.name);
+        w.f64(m.volume);
+        w.u32(m.loudness);
+        w.f64(m.exactLoudness);
+        w.u8(m.soundStarted);
+        w.text(m.track ? resources_.soundName(m.track.get()) : std::string());
+    }
+    w.i64(nextMovie_);
+    w.u32(uint32_t(captures_.size()));
+    for (const auto& [name, picture] : captures_) {
+        w.text(name);
+        putSurface(w, *picture);
+    }
+    w.i64(nextCapture_);
+    w.u32(uint32_t(undrawnCaptures_.size()));
+    for (const std::string& name : undrawnCaptures_) w.text(name);
+    w.u8(bytesUndrawn_);
+    w.text(undrawnRead_);
+    putSurface(w, screen_);
+    putSurface(w, shown_);
+    w.u8(hasShown_);
+    putSurface(w, lastScene_);
+    w.f64(lastSceneX_);
+    w.f64(lastSceneY_);
+    w.f64(lastSceneScale_);
+    for (int32_t v : {pointerX_, pointerY_, int32_t(wheelUnits_), int32_t(wheelNotches_), int32_t(messageUnits_), int32_t(wheelLines_),
+                      int32_t(doubleClickMs_), int32_t(doubleClickWidth_), int32_t(doubleClickHeight_), int32_t(leftState_),
+                      int32_t(rightState_), int32_t(windowMode_), int32_t(windowModeChosen_)}) {
+        w.i64(v);
+    }
+    for (bool b : {pointerLeftQueued_, pointerLeftNow_, windowActive_, copied_, pointerDown_, pointerWasDown_, clicked_, pressedNow_,
+                   rightDown_, rightWasDown_, rightClicked_, clickEvent_, rightClickEvent_, quitAsked_, modern_}) {
+        w.u8(b);
+    }
+    w.text(typed_);
+    w.u32(uint32_t(keys_.size()));
+    for (int k : keys_) w.i64(k);
+    w.u32(uint32_t(wheelQueue_.size()));
+    for (int n : wheelQueue_) w.i64(n);
+    w.u32(uint32_t(wheelMessages_.size()));
+    for (int n : wheelMessages_) w.i64(n);
+    w.text(clipboard_);
+    w.f64(textWide_);
+    w.text(endMessage_);
+    w.text(endCaption_);
+    w.u32(uint32_t(saidMissing_.size()));
+    for (const std::string& said : saidMissing_) w.text(said);
+    parts["engine"] = std::move(w.out);
+    return true;
+}
+
+bool LuaGame::restoreSnapshot(const std::map<std::string, Bytes>& parts, std::string& why) {
+    const auto at = [&](const char* tag) -> const Bytes& {
+        const auto found = parts.find(tag);
+        if (found == parts.end()) throw Error(std::string("a checkpoint has no ") + tag);
+        return found->second;
+    };
+    try {
+        closeMovie(0);
+        if (!restoreLua(L_, this, at("lua"), why)) return false;
+        setChanceState(at("chance"));
+        mixer_.restoreSnapshot(at("mixer"), [this](const std::string& name) { return resources_.soundNamed(name); });
+        testaids::ByteReader r(at("engine"));
+        for (uint32_t n = r.u32(); n > 0; --n) {
+            const int id = int(r.i64());
+            Movie m;
+            m.name = r.text();
+            m.volume = r.f64();
+            m.loudness = r.u32();
+            m.exactLoudness = r.f64();
+            m.soundStarted = r.u8() != 0;
+            const std::string track = r.text();
+            m.video = resources_.video(m.name);
+            if (!m.video) throw Error("a checkpoint's film " + m.name + " could not be opened again");
+            if (!track.empty()) m.track = resources_.soundNamed(track);
+            movies_[id] = std::move(m);
+        }
+        nextMovie_ = int(r.i64());
+        captures_.clear();
+        for (uint32_t n = r.u32(); n > 0; --n) {
+            const std::string name = r.text();
+            captures_[name] = std::make_shared<const Surface>(takeSurface(r));
+        }
+        nextCapture_ = int(r.i64());
+        undrawnCaptures_.clear();
+        for (uint32_t n = r.u32(); n > 0; --n) undrawnCaptures_.insert(r.text());
+        bytesUndrawn_ = r.u8() != 0;
+        undrawnRead_ = r.text();
+        screen_ = takeSurface(r);
+        shown_ = takeSurface(r);
+        hasShown_ = r.u8() != 0;
+        lastScene_ = takeSurface(r);
+        lastSceneX_ = r.f64();
+        lastSceneY_ = r.f64();
+        lastSceneScale_ = r.f64();
+        for (int* v : {&pointerX_, &pointerY_, &wheelUnits_, &wheelNotches_, &messageUnits_, &wheelLines_, &doubleClickMs_, &doubleClickWidth_,
+                       &doubleClickHeight_, &leftState_, &rightState_, &windowMode_, &windowModeChosen_}) {
+            *v = int(r.i64());
+        }
+        for (bool* b : {&pointerLeftQueued_, &pointerLeftNow_, &windowActive_, &copied_, &pointerDown_, &pointerWasDown_, &clicked_, &pressedNow_,
+                        &rightDown_, &rightWasDown_, &rightClicked_, &clickEvent_, &rightClickEvent_, &quitAsked_, &modern_}) {
+            *b = r.u8() != 0;
+        }
+        typed_ = r.text();
+        keys_.clear();
+        for (uint32_t n = r.u32(); n > 0; --n) keys_.push_back(int(r.i64()));
+        wheelQueue_.clear();
+        for (uint32_t n = r.u32(); n > 0; --n) wheelQueue_.push_back(int(r.i64()));
+        wheelMessages_.clear();
+        for (uint32_t n = r.u32(); n > 0; --n) wheelMessages_.push_back(int(r.i64()));
+        clipboard_ = r.text();
+        textWide_ = r.f64();
+        endMessage_ = r.text();
+        endCaption_ = r.text();
+        saidMissing_.clear();
+        for (uint32_t n = r.u32(); n > 0; --n) saidMissing_.push_back(r.text());
+        clearClip();
+        setHole(0, 0, 0);
+        log_.clear();
+        return true;
+    } catch (const std::exception& ex) {
+        why = ex.what();
+        return false;
+    }
+}
+#endif
 
 }  // namespace krol::lua
