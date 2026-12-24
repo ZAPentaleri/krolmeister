@@ -5,6 +5,8 @@
 #include "../base/game_features.h"
 #include "../game/fonts.h"
 #include "physics.h"
+#include "lua_libraries.h"
+#include "script_check.h"
 #include "krolmath.h"
 #include "ltable_numbers.h"
 
@@ -497,6 +499,29 @@ int lData(lua_State* L) {
     } catch (const std::exception&) {
         return 0;
     }
+}
+
+// krol.script(name) -> the chunk of a script of the game's, source or compiled, or nil and the reason.
+int lScript(lua_State* L) {
+    const char* name = luaL_checkstring(L, 1);
+    Bytes bytes;
+    try {
+        bytes = self(L).resources().data(name);
+    } catch (const std::exception&) {
+        lua_pushnil(L);
+        lua_pushliteral(L, "no such script");
+        return 2;
+    }
+    if (!self(L).openUnrecognized() && !recognizedScript(bytes)) {
+        self(L).log(std::string("script ") + name + " is not one the engine recognizes; it is passed over");
+        lua_pushnil(L);
+        lua_pushliteral(L, "not a recognized script");
+        return 2;
+    }
+    if (luaL_loadbuffer(L, reinterpret_cast<const char*>(bytes.data()), bytes.size(), name) == 0) return 1;
+    lua_pushnil(L);
+    lua_insert(L, -2);
+    return 2;
 }
 
 // A picture's width and height, or nothing if there is no such picture.
@@ -1438,7 +1463,7 @@ LuaGame::LuaGame(std::shared_ptr<GamePackage> package) : package_(std::move(pack
     } hashChoice;
     krol_lua_number_hash_shifted = numberHashShifted_;
     L_ = luaL_newstate();
-    luaL_openlibs(L_);
+    openGameLibraries(L_);
     // (Random numbers the same on every platform: see lMathRandom.)
     lua_getglobal(L_, "math");
     lua_pushcfunction(L_, lMathRandom);
@@ -1460,7 +1485,7 @@ LuaGame::LuaGame(std::shared_ptr<GamePackage> package) : package_(std::move(pack
                                   {"movie_track", lMovieTrack}, {"hold_frame", lHoldFrame},
                                   {"movies_close", lMoviesClose}, {"sound_play", lSoundPlay}, {"sound_playing", lSoundPlaying}, {"sound_pitch", lSoundPitch},
                                   {"sound_stop", lSoundStop}, {"sound_length", lSoundLength}, {"sound_pause", lSoundPause}, {"sound_paused", lSoundPaused},{"pointer", lPointer}, {"object", lObject}, {"value_meta", lValueMeta}, {"record_meta", lRecordMeta}, {"backing", lBacking}, {"single", lSingle},
-                                  {"image_draw", lImageDraw}, {"image_draw_moved", lImageDrawMoved}, {"sound_volume", lSoundVolume}, {"text_draw", lTextDraw}, {"text_measure", lTextMeasure}, {"clip", lClip}, {"typed", lTyped}, {"keys", lKeys}, {"wheel", lWheel}, {"wheel_messages", lWheelMessages}, {"wheel_lines", lWheelLines}, {"double_click", lDoubleClick},{"clipboard", lClipboard}, {"clipboard_copy", lClipboardCopy}, {"program_text", lProgramText}, {"fill_value_form", lFillValueForm},{"pointer_shown", lPointerShown}, {"bonus_edition", lBonusEdition}, {"award", lAward}, {"award_withdraw", lAwardWithdraw},{"hole", lHole}, {"hole_placed", lHolePlaced},{"sound_kind", lSoundKind}, {"kind_volume", lKindVolume}, {"save_write", lSaveWrite}, {"save_read", lSaveRead}, {"has", lHas}, {"archive_names", lArchiveNames}, {"fill", lFill},{"sound_stop_all", lSoundStopAll}, {"quit", lQuit}, {"end_program", lEndProgram}, {"rand", lRand}, {"uniform", lUniform},{"image_pixel", lImagePixel}, {"image_size", lImageSize}, {"image_default_rects", lImageDefaultRects}, {"film_picture", lFilmPicture}, {"film_place", lFilmPlace}, {"installed_setting", lInstalledSetting}, {"data", lData}, {"capture", lCapture}, {"movie_draw_part", lMovieDrawPart}, {"scene_begin", lSceneBegin}, {"scene_end", lSceneEnd}, {"capture_drop", lCaptureDrop}, {"capture_last_scene", lCaptureLastScene},{"capture_bytes", lCaptureBytes}, {"capture_put", lCapturePut}, {"triangle_scaled", lTriangleScaled}, {"image_combine", lImageCombine}, {"program_file", lProgramFile},{"local_time", lLocalTime}, {"window_mode", lWindowMode}, {"window_mode_choose", lWindowModeChoose}, {"pointer_left", lPointerLeft}, {"window_active", lWindowActive}, {"open_link", lOpenLink}, {"debug_output", lDebugOutput}, {"shows_boxes", lShowsBoxes}, {"show_box", lShowBox}, {nullptr, nullptr}};
+                                  {"image_draw", lImageDraw}, {"image_draw_moved", lImageDrawMoved}, {"sound_volume", lSoundVolume}, {"text_draw", lTextDraw}, {"text_measure", lTextMeasure}, {"clip", lClip}, {"typed", lTyped}, {"keys", lKeys}, {"wheel", lWheel}, {"wheel_messages", lWheelMessages}, {"wheel_lines", lWheelLines}, {"double_click", lDoubleClick},{"clipboard", lClipboard}, {"clipboard_copy", lClipboardCopy}, {"program_text", lProgramText}, {"fill_value_form", lFillValueForm},{"pointer_shown", lPointerShown}, {"bonus_edition", lBonusEdition}, {"award", lAward}, {"award_withdraw", lAwardWithdraw},{"hole", lHole}, {"hole_placed", lHolePlaced},{"sound_kind", lSoundKind}, {"kind_volume", lKindVolume}, {"save_write", lSaveWrite}, {"save_read", lSaveRead}, {"has", lHas}, {"archive_names", lArchiveNames}, {"fill", lFill},{"sound_stop_all", lSoundStopAll}, {"quit", lQuit}, {"end_program", lEndProgram}, {"rand", lRand}, {"uniform", lUniform},{"image_pixel", lImagePixel}, {"image_size", lImageSize}, {"image_default_rects", lImageDefaultRects}, {"film_picture", lFilmPicture}, {"film_place", lFilmPlace}, {"installed_setting", lInstalledSetting}, {"data", lData}, {"script", lScript}, {"capture", lCapture}, {"movie_draw_part", lMovieDrawPart}, {"scene_begin", lSceneBegin}, {"scene_end", lSceneEnd}, {"capture_drop", lCaptureDrop}, {"capture_last_scene", lCaptureLastScene},{"capture_bytes", lCaptureBytes}, {"capture_put", lCapturePut}, {"triangle_scaled", lTriangleScaled}, {"image_combine", lImageCombine}, {"program_file", lProgramFile},{"local_time", lLocalTime}, {"window_mode", lWindowMode}, {"window_mode_choose", lWindowModeChoose}, {"pointer_left", lPointerLeft}, {"window_active", lWindowActive}, {"open_link", lOpenLink}, {"debug_output", lDebugOutput}, {"shows_boxes", lShowsBoxes}, {"show_box", lShowBox}, {nullptr, nullptr}};
     lua_newtable(L_);
     for (const luaL_Reg* f = functions; f->name; ++f) {
         lua_pushlightuserdata(L_, this);

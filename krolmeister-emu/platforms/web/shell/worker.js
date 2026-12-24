@@ -48,7 +48,7 @@ let last = 0;
 let owed = 0;              // sound frames owed (the part of a frame carried over)
 let sinceSave = 0;
 let folder = null;         // the open game's folder of saved games
-let opening = null;        // an "open" waiting for the player's answer to Clear saved state
+let opening = null;        // an "open" waiting for the player's answer to Clear saved state or to unrecognized content
 let sent = "";             // a fingerprint of the saved games last sent to the page
 let view = null;           // the picture's size on the page, {width, height}, in the screen's own pixels
 // authoring:begin
@@ -151,6 +151,7 @@ var Module = {
         // authoring:end
         api = {
             open: Module.cwrap("krolweb_open", "number", ["string", "string", "string"]),
+            openAnyway: Module.cwrap("krolweb_open_anyway", null, ["string"]),
             bonus: Module.cwrap("krolweb_bonus", null, ["number"]),
             textLook: Module.cwrap("krolweb_text_look", null, ["number"]),
             native: Module.cwrap("krolweb_native", "number", ["number", "number"]),
@@ -344,7 +345,21 @@ function openGame(m) {
     // authoring:begin
     authorOn = false;
     // authoring:end
-    if (api.open("/pkg/" + m.file.name, folder, (self.navigator && self.navigator.language) || "") !== 1) {
+    // (A package with unrecognized content opens once the player has said to: at once for a key the page remembers,
+    // else after the page has asked, "unrecognized-ask".)
+    api.openAnyway(m.openAnyway || "");
+    let result = api.open("/pkg/" + m.file.name, folder, (self.navigator && self.navigator.language) || "");
+    if (result === 2 && !m.openAnyway && (m.trusted || []).includes(api.said())) {
+        m.openAnyway = api.said();
+        api.openAnyway(m.openAnyway);
+        result = api.open("/pkg/" + m.file.name, folder, (self.navigator && self.navigator.language) || "");
+    }
+    if (result === 2) {
+        opening = m;
+        postMessage({ type: "unrecognized-ask", key: api.said() });
+        return;
+    }
+    if (result !== 1) {
         postMessage({ type: "failed", why: api.said() });
         return;
     }
@@ -392,6 +407,13 @@ onmessage = (event) => {
     if (m.type === "open") {
         // (The typefaces the page lists, fetched before the first game opens; none to fetch in the other builds.)
         fetchFonts().then(() => openMessage(m));
+    } else if (m.type === "unrecognized-answer" && opening) {
+        const asked = opening;
+        opening = null;
+        if (m.yes) {
+            asked.openAnyway = m.key;
+            openGame(asked);
+        }
     } else if (m.type === "clear-answer" && opening) {
         const asked = opening;
         opening = null;

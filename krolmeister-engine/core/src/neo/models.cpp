@@ -367,10 +367,15 @@ bool viewOf(const Gltf& gl, int64_t index, const uint8_t*& data, size_t& length,
     if (v.isNull()) return false;
     const int64_t buffer = v["buffer"].integer(-1);
     if (buffer < 0 || size_t(buffer) >= gl.buffers.size()) return false;
-    const size_t offset = size_t(v["byteOffset"].integer(0));
-    length = size_t(v["byteLength"].integer(0));
-    stride = size_t(v["byteStride"].integer(0));
-    if (offset + length > gl.buffers[size_t(buffer)].size()) return false;
+    const int64_t byteOffset = v["byteOffset"].integer(0), byteLength = v["byteLength"].integer(0);
+    const int64_t byteStride = v["byteStride"].integer(0);
+    // (A stride is at most 252, as glTF allows.)
+    if (byteOffset < 0 || byteLength < 0 || byteStride < 0 || byteStride > 252) return false;
+    const uint64_t have = gl.buffers[size_t(buffer)].size();
+    if (uint64_t(byteOffset) > have || uint64_t(byteLength) > have - uint64_t(byteOffset)) return false;
+    const size_t offset = size_t(byteOffset);
+    length = size_t(byteLength);
+    stride = size_t(byteStride);
     data = gl.buffers[size_t(buffer)].data() + offset;
     return true;
 }
@@ -382,15 +387,18 @@ bool accessor(const Gltf& gl, int64_t index, int comps, std::vector<float>& out)
     const uint8_t* data;
     size_t length, stride;
     if (!viewOf(gl, a["bufferView"].integer(-1), data, length, stride)) return false;
-    const size_t offset = size_t(a["byteOffset"].integer(0));
-    const size_t count = size_t(a["count"].integer(0));
+    const int64_t byteOffset = a["byteOffset"].integer(0), counted = a["count"].integer(0);
+    if (byteOffset < 0 || counted <= 0 || uint64_t(byteOffset) > length) return false;
+    const size_t offset = size_t(byteOffset);
+    const size_t count = size_t(counted);
     const int64_t type = a["componentType"].integer(5126);
     const bool normalized = a["normalized"].type == Json::Type::Bool && a["normalized"].boolean;
     const size_t size = type == 5126 || type == 5125 ? 4 : (type == 5123 || type == 5122 ? 2 : 1);
     const std::string kind = a["type"].str("SCALAR");
     const int have = kind == "VEC2" ? 2 : kind == "VEC3" ? 3 : kind == "VEC4" ? 4 : 1;
     if (stride == 0) stride = size * size_t(have);
-    if (count == 0 || offset + (count - 1) * stride + size * size_t(have) > length) return false;
+    const size_t element = size * size_t(have);
+    if (element > length - offset || count - 1 > (length - offset - element) / stride) return false;
     out.assign(count * size_t(comps), 0.0f);
     for (size_t i = 0; i < count; ++i) {
         const uint8_t* p = data + offset + i * stride;
@@ -573,7 +581,7 @@ void readGltf(NeoGame* g, Model& m, const std::string& path, const Bytes& bytes)
             uint32_t len, kind;
             std::memcpy(&len, &bytes[atp], 4);
             std::memcpy(&kind, &bytes[atp + 4], 4);
-            if (atp + 8 + len > bytes.size()) break;
+            if (len > bytes.size() - atp - 8) break;
             if (kind == 0x4E4F534A) text.assign(bytes.begin() + long(atp + 8), bytes.begin() + long(atp + 8 + len));
             else if (kind == 0x004E4942) bin.assign(bytes.begin() + long(atp + 8), bytes.begin() + long(atp + 8 + len));
             atp += 8 + len;

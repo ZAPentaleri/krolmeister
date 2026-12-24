@@ -68,6 +68,11 @@ The items, and how each passes:
               as the Windows client gives them), the text read back as typed. Lua titles whose save dialog shows no
               text box: n/a when no EditBox is among the interface's panels, else todo.
 
+When a Lua title's serving tool ends before the checks are done, one more item fails:
+  tool        the tool's exit code and the command it was given last (tools/start_check.py, ServeEnded); 143 is a
+              stop from outside, as a `timeout` wrapper's. A Lua title's run takes some 15 to 20 minutes on a busy
+              machine: a time limit around the run must allow for that.
+
 With --fallbacks, every tool run is given KROL_FALLBACKS, a file the engine adds a line to for each fallback it hits
 (base/fallback.h: a form it does not handle, a lookup that missed, a stand-in, a script stopped; testhooks::fallback),
 and one more item is judged:
@@ -168,6 +173,8 @@ def main(argv):
                 check_lua(title, known[title][0], tools, work, res)
         except subprocess.TimeoutExpired:
             res.set("boot", res.items.get("boot", {}).get("status", "fail"), "a tool did not finish in time")
+        except start_check.ServeEnded as ex:
+            res.set("tool", "fail", str(ex))
         if fallbacks:
             os.environ.pop("KROL_FALLBACKS", None)
             judge_fallbacks(res, hits_file)

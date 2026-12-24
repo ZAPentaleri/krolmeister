@@ -53,7 +53,7 @@ endforeach()
 file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/fonts.rc" "${KROL_FONTS_RC}")
 
 add_executable(Krolmeister WIN32 krolwin.cpp ../desktop/desktop.cpp krolwin.rc "${CMAKE_CURRENT_BINARY_DIR}/fonts.rc")
-target_link_libraries(Krolmeister PRIVATE krolclient user32 gdi32 winmm comdlg32 shell32 ole32)
+target_link_libraries(Krolmeister PRIVATE krolclient user32 gdi32 winmm comdlg32 comctl32 shell32 ole32)
 target_include_directories(Krolmeister PRIVATE "${KROL_ENGINE}/core/src" "${CMAKE_CURRENT_SOURCE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/../desktop")
 target_compile_definitions(Krolmeister PRIVATE KROL_VERSION="${KROL_VERSION}" UNICODE _UNICODE NOMINMAX _CRT_SECURE_NO_WARNINGS)
 target_compile_options(Krolmeister PRIVATE /W3 /utf-8)

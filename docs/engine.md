@@ -72,6 +72,8 @@ the game).
 krolmeister-engine/
   core/                 the engine: no platform's code
     data/               the game feature table (game-features.json): each title's behavior switches
+                        and the fingerprints of the released games' compiled scripts (script-fingerprints.txt,
+                        made by tools/script_fingerprints.py; src/lua/script_check.h)
     src/base/, src/archive/, src/media/
                         bytes and files, archives and packages, pictures, sound and video decoding
     src/game/           what both engines use: sound mixing, awards, the record reader, drawing, resources, typefaces

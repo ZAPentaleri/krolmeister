@@ -48,6 +48,7 @@ set(KROL_SHARED_SOURCES
     src/media/bink2.cpp
     src/archive/ciftree.cpp
     src/base/bytes.cpp
+    src/base/sha256.cpp
     src/base/json.cpp
     src/archive/lzss.cpp
     src/media/media.cpp
@@ -194,7 +195,7 @@ file(GLOB KROL_LUA_SOURCES third_party/lua/*.c)
 # (ltable.c is built through src/lua/ltable_numbers.c, which includes it unchanged with the number hash a game
 # chooses.)
 list(REMOVE_ITEM KROL_LUA_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/third_party/lua/ltable.c)
-add_library(krollualib STATIC ${KROL_LUA_SOURCES} src/lua/ltable_numbers.c)
+add_library(krollualib STATIC ${KROL_LUA_SOURCES} src/lua/ltable_numbers.c src/lua/lua_libraries.cpp)
 target_include_directories(krollualib PUBLIC third_party/lua)
 target_link_libraries(krollualib PUBLIC krolfdlibm)
 target_compile_options(krollualib PRIVATE ${KROL_SAME_MATH})
@@ -413,7 +414,14 @@ add_library(krolbox2d STATIC ${KROL_BOX2D_SOURCES})
 target_include_directories(krolbox2d PUBLIC third_party/box2d/Include)
 target_compile_options(krolbox2d PRIVATE "$<IF:$<CXX_COMPILER_ID:MSVC>,/w,-w;-ffp-contract=off>")
 target_link_libraries(krolbox2d PUBLIC krolfdlibm)
-add_library(krolluagame STATIC src/lua/luagame.cpp src/lua/luagame_api.cpp src/lua/lua_snapshot.cpp src/lua/features.cpp src/lua/physics.cpp ${CMAKE_CURRENT_BINARY_DIR}/prelude.cpp ${CMAKE_CURRENT_BINARY_DIR}/framework.cpp)
+# The fingerprints of the released games' compiled scripts (data/script-fingerprints.txt, see src/lua/script_check.h),
+# put into the program as bytes when the build is configured.
+file(STRINGS data/script-fingerprints.txt KROL_SCRIPT_FINGERPRINT_LINES REGEX "^[0-9a-f]+$")
+string(JOIN "" KROL_SCRIPT_FINGERPRINTS_HEX ${KROL_SCRIPT_FINGERPRINT_LINES})
+string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1," KROL_SCRIPT_FINGERPRINT_BYTES "${KROL_SCRIPT_FINGERPRINTS_HEX}")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS data/script-fingerprints.txt)
+configure_file(src/lua/script_fingerprints.cpp.in ${CMAKE_CURRENT_BINARY_DIR}/script_fingerprints.cpp @ONLY)
+add_library(krolluagame STATIC src/lua/luagame.cpp src/lua/luagame_api.cpp src/lua/lua_snapshot.cpp src/lua/features.cpp src/lua/physics.cpp src/lua/script_check.cpp ${CMAKE_CURRENT_BINARY_DIR}/script_fingerprints.cpp ${CMAKE_CURRENT_BINARY_DIR}/prelude.cpp ${CMAKE_CURRENT_BINARY_DIR}/framework.cpp)
 target_link_libraries(krolluagame PUBLIC krolcore krollualib krolbox2d)
 target_compile_options(krolluagame PRIVATE ${KROL_WARNINGS} ${KROL_SAME_MATH})
 endif()
@@ -510,6 +518,10 @@ if(NOT TARGET krolbox2d)
 endif()
 add_library(krolneogame STATIC src/neo/neogame.cpp src/neo/babble.cpp src/neo/files.cpp src/neo/mediaparts.cpp src/neo/models.cpp src/neo/panoramas.cpp src/neo/physics.cpp ${CMAKE_CURRENT_BINARY_DIR}/neoruntime.cpp)
 target_link_libraries(krolneogame PUBLIC krolcore krollualib krolbox2d)
+# (A NEO game's own fonts are checked by OTS before use: src/neo/fontcheck.h, third_party/ots/ots.cmake.)
+include(${CMAKE_CURRENT_SOURCE_DIR}/third_party/ots/ots.cmake)
+target_sources(krolneogame PRIVATE src/neo/fontcheck.cpp)
+target_link_libraries(krolneogame PRIVATE krolots)
 target_compile_options(krolneogame PRIVATE ${KROL_WARNINGS} ${KROL_SAME_MATH})
 if(KROL_AUTHORING)
     target_compile_definitions(krolneogame PUBLIC KROL_AUTHORING=1)
@@ -536,7 +548,7 @@ if(KROL_TEST_TOOLS AND KROL_EMULATION)
     add_executable(krolrun tools/krolrun.cpp)
     target_link_libraries(krolrun PRIVATE krolcore)
     add_executable(krollua tools/krollua.cpp)
-    target_link_libraries(krollua PRIVATE krolluagame)
+    target_link_libraries(krollua PRIVATE krolluagame krolclient)
     target_include_directories(krollua PRIVATE src)
 endif()
 # (NEO's test tool: a NEO game run unseen with a script of clicks; see tools/krolneo.cpp.)

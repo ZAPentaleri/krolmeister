@@ -933,6 +933,22 @@ class GameActivity : Activity(), SurfaceHolder.Callback, ControlsView.Host, Mode
     /** Starts the game (see onCreate), then its own thread. */
     private fun startPlaying(descriptor: android.os.ParcelFileDescriptor, uri: android.net.Uri, debuggable: Boolean) {
         try {
+            // A package with unrecognized content opens only once the player has said to, once for each package.
+            val unrecognized = NativeEngine.unrecognizedContent(descriptor.dup().detachFd())
+            if (unrecognized.isNotEmpty() && !prefs.openAnyway(unrecognized)) {
+                AlertDialog.Builder(this)
+                    .setTitle(R.string.unrecognized_content)
+                    .setMessage(R.string.unrecognized_content_text)
+                    .setPositiveButton(R.string.open_anyway) { _, _ ->
+                        prefs.setOpenAnyway(unrecognized)
+                        if (!isDestroyed) startPlaying(descriptor, uri, debuggable)
+                    }
+                    .setNegativeButton(android.R.string.cancel) { _, _ -> descriptor.close(); finish() }
+                    .setOnCancelListener { descriptor.close(); finish() }
+                    .show()
+                return
+            }
+            NativeEngine.openAnywaySetting(unrecognized)
             val saved = if (Saves.exists(this, uri)) Saves.read(this, uri) else null
             if (saved != null) android.util.Log.i("krolmeister", "the game goes on from its kept progress (${saved.size} bytes)")
             // (A game's web links open through the application; the makers' hidden switches, off unless set by hand.)

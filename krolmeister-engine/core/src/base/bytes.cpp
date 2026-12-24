@@ -9,6 +9,7 @@
 namespace krol {
 
 Bytes Reader::read(uint64_t offset, size_t n) const {
+    if (offset > size() || n > size() - offset) throw Error("read past the end of a file");
     Bytes out(n);
     if (n) readAt(offset, out.data(), n);
     return out;

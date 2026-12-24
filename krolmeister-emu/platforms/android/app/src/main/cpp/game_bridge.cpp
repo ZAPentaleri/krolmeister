@@ -157,6 +157,7 @@ bool clockFormat24 = false;
 int enableGamma = -1;
 int awardPictures = 0;  // (the next game's own award pictures setting, awardPicturesSetting)
 TextLook textLook = TextLook::original;  // (the next game's text, textLookSetting; DD-033)
+std::string openAnyway;  // (the key of the next game's unrecognized content the player chose to open, openAnywaySetting)
 // (Games 1, 2 and V01: the next game's own set-up page drift and audio quality, librarySettings; DD-032.)
 bool setupDrift = false, libraryOriginal = true;
 // NativeEngine.openLink, found once as a game starts (on the screen's own thread, whose class loader knows the app).
@@ -285,6 +286,7 @@ JNIEXPORT jlong JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_startGame(JN
             if (chars) env->ReleaseStringUTFChars(saveFolder, chars);
         }
         opening.awardPictures = AwardPictures(awardPictures);
+        opening.openAnyway = openAnyway;
         opening.textLook = textLook;
         game->textLook = textLook;
         opening.debugOutput = hiddenDebugOutput;
@@ -1345,6 +1347,27 @@ JNIEXPORT jintArray JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_gameScen
     jintArray out = env->NewIntArray(jsize(colors.size()));
     if (out) env->SetIntArrayRegion(out, 0, jsize(colors.size()), colors.data());
     return out;
+}
+
+// The key of the unrecognized content of the package behind fd (which is taken), client::unrecognizedContent; empty
+// for none or a package that cannot be read.
+JNIEXPORT jstring JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_unrecognizedContent(JNIEnv* env, jobject, jint fd) {
+    std::string key;
+    try {
+        key = client::unrecognizedContent(std::make_shared<GamePackage>(openFileDescriptor(fd, true)));
+    } catch (const std::exception&) {
+    }
+    return env->NewStringUTF(key.c_str());
+}
+
+// The key of the next game's unrecognized content the player chose to open anyway; empty for none.
+JNIEXPORT void JNICALL Java_net_zoetrophy_krolmeister_NativeEngine_openAnywaySetting(JNIEnv* env, jobject, jstring key) {
+    openAnyway.clear();
+    if (!key) return;
+    if (const char* chars = env->GetStringUTFChars(key, nullptr)) {
+        openAnyway = chars;
+        env->ReleaseStringUTFChars(key, chars);
+    }
 }
 
 // The kind of game the package behind fd (which is taken) holds: 0 one whose logic is in its data chunks (or a package

@@ -209,7 +209,7 @@ CifFile loadCifFile(const Reader& file, const std::string& name) {
         out.entry.width = le32(&all[32]);
         out.entry.height = le32(&all[36]);
         out.entry.size = out.entry.storedSize = le32(&all[44]);
-        if (kCifHeaderSize + out.entry.size > all.size()) throw Error("CIF file is shorter than its header says");
+        if (uint64_t(out.entry.size) > all.size() - kCifHeaderSize) throw Error("CIF file is shorter than its header says");
         out.data.assign(all.begin() + kCifHeaderSize, all.begin() + kCifHeaderSize + out.entry.size);
         return out;
     }
@@ -220,7 +220,7 @@ CifFile loadCifFile(const Reader& file, const std::string& name) {
     out.entry.size = le32(&all[0x1C + 40]);
     out.entry.storedSize = le32(&all[0x1C + 48]);
     out.entry.type = all[0x1C + 52];
-    if (dataOffset + out.entry.storedSize > all.size()) throw Error("CIF file is shorter than its header says");
+    if (uint64_t(out.entry.storedSize) > all.size() - dataOffset) throw Error("CIF file is shorter than its header says");
     out.entry.compressed = out.entry.storedSize != 0;
     out.data = lzssDecode(&all[dataOffset], out.entry.storedSize, out.entry.size);
     return out;

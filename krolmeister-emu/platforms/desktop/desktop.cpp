@@ -176,7 +176,9 @@ void loadSettings(const fs::path& file) {
         else if (key == "sidecar") settings.sidecar = value == "1";
         else if (key == "clockformat") settings.clockFormat24 = value == "24";
         else if (key == "enablegamma") settings.enableGamma = value == "1" ? 1 : value == "0" ? 0 : -1;
-        else if (key == "game") {
+        else if (key == "openanyway") {
+            if (!value.empty()) settings.openAnyway.push_back(value);
+        } else if (key == "game") {
             // (the package, its title, its own save file, its Bonus Edition Content, its award pictures, its set-up
             // page drift, its audio quality and its text, apart by tabs; a line may end after the third part or any
             // later one, and the parts it lacks keep their defaults)
@@ -220,6 +222,7 @@ void saveSettings(const fs::path& file, const std::string& firstLine) {
     if (settings.sidecar) text += "sidecar=1\n";
     if (settings.clockFormat24) text += "clockformat=24\n";
     if (settings.enableGamma >= 0) text += "enablegamma=" + std::to_string(settings.enableGamma) + "\n";
+    for (const std::string& key : settings.openAnyway) text += "openanyway=" + key + "\n";
     for (const Game& g : settings.games)
         text += "game=" + pathText(g.package) + "\t" + g.title + "\t" + pathText(g.saveFile) + "\t" + std::to_string(g.bonus) + "\t" +
                 std::to_string(g.awardPictures) + "\t" + std::to_string(g.setupDrift) + "\t" + std::to_string(g.audioQuality) + "\t" +
@@ -349,8 +352,15 @@ void Session::open(const fs::path& packagePath, const fs::path& workFolder, cons
     textLook = textLookFor(packagePath);
     package = std::make_shared<krol::GamePackage>(krol::openFile(pathText(packagePath)));
     title = package->info().title;
+    const std::string unrecognized = krol::client::unrecognizedContent(package);
+    if (!unrecognized.empty() &&
+        std::find(settings.openAnyway.begin(), settings.openAnyway.end(), unrecognized) == settings.openAnyway.end()) {
+        if (!platform.askUnrecognized || !platform.askUnrecognized()) throw Declined();
+        settings.openAnyway.push_back(unrecognized);
+    }
     prepareWork();
     krol::client::OpeningSettings opening;
+    opening.openAnyway = unrecognized;
     opening.saveFolder = pathText(work);
     opening.awardPictures = awardPictures;
     opening.textLook = textLook;

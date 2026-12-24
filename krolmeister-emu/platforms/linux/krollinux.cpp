@@ -1502,6 +1502,11 @@ Session::Platform linuxPlatform(const std::shared_ptr<WindowBoxes>& boxes) {
         return !opener.empty() && startDetached({opener, url});
     };
     platform.boxes = boxes;
+    // (The question before a package with unrecognized content is opened.)
+    platform.askUnrecognized = [] {
+        return messageBox("This package contains executable content that Krolmeister does not recognize. Open it only if you trust where it came from.",
+                          "Unrecognized content", {"Open anyway", "Cancel"}) == 0;
+    };
     return platform;
 }
 
@@ -1512,6 +1517,8 @@ std::string playGame(const fs::path& packagePath) {
     const fs::path work = dataFolder() / "work" / packagePath.stem();
     try {
         session.open(packagePath, work, saveFileFor(packagePath), linuxPlatform(boxes));
+    } catch (const Session::Declined&) {
+        return "";
     } catch (const std::exception& ex) {
         return ex.what();
     }

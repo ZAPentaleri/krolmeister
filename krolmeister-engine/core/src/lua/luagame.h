@@ -232,6 +232,10 @@ public:
     // The makers' developer harness of games 30 to 32 (the original's command-line switch for it): a Krolmeister
     // setting kept off unless a player turns it on; read and logged only (a stub). Set before start().
     void setSidecar(bool on);
+    // Whether compiled scripts not among the released games' (script_check.h) are run: off, such a script is passed
+    // over with a line in the log. On once the player has chosen to open the package anyway.
+    void setOpenUnrecognized(bool on) { openUnrecognized_ = on; }
+    bool openUnrecognized() const { return openUnrecognized_; }
     // The system's clipboard, for a text box's copying, cutting and pasting: the platform tells what it holds before
     // a paste may be asked (Ctrl+V, Shift+Insert), and takes what the game copied after each frame. With none, the
     // game's own copy stands in for it.
@@ -427,6 +431,7 @@ private:
 
     std::shared_ptr<GamePackage> package_;
     game::Resources resources_;
+    bool openUnrecognized_ = false;
     game::Mixer mixer_;
     bool filmBinkLaw_ = false;  // (game 28: a film's track at Bink's DirectSound volume curve)
     game::Surface screen_;

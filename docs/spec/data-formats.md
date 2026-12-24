@@ -163,7 +163,8 @@ The form of Secrets Can Kill, `Her Interactive Sound\x1a`, is a WAV file whose f
 with that text: u16 channels at 22, u32 rate at 24, u32 (file length less 8) at 28, u16 block align at 32, u16 bits at
 34, then `data`, a u32 size and the samples (8-bit samples unsigned). Bytes after the samples are ignored.
 
-The engine decodes PCM directly and Ogg Vorbis with stb_vorbis, into 16-bit interleaved samples at the file's rate.
+The engine decodes PCM directly and Ogg Vorbis with stb_vorbis, into 16-bit interleaved samples at the file's rate
+(each decoded value times 32768, rounded to nearest, held to the 16-bit range).
 
 ## Video: AVF 2.0
 

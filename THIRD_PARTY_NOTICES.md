@@ -10,7 +10,8 @@ contains them.
 | Lua | 5.1.5 | `third_party/lua/` | MIT-style (Copyright © 1994-2012 Lua.org, PUC-Rio; see `COPYRIGHT`) |
 | Box2D | 2.0.1 | `third_party/box2d/` | zlib-style (Copyright © 2006-2007 Erin Catto; see `License.txt`) |
 | FDLIBM | 5.3 | `third_party/fdlibm/` | Sun Microsystems' notice: free to use, copy, modify and distribute, provided the notice is preserved (in each file; see `README.txt`) |
-| stb_image, stb_truetype, stb_vorbis | — | `third_party/stb/` | MIT or public domain, at the user's choice (Copyright © 2017 Sean Barrett; see `LICENSE`) |
+| stb_image, stb_truetype, stb_vorbis | stb_vorbis 1.25: https://github.com/nothings/stb, commit 21866938 (2026-12-11), `stb_vorbis.c` unmodified (SHA-256 97a8febc738e6a29fafc8d8bc557c7f17ad3db7ba6544485f59395cc6008b764) | `third_party/stb/` | MIT or public domain, at the user's choice (Copyright © 2017 Sean Barrett; see `LICENSE`) |
+| OTS (OpenType Sanitizer), which checks the fonts of NEO games | 9.3.0: https://github.com/khaledhosny/ots, tag v9.3.0 (commit 884861e0), from the release archive `ots-9.3.0.tar.xz` (SHA-256 23814f8e90ee77379f54e86a012c09bba2d133940e5257546b29cf087a73beec); its `src/` and `include/` unmodified, without the Graphite tables, its tools and tests. Built without zlib and the WOFF2 decoder (two headers of the project's own, `stand-ins/`, take their place), so it reads plain TrueType and OpenType fonts only | `third_party/ots/` | BSD 3-clause (Copyright © 2009-2017 The OTS Authors; see `LICENSE`) |
 | Arimo (font) | — | `third_party/fonts/arimo/` | SIL Open Font License 1.1 (see `OFL.txt`) |
 | DejaVu Sans and DejaVu Sans Condensed (fonts) | — | `third_party/fonts/dejavu/` | Bitstream Vera and Arev font licenses; DejaVu changes in the public domain (see `LICENSE`) |
 | TeX Gyre Cursor (font) | — | `third_party/fonts/tex-gyre-cursor/` | GUST Font License 1.0 (see `GUST-FONT-LICENSE.txt`) |

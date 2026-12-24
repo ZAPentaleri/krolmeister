@@ -26,6 +26,9 @@
     <string name="add_summary_failed">Could not be added: %1$s (%2$s)</string>
     <string name="add_summary_play">Tap a game in the library to play it.</string>
     <string name="engine_error">Something went wrong</string>
+    <string name="unrecognized_content">Unrecognized content</string>
+    <string name="unrecognized_content_text">This package contains executable content that Krolmeister does not recognize. Open it only if you trust where it came from.</string>
+    <string name="open_anyway">Open anyway</string>
     <string name="browser_title">%1$s (%2$s)</string>
     <string name="browser_archives">Archives (%1$d)</string>
     <string name="browser_sounds">Sounds (%1$d)</string>

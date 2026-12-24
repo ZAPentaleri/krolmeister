@@ -27,6 +27,11 @@ class Prefs(context: Context) {
     /** A hidden switch of more than two values, set by hand as [hidden]'s; [default] when it is not set. */
     fun hiddenValue(name: String, default: Int): Int = store.getInt("hidden.$name", default)
 
+    /** Whether the player chose to open a package's unrecognized content anyway, by its key
+     *  ([NativeEngine.unrecognizedContent]). */
+    fun openAnyway(key: String): Boolean = store.getBoolean("open_anyway.$key", false)
+    fun setOpenAnyway(key: String) = store.edit().putBoolean("open_anyway.$key", true).apply()
+
     /** The game being played, if these settings are being read for one: text that names it (see ownSettings). */
     var game: String? = null
     fun set(option: Option, value: Int) = store.edit().putInt(option.key, value).apply()

@@ -21,7 +21,7 @@ package, leaving out the game's own tools and tests (Python scripts, a `tests/` 
 | any `*.lua` | Further scripts, Lua 5.1 |
 | any `*.png` | Pictures: scenes (drawn fitted to the scene's part), items, close-ups, puzzle backdrops |
 | any `*.ogg`, `*.wav` | Sounds and music: Ogg Vorbis, or WAVE with 8- or 16-bit PCM, mono or stereo |
-| any `*.ttf`, `*.otf` | The game's own typefaces, if it names them in the manifest |
+| any `*.ttf`, `*.otf` | The game's own typefaces, if it names them in the manifest (or a language does): plain TrueType or OpenType (a collection gives its first font; WOFF and WOFF2 are not read). Each is checked by OTS, the OpenType Sanitizer, before use, and drawn from the copy OTS writes; a font OTS refuses is not used (its text takes the default typeface) and the log says why |
 | any `*.obj` (with `*.mtl`), `*.gltf` (with `*.bin`), `*.glb` | 3D models for items looked at closely, close-ups and model puzzles ("Panoramas and models") |
 
 Paths are the game's own, with `/` between folders; a package ignores their case.

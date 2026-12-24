@@ -261,6 +261,17 @@ object NativeEngine {
      * [KIND_LUA] or [KIND_NEO].
      */
     external fun gameKind(fd: Int): Int
+
+    /**
+     * Compiled scripts are checked against the fingerprints of the released games' scripts: the key of the package's
+     * unrecognized content behind fd (which is taken), by which the player's choice to open it anyway is remembered;
+     * empty for none.
+     */
+    external fun unrecognizedContent(fd: Int): String
+
+    /** The key of the next game's unrecognized content the player chose to open anyway ([unrecognizedContent]); empty
+     *  for none. */
+    external fun openAnywaySetting(key: String)
     const val KIND_CHUNKS = 0
     const val KIND_LUA = 1
     const val KIND_NEO = 2

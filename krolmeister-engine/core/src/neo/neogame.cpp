@@ -15,10 +15,12 @@
 #include <string_view>
 
 #include "babble.h"
+#include "fontcheck.h"
 #include "mediaparts.h"
 #include "models.h"
 #include "panoramas.h"
 #include "physics.h"
+#include "../lua/lua_libraries.h"
 
 extern "C" {
 #include "lauxlib.h"
@@ -660,11 +662,17 @@ int hLanguage(lua_State* L) {
     else lua_pushstring(L, g->chosenLanguage().c_str());
     return 2;
 }
-// host.font(kind, path) -> whether the game's file was read as a typeface for that kind
+// host.font(kind, path) -> whether the game's file was read as a typeface for that kind (checked by OTS first, see
+// fontcheck.h; a font OTS refuses is logged and not used)
 int hFont(lua_State* L) {
     NeoGame* g = self(L);
-    auto bytes = g->readFile(luaL_checkstring(L, 2));
-    lua_pushboolean(L, bytes && g->typefaces().set(luaL_checkstring(L, 1), std::move(*bytes)));
+    const char* kind = luaL_checkstring(L, 1);
+    const char* path = luaL_checkstring(L, 2);
+    auto bytes = g->readFile(path);
+    std::string refused;
+    const bool read = bytes && setPackageFont(g->typefaces(), kind, *bytes, &refused);
+    if (!refused.empty()) g->log(std::string("typeface ") + path + " not used (OTS: " + refused + ")");
+    lua_pushboolean(L, read);
     return 1;
 }
 // host.font_fallbacks({kind, ...}): the kinds a character is taken from when a text's own face has none for it
@@ -947,7 +955,7 @@ NeoGame::NeoGame(std::shared_ptr<Files> files) : files_(std::move(files)), fonts
     }
 #endif
     L_ = luaL_newstate();
-    luaL_openlibs(L_);
+    krol::lua::openGameLibraries(L_);
 #ifdef KROL_AUTHORING
     // (The authoring link reads where a change was made and what a breakpoint's line holds: Lua's debug library,
     // kept for the runtime as host.debug.)
@@ -1143,10 +1151,16 @@ const game::Surface& NeoGame::endLayer(game::Rect* area) {
 void NeoGame::start() {
     if (started_) return;
     started_ = true;
-    // (A game's own typefaces, named in its manifest by kind.)
+    // (A game's own typefaces, named in its manifest by kind, each checked by OTS first: see fontcheck.h.)
     for (const auto& [kind, path] : manifest_["fonts"].object) {
-        if (auto bytes = files_->read(path.str())) fonts_->set(kind, std::move(*bytes));
-        else log("typeface " + kind + " is missing: " + path.str());
+        std::string refused;
+        if (auto bytes = files_->read(path.str())) {
+            if (!setPackageFont(*fonts_, kind, *bytes, &refused) && !refused.empty()) {
+                log("typeface " + kind + " not used (OTS: " + refused + "): " + path.str());
+            }
+        } else {
+            log("typeface " + kind + " is missing: " + path.str());
+        }
     }
     lua_getglobal(L_, "neo_start");
     if (lua_pcall(L_, 0, 0, 0) != 0) {

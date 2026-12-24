@@ -15,8 +15,8 @@
 #define STBI_NO_STDIO
 #include "../../third_party/stb/stb_image.h"
 
-extern "C" int stb_vorbis_decode_memory(const unsigned char* mem, int len, int* channels, int* sample_rate,
-                                        short** output);
+extern "C" int krol_vorbis_decode_memory(const unsigned char* mem, int len, int* channels, int* sample_rate,
+                                         short** output);
 
 namespace krol {
 
@@ -137,7 +137,7 @@ Sound decodeHis(const Bytes& file) {
         if (start + 4 > file.size() || start >= 64) throw Error("HIS file is marked Ogg but has no Ogg stream");
         int channels = 0, rate = 0;
         short* pcm = nullptr;
-        const int frames = stb_vorbis_decode_memory(&file[start], int(file.size() - start), &channels, &rate, &pcm);
+        const int frames = krol_vorbis_decode_memory(&file[start], int(file.size() - start), &channels, &rate, &pcm);
         if (frames < 0 || !pcm) throw Error("Ogg Vorbis sound could not be decoded");
         out.channels = uint32_t(channels);
         out.sampleRate = uint32_t(rate);
@@ -185,7 +185,7 @@ Sound decodeSoundFile(const Bytes& file) {
     if (file.size() >= 4 && std::memcmp(file.data(), "OggS", 4) == 0) {
         int channels = 0, rate = 0;
         short* pcm = nullptr;
-        const int frames = stb_vorbis_decode_memory(file.data(), int(file.size()), &channels, &rate, &pcm);
+        const int frames = krol_vorbis_decode_memory(file.data(), int(file.size()), &channels, &rate, &pcm);
         if (frames < 0 || !pcm) throw Error("Ogg Vorbis sound could not be decoded");
         out.channels = uint32_t(channels);
         out.sampleRate = uint32_t(rate);
@@ -534,20 +534,20 @@ void AvfVideo::decodeInto(uint32_t n) {
         const uint8_t cmd = data[p++];
         if (cmd == 0x20) {  // copy a block of pixels
             if (p + 8 > end) break;
-            const size_t at = size_t(le32(&data[p])) * 2, len = size_t(le32(&data[p + 4])) * 2;
+            const uint64_t at = uint64_t(le32(&data[p])) * 2, len = uint64_t(le32(&data[p + 4])) * 2;
             p += 8;
-            if (at + len > limit || p + len > end) break;
-            std::memcpy(&pixels_[at], &data[p], len);
+            if (at > limit || len > limit - at || len > end - p) break;
+            std::memcpy(&pixels_[size_t(at)], &data[p], size_t(len));
             p += len;
         } else if (cmd == 0x40) {  // fill a run with one pixel value
             if (p + 10 > end) break;
             const uint8_t lo = data[p], hi = data[p + 1];
-            const size_t at = size_t(le32(&data[p + 2])) * 2, len = size_t(le32(&data[p + 6])) * 2;
+            const uint64_t at = uint64_t(le32(&data[p + 2])) * 2, len = uint64_t(le32(&data[p + 6])) * 2;
             p += 10;
-            if (at + len > limit) break;
-            for (size_t i = 0; i < len; i += 2) {
-                pixels_[at + i] = lo;
-                pixels_[at + i + 1] = hi;
+            if (at > limit || len > limit - at) break;
+            for (size_t i = 0; i < size_t(len); i += 2) {
+                pixels_[size_t(at) + i] = lo;
+                pixels_[size_t(at) + i + 1] = hi;
             }
         } else if (cmd == 0x80) {  // stamp one short block at several places
             if (p + 5 > end) break;
@@ -558,8 +558,8 @@ void AvfVideo::decodeInto(uint32_t n) {
             const uint8_t* block = &data[p];
             p += len;
             for (uint32_t i = 0; i < places && p + 4 <= end; ++i, p += 4) {
-                const size_t at = size_t(le32(&data[p])) * 2;
-                if (at + len <= limit) std::memcpy(&pixels_[at], block, len);
+                const uint64_t at = uint64_t(le32(&data[p])) * 2;
+                if (at <= limit && len <= limit - at) std::memcpy(&pixels_[size_t(at)], block, len);
             }
         }
     }

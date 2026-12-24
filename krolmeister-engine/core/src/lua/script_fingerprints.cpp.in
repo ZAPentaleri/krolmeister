@@ -1,0 +1,11 @@
+// Part of the Krolmeister Project (2019-2026).
+// Made by the build from data/script-fingerprints.txt: the fingerprints of the released games' compiled scripts, in
+// order, 16 bytes to each (see script_check.h).
+#include <cstddef>
+
+namespace krol::lua {
+extern const unsigned char kScriptFingerprints[];
+extern const size_t kScriptFingerprintsSize;
+const unsigned char kScriptFingerprints[] = {@KROL_SCRIPT_FINGERPRINT_BYTES@ 0};
+const size_t kScriptFingerprintsSize = sizeof(kScriptFingerprints) - 1;
+}  // namespace krol::lua

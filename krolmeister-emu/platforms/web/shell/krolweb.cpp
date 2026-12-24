@@ -185,7 +185,13 @@ static bool isNeo(const krol::GamePackage& package) {
 #endif
 }
 
-// Opens a package and starts its game (language: the browser's, as a tag; may be empty). Gives 1 if it did; if not,
+// The key of the next package's unrecognized content the player chose to open anyway (client::unrecognizedContent);
+// empty for none.
+static std::string openAnyway;
+EMSCRIPTEN_KEEPALIVE void krolweb_open_anyway(const char* key) { openAnyway = key ? key : ""; }
+
+// Opens a package and starts its game (language: the browser's, as a tag; may be empty). Gives 1 if it did; 2 if the
+// package has unrecognized content the player has not chosen to open, krolweb_said() giving its key; else 0, and
 // krolweb_said() says why.
 EMSCRIPTEN_KEEPALIVE int krolweb_open(const char* packagePath, const char* savesFolder, const char* language) {
     said.clear();
@@ -209,6 +215,7 @@ EMSCRIPTEN_KEEPALIVE int krolweb_open(const char* packagePath, const char* saves
         settings.libraryOriginal = libraryOriginal;
         settings.bonusEdition = bonusEdition;
         settings.sidecar = sidecar;
+        settings.openAnyway = openAnyway;
         // (A game's web link, Game:ShowLink: kept for the page, which opens it in a new tab as far as the browser lets
         // it. The worker cannot wait for the page's answer, so a link handed on counts as opened.)
         settings.linkOpener = [](const std::string& url) {
@@ -237,6 +244,10 @@ EMSCRIPTEN_KEEPALIVE int krolweb_open(const char* packagePath, const char* saves
         neo = std::move(opened.neo);
 #endif
         return 1;
+    } catch (const krol::client::UnrecognizedContent& unrecognized) {
+        closeAll();
+        said = unrecognized.key;
+        return 2;
     } catch (const std::exception& ex) {
         closeAll();
         said = ex.what();

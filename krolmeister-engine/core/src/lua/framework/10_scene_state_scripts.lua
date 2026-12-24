@@ -11,9 +11,7 @@ do
             if not rawget(env, "__krolSharedScriptsRun") then
                 rawset(env, "__krolSharedScriptsRun", true)
                 for _, script in ipairs(shared) do
-                    local code = krol.data(script)
-                    local f, why = nil, "no such script"
-                    if code then f, why = loadstring(code, script) end
+                    local f, why = krol.script(script)
                     local ok = false
                     if f then
                         setfenv(f, env)

@@ -4,6 +4,7 @@
 #include "luagame_internal.h"
 #include "../game/fonts.h"
 #include "physics.h"
+#include "script_check.h"
 #include "krolmath.h"
 #include "ltable_numbers.h"
 
@@ -415,6 +416,10 @@ bool LuaGame::include(const std::string& name, const std::string& archive, int e
         return false;
     }
     if (code.size() < 4 || std::memcmp(code.data(), "\x1bLua", 4) != 0) return false;
+    if (!openUnrecognized_ && !recognizedScript(code)) {
+        log("script " + name + " is not one the engine recognizes; it is passed over");
+        return true;
+    }
     if (luaL_loadbuffer(L_, reinterpret_cast<const char*>(code.data()), code.size(), name.c_str()) != 0) {
         log("script " + name + " could not be read: " + lua_tostring(L_, -1));
         lua_pop(L_, 1);

@@ -10,6 +10,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 
 #include "../archive/package.h"
 #include "../base/bytes.h"
@@ -57,6 +58,22 @@ struct OpeningSettings {
     bool sidecar = false;              // the makers' hidden developer harness switch
     std::optional<int> windowMode;     // LuaGame::setWindowMode
     std::function<bool(const std::string& url)> linkOpener;  // a game's web link (Game:ShowLink)
+    // The key of the package's unrecognized content (unrecognizedContent) the player chose to open anyway; empty for
+    // none.
+    std::string openAnyway;
+};
+
+// Compiled scripts are checked against the fingerprints of the released games' scripts (lua/script_check.h); others
+// need the player's go-ahead. The key of a package's unrecognized content, by which a client remembers the player's
+// choice for it; empty when there is none (always for a game whose logic is in its data chunks and a NEO game).
+std::string unrecognizedContent(const std::shared_ptr<GamePackage>& package);
+
+// Thrown by openGame for a package with unrecognized content whose key the settings' openAnyway is not.
+class UnrecognizedContent : public Error {
+public:
+    explicit UnrecognizedContent(std::string contentKey)
+        : Error("This package contains content Krolmeister does not recognize."), key(std::move(contentKey)) {}
+    std::string key;
 };
 
 // A game opened: one of the engines the flavor has (DD-049), and how it began.
@@ -75,7 +92,7 @@ struct OpenedGame {
 // Opens the package's game with the settings and starts it. Kept progress (for a game whose logic is in its data
 // chunks; a Lua game keeps its players itself) is put back when given; when it cannot be, the game is made afresh
 // and started new, and `said` gets a line saying so. Typefaces that cannot be read add the client's lines to `said`.
-// Throws when the game cannot be opened at all.
+// Throws when the game cannot be opened at all, and UnrecognizedContent for unrecognized content not allowed.
 OpenedGame openGame(const std::shared_ptr<GamePackage>& package, const OpeningSettings& settings,
                     const std::optional<Bytes>& kept, std::string& said);
 

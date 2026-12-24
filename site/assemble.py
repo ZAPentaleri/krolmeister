@@ -45,6 +45,7 @@ LICENSE_FILES = [
     ("Box2D", "box2d/License.txt"),
     ("FDLIBM", "fdlibm/README.txt"),
     ("stb", "stb/LICENSE"),
+    ("OTS", "ots/LICENSE"),
     ("Arimo", "fonts/arimo/OFL.txt"),
     ("DejaVu", "fonts/dejavu/LICENSE"),
     ("TeX Gyre Cursor", "fonts/tex-gyre-cursor/GUST-FONT-LICENSE.txt"),

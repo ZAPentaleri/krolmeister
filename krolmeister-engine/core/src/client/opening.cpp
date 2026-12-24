@@ -7,6 +7,7 @@
 
 #if KROL_EMULATION
 #include "../chunk/saves.h"
+#include "../lua/script_check.h"
 #endif
 
 namespace krol::client {
@@ -54,6 +55,19 @@ std::unique_ptr<game::Engine> readied(const std::shared_ptr<GamePackage>& packag
 
 }  // namespace
 
+std::string unrecognizedContent(const std::shared_ptr<GamePackage>& package) {
+#if KROL_EMULATION
+#if KROL_NEO
+    if (neo::isNeoPackage(*package)) return "";
+#endif
+    if (!lua::LuaGame::isLuaGame(*package)) return "";
+    return lua::checkScripts(*package).key();
+#else
+    (void)package;
+    return "";
+#endif
+}
+
 OpenedGame openGame(const std::shared_ptr<GamePackage>& package, const OpeningSettings& settings, const std::optional<Bytes>& kept,
                     std::string& said) {
     OpenedGame opened;
@@ -91,8 +105,11 @@ OpenedGame openGame(const std::shared_ptr<GamePackage>& package, const OpeningSe
         opened.classic->openStartMenu(opened.restored);
         return opened;
     }
+    const std::string unrecognized = lua::checkScripts(*package).key();
+    if (!unrecognized.empty() && unrecognized != settings.openAnyway) throw UnrecognizedContent(unrecognized);
     opened.lua = std::make_unique<lua::LuaGame>(package);
     lua::LuaGame& game = *opened.lua;
+    game.setOpenUnrecognized(!unrecognized.empty());
     if (settings.saveFolder) game.setSaveFolder(*settings.saveFolder);
     game.awards().setPictures(settings.awardPictures);
     if (settings.showPointer) game.showPointer(*settings.showPointer);

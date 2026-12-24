@@ -291,7 +291,48 @@ function openPackage(file, saves) {
     const libraryOriginal = readKept("krol.audio@" + file.name, "0") !== "1";
     worker.postMessage({ type: "open", file, saves: given ? given.files : null, bonus: bonusFor(file.name), textLook: textLookFor(file.name),
                          hidden, awardPictures, clearKept: readKept("krol.clear@" + file.name, "0") === "1",
-                         setupDrift, libraryOriginal });
+                         setupDrift, libraryOriginal, trusted: openAnywayKeys() });
+}
+
+// The packages with unrecognized content the player chose to open anyway, by their keys (the worker's
+// "unrecognized-ask"), kept in this browser as "krol.openAnyway": each is asked about once.
+function openAnywayKeys() {
+    try { return JSON.parse(readKept("krol.openAnyway", "[]")); } catch (e) { return []; }
+}
+function askUnrecognized(key) {
+    const dialog = document.createElement("dialog");
+    const caption = document.createElement("div");
+    const text = document.createElement("div");
+    const row = document.createElement("div");
+    const open = document.createElement("button");
+    const cancel = document.createElement("button");
+    dialog.className = "box";
+    caption.style.cssText = "padding: 8px 12px; font-weight: 600; background: var(--raised); border-bottom: 1px solid var(--line);";
+    text.style.cssText = "padding: 14px 16px;";
+    row.style.cssText = "display: flex; gap: 8px; justify-content: flex-end; padding: 0 16px 14px;";
+    open.style.cssText = cancel.style.cssText = "min-width: 6em;";
+    caption.textContent = "Unrecognized content";
+    text.textContent = "This package contains executable content that Krolmeister does not recognize. Open it only if you trust where it came from.";
+    open.textContent = "Open anyway";
+    cancel.textContent = "Cancel";
+    row.append(open, cancel);
+    dialog.append(caption, text, row);
+    document.body.appendChild(dialog);
+    let yes = false;
+    open.addEventListener("click", () => { yes = true; dialog.close(); });
+    cancel.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => {
+        dialog.remove();
+        if (yes) {
+            const keys = openAnywayKeys();
+            if (!keys.includes(key)) writeKept("krol.openAnyway", JSON.stringify(keys.concat([key])));
+        } else {
+            leave("");
+        }
+        worker.postMessage({ type: "unrecognized-answer", yes, key });
+    });
+    dialog.showModal();
+    cancel.focus();
 }
 
 // authoring:begin
@@ -556,6 +597,8 @@ worker.onmessage = (event) => {
         if (!m.typing && document.activeElement === typing) typing.blur();
         held = m.hold || null;
         if (!ownGame) document.title = "Krolmeister";
+    } else if (m.type === "unrecognized-ask") {
+        askUnrecognized(m.key);
     } else if (m.type === "clear-ask") {
         const question = clearQuestion(m.kind);
         if (question === null) {

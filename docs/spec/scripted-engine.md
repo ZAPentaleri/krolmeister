@@ -27,7 +27,9 @@ The open points are in [OPEN_QUESTIONS.md](../../OPEN_QUESTIONS.md).
 ## Lua
 
 Lua 5.1.5 (`core/third_party/lua/`), with marked changes so that it loads the games' compiled chunks as they were built
-and uses the shared math (see [architecture.md](architecture.md), "Determinism"). The standard libraries are open. The
+and uses the shared math (see [architecture.md](architecture.md), "Determinism"). The scripts are given the base
+library, table, string, math, debug and the clock and calendar of os (`src/lua/lua_libraries.cpp`, shared with NEO);
+`loadstring` and `load` take source text only (the engine reads the games' compiled scripts itself). The
 scripts' `math.random` and `math.randomseed` are the engine's generator; `sin`, `cos`, `tan`, `asin`, `acos`, `atan`,
 `atan2`, `exp`, `log`, `log10`, `pow`, `sinh`, `cosh` and `tanh` are FDLIBM. The scripts' `table.sort` is replaced in
 the later games by a stable sort (equal elements keep their order), as the original's is.

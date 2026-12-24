@@ -13,6 +13,10 @@
 //                                          printed as "FAILED KIND NAME: WHY"; KROL_SCENE_SETUP names a file of
 //                                          set-ups by scene (see there)
 //   krollua PACKAGE keptstate FOLDER [remove]   what Clear saved state (DD-035) finds in a folder of saves
+//   krollua PACKAGE contentcheck [all]     the package's compiled scripts checked against the released games' (with
+//                                          "all", every entry a script can be read from), and the game opened without
+//                                          and with the player's go-ahead; KROL_OPEN_UNRECOGNIZED=1 gives the other
+//                                          commands the go-ahead
 //   krollua PACKAGE play SECONDS OUT [EVERY_MS [click X Y AT_MS | move X Y AT_MS | type TEXT - AT_MS | key CODE - AT_MS
 //   | goto SCENE FLAGS AT_MS]...]
 //                                          run the game itself (see src/lua/luagame.h) for that long, unheard, and
@@ -40,13 +44,16 @@
 #include <set>
 #include <sstream>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "archive/ciftree.h"
 #include "game/gfx.h"
 #include "game/program_box.h"
 #include "game/fonts.h"
+#include "client/opening.h"
 #include "lua/luagame.h"
+#include "lua/script_check.h"
 #include "archive/package.h"
 #include "testaids/checkpoints.h"
 #include "testaids/loadcheck.h"
@@ -64,6 +71,24 @@ extern "C" {
 using namespace krol;
 
 namespace {
+
+// The libraries the tool's own Lua uses beside the game's (its "lua" commands and traces): io, package and loadfile.
+int toolLoadfile(lua_State* L) {
+    const char* name = luaL_optstring(L, 1, nullptr);
+    if (luaL_loadfile(L, name) == 0) return 1;
+    lua_pushnil(L);
+    lua_insert(L, -2);
+    return 2;
+}
+
+void openToolLibraries(lua_State* L) {
+    for (const auto& [open, name] : {std::pair<lua_CFunction, const char*>{luaopen_io, LUA_IOLIBNAME}, {luaopen_package, LUA_LOADLIBNAME}}) {
+        lua_pushcfunction(L, open);
+        lua_pushstring(L, name);
+        lua_call(L, 1, 0);
+    }
+    lua_register(L, "loadfile", toolLoadfile);
+}
 
 std::vector<std::shared_ptr<const CifTree>> trees;
 std::set<std::string> seen;
@@ -561,9 +586,18 @@ bool noWasteAsked() {
     return asked && std::strcmp(asked, "0") != 0 && std::getenv("KROL_SOUND") == nullptr;
 }
 
+// The test tools run compiled scripts not among the released games' only with KROL_OPEN_UNRECOGNIZED=1, the player's
+// go-ahead given.
+void toolOpening(krol::lua::LuaGame& game) {
+    const char* asked = std::getenv("KROL_OPEN_UNRECOGNIZED");
+    if (asked && std::strcmp(asked, "0") != 0) game.setOpenUnrecognized(true);
+}
+
 int playCommand(int argc, char** argv) {
     auto package = std::make_shared<GamePackage>(openFile(argv[1]));
     krol::lua::LuaGame game(package);
+    toolOpening(game);
+    openToolLibraries(game.state());
     if (soundOff()) game.mixer().setGameClock(true);  // (KROL_SOUND_OFF=1, see soundOff)
     // (KROL_BONUS=0: the player's "Bonus Edition Content" setting off, DD-025.)
     if (const char* bonus = std::getenv("KROL_BONUS")) game.setBonusEdition(std::strcmp(bonus, "0") != 0);
@@ -830,6 +864,8 @@ int keptStateCommand(int argc, char** argv) {
 int serveCommand(char** argv) {
     auto package = std::make_shared<GamePackage>(openFile(argv[1]));
     krol::lua::LuaGame game(package);
+    toolOpening(game);
+    openToolLibraries(game.state());
     if (soundOff()) game.mixer().setGameClock(true);  // (KROL_SOUND_OFF=1, see soundOff)
     // (KROL_BONUS=0: the player's "Bonus Edition Content" setting off, DD-025.)
     if (const char* bonus = std::getenv("KROL_BONUS")) game.setBonusEdition(std::strcmp(bonus, "0") != 0);
@@ -1107,6 +1143,8 @@ int replayCommand(int argc, char** argv) {
     std::setvbuf(stdout, nullptr, _IONBF, 0);  // (each line out as it is written: a long replay can be followed)
     auto package = std::make_shared<GamePackage>(openFile(argv[1]));
     krol::lua::LuaGame game(package);
+    toolOpening(game);
+    openToolLibraries(game.state());
     if (soundOff()) game.mixer().setGameClock(true);  // (KROL_SOUND_OFF=1, see soundOff)
     // (KROL_BONUS=0: the player's "Bonus Edition Content" setting off, DD-025.)
     if (const char* bonus = std::getenv("KROL_BONUS")) game.setBonusEdition(std::strcmp(bonus, "0") != 0);
@@ -1410,6 +1448,8 @@ int sweepCommand(int argc, char** argv) {
         scenes = kept;
     }
     krol::lua::LuaGame game(package);
+    toolOpening(game);
+    openToolLibraries(game.state());
     if (soundOff()) game.mixer().setGameClock(true);  // (KROL_SOUND_OFF=1, see soundOff)
     // (KROL_BONUS=0: the player's "Bonus Edition Content" setting off, DD-025.)
     if (const char* bonus = std::getenv("KROL_BONUS")) game.setBonusEdition(std::strcmp(bonus, "0") != 0);
@@ -1542,6 +1582,49 @@ lua_close(L);
 
 }  // namespace
 
+// The lines of a game's log over a few seconds that say a script was passed over.
+size_t passedOver(krol::lua::LuaGame& game) {
+    size_t count = 0;
+    for (int t = 0; t < 100; ++t) {
+        game.tick(33);
+        for (const std::string& line : game.takeLog()) {
+            if (line.find("is not one the engine recognizes") != std::string::npos) ++count;
+        }
+    }
+    return count;
+}
+
+// krollua PACKAGE contentcheck [all]: the package's compiled scripts checked as a client checks them, then the game
+// opened as a client opens it, without the player's go-ahead and with it, and run a few seconds; and the engine itself
+// run without the go-ahead, as a client that skipped the check would run it.
+int contentCheckCommand(int argc, char** argv) {
+    auto package = std::make_shared<GamePackage>(openFile(argv[1]));
+    const bool every = argc >= 4 && !std::strcmp(argv[3], "all");
+    const krol::lua::ScriptCheck check = krol::lua::checkScripts(*package, every);
+    const std::string key = krol::client::unrecognizedContent(package);
+    std::printf("compiled scripts: %zu, unrecognized: %zu\n", check.compiled, check.unrecognized.size());
+    std::printf("key: %s\n", key.empty() ? "none" : key.c_str());
+    krol::client::OpeningSettings settings;
+    settings.seedChanceFromClock = false;
+    for (const bool goAhead : {false, true}) {
+        settings.openAnyway = goAhead ? key : std::string();
+        std::string said;
+        try {
+            krol::client::OpenedGame opened = krol::client::openGame(package, settings, std::nullopt, said);
+            const size_t count = opened.lua ? passedOver(*opened.lua) : 0;
+            std::printf("%s: opened, %zu scripts passed over\n", goAhead ? "with the go-ahead" : "without the go-ahead", count);
+        } catch (const krol::client::UnrecognizedContent& refused) {
+            std::printf("%s: refused, key %s\n", goAhead ? "with the go-ahead" : "without the go-ahead", refused.key.c_str());
+        }
+    }
+    if (krol::lua::LuaGame::isLuaGame(*package)) {
+        krol::lua::LuaGame game(package);
+        game.start();
+        std::printf("the engine without the go-ahead: %zu scripts passed over\n", passedOver(game));
+    }
+    return 0;
+}
+
 int main(int argc, char** argv) {
     if (argc < 3) {
         std::fprintf(stderr, "usage: krollua PACKAGE SCRIPT [SCRIPT...]\n");
@@ -1551,6 +1634,7 @@ int main(int argc, char** argv) {
         if (!std::strcmp(argv[2], "play") && argc >= 5) return playCommand(argc, argv);
         if (!std::strcmp(argv[2], "keptstate") && argc >= 4) return keptStateCommand(argc, argv);
         if (!std::strcmp(argv[2], "serve")) return serveCommand(argv);
+        if (!std::strcmp(argv[2], "contentcheck")) return contentCheckCommand(argc, argv);
         if (!std::strcmp(argv[2], "replay") && argc >= 4) return replayCommand(argc, argv);
         if (!std::strcmp(argv[2], "sweep") || !std::strcmp(argv[2], "loadcheck")) return sweepCommand(argc, argv);
         GamePackage package(openFile(argv[1]));

@@ -204,9 +204,30 @@ LUA.update({
 })
 
 
+class ServeEnded(RuntimeError):
+    """The serving tool's process ended while commands were still to be given it: its exit code, the command it was
+    given last and the serve log are told."""
+
+
+def exit_told(code):
+    """An exit code as a sentence part: 128 + N on a POSIX-style wrapper is signal N (143: SIGTERM, as `timeout`
+    sends; 137: SIGKILL); a code from 0xC0000000 to 0xCFFFFFFF is a Windows fault code."""
+    if code is None:
+        return "an unknown exit code"
+    if code in (130, 137, 143):
+        return "exit code %d (128 + signal %d: stopped from outside, as a `timeout` wrapper stops a command)" % (code, code - 128)
+    if 0xC0000000 <= code & 0xFFFFFFFF < 0xD0000000:
+        return "exit code 0x%08X (a crash)" % (code & 0xFFFFFFFF)
+    return "exit code %d" % code
+
+
 class Serve:
     def __init__(self, tool, package, out):
         self.ended = False
+        self.exit_code = None
+        self.gone = False
+        self.last = ""
+        self.log_path = os.path.join(out, "serve.log")
         env = dict(os.environ)
         env["KROL_SAVES"] = os.path.join(out, "saves")
         os.makedirs(env["KROL_SAVES"], exist_ok=True)
@@ -225,14 +246,38 @@ class Serve:
             got.append(line)
             self.ended = self.ended or ENDED in line
             self.log.write(line + "\n")
+        else:
+            self.lost()
         self.log.flush()
         return got
 
+    def lost(self):
+        """The process gone (its output ended without the answer's last line, or a command could not be written): its
+        exit code taken and noted in the serve log."""
+        if self.gone:
+            return
+        self.gone = True
+        try:
+            self.exit_code = self.proc.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            self.exit_code = None
+        self.log.write("(the tool ended with %s)\n" % exit_told(self.exit_code))
+        self.log.flush()
+
     def ask(self, command):
-        self.log.write("> " + command + "\n")
-        self.proc.stdin.write(command + "\n")
-        self.proc.stdin.flush()
-        return self.answer()
+        """The command given and the tool's answer; ServeEnded when the tool has ended."""
+        if not self.gone:
+            self.log.write("> " + command + "\n")
+            try:
+                self.proc.stdin.write(command + "\n")
+                self.proc.stdin.flush()
+            except OSError:
+                self.lost()
+            else:
+                self.last = command
+                return self.answer()
+        raise ServeEnded("krollua serve ended after the command %r, with %s, before the command %r (see %s)" % (
+            self.last, exit_told(self.exit_code), command, self.log_path))
 
     def main_scene(self):
         for line in self.ask("lua return krol_debug_streams()"):
@@ -267,8 +312,13 @@ class Serve:
 
     def close(self):
         try:
-            self.proc.stdin.write("quit\n")
-            self.proc.stdin.flush()
+            if not self.gone:
+                self.proc.stdin.write("quit\n")
+                self.proc.stdin.flush()
+        except OSError:
+            pass
+        try:
+            self.proc.stdin.close()
         except OSError:
             pass
         try:

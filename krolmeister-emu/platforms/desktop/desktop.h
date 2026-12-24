@@ -10,6 +10,7 @@
 #include <functional>
 #include <memory>
 #include <optional>
+#include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
@@ -91,6 +92,8 @@ struct Settings {
     // The games' own INI switch for their brightness, set by hand as in the original ("enablegamma=1" or "=0": games 10
     // to 13's EnableGamma; unset, as each game's INI has it), written back only while set.
     int enableGamma = -1;
+    // The keys of the packages' unrecognized content the player chose to open anyway (client::unrecognizedContent).
+    std::vector<std::string> openAnyway;
     std::vector<Game> games;
 };
 extern Settings settings;
@@ -157,6 +160,14 @@ public:
         std::optional<std::string> language;  // the system's language as a tag ("de-DE"), for a NEO game's first choice
         std::function<bool(const std::string& url)> openLink;  // a web or mail address handed to the system
         std::shared_ptr<krol::game::BoxShower> boxes;           // the DebugOutput boxes, both families
+        // Asks the player whether to open a package with unrecognized content (the dialog "Unrecognized content");
+        // true to open it. Unset, such a package is not opened.
+        std::function<bool()> askUnrecognized;
+    };
+    // Thrown by open when the player chose not to open a package with unrecognized content.
+    class Declined : public std::runtime_error {
+    public:
+        Declined() : std::runtime_error("the package was not opened") {}
     };
 
     std::shared_ptr<krol::GamePackage> package;
@@ -177,7 +188,9 @@ public:
     bool setupDrift = false, libraryOriginal = true;  // (games 1, 2 and V01: the game's own settings, DD-032)
     krol::game::TextLook textLook = krol::game::TextLook::original;  // (the player's text setting, DD-033)
 
-    // Opens a package and starts its game, its saved games unpacked from their file first.
+    // Opens a package and starts its game, its saved games unpacked from their file first. A package with
+    // unrecognized content is opened only once the player has said to (Platform::askUnrecognized), and the choice is
+    // remembered in the settings (the client saves them); else Declined is thrown.
     void open(const fs::path& packagePath, const fs::path& workFolder, const fs::path& saves, const Platform& platform);
 
     // (Whether a package holds a NEO game: none does in a build without NEO.)

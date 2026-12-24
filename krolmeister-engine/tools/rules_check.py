@@ -115,7 +115,8 @@ RULES = [
         "files": CODE + DOCS,
         # Flags, masks and magic numbers that only look like addresses.
         "allow": r"^(0x7f{7}|0x[0-9a-f]*0000|0x004e4942|0x4e4f534a|0x00cc0020|0x10ffff)$",
-        "except_files": ["*/bink1_tables.h", "krolmeister-neo/editor/js/export.js"],
+        # (SHA-256's own constants, FIPS 180-4.)
+        "except_files": ["*/bink1_tables.h", "krolmeister-neo/editor/js/export.js", "*/base/sha256.cpp"],
     },
     {
         "id": "copied",

@@ -25,6 +25,7 @@
 #define WIN32_LEAN_AND_MEAN
 #endif
 #include <windows.h>
+#include <commctrl.h>
 #include <commdlg.h>
 #include <mmsystem.h>
 #include <shellapi.h>
@@ -163,6 +164,24 @@ public:
     void show(const std::string& text, const std::string& caption, Mark mark) override;
 };
 
+// The question before a package with unrecognized content is opened: true to open it.
+bool askUnrecognized() {
+    const TASKDIALOG_BUTTON buttons[] = {{IDOK, L"Open anyway"}, {IDCANCEL, L"Cancel"}};
+    TASKDIALOGCONFIG config{sizeof config};
+    config.hwndParent = GetActiveWindow();
+    config.dwFlags = TDF_ALLOW_DIALOG_CANCELLATION | TDF_POSITION_RELATIVE_TO_WINDOW;
+    config.pszWindowTitle = L"Krolmeister";
+    config.pszMainIcon = TD_WARNING_ICON;
+    config.pszMainInstruction = L"Unrecognized content";
+    config.pszContent = L"This package contains executable content that Krolmeister does not recognize. Open it only if you trust where it came from.";
+    config.pButtons = buttons;
+    config.cButtons = UINT(std::size(buttons));
+    config.nDefaultButton = IDCANCEL;
+    int chosen = IDCANCEL;
+    if (FAILED(TaskDialogIndirect(&config, &chosen, nullptr, nullptr))) return false;
+    return chosen == IDOK;
+}
+
 // What a game of this client's is given of its own (desktop.h): the typefaces put into the program, the system's
 // language, web links handed to the system, and the DebugOutput boxes.
 Session::Platform windowsPlatform(const std::shared_ptr<WindowBoxes>& boxes) {
@@ -178,6 +197,7 @@ Session::Platform windowsPlatform(const std::shared_ptr<WindowBoxes>& boxes) {
         return INT_PTR(ShellExecuteW(nullptr, L"open", wide(url).c_str(), nullptr, nullptr, SW_SHOWNORMAL)) > 32;
     };
     platform.boxes = boxes;
+    platform.askUnrecognized = askUnrecognized;
     return platform;
 }
 
@@ -604,6 +624,8 @@ std::string playGame(const std::wstring& packagePath) {
     const fs::path work = knownFolder(FOLDERID_LocalAppData) / L"work" / fs::path(packagePath).stem();
     try {
         session.open(packagePath, work, saveFileFor(packagePath), windowsPlatform(boxes));
+    } catch (const Session::Declined&) {
+        return "";
     } catch (const std::exception& ex) {
         return ex.what();
     }
