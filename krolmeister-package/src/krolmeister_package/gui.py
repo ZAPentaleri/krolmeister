@@ -10,8 +10,7 @@ from tkinter import filedialog, messagebox, ttk
 from tkinter import font as tkfont
 
 from . import __version__
-from .locate import find_installs, looks_like_install, search
-from .games import identify
+from .locate import cd_install_message, survey
 from .package import PackageError, default_name, make_plan, verify_package, write_package
 from . import supplements as supplements_
 
@@ -147,7 +146,8 @@ class App:
     # ── actions ──────────────────────────────────────────────────────────
 
     def show_install(self, folder, game):
-        """Adds a row. `folder` is an installation folder, or a tuple of one game's disc images."""
+        """Adds a row. `folder` is an installation folder or a folder of a disc's files, or a tuple of one game's
+        discs."""
         key = self.source_key(folder)
         if key in {self.source_key(f) for f, _ in self.installs.values()}:
             return
@@ -170,7 +170,7 @@ class App:
     def source_label(source):
         if isinstance(source, str):
             return source
-        label = "Disc image: " + source[0]
+        label = ("Discs: " if os.path.isdir(source[0]) else "Disc image: ") + source[0]
         return label if len(source) == 1 else "%s (and %d more)" % (label, len(source) - 1)
 
     # ── sorting ──────────────────────────────────────────────────────────
@@ -227,23 +227,31 @@ class App:
 
     def scan_worker(self):
         self.events.put(("status", "Searching for installations..."))
-        found = find_installs()
+        found, cd_installs = survey()
         for folder, game in found:
             self.events.put(("found", (folder, game)))
-        self.events.put(("status", "Found %d installation%s. Use Add folder if one is missing."
-                         % (len(found), "" if len(found) == 1 else "s")))
+        message = "Found %d game%s. Use Add folder if one is missing." % (len(found), "" if len(found) == 1 else "s")
+        if cd_installs:
+            message += " Not added: " + " ".join(cd_install_message(game, form) for _folder, game, form in cd_installs)
+        self.events.put(("status", message))
 
     def add_folder(self):
-        folder = filedialog.askdirectory(title="Choose a game folder, or a folder containing games")
+        folder = filedialog.askdirectory(
+            title="Choose a game folder, a folder containing games, a copy of a game disc's files, or a CD drive")
         if folder:
             self.start(self.add_worker, os.path.normpath(folder))
 
     def add_worker(self, folder):
         self.events.put(("status", "Looking in %s..." % folder))
-        folders = [folder] if looks_like_install(folder) else list(search(folder, 5))
-        for f in folders:
-            self.events.put(("found", (f, identify(f)[0])))
-        self.events.put(("status", "Found %d installation%s in %s." % (len(folders), "" if len(folders) == 1 else "s", folder)))
+        found, cd_installs = survey([folder], 5)
+        for source, game in found:
+            self.events.put(("found", (source, game)))
+        message = "Found %d game%s in %s." % (len(found), "" if len(found) == 1 else "s", folder)
+        if cd_installs:
+            said = [(where, cd_install_message(game, form)) for where, game, form in cd_installs]
+            self.events.put(("done", "%s\n\nNot added:\n\n%s" % (message, "\n\n".join("%s\n%s" % item for item in said))))
+            message += " Not added: " + " ".join(text for _where, text in said)
+        self.events.put(("status", message))
 
     def add_disc_image(self):
         paths = filedialog.askopenfilenames(

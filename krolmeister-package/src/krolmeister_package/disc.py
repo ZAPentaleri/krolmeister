@@ -5,9 +5,9 @@
 A game disc holds most resources as loose files and the rest inside the
 installer's archive (data1.hdr with data1.cab, data2.cab, ...). Both are read
 here. Loose files are copied as they are. Files in the installer archive are
-packed with deflate; they are unpacked, which gives the same bytes an
-installation would have, and each is checked against the MD5 the installer
-recorded.
+packed with deflate, or stored as they are; packed ones are unpacked, which
+gives the same bytes an installation would have, and each is checked against
+the MD5 the installer recorded.
 
 Limits: ISO 9660 images, either plain (2048 bytes a sector) or raw dumps
 (2352 bytes a sector, in mode 1 or mode 2, with or without 96 bytes of
@@ -16,7 +16,8 @@ is the data track; Joliet long names when the disc has them; installer
 archives of InstallShield version 6 and later.
 
 A game's discs may also be given inside a .zip or .7z archive, as images or as
-the discs' files copied into it (see archive.py).
+the discs' files copied into it (see archive.py), or as plain folders: a copy of
+a disc's files, or the disc itself in its drive.
 """
 
 import hashlib
@@ -265,11 +266,13 @@ class _Slice:
 
 
 class _Packed:
-    """A file inside the installer archive: a run of [length][deflate data] blocks."""
+    """A file inside the installer archive: a run of [length][deflate data] blocks, or (`compressed` False) the
+    file's bytes as they are."""
 
-    def __init__(self, image, offset, packed_size, size, md5, name, layout):
+    def __init__(self, image, offset, packed_size, size, md5, name, layout, compressed=True):
         self.image, self.offset, self.packed_size, self.size, self.md5, self.name = image, offset, packed_size, size, md5, name
         self.layout = layout
+        self.compressed = compressed
 
     def chunks(self):
         digest = hashlib.md5()
@@ -277,6 +280,14 @@ class _Packed:
         with _Reader(self.image, self.layout) as f:
             f.seek(self.offset)
             left = self.packed_size
+            while left > 0 and not self.compressed:
+                block = f.read(min(_CHUNK, left))
+                if not block:
+                    raise PackageError("%s: the installer archive is cut short" % self.name)
+                left -= len(block)
+                digest.update(block)
+                total += len(block)
+                yield block
             while left > 0:
                 head = f.read(2)
                 if len(head) < 2:
@@ -367,7 +378,8 @@ class DiscImage:
             return f.read(size)
 
     def installer_files(self):
-        """(name, _Packed) for each packed file in the disc's installer archive, and a note if it cannot be read."""
+        """(name, _Packed) for each file kept in the disc's installer archive, compressed or stored as it is, and a
+        note if it cannot be read. Files the installer copies from the disc's own folders are not among them."""
         if "data1.hdr" not in self.files:
             return [], ""
         hdr = self.read("data1.hdr")
@@ -391,12 +403,17 @@ class DiscImage:
                 name_at = table + struct.unpack_from("<I", hdr, p + 0x3A)[0]
                 volume = struct.unpack_from("<H", hdr, p + 0x55)[0]
                 name = hdr[name_at:hdr.index(b"\0", name_at)].decode("latin-1")
-                if not (flags & _FILE_COMPRESSED) or flags & _FILE_INVALID or not size or not name:
-                    continue  # stored loose on the disc, or not a real file
+                compressed = bool(flags & _FILE_COMPRESSED)
+                # A file loose on the disc has no place in the archive (offset 0, which the archive's own header holds).
+                if flags & _FILE_INVALID or not size or not name or not (compressed or offset):
+                    continue
+                if not compressed and packed != size:
+                    return [], "the disc's installer archive keeps a file in a way this tool does not read"
                 cab = self.files.get("data%d.cab" % volume)
                 if cab is None or offset + packed > cab[2]:
                     return [], "the disc's installer archive refers to data that is not on this disc"
-                out.append((name, _Packed(self.file_of("data%d.cab" % volume), cab[1] + offset, packed, size, md5, name, self.layout)))
+                out.append((name, _Packed(self.file_of("data%d.cab" % volume), cab[1] + offset, packed, size, md5, name,
+                                          self.layout, compressed)))
             return out, ""
         except (struct.error, ValueError):
             return [], "the disc's installer archive could not be read"
@@ -441,6 +458,10 @@ class DiscPlan:
         self.unpacked = []  # owners of the temporary folders that archives were unpacked to
         folders = set()     # the entries of self.images that are folders of a disc's files
         for path in given:
+            if os.path.isdir(path):
+                folders.add(path)
+                self.images.append(path)
+                continue
             if not archive.is_archive(path):
                 self.images.append(path)
                 continue
@@ -486,7 +507,8 @@ class DiscPlan:
             self.game = self.game.unsealed(read)
         # Game data is archives under ciftree/, or loose chunk files under iff/ in the earliest form.
         if not any(p.startswith(("ciftree/", "iff/")) for p, _, _ in self.files):
-            raise PackageError("%s has no game data on it (no data folder with archives or loose data files)" % os.path.basename(self.folder))
+            raise PackageError("%s has no game data on it (no data folder with archives or loose data files)"
+                               % (os.path.basename(os.path.normpath(self.folder)) or self.folder))
         self._find_reply_logic(programs)
 
     @property
@@ -599,3 +621,72 @@ class DiscPlan:
 def is_disc_image(path):
     """Whether `path` is a disc image, or an archive that may hold a game's discs."""
     return isinstance(path, str) and path.lower().endswith(_IMAGE_ENDINGS + archive.ENDINGS) and os.path.isfile(path)
+
+
+def is_disc_folder(path):
+    """Whether `path` is a folder that holds a game disc's files: a copy of them, or the disc in its drive.
+
+    Its top level has the game's identification file (.cid) or the installer's archive (data1.hdr, data1.cab),
+    and a folder of the disc's own (Game, DataFiles, CDSound and so on) or the installer's archive. A game
+    installation is not one, nor an installation made from the disc (see locate.cd_installation).
+    """
+    if not isinstance(path, str):
+        return False
+    try:
+        entries = list(os.scandir(path))
+    except OSError:
+        return False
+    files, dirs = set(), set()
+    for entry in entries:
+        try:
+            (dirs if entry.is_dir() else files).add(entry.name.lower())
+        except OSError:
+            continue
+    installer = "data1.hdr" in files or "data1.cab" in files
+    if not (installer or any(n.endswith(".cid") for n in files)):
+        return False
+    if not (installer or "game" in dirs or dirs & set(_DISC_DIRS)):
+        return False
+    from .locate import cd_installation, looks_like_install
+    return not looks_like_install(path) and cd_installation(path) is None
+
+
+def is_disc_source(path):
+    """Whether `path` is read as one of a game's discs: an image, an archive of discs, or a folder of a disc's files."""
+    return is_disc_image(path) or is_disc_folder(path)
+
+
+# A disc's number in a file or folder name: "Disc 2", "disk_2", "CD2", "DISK_2" and the like.
+_DISC_NUMBER = re.compile(r"(?i)(disc|disk|cd)[\s_.-]*(\d+)")
+
+
+def group_discs(sources):
+    """Sources as games: a game's several discs given one by one become one source, a tuple of them in the order of
+    their discs. Discs (images, or folders of a disc's files) are taken for one game's when they lie in one folder and
+    their names are the same but for a disc's number ("... Disc 1.iso", "... Disc 2.iso"; "Disc 1", "Disc 2").
+    Installation folders, archives (which may hold every disc themselves), a disc with no such number, and sources
+    that are already tuples are left as they are."""
+    out, groups = [], {}
+    for source in sources:
+        if not isinstance(source, str):
+            out.append(source)
+            continue
+        name = os.path.basename(os.path.normpath(source))
+        found = None if name.lower().endswith(archive.ENDINGS) else _DISC_NUMBER.search(name)
+        if found is None or not is_disc_source(source):
+            out.append(source)
+            continue
+        key = (os.path.dirname(os.path.abspath(os.path.normpath(source))).lower(),
+               (name[:found.start()] + "#" + name[found.end():]).lower())
+        if key not in groups:
+            groups[key] = []
+            out.append(key)
+        groups[key].append((int(found.group(2)), source))
+    result = []
+    for item in out:
+        if isinstance(item, tuple) and item in groups:
+            discs = [path for _, path in sorted(groups[item])]
+            result.append(discs[0] if len(discs) == 1 else tuple(discs))
+        else:
+            result.append(item)
+    return result

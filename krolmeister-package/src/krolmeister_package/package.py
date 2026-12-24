@@ -387,21 +387,25 @@ def program_texts_of(plan, form, records):
 
 
 def make_plan(source, executable=None, supplements=None):
-    """A plan for an installation folder, a disc image, or a list of one game's disc images.
+    """A plan for an installation folder, a disc (an image, or a folder of its files), or a list of one game's discs.
 
     `supplements` is a supplement file (.krolsup) or a folder of them, looked in first for the reply logic of a game
     whose program yields none (see supplements.py); the packager's own folder is looked in after it."""
     from . import disc
+    from .locate import cd_install_message, cd_installation
     images = [source] if isinstance(source, str) else list(source)
-    if not all(disc.is_disc_image(p) for p in images):
+    if not all(disc.is_disc_source(p) for p in images):
         if len(images) != 1:
-            raise PackageError("several sources for one game must all be disc images")
+            raise PackageError("several sources for one game must all be discs (images, or folders of a disc's files)")
+        form = cd_installation(images[0])
+        if form:
+            raise PackageError(cd_install_message(identify(images[0])[0], form))
         return _with_supplement(Plan(images[0], executable=executable), supplements)
     plan = disc.DiscPlan(images, executable=executable)
     number = plan.game.number if plan.game else None
-    # Disc images: the main series up to a point, and the earliest form, whose discs hold loose files.
+    # Discs: the main series up to a point, and the earliest form, whose discs hold loose files.
     if plan.game is not None and not plan.game.loose and not (number and number <= disc.LAST_GAME_NUMBER):
-        raise PackageError("%s: packaging from a disc image is supported for games 1 to %d for now; "
+        raise PackageError("%s: packaging from a disc is supported for games 1 to %d for now; "
                            "install the game and package the installation" % (plan.game.title, disc.LAST_GAME_NUMBER))
     return _with_supplement(plan, supplements)
 

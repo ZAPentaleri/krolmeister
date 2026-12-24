@@ -4,12 +4,12 @@
 
 import argparse
 import os
-import re
 import sys
 
 from . import __version__
-from .locate import find_installs, looks_like_install
-from .disc import is_disc_image
+from .locate import cd_install_message, cd_installation, find_installs, looks_like_install, survey
+from .disc import group_discs, is_disc_source
+from .games import identify
 from . import supplements as supplements_
 from .package import PackageError, default_name, engine_of, make_plan, read_manifest, verify_package, write_package, refresh_tables
 
@@ -29,20 +29,30 @@ def _progress():
     return show
 
 
+def _label(source):
+    """A source as shown: an installation's folder, a disc's, or one game's discs joined with " + "."""
+    return source if isinstance(source, str) else " + ".join(source)
+
+
 def _cmd_scan(args):
-    installs = find_installs(args.folders or None, args.depth)
-    if not installs:
+    installs, cd_installs = survey(args.folders or None, args.depth)
+    if not installs and not cd_installs:
         print("No installations found.")
         return 1
+
     # Numbered games first in series order, then the rest by release date.
-    installs.sort(key=lambda item: (item[1] is None, not (item[1] and item[1].number),
-                                    (item[1].number or 0) if item[1] else 0,
-                                    (item[1].released or "%04d" % item[1].year) if item[1] else "", item[0].lower()))
+    def order(item):
+        return (item[1] is None, not (item[1] and item[1].number), (item[1].number or 0) if item[1] else 0,
+                (item[1].released or "%04d" % item[1].year) if item[1] else "", _label(item[0]).lower())
     print("%3s  %-34s %-10s  %s" % ("No.", "Game", "Released", "Folder"))
-    for folder, game in installs:
+    for folder, game in sorted(installs, key=order):
+        print("%3s  %-34s %-10s  %s" % (game.number or "" if game else "", game.title if game else "(not recognized)",
+                                        (game.released or "") if game else "", _label(folder)))
+    for folder, game, form in sorted(cd_installs, key=order):
         print("%3s  %-34s %-10s  %s" % (game.number or "" if game else "", game.title if game else "(not recognized)",
                                         (game.released or "") if game else "", folder))
-    return 0
+        print("     not packaged: %s" % cd_install_message(game, form))
+    return 0 if installs else 1
 
 
 def _pack_one(folder, out_dir, args):
@@ -94,37 +104,6 @@ def _pack_one(folder, out_dir, args):
     return 0
 
 
-# A disc's number in an image's file name: "Disc 2", "disk_2", "CD2", "DISK_2" and the like.
-_DISC_NUMBER = re.compile(r"(?i)(disc|disk|cd)[\s_.-]*(\d+)")
-
-
-def group_discs(sources):
-    """Sources as games: a game's several disc images given one by one become one source, a tuple of its images
-    in the order of their discs. Images are taken for one game's discs when they lie in one folder and their file
-    names are the same but for a disc's number ("... Disc 1.iso", "... Disc 2.iso"). Installation folders,
-    archives (which may hold every disc themselves) and an image with no such number are left as they are."""
-    out, groups = [], {}
-    for source in sources:
-        name = os.path.basename(source)
-        found = None if os.path.isdir(source) or name.lower().endswith((".zip", ".7z")) else _DISC_NUMBER.search(name)
-        if not is_disc_image(source) or found is None:
-            out.append(source)
-            continue
-        key = (os.path.dirname(os.path.abspath(source)).lower(), (name[:found.start()] + "#" + name[found.end():]).lower())
-        if key not in groups:
-            groups[key] = []
-            out.append(key)
-        groups[key].append((int(found.group(2)), source))
-    result = []
-    for item in out:
-        if isinstance(item, tuple) and item in groups:
-            images = [path for _, path in sorted(groups[item])]
-            result.append(images[0] if len(images) == 1 else tuple(images))
-        else:
-            result.append(item)
-    return result
-
-
 def _cmd_pack(args):
     os.makedirs(args.output, exist_ok=True)
     folders = args.folders
@@ -139,12 +118,18 @@ def _cmd_pack(args):
     status = 0
     for folder in sources:
         if isinstance(folder, tuple):
-            if not all(is_disc_image(image) for image in folder):
-                print("%s: several sources for one game must all be disc images" % ", ".join(folder), file=sys.stderr)
+            if not all(is_disc_source(disc) for disc in folder):
+                print("%s: several sources for one game must all be discs (images, or folders of a disc's files)"
+                      % ", ".join(folder), file=sys.stderr)
                 status = 1
                 continue
-        elif not looks_like_install(folder) and not is_disc_image(folder):
-            print("%s is not a game installation folder or a disc image" % folder, file=sys.stderr)
+        elif cd_installation(folder):
+            print("%s: %s" % (folder, cd_install_message(identify(folder)[0], cd_installation(folder))), file=sys.stderr)
+            status = 1
+            continue
+        elif not looks_like_install(folder) and not is_disc_source(folder):
+            print("%s is not a game installation folder, a disc image, or a folder of a disc's files" % folder,
+                  file=sys.stderr)
             status = 1
             continue
         try:
@@ -193,11 +178,13 @@ def main(argv=None):
 
     p = sub.add_parser("pack", help="package installations")
     p.add_argument("folders", nargs="*",
-                   help="installation folders or disc images (.iso, .cue, .mds, or a .zip or .7z of the discs) (with --all: folders to search)")
+                   help="installation folders, disc images (.iso, .cue, .mds, or a .zip or .7z of the discs), or folders "
+                        "of a disc's files (a copy of them, or a CD drive such as D:\\) (with --all: folders to search)")
     p.add_argument("-o", "--output", default=".", help="folder to write packages to (default: here)")
-    p.add_argument("--game", nargs="+", action="append", metavar="IMAGE",
-                   help="the disc images of one game, packaged together as that game (may be given more than once); "
-                        "images given among the folders whose names differ only by a disc's number are grouped so too")
+    p.add_argument("--game", nargs="+", action="append", metavar="DISC",
+                   help="the discs of one game (images, or folders of a disc's files), packaged together as that game "
+                        "(may be given more than once); discs given among the folders whose names differ only by a "
+                        "disc's number are grouped so too")
     p.add_argument("--all", action="store_true", help="package every installation found")
     p.add_argument("--depth", type=int, default=4)
     p.add_argument("--dry-run", action="store_true", help="show what would be packaged and left out")

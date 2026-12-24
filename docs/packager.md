@@ -21,15 +21,16 @@ To build them from source, see [Building](#building) below.
 1. Start `krolmeister-package.exe`. It searches the usual places for installed games and lists what it finds.
 2. If a game is installed somewhere it did not look, press **Add folder** and choose its folder.
 3. To package an older game straight from its disc, press **Add disc image** and choose the image. For a game on
-   several discs, choose all of its images together in the one dialog.
+   several discs, choose all of its images together in the one dialog. A disc in the CD drive, or a copy of a disc's
+   files, goes in with **Add folder**: choose the drive (`D:\` or whichever letter it has) or the folder.
 4. Tick the games to package, choose where the packages go, and start.
 
 ## Using the command line
 
 ```powershell
 krolmeister-package-cli scan [folders...]
-krolmeister-package-cli pack <installation folder, .iso, .cue, .mds, .zip or .7z>... -o <output folder> [--verify]
-krolmeister-package-cli pack --game <disc 1 image> <disc 2 image>... -o <output folder>
+krolmeister-package-cli pack <installation folder, disc folder, .iso, .cue, .mds, .zip or .7z>... -o <output folder> [--verify]
+krolmeister-package-cli pack --game <disc 1> <disc 2>... -o <output folder>
 krolmeister-package-cli pack --all -o <output folder>
 krolmeister-package-cli info <package>... [--verify]
 krolmeister-package-cli refresh <package>...
@@ -37,7 +38,7 @@ krolmeister-package-cli refresh <package>...
 
 | Command | What it does |
 |---|---|
-| `scan` | Lists the installations it finds, with each game's number and release date. Folders given are searched too |
+| `scan` | Lists the installations and discs it finds, with each game's number and release date, and says which installations keep data on their CD. Folders given are searched too |
 | `pack` | Writes one package per game given. `--verify` reads the finished package back and checks every file. `--dry-run` shows what would be included and left out. `--check-data` reads every archive first and stops if the installation is damaged. `--executable FILE` takes the reply logic from that game program instead of the installation's (see below). `--supplements FILE-OR-FOLDER` takes reply logic from a supplement file (`.krolsup`) or a folder of them when the game program gives none (see below) |
 | `info` | Describes a package: its game, engine, number of files and size. `--verify` checks every file |
 | `refresh` | Updates an older package's description (its sorting number, and its engine if that has since become known) without the installation |
@@ -48,16 +49,28 @@ krolmeister-package-cli refresh <package>...
 - every Steam library
 - games registered by GOG Galaxy
 - `Games`, `GOG Games` and `Nancy Drew` folders at the top of drives C to H
+- every CD drive, for a game disc in it
 - on Linux: every Steam library (`~/.steam/steam`, `~/.local/share/Steam`, the Flatpak's
   `~/.var/app/com.valvesoftware.Steam/.local/share/Steam`, and the libraries their `libraryfolders.vdf` lists), the
   `Games`, `GOG Games` and `Nancy Drew` folders in the home folder, and `Nancy Drew`, `Her Interactive` and `Big Fish
   Games` under the Program Files folders of Wine's usual prefix (`~/.wine/drive_c`)
 
-A folder counts as an installation when it has a `Ciftree` folder with game archives in it.
+A folder counts as an installation when it has a `Ciftree` folder with game archives in it, and as a disc's files when
+it has the game's `.cid` file or the installer's archive (`data1.hdr`, `data1.cab`) at the top, with one of a disc's
+folders (`Game`, `DataFiles`, `CDSound` and so on).
+
+### Installations that keep data on the CD
+
+Games 1 to 11 installed from their CDs often keep part of the game on the CD and read it from there while they play.
+Such an installation cannot be packaged: the window and `scan` list it with a note, and `pack` refuses it, for example
+"Secrets Can Kill here keeps part of its data on its CD: choose the CD, a copy of its files, or a disc image instead."
+Package the game from its CD in the drive, a copy of the CD's files, or a disc image. The forms such installations take
+are in [the packager's README](../krolmeister-package/README.md#installations-that-keep-data-on-the-cd).
 
 ## Packaging from disc images (games 1 to 11)
 
-Games 1 to 11 can be packaged without installing them, from images of their discs:
+Games 1 to 11 can be packaged without installing them, from their discs: the disc in its drive, a folder holding a copy
+of its files, or an image of it:
 
 - **ISO**, or a raw CD dump (2,352 or 2,448 bytes a sector), whatever its extension.
 - **CUE+BIN**: choose the `.cue`; the `.bin` is looked for beside it.
@@ -65,9 +78,10 @@ Games 1 to 11 can be packaged without installing them, from images of their disc
 - **A `.zip` or `.7z` archive** holding the images, or holding a disc's files copied straight into it. The archive
   is unpacked to a temporary folder first, which needs as much free space as its contents. Archives with a
   password, archives inside archives, and RAR are not read.
+- **A folder** holding a disc's files, or the disc in its drive (`D:\`), read just as the disc's image is.
 
-A game on several discs is one package when its images are given together: after `--game`, or as images in one
-folder whose names differ only by the disc's number (`Disc 1`, `Disc 2`). Files kept inside the disc's installer
+A game on several discs is one package when its discs are given together: after `--game`, or as images or folders in
+one folder whose names differ only by the disc's number (`Disc 1`, `Disc 2`). Files kept inside the disc's installer
 (`data1.cab` and the like) are unpacked and checked against the installer's own checksums.
 
 Disc images are the simplest way to get a complete package of games 1 to 11, because original discs usually

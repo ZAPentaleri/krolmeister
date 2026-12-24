@@ -10,9 +10,10 @@ It only gathers and repackages. Game resources are stored byte for byte as found
 ## Using it
 
 Double-click `krolmeister-package.exe`. It searches the usual places for installed games, lists what it finds, and
-writes a package for each game you select. Use **Add folder** if a game is installed somewhere it did not look. Use
-**Add disc image** to package a game straight from its disc image (`.iso`, `.cue` with its `.bin`, `.mds` with its
-`.mdf`, or a `.zip` or `.7z` archive of the disc) without installing it (games 1 to 11; see [Packaging from a disc
+writes a package for each game you select. Use **Add folder** if a game is installed somewhere it did not look; it
+also takes a copy of a game disc's files, or the disc itself in its drive (`D:\` and the like). Use **Add disc image**
+to package a game straight from its disc image (`.iso`, `.cue` with its `.bin`, `.mds` with its `.mdf`, or a `.zip` or
+`.7z` archive of the disc) without installing it (games 1 to 11; see [Packaging from a disc
 image](#packaging-from-a-disc-image)).
 
 Two executables are built, and each works on its own:
@@ -26,13 +27,14 @@ From a command prompt:
 
 ```powershell
 krolmeister-package scan [folders...]
-krolmeister-package pack <installation folder, .iso, .cue, .mds, .zip or .7z>... -o <output folder> [--verify]
-krolmeister-package pack --game <disc 1 image> <disc 2 image>... -o <output folder>
+krolmeister-package pack <installation folder, disc folder, .iso, .cue, .mds, .zip or .7z>... -o <output folder> [--verify]
+krolmeister-package pack --game <disc 1> <disc 2>... -o <output folder>
 krolmeister-package pack --all -o <output folder>
 krolmeister-package info <package>... [--verify]
 ```
 
-- `scan` lists the installations found.
+- `scan` lists the installations and discs found, and the installations that keep data on their CD (see
+  [Installations that keep data on the CD](#installations-that-keep-data-on-the-cd)).
 - `pack` writes one package per installation. `--executable FILE` takes reply logic from that game program instead of
   the installation's own (see [Reply logic from the game program](#reply-logic-from-the-game-program)). `--supplements
   FILE-OR-FOLDER` names a supplement file (`.krolsup`) or a folder of them to take reply logic from when the game
@@ -61,10 +63,14 @@ through this step by step.
 - every Steam library
 - games registered by GOG Galaxy
 - `Games`, `GOG Games` and `Nancy Drew` folders at the top of drives C to H
+- every CD drive, for a game disc in it
 - on Linux (`krolmeister-package-linux`, or run from source; see [docs/packager.md](../docs/packager.md#on-linux)): every Steam library, the same
   folders in the home folder, and the Program Files folders of Wine's usual prefix
 
-A folder counts as an installation when it contains a `Ciftree` folder with game archives in it.
+A folder counts as an installation when it contains a `Ciftree` folder with game archives in it. A folder counts as a
+disc's files when it has the game's `.cid` file or the installer's archive (`data1.hdr`, `data1.cab`) at the top, with
+one of a disc's folders (`Game`, `DataFiles`, `CDSound` and so on) or that installer archive; see [A disc's files in a
+folder](#a-discs-files-in-a-folder).
 
 ## The package format
 
@@ -177,23 +183,65 @@ and the like) are taken as one game's discs, in the order of their numbers.
 - The earliest games keep their archive in the program's folder on the disc; it is packaged under `ciftree/` like any
   other.
 - Files that the disc keeps inside its installer archive (`data1.hdr` with `data1.cab`, `data2.cab`, ...) are unpacked,
-  which gives the same bytes an installation would have. Each one is checked against the checksum the installer
-  recorded.
+  or read as they are where the archive stores them uncompressed (as Ghost Dogs of Moon Lake's 2007 disc does with its
+  sound and video), which gives the same bytes an installation would have. Each one is checked against the checksum the
+  installer recorded.
 - An image of a copy-protected disc may hold a protection-wrapped game program; the package is then written without
   reply logic, as for a wrapped installation.
 - The game program on the disc is used for reply logic (next section). Original discs are usually not
   protection-wrapped, so this is the simplest way to get a complete package of games 1 to 11.
-- Disc images are accepted for games 1 to 11 only. Games 12 and later must be installed and packaged from the
+- Discs (images, or folders of a disc's files) are accepted for games 1 to 11 only. Games 12 and later must be installed and packaged from the
   installation.
-- Checked against two games. Secrets Can Kill (two discs, raw dumps): the package builds and verifies, with nothing to
+- Checked against real discs. Secrets Can Kill (two discs, raw dumps): the package builds and verifies, with nothing to
   compare it against. Its game program is included for its reply logic. Curse of Blackmoor Manor: here the package from
   the disc matched the package from an installation in 3,522 of 3,524 files. The two that differ (`boot.CIF` and
-  `Game.ini`) are files the later re-release changed. Cue sheets and MDS files are tested with made-up images only, not
-  with a real game's; the MDS layout is taken from published descriptions of the format, which has no specification from
-  its maker. Other games' discs, and installer archives older than InstallShield 6, are untested or not read; the tool
+  `Game.ini`) are files the later re-release changed. Ghost Dogs of Moon Lake (2007 disc, MDS+MDF): 3,106 files, built
+  and verified; its sound and video match the Steam release's but for one sound file the disc does not have. Stay Tuned
+  for Danger (CUE+BIN), Danger on Deception Island and The Secret of Shadow Ranch (MDS+MDF) plan without complaint.
+  The MDS layout is taken from published descriptions of the format, which has no specification from its maker. Other
+  games' discs, and installer archives older than InstallShield 6, are untested or not read; the tool
   says so when it cannot read one.
 - When a game's discs hold different files under one name, the first disc's copy takes the normal place and the other
   goes under `alt/disc2/`.
+
+### A disc's files in a folder
+
+A folder holding a disc's files is read just as the disc is: a copy of the disc's files on the hard disk, or the disc
+itself in its drive (choose `D:\` or whichever letter the drive has). In the window, choose it with **Add folder**; on
+the command line, give it to `pack` in place of an image. **Add folder** and `scan` also find such folders below the
+folder they are given, and a disc in a CD drive is found by the first search.
+
+- A folder counts as a disc's files when it has the game's `.cid` file or the installer's archive (`data1.hdr`,
+  `data1.cab`) at its top, together with one of a disc's folders (`Game`, `DataFiles`, `CDSound` and so on) or that
+  installer archive. An installation is never taken for one.
+- A game on several discs is one package when its discs' folders are given together (after `--game`, or among the other
+  sources), or lie side by side named alike but for the disc's number (`Disc 1`, `Disc 2`; `CD1`, `CD2`), as images are.
+  **Add folder** on the folder holding them lists them as one game.
+- The same files are packaged as from the disc's image: checked against Secrets Can Kill (two discs), Stay Tuned for
+  Danger and Curse of Blackmoor Manor, each disc's files copied out of its image into a folder, where every packaged file
+  matched the package planned from the image byte for byte.
+
+### Installations that keep data on the CD
+
+The CD installers of the older games put only part of the game on the hard disk, at least in the smaller of the two
+kinds of installation they offered; the game reads the rest from the CD while it plays. Such a folder is not packaged. **Add folder** and `scan` say so for each one
+they meet, and `pack` refuses it with the same words, for example: "Secrets Can Kill here keeps part of its data on its
+CD: choose the CD, a copy of its files, or a disc image instead."
+
+What those installations hold, as their installers (on the discs that could be checked) set out:
+
+| Game | At the top of the installation | Left on the CD |
+|---|---|---|
+| 1 Secrets Can Kill, 2 Stay Tuned for Danger | the program, `game.ini`, `Nancy.cid` and the game's archive `CifTree.dat` beside them (game 2: with its other archive files), `HDVideo`, `HDSound` | `CDSound` and `CDVideo`, in either kind of installation |
+| 9 Danger on Deception Island, 10 The Secret of Shadow Ranch | the program, `Game.ini`, `Nancy.cid`, the manual, a `DataFiles` folder with the game's archives, `HDSound`, `HDVideo` | the smaller kind: most of the sound and video; the larger copies them into `HDSound` and `HDVideo` |
+| 11 Curse of Blackmoor Manor | as for 9 and 10, but without `Nancy.cid` | `Nancy.cid` always; the smaller kind: most of the sound and video |
+
+The packager knows such a folder by its form: the game's program at the top and the archive `CifTree.dat` beside it, or
+in a `DataFiles` folder, with no `Ciftree` or `Game` folder. For 9 and 10 it cannot tell the two kinds apart, so it says
+the installation *may* keep part of its data on the CD. A game is named by its `.cid` file, or by its manual
+(`CURManual.txt` and the like) where there is none. Game 7's 2007 disc installs everything into a `Ciftree`, `CDSound`
+and `CDVideo` folder, an ordinary installation. The installers of games 3 to 6 and 8 could not be checked; an
+installation of one of them in the forms above is reported the same way, but one of another form is not recognized.
 
 ### Discs inside an archive
 
@@ -305,7 +353,7 @@ was not tested.
 | Module | Contents |
 |---|---|
 | `games.py` | The supported games and how each installation is recognized |
-| `locate.py` | Finding installations on the computer |
+| `locate.py` | Finding installations, folders of a disc's files and installations that keep data on their CD |
 | `package.py` | Planning, writing and verifying packages |
 | `disc.py` | Reading disc images (ISO, CUE+BIN, MDF/MDS), a disc's files in a folder, and the installer archive on them |
 | `archive.py` | Unpacking a `.zip` or `.7z` that holds a game's discs |
@@ -318,10 +366,12 @@ was not tested.
 
 ## Known limits
 
-- Games are recognized from their `.cid` file, their `Ndtl.lua` window title, or the name of their executable.
-- A game on several discs is packaged from its disc images, given together. Only disc images, archives of discs and real
-  installation folders are sources; a folder put together by hand from several discs is not, and neither is a folder of
-  a disc's files that is not in an archive.
+- Games are recognized from their `.cid` file, their `Ndtl.lua` window title, the name of their executable, or (games 3
+  to 11) their manual.
+- A game on several discs is packaged from its discs, given together: images, archives of discs, or folders of each
+  disc's files. A folder put together by hand from several discs is not a source.
+- An installation made from a game's CD is reported, not packaged, even where it may hold the whole game (see
+  [Installations that keep data on the CD](#installations-that-keep-data-on-the-cd)).
 - `--executable` is a command-line option only; the graphical interface cannot name a substitute executable. Packaging
   from the disc image avoids the need for it.
 - Run from an interactive terminal, the windowed exe prints after the shell has already shown its next prompt, because

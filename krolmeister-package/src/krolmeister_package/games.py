@@ -6,7 +6,8 @@ An installation is identified from, in order:
 
 1. the title line of its `*.cid` file (games up to Legend of the Crystal Skull),
 2. the window title in `Ndtl.lua` (most Lua-era games),
-3. the name of its main executable or settings file.
+3. the name of its main executable or settings file,
+4. a file only that game's installations have (its manual).
 
 Titles are compared after normalizing: lower case, a leading "the" dropped,
 and everything but letters and digits removed.
@@ -21,7 +22,7 @@ import re
 
 class Game:
     def __init__(self, ident, number, title, year, released, titles=(), stems=(), listed=True, loose=False,
-                 fingerprints=(), sealed=(), canonical=None):
+                 fingerprints=(), sealed=(), canonical=None, files=()):
         self.id = ident
         self.number = number  # position in the main series, or None
         # The canonical number, for putting titles in order wherever they are listed: two figures for a game of
@@ -35,6 +36,8 @@ class Game:
         # SHA-256 of a normalized title line, for a title recognized without being named here.
         self.fingerprints = set(fingerprints)
         self.stems = {s.lower() for s in stems}
+        # Names of files only this game's installations have (its manual), to know it by when nothing else names it.
+        self.files = {f.lower() for f in files}
         self.listed = listed  # False for titles that work but are not advertised
         # True for the earliest form of the engine: everything is loose files, with no archive folder,
         # on the discs as in an installation.
@@ -201,15 +204,16 @@ GAMES = [
     Game("nd02-stay-tuned-for-danger", 2, "Stay Tuned for Danger", 1999, "1999-11-13"),
     Game("nd03-message-in-a-haunted-mansion", 3, "Message in a Haunted Mansion", 2000, "2000-11-24",
          # (nd03 CID says "The Message In The Haunted Mansion"; canonical short-form differs.)
-         titles=("The Message In The Haunted Mansion",)),
-    Game("nd04-treasure-in-the-royal-tower", 4, "Treasure in the Royal Tower", 2001, "2001-08-01"),
-    Game("nd05-the-final-scene", 5, "The Final Scene", 2001, "2001-11-01"),
-    Game("nd06-secret-of-the-scarlet-hand", 6, "Secret of the Scarlet Hand", 2002, "2002-08-12"),
-    Game("nd07-ghost-dogs-of-moon-lake", 7, "Ghost Dogs of Moon Lake", 2002, "2002-11-01"),
-    Game("nd08-the-haunted-carousel", 8, "The Haunted Carousel", 2003, "2003-08-22"),
-    Game("nd09-danger-on-deception-island", 9, "Danger on Deception Island", 2003, "2003-10-03"),
-    Game("nd10-the-secret-of-shadow-ranch", 10, "The Secret of Shadow Ranch", 2004, "2004-08-30"),
-    Game("nd11-curse-of-blackmoor-manor", 11, "Curse of Blackmoor Manor", 2004, "2004-10-05"),
+         titles=("The Message In The Haunted Mansion",), files=("MHMmanual.txt",)),
+    Game("nd04-treasure-in-the-royal-tower", 4, "Treasure in the Royal Tower", 2001, "2001-08-01", files=("TRTManual.txt",)),
+    Game("nd05-the-final-scene", 5, "The Final Scene", 2001, "2001-11-01", files=("FINManual.txt",)),
+    Game("nd06-secret-of-the-scarlet-hand", 6, "Secret of the Scarlet Hand", 2002, "2002-08-12", files=("SSHManual.txt",)),
+    Game("nd07-ghost-dogs-of-moon-lake", 7, "Ghost Dogs of Moon Lake", 2002, "2002-11-01", files=("DOGManual.txt",)),
+    Game("nd08-the-haunted-carousel", 8, "The Haunted Carousel", 2003, "2003-08-22", files=("CARManual.txt",)),
+    Game("nd09-danger-on-deception-island", 9, "Danger on Deception Island", 2003, "2003-10-03", files=("DDIManual.txt",)),
+    Game("nd10-the-secret-of-shadow-ranch", 10, "The Secret of Shadow Ranch", 2004, "2004-08-30", files=("SHAManual.txt",)),
+    # (Its installations from the CD have no identification file: the manual names it.)
+    Game("nd11-curse-of-blackmoor-manor", 11, "Curse of Blackmoor Manor", 2004, "2004-10-05", files=("CURManual.txt",)),
     Game("nd12-secret-of-the-old-clock", 12, "Secret of the Old Clock", 2005, "2005-07-12"),
     Game("nd13-last-train-to-blue-moon-canyon", 13, "Last Train to Blue Moon Canyon", 2005, "2005-09-15"),
     Game("nd14-danger-by-design", 14, "Danger by Design", 2006, "2006-07-24"),
@@ -324,6 +328,11 @@ def identify(folder):
     evidence["stems"] = sorted(stems)
     for game in GAMES:
         if game.stems & stems:
+            return game, evidence
+    lower = {n.lower() for n in names}
+    for game in GAMES:
+        if game.files & lower:
+            evidence["files"] = sorted(game.files & lower)
             return game, evidence
     return None, evidence
 

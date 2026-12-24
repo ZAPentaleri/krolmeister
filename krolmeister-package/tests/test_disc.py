@@ -6,6 +6,8 @@ A small ISO 9660 image is built in memory for the general cases. Set
 KROL_TEST_ISO to a real game disc image to run the checks that need one.
 """
 
+import contextlib
+import io
 import os
 import struct
 import sys
@@ -504,6 +506,226 @@ class DiscTest(unittest.TestCase):
         self.assertIsNotNone(plan.game)
         self.assertIsNotNone(plan.exe)
         self.assertEqual(plan.notes, [])
+
+
+def make_folder(top, tree):
+    """Writes `tree` (as for make_iso) as plain files under the folder `top`."""
+    for folder, files in tree.items():
+        at = os.path.join(top, folder) if folder else top
+        os.makedirs(at, exist_ok=True)
+        for name, data in files.items():
+            with open(os.path.join(at, name), "wb") as f:
+                f.write(data)
+    return top
+
+
+SECOND_DISC = {"": {"NANCY.CID": b"1\r\nThe Curse of Blackmoor Manor\r\nNancy Drew\r\n", "DATA1.CAB": b"cab"},
+               "CDSOUND": {"A.HIS": b"sound a", "B.HIS": b"another b", "C.HIS": b"sound c"}}
+
+
+def make_installer(entries):
+    """(data1.hdr, {cab name: bytes}) for an installer archive of InstallShield 6 holding `entries`:
+    (name, bytes, kind, volume), kind "packed" (deflate), "stored" (as it is) or "loose" (on the disc, not in a cab).
+    A cab's data starts after a 512-byte header, as a real one's does."""
+    import hashlib
+    import zlib
+    cabs, records, names = {}, [], bytearray()
+    for name, data, kind, volume in entries:
+        cab = cabs.setdefault("data%d.cab" % volume, bytearray(512))
+        if kind == "packed":
+            raw = zlib.compressobj(9, zlib.DEFLATED, -15)
+            body = raw.compress(data) + raw.flush()
+            stored = struct.pack("<H", len(body)) + body
+        else:
+            stored = data
+        offset = 0
+        if kind != "loose":
+            offset = len(cab)
+            cab += stored
+        records.append((4 if kind == "packed" else 0, len(data), len(stored) if kind != "loose" else len(data), offset,
+                        hashlib.md5(data).digest(), len(names), volume))
+        names += name.encode("latin-1") + b"\0"
+    descriptor, table_at = 0x20, 0x100
+    entries_at = len(names) + (-len(names) % 4)
+    hdr = bytearray(descriptor + table_at + entries_at + 0x57 * len(records))
+    hdr[:4] = b"ISc("
+    struct.pack_into("<I", hdr, 4, 0x01006000)
+    struct.pack_into("<I", hdr, 12, descriptor)
+    struct.pack_into("<I", hdr, descriptor + 0xC, table_at)
+    struct.pack_into("<I", hdr, descriptor + 0x28, len(records))
+    struct.pack_into("<I", hdr, descriptor + 0x2C, entries_at)
+    table = descriptor + table_at
+    hdr[table:table + len(names)] = names
+    for i, (flags, size, packed, offset, md5, name_at, volume) in enumerate(records):
+        p = table + entries_at + i * 0x57
+        struct.pack_into("<HQQQ", hdr, p, flags, size, packed, offset)
+        hdr[p + 0x1A:p + 0x2A] = md5
+        struct.pack_into("<I", hdr, p + 0x3A, name_at)
+        struct.pack_into("<H", hdr, p + 0x55, volume)
+    return bytes(hdr), {name: bytes(data) for name, data in cabs.items()}
+
+
+class InstallerArchiveTest(unittest.TestCase):
+    """Files the installer keeps packed in its archive, kept there as they are, and copied from the disc's folders."""
+
+    def test_packed_stored_and_loose_entries(self):
+        sound = b"packed sound " * 300
+        video = b"stored video " * 900
+        hdr, cabs = make_installer([("A.HIS", sound, "packed", 1), ("B.BIK", video, "stored", 2),
+                                    ("LOOSE.HIS", b"loose sound", "loose", 1), ("C.HIS", b"stored sound", "stored", 2)])
+        tree = {"": dict({"NANCY.CID": b"1\r\nGhost Dogs of Moon Lake\r\nNancy Drew\r\n", "DATA1.HDR": hdr},
+                         **{name.upper(): data for name, data in cabs.items()}),
+                "DATAFILES": {"CIFTREE.DAT": b"tree" * 700},
+                "CDSOUND": {"LOOSE.HIS": b"loose sound"}}
+        with tempfile.TemporaryDirectory() as tmp:
+            iso = os.path.join(tmp, "dogs.iso")
+            make_iso(iso, tree)
+            folder = make_folder(os.path.join(tmp, "dogs"), tree)
+            for source in (iso, folder):
+                plan = package.make_plan(source)
+                self.assertEqual(plan.game.id, "nd07-ghost-dogs-of-moon-lake")
+                self.assertEqual(plan.notes, [])
+                self.assertEqual(sorted(p for p, _, _ in plan.files),
+                                 ["ciftree/CIFTREE.DAT", "config/NANCY.CID", "sound/A.HIS", "sound/C.HIS",
+                                  "sound/LOOSE.HIS", "video/B.BIK"])
+                out = os.path.join(tmp, "dogs-%d.krolpkg" % len(os.path.basename(source)))
+                package.write_package(plan, out)
+                self.assertEqual(package.verify_package(out), [])
+                with zipfile.ZipFile(out) as zf:
+                    self.assertEqual(zf.read("sound/A.HIS"), sound)
+                    self.assertEqual(zf.read("video/B.BIK"), video)
+                    self.assertEqual(zf.read("sound/C.HIS"), b"stored sound")
+                    self.assertEqual(zf.read("sound/LOOSE.HIS"), b"loose sound")
+            # A stored file that does not match the installer's checksum is refused.
+            with open(os.path.join(folder, "DATA2.CAB"), "r+b") as f:
+                f.seek(520)
+                f.write(b"X")
+            plan = package.make_plan(folder)
+            with self.assertRaises(package.PackageError) as caught:
+                package.write_package(plan, os.path.join(tmp, "bad.krolpkg"))
+            self.assertIn("B.BIK: does not match the installer's record", str(caught.exception))
+
+
+class DiscFolderTest(unittest.TestCase):
+    """A disc's files in a plain folder (a copy of them, or the disc in its drive), and installations made from a CD."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+    def paths(self, plan):
+        return sorted(p for p, _, _ in plan.files)
+
+    def test_folder_of_a_discs_files(self):
+        from krolmeister_package import locate
+        iso = os.path.join(self.tmp.name, "game.iso")
+        make_iso(iso, GAME_DISC)
+        folder = make_folder(os.path.join(self.tmp.name, "games", "Blackmoor copy"), GAME_DISC)
+        self.assertTrue(disc.is_disc_folder(folder))
+        self.assertEqual(locate.classify(folder), "disc")
+        plan = package.make_plan(folder)
+        self.assertEqual(plan.game.id, "nd11-curse-of-blackmoor-manor")
+        self.assertEqual(self.paths(plan), self.paths(package.make_plan(iso)))
+        out = os.path.join(self.tmp.name, package.default_name(plan))
+        package.write_package(plan, out)
+        self.assertEqual(package.verify_package(out), [])
+        with zipfile.ZipFile(out) as zf:
+            self.assertEqual(zf.read("ciftree/CIFTREE.DAT"), b"tree" * 700)
+        # Found when the folder holding it is searched, as a source of its own.
+        found, cd_installs = locate.survey([os.path.join(self.tmp.name, "games")])
+        self.assertEqual([(source, game.id) for source, game in found], [(folder, "nd11-curse-of-blackmoor-manor")])
+        self.assertEqual(cd_installs, [])
+
+    def test_drive_root(self):
+        # A disc in its drive is the top of the drive: the folder given is the disc itself, with
+        # the installer's files beside the disc's folders.
+        from krolmeister_package import cli, locate
+        tree = dict(GAME_DISC)
+        tree[""] = dict(GAME_DISC[""], **{"data1.hdr": b"not an installer", "data1.cab": b"cab",
+                                           "Setup.exe": b"MZ", "CURAuto.exe": b"MZ", "autorun.inf": b"[autorun]"})
+        root = make_folder(os.path.join(self.tmp.name, "D"), tree)
+        self.assertEqual(locate.classify(root), "disc")
+        plan = package.make_plan(root)
+        self.assertEqual(plan.game.id, "nd11-curse-of-blackmoor-manor")
+        self.assertIn("ciftree/CIFTREE.DAT", self.paths(plan))
+        self.assertTrue(plan.notes)  # an installer archive it cannot read is mentioned, not fatal
+        found, _ = locate.survey([root])
+        self.assertEqual([source for source, _ in found], [root])
+        self.assertIsInstance(locate._cd_drives(), list)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(cli.main(["pack", root, "--dry-run", "-o", os.path.join(self.tmp.name, "out")]), 0)
+
+    def test_two_discs_in_folders_side_by_side(self):
+        from krolmeister_package import cli, locate
+        top = os.path.join(self.tmp.name, "My Game")
+        first = make_folder(os.path.join(top, "Disc 1"), GAME_DISC)
+        second = make_folder(os.path.join(top, "Disc 2"), SECOND_DISC)
+        found, _ = locate.survey([self.tmp.name])
+        self.assertEqual([(source, game.id) for source, game in found], [((first, second), "nd11-curse-of-blackmoor-manor")])
+        self.assertEqual(disc.group_discs([second, first]), [(first, second)])
+        plan = package.make_plan((first, second))
+        paths = self.paths(plan)
+        self.assertIn("sound/C.HIS", paths)
+        self.assertIn("alt/disc2/sound/B.HIS", paths)
+        self.assertEqual(sum(1 for p in paths if p.endswith("A.HIS")), 1)
+        out = os.path.join(self.tmp.name, "out")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(cli.main(["pack", "--game", first, second, "--dry-run", "-o", out]), 0)
+        # Given one by one, discs named alike but for their number are one game's.
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            self.assertEqual(cli.main(["pack", second, first, "--dry-run", "-o", out]), 0)
+        self.assertIn("Disc 1 + ", printed.getvalue())
+
+    def test_installations_that_keep_data_on_the_cd(self):
+        from krolmeister_package import cli, locate
+        ini = b"[Nancy Data]\r\nCDSoundPath=\\CDSound\\\r\n"
+        cases = {
+            # The archive beside the program; the CD's sound and video folders are never installed.
+            "nd01": ({"": {"Nancy.cid": b"1\r\nSecrets Can Kill\r\nNancy Drew Case Files\r\n", "CifTree.dat": b"tree",
+                           "Game.exe": b"MZ", "game.ini": ini, "SOS9505.DLL": b"MZ"},
+                      "HDVideo": {"MAPDAY.AVF": b"avf"}},
+                     "nd01-secrets-can-kill", locate.KEPT),
+            # The archive in DataFiles and no identification file, which stays on the CD.
+            "nd11": ({"": {"Game.exe": b"MZ", "Game.ini": ini, "CURManual.txt": b"manual", "binkw32.dll": b"MZ"},
+                      "DataFiles": {"CIFTREE.DAT": b"tree", "BOOT.CIF": b"cif"},
+                      "HDSound": {"A.HIS": b"a"}, "HDVideo": {"A.BIK": b"b"}},
+                     "nd11-curse-of-blackmoor-manor", locate.KEPT),
+            # The archive in DataFiles with the identification file: the CD's sound and video may have been copied.
+            "nd10": ({"": {"Game.exe": b"MZ", "Game.ini": ini, "Nancy.cid": b"1\r\nThe Secret of Shadow Ranch\r\nNancy Drew\r\n",
+                           "SHAManual.txt": b"manual"},
+                      "DataFiles": {"CIFTREE.DAT": b"tree"}, "HDSound": {"A.HIS": b"a"}},
+                     "nd10-the-secret-of-shadow-ranch", locate.MAYBE),
+        }
+        installs = os.path.join(self.tmp.name, "Program Files", "Nancy Drew")
+        for name, (tree, ident, form) in cases.items():
+            folder = make_folder(os.path.join(installs, name), tree)
+            self.assertEqual(locate.cd_installation(folder), form, name)
+            self.assertEqual(locate.classify(folder), "cd-install", name)
+            self.assertFalse(disc.is_disc_folder(folder), name)
+            with self.assertRaises(package.PackageError) as caught:
+                package.make_plan(folder)
+            self.assertIn("choose the CD, a copy of its files, or a disc image instead", str(caught.exception), name)
+        # An installation of the usual form beside them is still one.
+        steam = make_folder(os.path.join(installs, "steam"), {
+            "": {"Nancy.cid": b"1\r\nCurse of Blackmoor Manor\r\nNancy Drew\r\n", "Game.exe": b"MZ"},
+            "Ciftree": {"CIFTREE.DAT": b"tree"}, "CDSound": {"A.HIS": b"a"}})
+        found, cd_installs = locate.survey([self.tmp.name])
+        self.assertEqual([source for source, _ in found], [steam])
+        self.assertEqual(sorted((os.path.basename(f), g.id, form) for f, g, form in cd_installs),
+                         sorted((name, ident, form) for name, (_t, ident, form) in cases.items()))
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            self.assertEqual(cli.main(["scan", self.tmp.name]), 0)
+        text = printed.getvalue()
+        self.assertIn("Secrets Can Kill here keeps part of its data on its CD: choose the CD", text)
+        self.assertIn("Curse of Blackmoor Manor here keeps part of its data on its CD", text)
+        self.assertIn("The Secret of Shadow Ranch here was installed from its CD and may keep part of its data there", text)
+        # Named on the command line, it is refused with the same words.
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            self.assertEqual(cli.main(["pack", os.path.join(installs, "nd01"), "--dry-run", "-o", self.tmp.name]), 1)
+        self.assertIn("Secrets Can Kill here keeps part of its data on its CD", errors.getvalue())
 
 
 if __name__ == "__main__":
